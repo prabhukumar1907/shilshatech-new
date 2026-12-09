@@ -10,8 +10,6 @@ import {
 } from "lucide-react";
 import strengthImg from "../assets/images/Group 38.png";
 
-const ABOVE_FOLD = true;
-
 const theme = {
   primary: "#286b94",
   secondary: "#1e3a8a",
@@ -198,8 +196,8 @@ const OurStrength = () => {
                     alt="Shilsha Technologies Strength"
                     width={640}
                     height={640}
-                    loading={ABOVE_FOLD ? "eager" : "lazy"}
-                    fetchPriority={ABOVE_FOLD ? "high" : "auto"}
+                    loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     className="
                       relative z-10 mx-auto w-full max-w-140

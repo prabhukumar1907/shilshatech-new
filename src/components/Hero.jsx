@@ -138,12 +138,16 @@ const typingPhrases = [
   "App Development",
 ];
 
-const TypingHeadline = memo(function TypingHeadline() {
+const TypingHeadline = memo(function TypingHeadline({ animate }) {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
+  const [currentText, setCurrentText] = useState(
+    animate ? "" : typingPhrases[0],
+  );
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (!animate) return;
+
     const fullText = typingPhrases[phraseIndex];
 
     if (!fullText) return;
@@ -179,7 +183,7 @@ const TypingHeadline = memo(function TypingHeadline() {
     );
 
     return () => window.clearTimeout(timer);
-  }, [currentText, isDeleting, phraseIndex]);
+  }, [animate, currentText, isDeleting, phraseIndex]);
 
   return (
     <span className="relative inline-block">
@@ -230,7 +234,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
             opacity: [0, 0.6, 0],
             scale: [0, 1, 0],
             y: [0, -100, -200],
-            x: [0, (Math.random() - 0.5) * 50],
+            x: [0, particle.drift],
           }}
           transition={{
             duration: 8 + particle.speed * 4,
@@ -364,18 +368,18 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
   );
 });
 
-const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
+const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || !animate) return;
 
     const interval = window.setInterval(() => {
       setActive((current) => (current + 1) % pipelineStages.length);
     }, 2200);
 
     return () => window.clearInterval(interval);
-  }, [inView]);
+  }, [animate, inView]);
 
   return (
     <div className="mt-14 w-full max-w-4xl px-2 sm:px-4">
@@ -446,7 +450,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
               >
                 {/* Icon */}
                 <div className="relative">
-                  {isActive && (
+                  {animate && isActive && (
                     <>
                       <motion.span
                         initial={{
@@ -628,7 +632,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     }}
                     transition={{
                       duration: 1.2,
-                      repeat: index === active ? Infinity : 0,
+                      repeat: animate && index === active ? Infinity : 0,
                       ease: "easeInOut",
                     }}
                     className="
@@ -655,23 +659,27 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
 
       {/* Active status */}
       <div className="mt-7 flex items-center justify-center gap-2">
-        <motion.span
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.35, 1, 0.35],
-          }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-          }}
-          className="
-            h-1.5
-            w-1.5
-            rounded-full
-            bg-[#286b94]
-            dark:bg-[#8bb8ff]
-          "
-        />
+        {animate ? (
+          <motion.span
+            animate={{
+              scale: [1, 1.5, 1],
+              opacity: [0.35, 1, 0.35],
+            }}
+            transition={{
+              duration: 1.5,
+              repeat: Infinity,
+            }}
+            className="
+              h-1.5
+              w-1.5
+              rounded-full
+              bg-[#286b94]
+              dark:bg-[#8bb8ff]
+            "
+          />
+        ) : (
+          <span className="h-1.5 w-1.5 rounded-full bg-[#286b94] dark:bg-[#8bb8ff]" />
+        )}
 
         <AnimatePresence mode="wait">
           <motion.span
@@ -718,6 +726,11 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
 const Hero = () => {
   const [inView, setInView] = useState(true);
   const [particles, setParticles] = useState([]);
+  const [isTouchDevice] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches,
+  );
 
   const sectionRef = useRef(null);
   const glowRef = useRef(null);
@@ -730,16 +743,23 @@ const Hero = () => {
 
   // Generate floating particles
   useEffect(() => {
-    const newParticles = Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1,
-      speed: Math.random() * 0.5 + 0.2,
-      delay: Math.random() * 2,
-    }));
-    setParticles(newParticles);
-  }, []);
+    if (isTouchDevice) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const newParticles = Array.from({ length: 20 }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 3 + 1,
+        speed: Math.random() * 0.5 + 0.2,
+        delay: Math.random() * 2,
+        drift: (Math.random() - 0.5) * 50,
+      }));
+      setParticles(newParticles);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isTouchDevice]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) {
@@ -761,7 +781,7 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isTouchDevice) return;
 
     const handleMouseMove = (event) => {
       const { innerWidth, innerHeight } = window;
@@ -802,7 +822,7 @@ const Hero = () => {
         window.cancelAnimationFrame(rafRef.current);
       }
     };
-  }, []);
+  }, [isTouchDevice]);
 
   const marqueeItems = useMemo(() => [...techMarquee, ...techMarquee], []);
 
@@ -845,6 +865,7 @@ const Hero = () => {
           -translate-y-1/2
           rounded-full
           blur-[110px]
+          max-md:blur-none
           opacity-25
           dark:opacity-35
         "
@@ -859,11 +880,11 @@ const Hero = () => {
           `,
           transform:
             "translate3d(calc(-50% + var(--mx, 0px)), calc(-50% + var(--my, 0px)), 0)",
-          willChange: "transform",
+          willChange: isTouchDevice ? "auto" : "transform",
         }}
       />
 
-      <FloatingParticles particles={particles} />
+      {!isTouchDevice && <FloatingParticles particles={particles} />}
 
       <div
         className="
@@ -909,6 +930,7 @@ const Hero = () => {
           -translate-y-1/2
           rounded-full
           blur-[80px]
+          max-md:blur-none
           opacity-15
           dark:opacity-20
         "
@@ -947,8 +969,12 @@ const Hero = () => {
         "
       />
 
-      <TagCloud pool={leftTagsPool} side="left" inView={inView} />
-      <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+      {!isTouchDevice && (
+        <>
+          <TagCloud pool={leftTagsPool} side="left" inView={inView} />
+          <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+        </>
+      )}
 
       <div
         className="
@@ -1062,7 +1088,7 @@ const Hero = () => {
               for{" "}
             </span>
 
-            <TypingHeadline />
+            <TypingHeadline animate={!isTouchDevice} />
           </span>
         </motion.h1>
 
@@ -1252,7 +1278,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Delivery Pipeline */}
-        <DeliveryPipeline inView={inView} />
+        <DeliveryPipeline inView={inView} animate={!isTouchDevice} />
       </div>
 
       <motion.div
@@ -1284,6 +1310,7 @@ const Hero = () => {
           border-slate-200/50
           bg-white/40
           backdrop-blur-xl
+          max-md:backdrop-blur-none
           shadow-xl
           dark:divide-[#6ea1ff]/20
           dark:border-[#6ea1ff]/30

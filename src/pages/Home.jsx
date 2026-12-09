@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 
 import Hero from "../components/Hero";
 import OurStrength from "../components/OurStrength";
@@ -59,14 +59,39 @@ const SectionLoader = () => {
 };
 
 const LazySections = () => {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <Suspense fallback={<SectionLoader />}>
-      <ReasonsWhySection />
-      <IndustriesSection />
-      <AwardsSection />
-      <ClientSlider />
-      <FAQSection />
-    </Suspense>
+    <div ref={sectionRef}>
+      {shouldLoad && (
+        <Suspense fallback={<SectionLoader />}>
+          <ReasonsWhySection />
+          <IndustriesSection />
+          <AwardsSection />
+          <ClientSlider />
+          <FAQSection />
+        </Suspense>
+      )}
+    </div>
   );
 };
 
