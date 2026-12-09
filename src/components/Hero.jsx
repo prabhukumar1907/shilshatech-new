@@ -132,80 +132,88 @@ const rightTagsPool = [
 
 const typingPhrases = [
   "AI/ML Solutions",
-  "Full-Stack Development",
+  "Web Applications",
   "SaaS Platforms",
   "Enterprise Solutions",
   "App Development",
+  "Cloud Solutions",
+  "IT Consulting",
 ];
-const longestTypingPhrase = typingPhrases.reduce(
-  (longest, phrase) => (phrase.length > longest.length ? phrase : longest),
-  "",
-);
 
 const TypingHeadline = memo(function TypingHeadline() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [typedText, setTypedText] = useState("");
+  const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTypedText(typingPhrases[0]);
-      return;
-    }
+    const fullText = typingPhrases[phraseIndex];
 
-    const phrase = typingPhrases[phraseIndex];
-    const isPhraseComplete = typedText === phrase;
-    const timeout = window.setTimeout(
+    if (!fullText) return;
+
+    const typingSpeed = isDeleting ? 45 : 85;
+
+    const timer = window.setTimeout(
       () => {
-        if (isPhraseComplete && !isDeleting) {
-          setIsDeleting(true);
-          return;
-        }
+        if (!isDeleting) {
+          const nextText = fullText.slice(0, currentText.length + 1);
 
-        if (isDeleting) {
-          const nextText = typedText.slice(0, -1);
-          setTypedText(nextText);
+          setCurrentText(nextText);
+
+          if (nextText === fullText) {
+            setIsDeleting(true);
+          }
+        } else {
+          const nextText = fullText.slice(
+            0,
+            Math.max(0, currentText.length - 1),
+          );
+
+          setCurrentText(nextText);
 
           if (nextText === "") {
             setIsDeleting(false);
-            setPhraseIndex((current) => (current + 1) % typingPhrases.length);
-          }
-          return;
-        }
 
-        setTypedText(phrase.slice(0, typedText.length + 1));
+            setPhraseIndex((previous) => (previous + 1) % typingPhrases.length);
+          }
+        }
       },
-      isDeleting ? 45 : isPhraseComplete ? 1600 : 85,
+      currentText === fullText && !isDeleting ? 1600 : typingSpeed,
     );
 
-    return () => window.clearTimeout(timeout);
-  }, [isDeleting, phraseIndex, typedText]);
+    return () => window.clearTimeout(timer);
+  }, [currentText, isDeleting, phraseIndex]);
 
   return (
-    <span
-      className="
-        relative
-        inline-grid
-        whitespace-nowrap
-        bg-linear-to-r
-        from-[#286b94]
-        via-[#2563eb]
-        to-[#1e3a8a]
-        bg-clip-text
-        text-transparent
-        dark:from-[#d7f1ff]
-        dark:via-[#8bb8ff]
-        dark:to-[#a5b4fc]
-      "
-    >
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
-        {longestTypingPhrase}|
+    <span className="relative inline-block">
+      <span
+        className="
+          bg-linear-to-r
+          from-[#286b94]
+          via-[#2563eb]
+          to-[#1e3a8a]
+          bg-clip-text
+          text-transparent
+          dark:from-[#d7f1ff]
+          dark:via-[#8bb8ff]
+          dark:to-[#a5b4fc]
+        "
+      >
+        {currentText}
       </span>
-      <span aria-hidden="true" className="col-start-1 row-start-1">
-        {typedText}
-        <span className="motion-safe:animate-pulse">|</span>
+
+      <span
+        className="
+          ml-1
+          inline-block
+          animate-pulse
+          font-light
+          text-[#286b94]
+          dark:text-[#8bb8ff]
+        "
+        aria-hidden="true"
+      >
+        |
       </span>
-      <span className="sr-only">{typingPhrases[0]}</span>
     </span>
   );
 });
@@ -224,7 +232,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
             opacity: [0, 0.6, 0],
             scale: [0, 1, 0],
             y: [0, -100, -200],
-            x: [0, particle.drift],
+            x: [0, (Math.random() - 0.5) * 50],
           }}
           transition={{
             duration: 8 + particle.speed * 4,
@@ -358,18 +366,18 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
   );
 });
 
-const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
+const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (!inView || !animate) return;
+    if (!inView) return;
 
     const interval = window.setInterval(() => {
       setActive((current) => (current + 1) % pipelineStages.length);
     }, 2200);
 
     return () => window.clearInterval(interval);
-  }, [animate, inView]);
+  }, [inView]);
 
   return (
     <div className="mt-14 w-full max-w-4xl px-2 sm:px-4">
@@ -440,7 +448,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
               >
                 {/* Icon */}
                 <div className="relative">
-                  {animate && isActive && (
+                  {isActive && (
                     <>
                       <motion.span
                         initial={{
@@ -622,7 +630,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
                     }}
                     transition={{
                       duration: 1.2,
-                      repeat: animate && index === active ? Infinity : 0,
+                      repeat: index === active ? Infinity : 0,
                       ease: "easeInOut",
                     }}
                     className="
@@ -649,27 +657,23 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
 
       {/* Active status */}
       <div className="mt-7 flex items-center justify-center gap-2">
-        {animate ? (
-          <motion.span
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.35, 1, 0.35],
-            }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-            }}
-            className="
-              h-1.5
-              w-1.5
-              rounded-full
-              bg-[#286b94]
-              dark:bg-[#8bb8ff]
-            "
-          />
-        ) : (
-          <span className="h-1.5 w-1.5 rounded-full bg-[#286b94] dark:bg-[#8bb8ff]" />
-        )}
+        <motion.span
+          animate={{
+            scale: [1, 1.5, 1],
+            opacity: [0.35, 1, 0.35],
+          }}
+          transition={{
+            duration: 1.5,
+            repeat: Infinity,
+          }}
+          className="
+            h-1.5
+            w-1.5
+            rounded-full
+            bg-[#286b94]
+            dark:bg-[#8bb8ff]
+          "
+        />
 
         <AnimatePresence mode="wait">
           <motion.span
@@ -716,11 +720,6 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView, animate }) {
 const Hero = () => {
   const [inView, setInView] = useState(true);
   const [particles, setParticles] = useState([]);
-  const [isTouchDevice] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches,
-  );
 
   const sectionRef = useRef(null);
   const glowRef = useRef(null);
@@ -733,23 +732,16 @@ const Hero = () => {
 
   // Generate floating particles
   useEffect(() => {
-    if (isTouchDevice) return;
-
-    const frame = window.requestAnimationFrame(() => {
-      const newParticles = Array.from({ length: 20 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        speed: Math.random() * 0.5 + 0.2,
-        delay: Math.random() * 2,
-        drift: (Math.random() - 0.5) * 50,
-      }));
-      setParticles(newParticles);
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [isTouchDevice]);
+    const newParticles = Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 3 + 1,
+      speed: Math.random() * 0.5 + 0.2,
+      delay: Math.random() * 2,
+    }));
+    setParticles(newParticles);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) {
@@ -771,7 +763,7 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined" || isTouchDevice) return;
+    if (typeof window === "undefined") return;
 
     const handleMouseMove = (event) => {
       const { innerWidth, innerHeight } = window;
@@ -812,7 +804,7 @@ const Hero = () => {
         window.cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [isTouchDevice]);
+  }, []);
 
   const marqueeItems = useMemo(() => [...techMarquee, ...techMarquee], []);
 
@@ -855,7 +847,6 @@ const Hero = () => {
           -translate-y-1/2
           rounded-full
           blur-[110px]
-          max-md:blur-none
           opacity-25
           dark:opacity-35
         "
@@ -870,11 +861,11 @@ const Hero = () => {
           `,
           transform:
             "translate3d(calc(-50% + var(--mx, 0px)), calc(-50% + var(--my, 0px)), 0)",
-          willChange: isTouchDevice ? "auto" : "transform",
+          willChange: "transform",
         }}
       />
 
-      {!isTouchDevice && <FloatingParticles particles={particles} />}
+      <FloatingParticles particles={particles} />
 
       <div
         className="
@@ -920,7 +911,6 @@ const Hero = () => {
           -translate-y-1/2
           rounded-full
           blur-[80px]
-          max-md:blur-none
           opacity-15
           dark:opacity-20
         "
@@ -930,7 +920,10 @@ const Hero = () => {
       />
 
       <motion.div
-        initial={false}
+        initial={{
+          scaleX: 0,
+          opacity: 0,
+        }}
         animate={{
           scaleX: 1,
           opacity: 1,
@@ -956,12 +949,8 @@ const Hero = () => {
         "
       />
 
-      {!isTouchDevice && (
-        <>
-          <TagCloud pool={leftTagsPool} side="left" inView={inView} />
-          <TagCloud pool={rightTagsPool} side="right" inView={inView} />
-        </>
-      )}
+      <TagCloud pool={leftTagsPool} side="left" inView={inView} />
+      <TagCloud pool={rightTagsPool} side="right" inView={inView} />
 
       <div
         className="
@@ -978,7 +967,10 @@ const Hero = () => {
       >
         {/* Eyebrow */}
         <motion.div
-          initial={false}
+          initial={{
+            opacity: 0,
+            y: 15,
+          }}
           animate={{
             opacity: 1,
             y: 0,
@@ -1033,7 +1025,10 @@ const Hero = () => {
 
         {/* Heading */}
         <motion.h1
-          initial={false}
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
           animate={{
             opacity: 1,
             y: 0,
@@ -1079,7 +1074,10 @@ const Hero = () => {
 
         {/* Description */}
         <motion.p
-          initial={false}
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
           animate={{
             opacity: 1,
             y: 0,
@@ -1107,7 +1105,10 @@ const Hero = () => {
 
         {/* CTA */}
         <motion.div
-          initial={false}
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
           animate={{
             opacity: 1,
             y: 0,
@@ -1257,11 +1258,14 @@ const Hero = () => {
         </motion.div>
 
         {/* Delivery Pipeline */}
-        <DeliveryPipeline inView={inView} animate={!isTouchDevice} />
+        <DeliveryPipeline inView={inView} />
       </div>
 
       <motion.div
-        initial={false}
+        initial={{
+          opacity: 0,
+          y: 25,
+        }}
         animate={{
           opacity: 1,
           y: 0,
@@ -1286,7 +1290,6 @@ const Hero = () => {
           border-slate-200/50
           bg-white/40
           backdrop-blur-xl
-          max-md:backdrop-blur-none
           shadow-xl
           dark:divide-[#6ea1ff]/20
           dark:border-[#6ea1ff]/30
