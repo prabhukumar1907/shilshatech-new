@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -26,50 +26,133 @@ import {
 
 import { Link } from "react-router-dom";
 
-import {
-  SiReact,
-  SiAngular,
-  SiVuedotjs,
-  SiNextdotjs,
-  SiOpenjdk,
-  SiNodedotjs,
-  SiDotnet,
-  SiPython,
-  SiLaravel,
-  SiFlutter,
-  SiIos,
-  SiAndroid,
-  SiGooglecloud,
-  SiDocker,
-  SiKubernetes,
-  SiJenkins,
-  SiMysql,
-  SiMongodb,
-  SiPostgresql,
-  SiSelenium,
-} from "react-icons/si";
-
-import {
-  VscChecklist,
-  VscTools,
-  VscBeaker,
-  VscSymbolInterface,
-  VscColorMode,
-  VscWindow,
-  VscDeviceMobile,
-  VscPackage,
-} from "react-icons/vsc";
-
-import { FaAws } from "react-icons/fa6";
-
-import {
-  TbBrandReactNative,
-  TbBrandXamarin,
-  TbBrandAzure,
-} from "react-icons/tb";
-
 import logo from "../assets/shilshalogofinal.webp";
 import { useTheme } from "../context/ThemeContext";
+
+const createLazyIcon = (loadIcon) => lazy(loadIcon);
+
+const SiReact = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiReact }) => ({ default: SiReact })),
+);
+const SiAngular = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiAngular }) => ({ default: SiAngular })),
+);
+const SiVuedotjs = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiVuedotjs }) => ({ default: SiVuedotjs })),
+);
+const SiNextdotjs = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiNextdotjs }) => ({ default: SiNextdotjs })),
+);
+const SiOpenjdk = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiOpenjdk }) => ({ default: SiOpenjdk })),
+);
+const SiNodedotjs = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiNodedotjs }) => ({ default: SiNodedotjs })),
+);
+const SiDotnet = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiDotnet }) => ({ default: SiDotnet })),
+);
+const SiPython = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiPython }) => ({ default: SiPython })),
+);
+const SiLaravel = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiLaravel }) => ({ default: SiLaravel })),
+);
+const SiFlutter = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiFlutter }) => ({ default: SiFlutter })),
+);
+const SiIos = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiIos }) => ({ default: SiIos })),
+);
+const SiAndroid = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiAndroid }) => ({ default: SiAndroid })),
+);
+const SiGooglecloud = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiGooglecloud }) => ({
+    default: SiGooglecloud,
+  })),
+);
+const SiDocker = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiDocker }) => ({ default: SiDocker })),
+);
+const SiKubernetes = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiKubernetes }) => ({
+    default: SiKubernetes,
+  })),
+);
+const SiJenkins = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiJenkins }) => ({ default: SiJenkins })),
+);
+const SiMysql = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiMysql }) => ({ default: SiMysql })),
+);
+const SiMongodb = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiMongodb }) => ({ default: SiMongodb })),
+);
+const SiPostgresql = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiPostgresql }) => ({
+    default: SiPostgresql,
+  })),
+);
+const SiSelenium = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiSelenium }) => ({ default: SiSelenium })),
+);
+const VscChecklist = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscChecklist }) => ({
+    default: VscChecklist,
+  })),
+);
+const VscTools = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscTools }) => ({ default: VscTools })),
+);
+const VscBeaker = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscBeaker }) => ({ default: VscBeaker })),
+);
+const VscSymbolInterface = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscSymbolInterface }) => ({
+    default: VscSymbolInterface,
+  })),
+);
+const VscColorMode = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscColorMode }) => ({
+    default: VscColorMode,
+  })),
+);
+const VscWindow = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscWindow }) => ({ default: VscWindow })),
+);
+const VscDeviceMobile = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscDeviceMobile }) => ({
+    default: VscDeviceMobile,
+  })),
+);
+const VscPackage = createLazyIcon(() =>
+  import("react-icons/vsc").then(({ VscPackage }) => ({ default: VscPackage })),
+);
+const FaAws = createLazyIcon(() =>
+  import("react-icons/fa6").then(({ FaAws }) => ({ default: FaAws })),
+);
+const TbBrandReactNative = createLazyIcon(() =>
+  import("react-icons/tb").then(({ TbBrandReactNative }) => ({
+    default: TbBrandReactNative,
+  })),
+);
+const TbBrandXamarin = createLazyIcon(() =>
+  import("react-icons/tb").then(({ TbBrandXamarin }) => ({
+    default: TbBrandXamarin,
+  })),
+);
+const TbBrandAzure = createLazyIcon(() =>
+  import("react-icons/tb").then(({ TbBrandAzure }) => ({
+    default: TbBrandAzure,
+  })),
+);
+
+const DeferredIcon = ({ children }) => (
+  <Suspense fallback={<span aria-hidden="true" className="inline-block h-4 w-4 shrink-0" />}>
+    {children}
+  </Suspense>
+);
 
 const theme = {
   primary: "#286b94",
@@ -757,7 +840,9 @@ const Navbar = () => {
                       className="group flex cursor-pointer items-start gap-2.5 rounded-xl border border-transparent p-2.5 transition-all duration-200 hover:border-[#286b94]/40 hover:bg-blue-50/80 dark:hover:border-[#6ea1ff]/40 dark:hover:bg-[#286b94]/20"
                     >
                       <div className="mt-0.5 flex shrink-0 items-center justify-center rounded-lg bg-blue-50 p-1.5 dark:bg-[#286b94]/30">
-                        {developer.icon}
+                        {desktopDropdown === "hire" && (
+                          <DeferredIcon>{developer.icon}</DeferredIcon>
+                        )}
                       </div>
 
                       <div className="min-w-0">
@@ -848,7 +933,9 @@ const Navbar = () => {
                             className="flex cursor-pointer items-center gap-2 rounded-lg border-l-2 border-transparent px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition-all hover:translate-x-1 hover:border-[#286b94] hover:bg-blue-100/70 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:border-[#6ea1ff] dark:hover:bg-[#286b94]/30 dark:hover:text-white"
                           >
                             <span className="flex shrink-0 items-center justify-center">
-                              {item.icon}
+                              {desktopDropdown === "technologies" && (
+                                <DeferredIcon>{item.icon}</DeferredIcon>
+                              )}
                             </span>
 
                             <span>{item.label}</span>
@@ -1133,7 +1220,7 @@ const Navbar = () => {
                         className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-blue-50 dark:text-slate-300 dark:hover:bg-blue-500/15"
                       >
                         <span className="flex shrink-0 items-center justify-center">
-                          {item.icon}
+                          <DeferredIcon>{item.icon}</DeferredIcon>
                         </span>
 
                         <span>{item.label}</span>

@@ -130,92 +130,24 @@ const rightTagsPool = [
   },
 ];
 
-const typingPhrases = [
-  "AI/ML Solutions",
-  "Full-Stack Development",
-  "SaaS Platforms",
-  "Enterprise Solutions",
-  "App Development",
-];
-
-const TypingHeadline = memo(function TypingHeadline({ animate }) {
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState(
-    animate ? "" : typingPhrases[0],
-  );
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (!animate) return;
-
-    const fullText = typingPhrases[phraseIndex];
-
-    if (!fullText) return;
-
-    const typingSpeed = isDeleting ? 45 : 85;
-
-    const timer = window.setTimeout(
-      () => {
-        if (!isDeleting) {
-          const nextText = fullText.slice(0, currentText.length + 1);
-
-          setCurrentText(nextText);
-
-          if (nextText === fullText) {
-            setIsDeleting(true);
-          }
-        } else {
-          const nextText = fullText.slice(
-            0,
-            Math.max(0, currentText.length - 1),
-          );
-
-          setCurrentText(nextText);
-
-          if (nextText === "") {
-            setIsDeleting(false);
-
-            setPhraseIndex((previous) => (previous + 1) % typingPhrases.length);
-          }
-        }
-      },
-      currentText === fullText && !isDeleting ? 1600 : typingSpeed,
-    );
-
-    return () => window.clearTimeout(timer);
-  }, [animate, currentText, isDeleting, phraseIndex]);
-
+const TypingHeadline = memo(function TypingHeadline() {
   return (
-    <span className="relative inline-block">
-      <span
-        className="
-          bg-linear-to-r
-          from-[#286b94]
-          via-[#2563eb]
-          to-[#1e3a8a]
-          bg-clip-text
-          text-transparent
-          dark:from-[#d7f1ff]
-          dark:via-[#8bb8ff]
-          dark:to-[#a5b4fc]
-        "
-      >
-        {currentText}
-      </span>
-
-      <span
-        className="
-          ml-1
-          inline-block
-          animate-pulse
-          font-light
-          text-[#286b94]
-          dark:text-[#8bb8ff]
-        "
-        aria-hidden="true"
-      >
-        |
-      </span>
+    <span
+      className="
+        relative
+        inline-block
+        bg-linear-to-r
+        from-[#286b94]
+        via-[#2563eb]
+        to-[#1e3a8a]
+        bg-clip-text
+        text-transparent
+        dark:from-[#d7f1ff]
+        dark:via-[#8bb8ff]
+        dark:to-[#a5b4fc]
+      "
+    >
+      AI/ML Solutions
     </span>
   );
 });
@@ -940,10 +872,7 @@ const Hero = () => {
       />
 
       <motion.div
-        initial={{
-          scaleX: 0,
-          opacity: 0,
-        }}
+        initial={false}
         animate={{
           scaleX: 1,
           opacity: 1,
@@ -991,10 +920,7 @@ const Hero = () => {
       >
         {/* Eyebrow */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 15,
-          }}
+          initial={false}
           animate={{
             opacity: 1,
             y: 0,
@@ -1049,10 +975,7 @@ const Hero = () => {
 
         {/* Heading */}
         <motion.h1
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
+          initial={false}
           animate={{
             opacity: 1,
             y: 0,
@@ -1088,16 +1011,13 @@ const Hero = () => {
               for{" "}
             </span>
 
-            <TypingHeadline animate={!isTouchDevice} />
+            <TypingHeadline />
           </span>
         </motion.h1>
 
         {/* Description */}
         <motion.p
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
+          initial={false}
           animate={{
             opacity: 1,
             y: 0,
@@ -1125,10 +1045,7 @@ const Hero = () => {
 
         {/* CTA */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
+          initial={false}
           animate={{
             opacity: 1,
             y: 0,
@@ -1282,10 +1199,7 @@ const Hero = () => {
       </div>
 
       <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
+        initial={false}
         animate={{
           opacity: 1,
           y: 0,

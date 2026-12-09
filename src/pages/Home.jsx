@@ -4,10 +4,10 @@ import Hero from "../components/Hero";
 import OurStrength from "../components/OurStrength";
 import CountsSection from "../components/CountsSection";
 import ServicesSection from "../components/ServiceSection";
-import TechSection from "../components/TechSection";
-import Footer from "../components/Footer";
 import SEO from "../components/SEO";
 import { faqContent } from "../data/faqContent";
+const TechSection = lazy(() => import("../components/TechSection"));
+const Footer = lazy(() => import("../components/Footer"));
 const ReasonsWhySection = lazy(() => import("../components/ReasonsWhySection"));
 const IndustriesSection = lazy(() => import("../components/IndustriesSection"));
 const AwardsSection = lazy(() => import("../components/AwardsSection"));
@@ -55,6 +55,35 @@ const SectionLoader = () => {
           "
         />
       </div>
+    </div>
+  );
+};
+
+const DeferredSection = ({ children }) => {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={sectionRef}>
+      {shouldLoad && <Suspense fallback={null}>{children}</Suspense>}
     </div>
   );
 };
@@ -123,9 +152,13 @@ const Home = () => {
         <OurStrength />
         <CountsSection />
         <ServicesSection />
-        <TechSection />
+        <DeferredSection>
+          <TechSection />
+        </DeferredSection>
         <LazySections />
-        <Footer />
+        <DeferredSection>
+          <Footer />
+        </DeferredSection>
       </main>
     </>
   );
