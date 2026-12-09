@@ -89,7 +89,7 @@ const ReactServicesPage = () => {
         title="Hire ReactJS Developers | Shilsha Technologies"
         description="Build interactive, responsive web applications with Shilsha Technologies' React JS development services, designed for speed, usability, and growth."
         keywords="React.js development services, ReactJS development company, React.js developers, custom React development, React web application development"
-        canonical="https://www.shilshatech.com/technologies/reactjs"
+        canonical="https://www.shilshatech.com/technologies/react-js"
       />
       <div className="min-h-screen bg-[#f8fafc] dark:bg-[#050b14] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-blue-500 selection:text-white">
         <div className="fixed inset-0 pointer-events-none overflow-hidden">

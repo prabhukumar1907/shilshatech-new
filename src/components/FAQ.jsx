@@ -796,7 +796,7 @@ export default function FAQSectionShilsha() {
 
           <div className="relative z-10 flex flex-wrap justify-center gap-3">
             <a
-              href="tel:+911204120113"
+              href="tel:+919266300671"
               className="
                 inline-flex
                 items-center

@@ -59,7 +59,7 @@ const AndroidServicesPage = () => {
         keywords={
           "Android development services, Android development company, Android developers, custom Android development, Android web application development"
         }
-        canonical="https://www.shilshatech.com/android-development-services"
+        canonical="https://www.shilshatech.com/technologies/android-app-development-company"
       />
       <div
         className="

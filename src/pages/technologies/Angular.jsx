@@ -112,7 +112,7 @@ export const AngularServicePage = () => {
         keywords={
           "Angular development services, Angular development company, Angular developers, custom Angular development, Angular web application development"
         }
-        canonical="https://www.shilshatech.com/angular-development-services"
+        canonical="https://www.shilshatech.com/technologies/angular"
       />
       <div className="min-h-screen bg-[#fafafa] dark:bg-[#06090f] text-slate-900 dark:text-white font-sans overflow-hidden">
         <div className="fixed inset-0 pointer-events-none overflow-hidden">

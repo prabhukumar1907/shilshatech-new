@@ -69,7 +69,7 @@ const NextJsServicePage = () => {
         title="Hire Next.js Developers | Shilsha Technologies"
         description="Build high-performance, scalable web applications with Shilsha Technologies' Next.js development services, designed for speed, usability, and growth."
         keywords="Next.js development services, NextJS development company, Next.js developers, custom Next.js development, Next.js web application development"
-        canonical="https://www.shilshatech.com/technologies/nextjs"
+        canonical="https://www.shilshatech.com/technologies/next-js"
       />
       <div className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#050b14] dark:text-white">
         <div

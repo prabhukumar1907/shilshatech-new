@@ -85,7 +85,7 @@ export const VueJsServicePage = () => {
         title="Vue.js Development Services | Shilsha Technologies"
         description="Create lightweight, responsive web experiences with Shilsha Technologies' Vue.js development services, tailored to your product and business goals"
         keywords="Vue.js development services, Vue.js development company, VueJS developers, custom Vue.js development, Vue web application development"
-        canonical="https://www.shilshatech.com/vuejs-development-services"
+        canonical="https://www.shilshatech.com/technologies/vue-js"
       />
       <div className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#050b14] dark:text-white">
         {/* Background */}
