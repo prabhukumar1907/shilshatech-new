@@ -141,7 +141,7 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/ai-development" element={<AiDevelopmentPage />} />
           <Route path="/ai-consulting-company" element={<AiConsultingPage />} />
-          <Route path="/ai-modal-training" element={<ModelTrainingPage />} />
+          <Route path="/ai-model-training" element={<ModelTrainingPage />} />
           <Route path="/generative-ai" element={<GenerativeAiPage />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/team" element={<Team />} />

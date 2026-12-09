@@ -93,7 +93,7 @@ const ModelTrainingPage = () => {
         title="AI Model Training Services | Shilsha Technologies"
         description="Improve AI performance with Shilsha Technologies' model training services, delivering tailored machine learning models and intelligent business solutions."
         keywords="AI model development, custom AI model development, AI model development services, AI model development company"
-        canonical="https://shilshatech.com/ai-modal-training"
+        canonical="https://shilshatech.com/ai-model-training"
       />
       <div
       className="
