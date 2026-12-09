@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from "react";
-import { Routes, Route, Outlet } from "react-router-dom";
+import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
@@ -226,6 +226,10 @@ const App = () => {
           />
 
           <Route path="/about-us" element={<AboutUs />} />
+          <Route
+            path="/contact"
+            element={<Navigate to="/contact-us" replace />}
+          />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route
