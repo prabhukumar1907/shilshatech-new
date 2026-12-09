@@ -130,12 +130,63 @@ const rightTagsPool = [
   },
 ];
 
+const typingPhrases = [
+  "AI/ML Solutions",
+  "Full-Stack Development",
+  "SaaS Platforms",
+  "Enterprise Solutions",
+  "App Development",
+];
+const longestTypingPhrase = typingPhrases.reduce(
+  (longest, phrase) => (phrase.length > longest.length ? phrase : longest),
+  "",
+);
+
 const TypingHeadline = memo(function TypingHeadline() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTypedText(typingPhrases[0]);
+      return;
+    }
+
+    const phrase = typingPhrases[phraseIndex];
+    const isPhraseComplete = typedText === phrase;
+    const timeout = window.setTimeout(
+      () => {
+        if (isPhraseComplete && !isDeleting) {
+          setIsDeleting(true);
+          return;
+        }
+
+        if (isDeleting) {
+          const nextText = typedText.slice(0, -1);
+          setTypedText(nextText);
+
+          if (nextText === "") {
+            setIsDeleting(false);
+            setPhraseIndex((current) => (current + 1) % typingPhrases.length);
+          }
+          return;
+        }
+
+        setTypedText(phrase.slice(0, typedText.length + 1));
+      },
+      isDeleting ? 45 : isPhraseComplete ? 1600 : 85,
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [isDeleting, phraseIndex, typedText]);
+
   return (
     <span
       className="
         relative
-        inline-block
+        inline-grid
+        whitespace-nowrap
         bg-linear-to-r
         from-[#286b94]
         via-[#2563eb]
@@ -147,7 +198,14 @@ const TypingHeadline = memo(function TypingHeadline() {
         dark:to-[#a5b4fc]
       "
     >
-      AI/ML Solutions
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+        {longestTypingPhrase}|
+      </span>
+      <span aria-hidden="true" className="col-start-1 row-start-1">
+        {typedText}
+        <span className="motion-safe:animate-pulse">|</span>
+      </span>
+      <span className="sr-only">{typingPhrases[0]}</span>
     </span>
   );
 });
@@ -1014,6 +1072,10 @@ const Hero = () => {
             <TypingHeadline />
           </span>
         </motion.h1>
+
+        <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-700 dark:text-slate-300 sm:text-2xl">
+          Software and AI solutions designed for business growth
+        </h2>
 
         {/* Description */}
         <motion.p

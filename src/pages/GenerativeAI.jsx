@@ -165,6 +165,10 @@ const GenerativeAiPage = () => {
                 </span>
               </motion.h1>
 
+              <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-800 dark:text-slate-200 sm:text-2xl">
+                Generative AI solutions built for real-world workflows
+              </h2>
+
               {/* Description */}
               <motion.p
                 initial={{ opacity: 0, y: 12 }}

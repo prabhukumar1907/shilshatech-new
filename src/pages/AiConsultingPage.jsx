@@ -159,6 +159,10 @@ const AiConsultingPage = () => {
                   Impact.
                 </motion.h1>
 
+                <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-800 dark:text-slate-200 sm:text-2xl">
+                  Practical AI strategy from opportunity to implementation
+                </h2>
+
                 <motion.p
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}

@@ -16,7 +16,6 @@ import {
   Workflow,
   BarChart3,
   Layers3,
-  ScanLine,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -169,6 +168,10 @@ const AiDevelopmentPage = () => {
                     Performs at scale.
                   </span>
                 </h1>
+
+                <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-800 dark:text-slate-200 sm:text-2xl">
+                  Enterprise AI, machine learning, and intelligent automation
+                </h2>
 
                 {/* Description */}
                 <p className="mt-7 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg lg:text-xl">

@@ -209,6 +209,10 @@ const ModelTrainingPage = () => {
                 Business.
               </motion.h1>
 
+              <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-800 dark:text-slate-200 sm:text-2xl">
+                Custom model training, fine-tuning, and deployment
+              </h2>
+
               {/* Description */}
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
