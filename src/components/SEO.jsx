@@ -1,9 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 
-const SEO = ({ title, description, keywords, canonical }) => {
+const SEO = ({ title, description, keywords, canonical, faqItems = [] }) => {
   const { pathname } = useLocation();
   const pathSegments = pathname.split("/").filter(Boolean);
+  const pageUrl =
+    canonical || new URL(pathname, "https://www.shilshatech.com").toString();
   const breadcrumbItems = [
     {
       "@type": "ListItem",
@@ -26,11 +28,28 @@ const SEO = ({ title, description, keywords, canonical }) => {
         .join("/")}`,
     })),
   ];
-  const breadcrumbSchema = JSON.stringify({
+  const serializeJsonLd = (schema) =>
+    JSON.stringify(schema).replace(/</g, "\\u003c");
+  const breadcrumbSchema = serializeJsonLd({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: breadcrumbItems,
-  }).replace(/</g, "\\u003c");
+  });
+  const faqSchema =
+    faqItems.length > 0
+      ? serializeJsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer,
+            },
+          })),
+        })
+      : null;
 
   return (
     <Helmet>
@@ -38,6 +57,8 @@ const SEO = ({ title, description, keywords, canonical }) => {
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       {canonical && <link rel="canonical" href={canonical} />}
+      <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+      <link rel="alternate" hrefLang="en-US" href={pageUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
@@ -45,11 +66,9 @@ const SEO = ({ title, description, keywords, canonical }) => {
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      {pathSegments.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: breadcrumbSchema }}
-        />
+      <script type="application/ld+json">{breadcrumbSchema}</script>
+      {faqSchema && (
+        <script type="application/ld+json">{faqSchema}</script>
       )}
     </Helmet>
   );

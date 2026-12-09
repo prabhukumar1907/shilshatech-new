@@ -7,6 +7,7 @@ import ServicesSection from "../components/ServiceSection";
 import TechSection from "../components/TechSection";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
+import { faqContent } from "../data/faqContent";
 const ReasonsWhySection = lazy(() => import("../components/ReasonsWhySection"));
 const IndustriesSection = lazy(() => import("../components/IndustriesSection"));
 const AwardsSection = lazy(() => import("../components/AwardsSection"));
@@ -104,6 +105,7 @@ const Home = () => {
         description="Shilsha Technologies delivers innovative web development, mobile apps, AI solutions, and custom software to help businesses grow digitally."
         keywords="software development company, development company software, best software development company, software developing company, custom software development company, offshore software development company, software product development company, software development outsourcing company, software development services company, ecommerce software development company, software development startup company, custom software product development company, outsourced software development company, offshore outsourcing software development company, full cycle software development company, custom software application development company, cloud software development company, company software development, software company development, software developers company, software development consulting company, supply chain software development company, software development services companies, startup software development company, custom software development services company"
         canonical="https://www.shilshatech.com/"
+        faqItems={faqContent}
       />
       {/* SEO Meta Tags end */}
 
