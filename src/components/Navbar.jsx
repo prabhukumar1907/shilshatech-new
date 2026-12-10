@@ -531,16 +531,17 @@ const NavLink = ({ to, children, onClick }) => {
     <Link
       to={to}
       onClick={onClick}
-      className="group relative cursor-pointer rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors duration-200 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
+      className="group relative cursor-pointer rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition-all duration-200 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
     >
-      <span>{children}</span>
-
-      <span
-        className="absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full transition-all duration-300 group-hover:w-3/5"
-        style={{
-          background: `linear-gradient(90deg, ${theme.primary}, ${theme.glow})`,
-        }}
-      />
+      <span className="relative">
+        {children}
+        <span
+          className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full transition-all duration-300 group-hover:w-full"
+          style={{
+            background: `linear-gradient(90deg, ${theme.primary}, ${theme.glow})`,
+          }}
+        />
+      </span>
     </Link>
   );
 };
@@ -634,10 +635,10 @@ const Navbar = () => {
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4"
     >
       <div
-        className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-4 shadow-sm backdrop-blur-md transition-all duration-300 sm:px-6 ${
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-4 shadow-lg backdrop-blur-xl transition-all duration-300 sm:px-6 ${
           scrolled
-            ? "border-slate-200/90 bg-white/95 shadow-md dark:border-blue-500/25 dark:bg-[#070d18]/95"
-            : "border-slate-200/60 bg-white/85 dark:border-blue-500/20 dark:bg-[#070d18]/85"
+            ? "border-slate-200/90 bg-white/95 shadow-xl dark:border-[#286b94]/30 dark:bg-[#070d18]/95 dark:shadow-[0_8px_32px_rgba(40,107,148,0.15)]"
+            : "border-slate-200/60 bg-white/90 shadow-md dark:border-[#286b94]/20 dark:bg-[#070d18]/90 dark:shadow-[0_4px_20px_rgba(40,107,148,0.1)]"
         }`}
       >
         {/* LOGO */}
@@ -655,7 +656,7 @@ const Navbar = () => {
             loading="eager"
             decoding="async"
             alt="Shilsha Logo"
-            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-9 w-auto object-contain transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_4px_12px_rgba(40,107,148,0.3)]"
           />
         </Link>
 
@@ -723,7 +724,7 @@ const Navbar = () => {
                   : "invisible pointer-events-none translate-y-2 opacity-0"
               }`}
             >
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-xl dark:border-blue-500/30 dark:bg-[#0b1528] dark:shadow-black/90">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div className="mb-3 flex items-center gap-2 border-b border-slate-200 px-3 py-2 text-[#286b94] dark:border-[#286b94]/30 dark:text-[#6ea1ff]">
                   <Sparkles size={14} className="shrink-0" />
 
@@ -812,7 +813,7 @@ const Navbar = () => {
                   : "invisible pointer-events-none translate-y-2 opacity-0"
               }`}
             >
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-xl backdrop-blur-md dark:border-blue-500/30 dark:bg-[#0b1528] dark:text-white dark:shadow-black/90">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-4 text-slate-900 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:text-white dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div className="mb-3 flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-[#286b94]/30">
                   <div className="flex items-center gap-2 text-[#286b94] dark:text-[#6ea1ff]">
                     <Users size={14} className="shrink-0" />
@@ -901,7 +902,7 @@ const Navbar = () => {
                   : "invisible pointer-events-none translate-y-2 opacity-0"
               }`}
             >
-              <div className="relative grid grid-cols-4 gap-x-6 gap-y-7 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-blue-500/30 dark:bg-[#0b1528] dark:shadow-black/90">
+              <div className="relative grid grid-cols-4 gap-x-6 gap-y-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div
                   className="absolute left-0 top-0 h-0.5 w-full"
                   style={{
@@ -973,7 +974,7 @@ const Navbar = () => {
             aria-label={
               darkMode ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition-colors duration-150 hover:bg-slate-100 active:scale-95 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-amber-300 dark:hover:bg-blue-500/20"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition-all duration-200 hover:border-[#286b94]/40 hover:bg-slate-100 hover:text-[#286b94] active:scale-95 dark:border-[#6ea1ff]/30 dark:bg-[#0a1929]/50 dark:text-amber-300 dark:hover:border-[#6ea1ff]/50 dark:hover:bg-[#0a1929]/70 dark:hover:text-[#6ea1ff]"
           >
             {darkMode ? (
               <Sun
@@ -997,9 +998,9 @@ const Navbar = () => {
           <Link
             to="/contact-us"
             onClick={closeMenus}
-            className="group hidden cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5 active:translate-y-0 lg:flex"
+            className="group hidden cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 lg:flex"
             style={{
-              background: `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`,
+              background: `linear-gradient(135deg, ${theme.primary}, ${theme.glow}, ${theme.secondary})`,
             }}
           >
             <span>Get a Quote</span>
@@ -1020,7 +1021,7 @@ const Navbar = () => {
               isOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={isOpen}
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-transparent text-slate-800 transition-colors duration-150 hover:bg-slate-100 active:scale-95 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-white dark:hover:bg-blue-500/20 lg:hidden"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 transition-all duration-200 hover:border-[#286b94]/40 hover:bg-slate-100 hover:text-[#286b94] active:scale-95 dark:border-[#6ea1ff]/30 dark:bg-[#0a1929]/50 dark:text-white dark:hover:border-[#6ea1ff]/50 dark:hover:bg-[#0a1929]/70 dark:hover:text-[#6ea1ff] lg:hidden"
           >
             {isOpen ? (
               <X
@@ -1044,9 +1045,9 @@ const Navbar = () => {
       {/* MOBILE NAVIGATION */}
 
       <div
-        className={`mx-1 mt-2 overflow-hidden rounded-2xl border shadow-xl backdrop-blur-md transition-all duration-300 sm:mx-4 lg:hidden ${
+        className={`mx-1 mt-2 overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-xl transition-all duration-300 sm:mx-4 lg:hidden ${
           isOpen
-            ? "max-h-[calc(100vh-90px)] overflow-y-auto border-slate-200 bg-white p-3 opacity-100 dark:border-blue-500/20 dark:bg-[#0b1528]"
+            ? "max-h-[calc(100vh-90px)] overflow-y-auto border-slate-200/90 bg-white/95 p-3 opacity-100 dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
             : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
         }`}
       >
@@ -1103,8 +1104,11 @@ const Navbar = () => {
                   key={service.label}
                   to={service.href}
                   onClick={closeMenus}
-                  className="cursor-pointer rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
+                  className="group flex cursor-pointer items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
                 >
+                  <span className="flex shrink-0 items-center justify-center rounded bg-blue-50 p-1 dark:bg-[#286b94]/20">
+                    {service.icon}
+                  </span>
                   <span className="block text-[11px] font-bold leading-tight">
                     {service.label}
                   </span>
@@ -1162,8 +1166,11 @@ const Navbar = () => {
                       key={developer.label}
                       to={developer.href}
                       onClick={closeMenus}
-                      className="cursor-pointer rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
+                      className="group flex cursor-pointer items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
                     >
+                      <span className="flex shrink-0 items-center justify-center">
+                        <DeferredIcon>{developer.icon}</DeferredIcon>
+                      </span>
                       <span className="block text-[11px] font-bold leading-tight">
                         {developer.label}
                       </span>
@@ -1255,9 +1262,9 @@ const Navbar = () => {
           <Link
             to="/contact-us"
             onClick={closeMenus}
-            className="mt-2 cursor-pointer rounded-xl py-2.5 text-center text-xs font-semibold text-white shadow-md active:scale-[0.98]"
+            className="mt-2 cursor-pointer rounded-xl py-2.5 text-center text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]"
             style={{
-              background: `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`,
+              background: `linear-gradient(135deg, ${theme.primary}, ${theme.glow}, ${theme.secondary})`,
             }}
           >
             Get a Quote
