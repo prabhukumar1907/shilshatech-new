@@ -7,8 +7,14 @@ import {
   Check,
   GitBranch,
   Rocket,
-  Layers,
   ChevronRight,
+  Code,
+  Cloud,
+  Cpu,
+  Zap,
+  Globe,
+  Shield,
+  TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -23,18 +29,22 @@ const stats = [
   {
     value: "100+",
     label: "Projects Delivered",
+    icon: Rocket,
   },
   {
     value: "50+",
     label: "Global Clients",
+    icon: Globe,
   },
   {
     value: "99.9%",
     label: "Uptime Guaranteed",
+    icon: TrendingUp,
   },
   {
     value: "24/7",
     label: "Dedicated Support",
+    icon: Shield,
   },
 ];
 
@@ -131,13 +141,13 @@ const rightTagsPool = [
 ];
 
 const typingPhrases = [
-  "AI/ML Solutions",
-  "Web Applications",
-  "SaaS Platforms",
-  "Enterprise Solutions",
-  "App Development",
-  "Cloud Solutions",
-  "IT Consulting",
+  "AI-Powered Solutions",
+  "Cloud-Native Apps",
+  "Custom Software",
+  "Enterprise Platforms",
+  "Mobile Applications",
+  "Digital Transformation",
+  "Smart Automation",
 ];
 
 const TypingHeadline = memo(function TypingHeadline() {
@@ -189,12 +199,12 @@ const TypingHeadline = memo(function TypingHeadline() {
         className="
           bg-linear-to-r
           from-[#286b94]
-          via-[#2563eb]
-          to-[#1e3a8a]
+          via-[#6ea1ff]
+          to-[#38bdf8]
           bg-clip-text
           text-transparent
-          dark:from-[#d7f1ff]
-          dark:via-[#8bb8ff]
+          dark:from-[#6ea1ff]
+          dark:via-[#60a5fa]
           dark:to-[#a5b4fc]
         "
       >
@@ -208,7 +218,7 @@ const TypingHeadline = memo(function TypingHeadline() {
           animate-pulse
           font-light
           text-[#286b94]
-          dark:text-[#8bb8ff]
+          dark:text-[#6ea1ff]
         "
         aria-hidden="true"
       >
@@ -247,7 +257,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
           }}
         >
           <div
-            className="rounded-full bg-[#286b94] blur-sm dark:bg-[#8bb8ff]"
+            className="rounded-full bg-[#286b94] blur-sm dark:bg-[#6ea1ff]"
             style={{
               width: particle.size,
               height: particle.size,
@@ -315,35 +325,37 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             hidden
             items-center
             gap-3
-            rounded-full
-            bg-white/60
+            rounded-xl
+            border
+            border-white/60
+            bg-white/70
             px-4
-            py-2
+            py-2.5
             shadow-lg
-            backdrop-blur-sm
+            backdrop-blur-md
             xl:flex
             ${isLeft ? "flex-row" : "flex-row-reverse"}
             text-[10px]
             font-semibold
             tracking-wide
             text-slate-600
-            ring-1
-            ring-[#286b94]/10
-            dark:bg-[#0a1929]/60
+            dark:border-[#6ea1ff]/25
+            dark:bg-[#0a1929]/70
             dark:text-slate-300
-            dark:ring-[#8bb8ff]/20
-            dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]
           `}
         >
           <span
             className="
-              h-1.5
-              w-1.5
+              h-2
+              w-2
               shrink-0
               rounded-full
-              bg-[#286b94]
-              shadow-[0_0_10px_rgba(110,161,255,0.7)]
-              dark:bg-[#8bb8ff]
+              bg-gradient-to-br
+              from-[#286b94]
+              to-[#6ea1ff]
+              shadow-[0_0_10px_rgba(110,161,255,0.8)]
+              dark:from-[#6ea1ff]
+              dark:to-[#38bdf8]
             "
           />
 
@@ -355,8 +367,8 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
               w-10
               ${
                 isLeft
-                  ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
-                  : "bg-linear-to-l from-[#286b94]/60 to-transparent"
+                  ? "bg-gradient-to-r from-[#286b94]/60 to-transparent"
+                  : "bg-gradient-to-l from-[#286b94]/60 to-transparent"
               }
             `}
           />
@@ -389,7 +401,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             w-8
             bg-[#286b94]/30
             sm:w-12
-            dark:bg-[#8bb8ff]/30
+            dark:bg-[#6ea1ff]/30
           "
         />
 
@@ -412,7 +424,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             w-8
             bg-[#286b94]/30
             sm:w-12
-            dark:bg-[#8bb8ff]/30
+            dark:bg-[#6ea1ff]/30
           "
         />
       </div>
@@ -521,8 +533,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                             to-[#1e3a8a]
                             text-white
                             shadow-[0_8px_32px_rgba(40,107,148,0.4)]
-                            dark:border-[#8bb8ff]
-                            dark:from-[#38bdf8]
+                            dark:border-[#6ea1ff]
+                            dark:from-[#6ea1ff]
                             dark:to-[#286b94]
                           `
                           : isComplete
@@ -530,9 +542,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                               border-[#286b94]/50
                               bg-[#286b94]/15
                               text-[#286b94]
-                              dark:border-[#8bb8ff]/50
+                              dark:border-[#6ea1ff]/50
                               dark:bg-[#6ea1ff]/15
-                              dark:text-[#8bb8ff]
+                              dark:text-[#6ea1ff]
                             `
                             : `
                               border-slate-300
@@ -566,7 +578,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           rounded-full
                           bg-[#286b94]
                           shadow-[0_0_12px_rgba(110,161,255,0.9)]
-                          dark:bg-[#8bb8ff]
+                          dark:bg-[#6ea1ff]
                         "
                       />
                     )}
@@ -587,7 +599,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     sm:text-[11px]
                     ${
                       isActive
-                        ? "text-[#286b94] dark:text-[#8bb8ff]"
+                        ? "text-[#286b94] dark:text-[#6ea1ff]"
                         : "text-slate-600 dark:text-slate-300"
                     }
                   `}
@@ -641,7 +653,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       justify-center
                       rounded-full
                       text-[#286b94]
-                      dark:text-[#8bb8ff]
+                      dark:text-[#6ea1ff]
                       sm:h-7
                       sm:w-7
                     "
@@ -671,7 +683,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             w-1.5
             rounded-full
             bg-[#286b94]
-            dark:bg-[#8bb8ff]
+            dark:bg-[#6ea1ff]
           "
         />
 
@@ -705,7 +717,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
               className="
                 font-bold
                 text-[#286b94]
-                dark:text-[#8bb8ff]
+                dark:text-[#6ea1ff]
               "
             >
               {pipelineStages[active].label}
@@ -846,17 +858,18 @@ const Hero = () => {
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
-          blur-[110px]
-          opacity-25
-          dark:opacity-35
+          blur-[120px]
+          opacity-30
+          dark:opacity-40
         "
         style={{
           background: `
             radial-gradient(
               circle,
               ${theme.glow} 0%,
-              ${theme.primary} 38%,
-              transparent 72%
+              ${theme.primary} 35%,
+              ${theme.secondary} 60%,
+              transparent 75%
             )
           `,
           transform:
@@ -873,27 +886,27 @@ const Hero = () => {
           absolute
           inset-0
           z-0
-          opacity-[0.35]
-          dark:opacity-[0.2]
+          opacity-[0.4]
+          dark:opacity-[0.25]
         "
         style={{
           backgroundImage: `
             linear-gradient(
               to right,
-              rgba(40,107,148,0.12) 1px,
+              rgba(40,107,148,0.1) 1px,
               transparent 1px
             ),
             linear-gradient(
               to bottom,
-              rgba(40,107,148,0.12) 1px,
+              rgba(40,107,148,0.1) 1px,
               transparent 1px
             )
           `,
-          backgroundSize: "64px 64px",
+          backgroundSize: "72px 72px",
           maskImage:
-            "radial-gradient(ellipse 75% 65% at 50% 42%, black 15%, transparent 80%)",
+            "radial-gradient(ellipse 80% 70% at 50% 42%, black 15%, transparent 80%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 75% 65% at 50% 42%, black 15%, transparent 80%)",
+            "radial-gradient(ellipse 80% 70% at 50% 42%, black 15%, transparent 80%)",
         }}
       />
 
@@ -905,17 +918,17 @@ const Hero = () => {
           left-1/2
           top-[35%]
           z-0
-          h-80
-          w-80
+          h-96
+          w-96
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
-          blur-[80px]
-          opacity-15
-          dark:opacity-20
+          blur-[90px]
+          opacity-20
+          dark:opacity-25
         "
         style={{
-          background: `radial-gradient(circle, ${theme.accent} 0%, transparent 70%)`,
+          background: `radial-gradient(circle, ${theme.accent} 0%, ${theme.primary} 50%, transparent 75%)`,
         }}
       />
 
@@ -944,7 +957,7 @@ const Hero = () => {
           from-transparent
           via-[#286b94]
           to-transparent
-          opacity-60
+          opacity-70
           dark:via-[#6ea1ff]
         "
       />
@@ -987,7 +1000,7 @@ const Hero = () => {
             uppercase
             tracking-[0.22em]
             text-[#286b94]
-            dark:text-[#8bb8ff]
+            dark:text-[#6ea1ff]
           "
         >
           <span
@@ -998,7 +1011,7 @@ const Hero = () => {
               rounded-full
               bg-[#286b94]
               shadow-[0_0_12px_rgba(110,161,255,0.8)]
-              dark:bg-[#8bb8ff]
+              dark:bg-[#6ea1ff]
             "
           />
 
@@ -1006,7 +1019,7 @@ const Hero = () => {
             size={14}
             className="
               text-[#286b94]
-              dark:text-[#8bb8ff]
+              dark:text-[#6ea1ff]
             "
           />
 
@@ -1018,7 +1031,7 @@ const Hero = () => {
               w-8
               bg-[#286b94]/50
               sm:w-14
-              dark:bg-[#8bb8ff]/50
+              dark:bg-[#6ea1ff]/50
             "
           />
         </motion.div>
@@ -1041,15 +1054,15 @@ const Hero = () => {
           className="
             mt-7
             max-w-5xl
-            text-4xl
+            text-3xl
             font-black
-            leading-[1.06]
-            tracking-[-0.045em]
+            leading-[1.1]
+            tracking-[-0.04em]
             text-slate-950
             dark:text-white
-            sm:text-6xl
-            lg:text-7xl
-            xl:text-[84px]
+            sm:text-5xl
+            lg:text-6xl
+            xl:text-[68px]
           "
         >
           Engineering Excellence
@@ -1068,9 +1081,32 @@ const Hero = () => {
           </span>
         </motion.h1>
 
-        <h2 className="mt-4 max-w-2xl text-xl font-bold leading-snug text-slate-700 dark:text-slate-300 sm:text-2xl">
+        <motion.h2
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.8,
+            delay: 0.25,
+          }}
+          className="
+            mt-4
+            max-w-2xl
+            text-lg
+            font-bold
+            leading-snug
+            text-slate-700
+            dark:text-slate-300
+            sm:text-xl
+          "
+        >
           Software and AI solutions designed for business growth
-        </h2>
+        </motion.h2>
 
         {/* Description */}
         <motion.p
@@ -1139,9 +1175,10 @@ const Hero = () => {
               rounded-full
               bg-linear-to-r
               from-[#286b94]
-              to-[#1e3a8a]
-              px-7
-              py-3.5
+              via-[#6ea1ff]
+              to-[#38bdf8]
+              px-8
+              py-4
               text-sm
               font-bold
               text-white
@@ -1152,7 +1189,7 @@ const Hero = () => {
               transition-all
               duration-300
               hover:-translate-y-1
-              hover:shadow-[0_0_30px_rgba(40,107,148,0.6),0_22px_50px_rgba(30,58,138,0.35)]
+              hover:shadow-[0_0_35px_rgba(40,107,148,0.5),0_22px_50px_rgba(30,58,138,0.35)]
               hover:ring-white/40
               active:translate-y-0
             "
@@ -1197,27 +1234,27 @@ const Hero = () => {
               rounded-full
               border
               border-slate-300
-              bg-white/60
+              bg-white/70
               px-2
               py-3
               text-sm
               font-bold
               text-slate-800
               shadow-md
-              backdrop-blur-sm
+              backdrop-blur-md
               transition-all
               duration-300
               hover:border-[#286b94]
               hover:bg-white
               hover:text-[#286b94]
               hover:shadow-lg
-              dark:border-[#8bb8ff]/30
-              dark:bg-[#0a1929]/60
+              dark:border-[#6ea1ff]/30
+              dark:bg-[#0a1929]/70
               dark:text-slate-200
-              dark:hover:border-[#8bb8ff]
-              dark:hover:bg-[#0a1929]/80
-              dark:hover:text-[#8bb8ff]
-              dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.3)]
+              dark:hover:border-[#6ea1ff]
+              dark:hover:bg-[#0a1929]/90
+              dark:hover:text-[#6ea1ff]
+              dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
             "
           >
             <span
@@ -1236,12 +1273,12 @@ const Hero = () => {
                 group-hover:border-[#286b94]
                 group-hover:bg-[#286b94]
                 group-hover:text-white
-                dark:border-[#8bb8ff]/40
-                dark:text-[#8bb8ff]
-                dark:group-hover:border-[#8bb8ff]
+                dark:border-[#6ea1ff]/40
+                dark:text-[#6ea1ff]
+                dark:group-hover:border-[#6ea1ff]
               "
             >
-              <Layers size={14} />
+              <Globe size={14} />
             </span>
 
             <span>Explore Our Services</span>
@@ -1288,23 +1325,23 @@ const Hero = () => {
           rounded-2xl
           border
           border-slate-200/50
-          bg-white/40
+          bg-white/50
           backdrop-blur-xl
           shadow-xl
           dark:divide-[#6ea1ff]/20
           dark:border-[#6ea1ff]/30
-          dark:bg-[#0a1929]/40
-          dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
+          dark:bg-[#0a1929]/50
+          dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]
           sm:grid-cols-4
           sm:divide-y-0
         "
       >
-        {stats.map(({ value, label }) => (
+        {stats.map(({ value, label, icon: Icon }) => (
           <motion.div
             key={label}
             whileHover={{
-              y: -3,
-              scale: 1.02,
+              y: -4,
+              scale: 1.03,
             }}
             className="
               group
@@ -1332,8 +1369,20 @@ const Hero = () => {
                 bg-[#286b94]
                 transition-all
                 duration-500
-                group-hover:w-16
-                dark:bg-[#8bb8ff]
+                group-hover:w-20
+                dark:bg-[#6ea1ff]
+              "
+            />
+
+            <Icon
+              size={20}
+              className="
+                mb-2
+                text-[#286b94]
+                transition-transform
+                duration-300
+                group-hover:scale-110
+                dark:text-[#6ea1ff]
               "
             />
 
@@ -1341,14 +1390,16 @@ const Hero = () => {
               className="
                 bg-linear-to-r
                 from-[#286b94]
-                to-[#1e3a8a]
+                via-[#6ea1ff]
+                to-[#38bdf8]
                 bg-clip-text
                 text-3xl
                 font-black
                 tracking-[-0.04em]
                 text-transparent
-                dark:from-[#d7f1ff]
-                dark:to-[#8bb8ff]
+                dark:from-[#6ea1ff]
+                dark:via-[#60a5fa]
+                dark:to-[#a5b4fc]
                 sm:text-4xl
               "
             >
@@ -1372,6 +1423,147 @@ const Hero = () => {
         ))}
       </motion.div>
 
+      {/* Feature Cards */}
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 20,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 0.8,
+          delay: 0.9,
+        }}
+        className="
+          relative
+          z-20
+          mt-12
+          grid
+          w-full
+          max-w-5xl
+          grid-cols-1
+          gap-4
+          sm:grid-cols-3
+        "
+      >
+        {[
+          {
+            icon: Code,
+            title: "Custom Development",
+            description: "Tailored software solutions built with modern technologies",
+          },
+          {
+            icon: Cloud,
+            title: "Cloud Solutions",
+            description: "Scalable cloud infrastructure and DevOps automation",
+          },
+          {
+            icon: Cpu,
+            title: "AI Integration",
+            description: "Machine learning and AI-powered business intelligence",
+          },
+        ].map((feature, index) => {
+          const Icon = feature.icon;
+          return (
+            <motion.div
+              key={feature.title}
+              whileHover={{
+                y: -5,
+                scale: 1.02,
+              }}
+              className="
+                group
+                relative
+                overflow-hidden
+                rounded-xl
+                border
+                border-slate-200/50
+                bg-white/60
+                p-5
+                shadow-lg
+                backdrop-blur-md
+                transition-all
+                duration-300
+                hover:border-[#286b94]/30
+                hover:shadow-xl
+                dark:border-[#6ea1ff]/20
+                dark:bg-[#0a1929]/60
+                dark:hover:border-[#6ea1ff]/40
+                dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
+              "
+            >
+              <div
+                className="
+                  flex
+                  h-10
+                  w-10
+                  items-center
+                  justify-center
+                  rounded-lg
+                  bg-linear-to-br
+                  from-[#286b94]/10
+                  to-[#6ea1ff]/10
+                  text-[#286b94]
+                  transition-all
+                  duration-300
+                  group-hover:scale-110
+                  group-hover:from-[#286b94]/20
+                  group-hover:to-[#6ea1ff]/20
+                  dark:text-[#6ea1ff]
+                "
+              >
+                <Icon size={20} />
+              </div>
+
+              <h3
+                className="
+                  mt-3
+                  text-sm
+                  font-bold
+                  text-slate-900
+                  dark:text-white
+                "
+              >
+                {feature.title}
+              </h3>
+
+              <p
+                className="
+                  mt-1
+                  text-xs
+                  leading-relaxed
+                  text-slate-600
+                  dark:text-slate-400
+                "
+              >
+                {feature.description}
+              </p>
+
+              <div
+                className="
+                  absolute
+                  bottom-0
+                  left-0
+                  h-0.5
+                  w-0
+                  bg-linear-to-r
+                  from-[#286b94]
+                  to-[#6ea1ff]
+                  transition-all
+                  duration-500
+                  group-hover:w-full
+                  dark:from-[#6ea1ff]
+                  dark:to-[#60a5fa]
+                "
+              />
+            </motion.div>
+          );
+        })}
+      </motion.div>
+
       <div
         className="
           relative
@@ -1379,12 +1571,27 @@ const Hero = () => {
           mt-14
           w-full
           overflow-hidden
+          rounded-2xl
+          border
+          border-slate-200/50
+          bg-gradient-to-r
+          from-white/40
+          via-white/60
+          to-white/40
+          p-6
+          shadow-lg
+          backdrop-blur-md
+          dark:border-[#6ea1ff]/20
+          dark:from-[#0a1929]/40
+          dark:via-[#0a1929]/60
+          dark:to-[#0a1929]/40
+          dark:shadow-[0_8px_32px_rgba(0,0,0,0.2)]
         "
         style={{
           maskImage:
-            "linear-gradient(90deg, transparent, black 12%, black 88%, transparent)",
+            "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)",
           WebkitMaskImage:
-            "linear-gradient(90deg, transparent, black 12%, black 88%, transparent)",
+            "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)",
         }}
       >
         <div
@@ -1405,18 +1612,24 @@ const Hero = () => {
           <span
             className="
               h-px
-              w-10
-              bg-slate-300
-              dark:bg-[#8bb8ff]/30
+              w-12
+              bg-gradient-to-r
+              from-transparent
+              via-slate-300
+              to-transparent
+              dark:via-[#6ea1ff]/30
             "
           />
           Technologies We Build With
           <span
             className="
               h-px
-              w-10
-              bg-slate-300
-              dark:bg-[#8bb8ff]/30
+              w-12
+              bg-gradient-to-r
+              from-transparent
+              via-slate-300
+              to-transparent
+              dark:via-[#6ea1ff]/30
             "
           />
         </div>
@@ -1464,29 +1677,42 @@ const Hero = () => {
                   flex
                   items-center
                   gap-3
+                  mt-2
                   whitespace-nowrap
+                  rounded-lg
+                  border
+                  border-transparent
+                  px-3
+                  py-1.5
                   text-sm
                   font-semibold
                   text-slate-600
-                  transition-colors
+                  transition-all
                   duration-300
+                  hover:border-[#286b94]/30
+                  hover:bg-white/80
+                  hover:scale-105
                   hover:text-[#286b94]
+                  hover:shadow-md
                   dark:text-slate-300
-                  dark:hover:text-[#8bb8ff]
+                  dark:hover:border-[#6ea1ff]/30
+                  dark:hover:bg-[#0a1929]/80
+                  dark:hover:text-[#6ea1ff]
+                  dark:hover:shadow-[0_4px_20px_rgba(0,0,0,0.3)]
                 "
             >
               <span
                 className="
-                    h-1.5
-                    w-1.5
+                    h-2
+                    w-2
                     rounded-full
                     bg-slate-400
                     transition-all
                     duration-300
                     group-hover:bg-[#286b94]
-                    group-hover:shadow-[0_0_10px_rgba(110,161,255,0.8)]
+                    group-hover:shadow-[0_0_12px_rgba(110,161,255,0.8)]
                     dark:bg-slate-600
-                    dark:group-hover:bg-[#8bb8ff]
+                    dark:group-hover:bg-[#6ea1ff]
                   "
               />
 
@@ -1502,11 +1728,11 @@ const Hero = () => {
           absolute
           bottom-0
           left-1/2
-          h-32
+          h-40
           w-[min(900px,100vw)]
           -translate-x-1/2
-          bg-linear-to-t
-          from-[#286b94]/5
+          bg-gradient-to-t
+          from-[#286b94]/8
           to-transparent
         "
       />
@@ -1516,23 +1742,37 @@ const Hero = () => {
         className="
           pointer-events-none
           absolute
-          bottom-7
+          bottom-8
           left-1/2
           flex
           -translate-x-1/2
           items-center
-          gap-2
-          text-[8px]
-          font-bold
-          uppercase
-          tracking-[0.3em]
-          text-slate-500
-          dark:text-slate-400
+          gap-3
+          rounded-full
+          border
+          border-[#286b94]/15
+          bg-white/50
+          px-5
+          py-2
+          backdrop-blur-md
+          dark:border-[#6ea1ff]/20
+          dark:bg-[#0a1929]/50
         "
       >
-        <span>+</span>
-        <span>Built for Scale</span>
-        <span>+</span>
+        <Zap size={12} className="text-[#286b94] dark:text-[#6ea1ff]" />
+        <span
+          className="
+            text-[9px]
+            font-bold
+            uppercase
+            tracking-[0.3em]
+            text-slate-600
+            dark:text-slate-300
+          "
+        >
+          Built for Scale
+        </span>
+        <Zap size={12} className="text-[#286b94] dark:text-[#6ea1ff]" />
       </div>
     </section>
   );
