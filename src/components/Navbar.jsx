@@ -536,7 +536,7 @@ const NavLink = ({ to, children, onClick }) => {
       <span className="relative">
         {children}
         <span
-          className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full transition-all duration-300 group-hover:w-full"
+          className="absolute bottom-[-3px] left-0 h-0.5 w-0 rounded-full transition-all duration-300 group-hover:w-full"
           style={{
             background: `linear-gradient(90deg, ${theme.primary}, ${theme.glow})`,
           }}
