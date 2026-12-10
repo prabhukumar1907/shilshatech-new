@@ -6,42 +6,57 @@ const theme = {
 };
 
 const PageLoader = () => {
-  const bars = Array.from({ length: 5 });
+  const dots = Array.from({ length: 8 });
 
   return (
     <>
       <style>{`
-        @keyframes waveBars {
-          0%, 40%, 100% {
-            transform: scaleY(0.28);
-            opacity: .35;
+        @keyframes rotate {
+          from {
+            transform: rotate(0deg);
           }
-          20% {
-            transform: scaleY(1);
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes pulseRing {
+          0%, 100% {
+            transform: scale(0.8);
+            opacity: 0.3;
+          }
+          50% {
+            transform: scale(1.2);
+            opacity: 0.6;
+          }
+        }
+
+        @keyframes pulseDot {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 0.4;
+          }
+          50% {
+            transform: scale(1.5);
             opacity: 1;
           }
         }
 
-        @keyframes pulseGlow {
-          0%,100%{
-            transform:scale(.9);
-            opacity:.45;
+        @keyframes fadeInOut {
+          0%, 100% {
+            opacity: 0.5;
           }
-          50%{
-            transform:scale(1.1);
-            opacity:.9;
+          50% {
+            opacity: 1;
           }
         }
 
-        @keyframes textShimmer {
-          0%,100%{
-            opacity:.65;
-            letter-spacing:.28em;
+        @keyframes shimmer {
+          0% {
+            background-position: -200% center;
           }
-          50%{
-            opacity:1;
-            letter-spacing:.36em;
-            text-shadow:0 0 12px ${theme.glow}55;
+          100% {
+            background-position: 200% center;
           }
         }
       `}</style>
@@ -54,91 +69,143 @@ const PageLoader = () => {
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          gap: 22,
+          gap: 32,
           background: "transparent",
         }}
       >
-        {/* Ambient Glow */}
+        {/* Main Loader Container */}
         <div
           style={{
-            position: "absolute",
-            width: 120,
-            height: 120,
-            borderRadius: "50%",
-            background: `radial-gradient(circle,
-              ${theme.glow}30 0%,
-              ${theme.primary}15 45%,
-              transparent 75%)`,
-            filter: "blur(12px)",
-            animation: "pulseGlow 2.8s ease-in-out infinite",
-            pointerEvents: "none",
-          }}
-        />
-
-        {/* Loader */}
-        <div
-          style={{
+            position: "relative",
+            width: 80,
+            height: 80,
             display: "flex",
-            alignItems: "flex-end",
+            alignItems: "center",
             justifyContent: "center",
-            gap: 7,
-            height: 46,
-            zIndex: 2,
           }}
         >
-          {bars.map((_, i) => {
-            const colors = [
-              theme.secondary,
-              theme.primary,
-              theme.accent,
-              theme.glow,
-              theme.primary,
-            ];
+          {/* Outer Ring */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "50%",
+              border: "2px solid transparent",
+              borderTop: `2px solid ${theme.primary}`,
+              borderRight: `2px solid ${theme.glow}`,
+              animation: "rotate 1.5s linear infinite",
+            }}
+          />
+
+          {/* Middle Ring */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 8,
+              borderRadius: "50%",
+              border: "2px solid transparent",
+              borderBottom: `2px solid ${theme.secondary}`,
+              borderLeft: `2px solid ${theme.accent}`,
+              animation: "rotate 2s linear infinite reverse",
+            }}
+          />
+
+          {/* Inner Ring */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 16,
+              borderRadius: "50%",
+              border: "2px solid transparent",
+              borderTop: `2px solid ${theme.glow}`,
+              animation: "rotate 1.2s linear infinite",
+            }}
+          />
+
+          {/* Pulsing Dots */}
+          {dots.map((_, i) => {
+            const angle = (i * 45) * (Math.PI / 180);
+            const radius = 28;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
 
             return (
               <div
                 key={i}
                 style={{
+                  position: "absolute",
                   width: 6,
-                  height: 40,
-                  borderRadius: 999,
-                  background: `linear-gradient(
-                    to top,
-                    ${colors[i]},
-                    ${theme.glow},
-                    #ffffff
-                  )`,
-                  boxShadow: `
-                    0 0 10px ${colors[i]}55,
-                    0 0 18px ${theme.glow}33
-                  `,
-                  transformOrigin: "bottom",
-                  animation:
-                    "waveBars 1.15s cubic-bezier(.4,0,.2,1) infinite",
-                  animationDelay: `${i * 0.12}s`,
+                  height: 6,
+                  borderRadius: "50%",
+                  background: `linear-gradient(135deg, ${theme.primary}, ${theme.glow})`,
+                  boxShadow: `0 0 8px ${theme.glow}66`,
+                  transform: `translate(${x}px, ${y}px)`,
+                  animation: `pulseDot 1.5s ease-in-out infinite`,
+                  animationDelay: `${i * 0.15}s`,
                 }}
               />
             );
           })}
+
+          {/* Center Glow */}
+          <div
+            style={{
+              width: 20,
+              height: 20,
+              borderRadius: "50%",
+              background: `radial-gradient(circle, ${theme.primary} 0%, ${theme.glow} 50%, transparent 70%)`,
+              animation: "pulseRing 2s ease-in-out infinite",
+            }}
+          />
         </div>
 
-        {/* Text */}
-        <span
+        {/* Loading Text */}
+        <div
           style={{
-            fontFamily:
-              "Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-            fontSize: 11,
-            fontWeight: 700,
-            color: theme.primary,
-            textTransform: "uppercase",
-            letterSpacing: ".3em",
-            animation: "textShimmer 2.2s ease-in-out infinite",
-            zIndex: 2,
-            userSelect: "none",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 8,
           }}
         >
-          LOADING
-        </span>
+          <span
+            style={{
+              fontFamily:
+                "Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+              fontSize: 12,
+              fontWeight: 700,
+              color: theme.primary,
+              textTransform: "uppercase",
+              letterSpacing: ".35em",
+              animation: "fadeInOut 2s ease-in-out infinite",
+              userSelect: "none",
+            }}
+          >
+            Loading
+          </span>
+
+          {/* Progress Dots */}
+          <div
+            style={{
+              display: "flex",
+              gap: 6,
+            }}
+          >
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: `linear-gradient(135deg, ${theme.primary}, ${theme.glow})`,
+                  animation: `pulseDot 1.4s ease-in-out infinite`,
+                  animationDelay: `${i * 0.2}s`,
+                }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </>
   );

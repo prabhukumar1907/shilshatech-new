@@ -953,13 +953,13 @@ const Navbar = () => {
           {/* ABOUT */}
 
           <NavLink to="/about-us" onClick={closeMenus}>
-            About
+            About us
           </NavLink>
 
           {/* CONTACT */}
 
           <NavLink to="/contact-us" onClick={closeMenus}>
-            Contact
+            Contact us
           </NavLink>
         </nav>
 

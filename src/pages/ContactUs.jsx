@@ -211,6 +211,33 @@ const CountrySelector = memo(function CountrySelector({
 });
 
 const ContactInformation = memo(function ContactInformation() {
+  const [isAvailable, setIsAvailable] = useState(false);
+
+  useEffect(() => {
+    const checkAvailability = () => {
+      const now = new Date();
+      const istOffset = 5.5 * 60 * 60 * 1000; // IST is UTC+5:30
+      const istTime = new Date(now.getTime() + istOffset);
+      
+      const day = istTime.getDay(); // 0 = Sunday, 6 = Saturday
+      
+      // Check if it's a weekday (Monday = 1 to Friday = 5)
+      if (day >= 1 && day <= 5) {
+        setIsAvailable(true);
+      } else {
+        // Weekend (Saturday or Sunday)
+        setIsAvailable(false);
+      }
+    };
+
+    checkAvailability();
+    
+    // Update every minute
+    const interval = setInterval(checkAvailability, 60000);
+    
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="relative">
       <div className="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl" />
@@ -305,16 +332,16 @@ const ContactInformation = memo(function ContactInformation() {
 
         <div className="mt-5 flex items-center justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Clock3 size={14} className="text-emerald-600" />
+            <Clock3 size={14} className={isAvailable ? "text-emerald-600" : "text-slate-400"} />
 
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
-              Mon - Fri · 9AM - 7PM IST
+              Mon - Fri · 9:00 AM - 7:00 PM IST
             </span>
           </div>
 
-          <span className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-600">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Available
+          <span className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`} />
+            {isAvailable ? "Available" : "Closed"}
           </span>
         </div>
       </div>
@@ -394,7 +421,7 @@ const ContactForm = memo(function ContactForm({
             label="Your Name"
             type="text"
             name="name"
-            placeholder="John Doe"
+            placeholder="Enter your name"
             required
             autoComplete="name"
             value={formData.name}

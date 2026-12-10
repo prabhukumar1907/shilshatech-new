@@ -521,7 +521,7 @@ export default function HireADeveloper() {
         {/* Engagement Models */}
         <section
           id="engagement"
-          className="relative py-12 px-4 sm:px-6 lg:px-8"
+          className="relative py-4 px-4 sm:px-6 lg:px-8"
         >
           <div className="max-w-7xl mx-auto relative z-10">
             <SectionHead
