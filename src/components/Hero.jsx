@@ -49,18 +49,71 @@ const stats = [
 ];
 
 const techMarquee = [
+  // Frontend
   "React",
+  "Next.js",
+  "Angular",
+  "Vue.js",
+  "TypeScript",
+  "JavaScript",
+  "HTML5",
+  "CSS3",
+  "Tailwind CSS",
+
+  // Backend
   "Node.js",
   "Python",
-  "Flutter",
-  "AWS",
-  "MongoDB",
-  "Generative AI",
-  "Angular",
+  "Java",
+  "C#",
   ".NET",
-  "iOS & Android",
-  "GCP",
+  "PHP",
+  "Laravel",
+  "Django",
+  "Spring Boot",
+  "Express.js",
+
+  // Mobile Development
+  "Flutter",
+  "React Native",
+  "Swift",
+  "Kotlin",
+  "iOS Development",
+  "Android Development",
+
+  // AI & Machine Learning
+  "Generative AI",
+  "OpenAI",
+  "Machine Learning",
+  "TensorFlow",
+  "PyTorch",
+  "LangChain",
+
+  // Cloud & Infrastructure
+  "AWS",
+  "Microsoft Azure",
+  "Google Cloud",
+  "Docker",
+  "Kubernetes",
+  "Terraform",
+  "CI/CD",
+
+  // Databases
+  "MongoDB",
   "PostgreSQL",
+  "MySQL",
+  "Redis",
+  "Firebase",
+  "Supabase",
+  "Microsoft SQL Server",
+
+  // DevOps & Tools
+  "Git",
+  "GitHub",
+  "GitLab",
+  "Jenkins",
+  "Linux",
+  "GraphQL",
+  "REST API",
 ];
 
 const pipelineStages = [
@@ -1609,12 +1662,12 @@ const Hero = () => {
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: heroMarquee 34s linear infinite;
+      animation: heroMarquee 130s linear infinite;
     }
 
     .hero-marquee-track.reverse {
       animation-name: heroMarqueeReverse;
-      animation-duration: 40s;
+      animation-duration: 160s;
     }
 
     .hero-marquee-track:hover {
