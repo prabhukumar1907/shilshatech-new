@@ -67,7 +67,7 @@ const OurStrength = () => {
         relative isolate overflow-hidden
         bg-slate-50 text-slate-900
         dark:bg-[#070d18] dark:text-white
-        py-10 sm:py-10 lg:py-14
+        py-4 sm:py-6 lg:py-2
       "
     >
       {/* Background atmosphere */}

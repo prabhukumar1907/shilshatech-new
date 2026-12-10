@@ -365,10 +365,9 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             className={`
               h-px
               w-10
-              ${
-                isLeft
-                  ? "bg-gradient-to-r from-[#286b94]/60 to-transparent"
-                  : "bg-gradient-to-l from-[#286b94]/60 to-transparent"
+              ${isLeft
+                ? "bg-gradient-to-r from-[#286b94]/60 to-transparent"
+                : "bg-gradient-to-l from-[#286b94]/60 to-transparent"
               }
             `}
           />
@@ -524,9 +523,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       border
                       transition-all
                       duration-500
-                      ${
-                        isActive
-                          ? `
+                      ${isActive
+                        ? `
                             border-[#286b94]
                             bg-linear-to-br
                             from-[#286b94]
@@ -537,8 +535,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                             dark:from-[#6ea1ff]
                             dark:to-[#286b94]
                           `
-                          : isComplete
-                            ? `
+                        : isComplete
+                          ? `
                               border-[#286b94]/50
                               bg-[#286b94]/15
                               text-[#286b94]
@@ -546,7 +544,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                               dark:bg-[#6ea1ff]/15
                               dark:text-[#6ea1ff]
                             `
-                            : `
+                          : `
                               border-slate-300
                               bg-white/80
                               text-slate-500
@@ -597,10 +595,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     uppercase
                     tracking-[0.12em]
                     sm:text-[11px]
-                    ${
-                      isActive
-                        ? "text-[#286b94] dark:text-[#6ea1ff]"
-                        : "text-slate-600 dark:text-slate-300"
+                    ${isActive
+                      ? "text-[#286b94] dark:text-[#6ea1ff]"
+                      : "text-slate-600 dark:text-slate-300"
                     }
                   `}
                 >
@@ -834,7 +831,7 @@ const Hero = () => {
         overflow-hidden
         bg-slate-50
         px-5
-        pb-20
+        pb-12
         pt-32
         text-slate-900
         transition-colors
@@ -842,7 +839,10 @@ const Hero = () => {
         dark:bg-[#050b14]
         dark:text-white
         sm:px-8
+        sm:pb-6
+        sm:pt-16
         lg:pt-36
+        lg:pb-6
       "
     >
       <div
@@ -1159,7 +1159,8 @@ const Hero = () => {
             flex-wrap
             items-center
             justify-center
-            gap-6
+            gap-4
+            sm:gap-6
           "
         >
           {/* Primary CTA */}
@@ -1177,8 +1178,8 @@ const Hero = () => {
               from-[#286b94]
               via-[#6ea1ff]
               to-[#38bdf8]
-              px-8
-              py-4
+              px-6
+              py-3
               text-sm
               font-bold
               text-white
@@ -1192,6 +1193,8 @@ const Hero = () => {
               hover:shadow-[0_0_35px_rgba(40,107,148,0.5),0_22px_50px_rgba(30,58,138,0.35)]
               hover:ring-white/40
               active:translate-y-0
+              sm:px-8
+              sm:py-3.5
             "
           >
             <span
@@ -1236,7 +1239,7 @@ const Hero = () => {
               border-slate-300
               bg-white/70
               px-2
-              py-3
+              py-2.5
               text-sm
               font-bold
               text-slate-800
@@ -1255,6 +1258,7 @@ const Hero = () => {
               dark:hover:bg-[#0a1929]/90
               dark:hover:text-[#6ea1ff]
               dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
+              sm:py-3
             "
           >
             <span
@@ -1314,7 +1318,7 @@ const Hero = () => {
         className="
           relative
           z-20
-          mt-16
+          mt-12
           grid
           w-full
           max-w-5xl
@@ -1332,6 +1336,7 @@ const Hero = () => {
           dark:border-[#6ea1ff]/30
           dark:bg-[#0a1929]/50
           dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]
+          sm:mt-16
           sm:grid-cols-4
           sm:divide-y-0
         "
@@ -1440,12 +1445,14 @@ const Hero = () => {
         className="
           relative
           z-20
-          mt-12
+          mt-10
           grid
           w-full
           max-w-5xl
           grid-cols-1
-          gap-4
+          gap-3
+          sm:mt-12
+          sm:gap-4
           sm:grid-cols-3
         "
       >
@@ -1482,6 +1489,7 @@ const Hero = () => {
                 border
                 border-slate-200/50
                 bg-white/60
+                p-4
                 p-5
                 shadow-lg
                 backdrop-blur-md
@@ -1564,216 +1572,130 @@ const Hero = () => {
         })}
       </motion.div>
 
-      <div
-        className="
-          relative
-          z-20
-          mt-14
-          w-full
-          overflow-hidden
-          rounded-2xl
-          border
-          border-slate-200/50
-          bg-gradient-to-r
-          from-white/40
-          via-white/60
-          to-white/40
-          p-6
-          shadow-lg
-          backdrop-blur-md
-          dark:border-[#6ea1ff]/20
-          dark:from-[#0a1929]/40
-          dark:via-[#0a1929]/60
-          dark:to-[#0a1929]/40
-          dark:shadow-[0_8px_32px_rgba(0,0,0,0.2)]
-        "
-        style={{
-          maskImage:
-            "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent, black 10%, black 90%, transparent)",
-        }}
-      >
-        <div
-          className="
-            mb-5
-            flex
-            items-center
-            justify-center
-            gap-3
-            text-[9px]
-            font-bold
-            uppercase
-            tracking-[0.25em]
-            text-slate-600
-            dark:text-slate-300
-          "
-        >
-          <span
-            className="
-              h-px
-              w-12
-              bg-gradient-to-r
-              from-transparent
-              via-slate-300
-              to-transparent
-              dark:via-[#6ea1ff]/30
-            "
-          />
-          Technologies We Build With
-          <span
-            className="
-              h-px
-              w-12
-              bg-gradient-to-r
-              from-transparent
-              via-slate-300
-              to-transparent
-              dark:via-[#6ea1ff]/30
-            "
-          />
+
+      {/* Technology marquee */}
+      <div className="relative z-20 mt-12 w-full max-w-6xl overflow-hidden bg-transparent px-5 py-6 shadow-none border-0 rounded-none backdrop-blur-none sm:mt-16 sm:px-8 sm:py-7">
+
+        <div className="mb-8 flex flex-col items-center text-center">
+          <span className="mb-3 inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#286b94] dark:text-[#9fc4ff]">
+            <Sparkles size={14} />
+            Our Technology Stack
+          </span>
+
+          <h3 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+            The right tools.{" "}
+            <span className="bg-gradient-to-r from-[#286b94] via-[#4f83d8] to-[#38bdf8] bg-clip-text text-transparent dark:from-[#8ab7ff] dark:to-[#67d8ff]">
+              Built for what’s next.
+            </span>
+          </h3>
+
+          <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
+            Modern technologies selected to build secure, reliable and future-ready digital products.
+          </p>
         </div>
 
         <style>{`
-          @keyframes heroMarquee {
-            from {
-              transform: translate3d(0, 0, 0);
-            }
+    @keyframes heroMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
 
-            to {
-              transform: translate3d(-50%, 0, 0);
-            }
-          }
+    @keyframes heroMarqueeReverse {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
 
-          .hero-marquee {
-            display: flex;
-            width: max-content;
-            animation: heroMarquee 28s linear infinite;
-            will-change: transform;
-          }
+    .hero-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: heroMarquee 34s linear infinite;
+    }
 
-          .hero-marquee:hover {
-            animation-play-state: paused;
-          }
+    .hero-marquee-track.reverse {
+      animation-name: heroMarqueeReverse;
+      animation-duration: 40s;
+    }
 
-          @media (prefers-reduced-motion: reduce) {
-            .hero-marquee {
-              animation: none;
-            }
-          }
-        `}</style>
+    .hero-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee-track {
+        animation: none;
+        transform: none;
+      }
+    }
+  `}</style>
 
         <div
-          className="hero-marquee gap-8"
+          className="relative space-y-3 overflow-hidden"
           style={{
-            animationPlayState: inView ? "running" : "paused",
+            maskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
+            WebkitMaskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
           }}
         >
-          {marqueeItems.map((tech, index) => (
+          {[false, true].map((reverse) => (
             <div
-              key={`${tech}-${index}`}
-              className="
-                  group
-                  flex
-                  items-center
-                  gap-3
-                  mt-2
-                  whitespace-nowrap
-                  rounded-lg
-                  border
-                  border-transparent
-                  px-3
-                  py-1.5
-                  text-sm
-                  font-semibold
-                  text-slate-600
-                  transition-all
-                  duration-300
-                  hover:border-[#286b94]/30
-                  hover:bg-white/80
-                  hover:scale-105
-                  hover:text-[#286b94]
-                  hover:shadow-md
-                  dark:text-slate-300
-                  dark:hover:border-[#6ea1ff]/30
-                  dark:hover:bg-[#0a1929]/80
-                  dark:hover:text-[#6ea1ff]
-                  dark:hover:shadow-[0_4px_20px_rgba(0,0,0,0.3)]
-                "
+              key={reverse ? "reverse" : "forward"}
+              className={`hero-marquee-track gap-4 ${reverse ? "reverse" : ""}`}
+              style={{ animationPlayState: inView ? "running" : "paused" }}
             >
-              <span
-                className="
-                    h-2
-                    w-2
-                    rounded-full
-                    bg-slate-400
-                    transition-all
-                    duration-300
-                    group-hover:bg-[#286b94]
-                    group-hover:shadow-[0_0_12px_rgba(110,161,255,0.8)]
-                    dark:bg-slate-600
-                    dark:group-hover:bg-[#6ea1ff]
-                  "
-              />
+              {[...marqueeItems, ...marqueeItems].map((tech, index) => (
+                <div
+                  key={`${reverse ? "reverse" : "forward"}-${tech}-${index}`}
+                  className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
+                  {tech}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
 
-              {tech}
+        <div className="mt-4 grid grid-cols-2 gap-3 border-0 pt-4 sm:mt-6 sm:grid-cols-[1.15fr_1fr_1fr_1fr] sm:items-stretch sm:gap-3 sm:pt-6">
+
+          <div className="flex items-center justify-center gap-3 sm:justify-start">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#286b94] to-[#38bdf8] text-white dark:from-[#6ea1ff] dark:to-[#286b94]">
+              <Zap size={20} />
+            </span>
+
+            <div className="text-left">
+              <p className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Built for Scale
+              </p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Ready for what's next
+              </p>
+            </div>
+          </div>
+
+          {[
+            { title: "Flexible", detail: "Adaptable architecture" },
+            { title: "Reliable", detail: "Resilient by design" },
+            { title: "Efficient", detail: "Performance focused" },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex items-center justify-center gap-3 border-0 bg-transparent px-3 py-4 text-left shadow-none transition-all duration-300 hover:-translate-y-1 sm:justify-start"
+            >
+              <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#286b94] to-[#38bdf8]" />
+
+              <span>
+                <span className="block text-sm font-extrabold text-slate-800 dark:text-slate-200">
+                  {item.title}
+                </span>
+                <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+                  {item.detail}
+                </span>
+              </span>
             </div>
           ))}
         </div>
       </div>
 
-      <div
-        className="
-          pointer-events-none
-          absolute
-          bottom-0
-          left-1/2
-          h-40
-          w-[min(900px,100vw)]
-          -translate-x-1/2
-          bg-gradient-to-t
-          from-[#286b94]/8
-          to-transparent
-        "
-      />
-
-      {/* Bottom label */}
-      <div
-        className="
-          pointer-events-none
-          absolute
-          bottom-8
-          left-1/2
-          flex
-          -translate-x-1/2
-          items-center
-          gap-3
-          rounded-full
-          border
-          border-[#286b94]/15
-          bg-white/50
-          px-5
-          py-2
-          backdrop-blur-md
-          dark:border-[#6ea1ff]/20
-          dark:bg-[#0a1929]/50
-        "
-      >
-        <Zap size={12} className="text-[#286b94] dark:text-[#6ea1ff]" />
-        <span
-          className="
-            text-[9px]
-            font-bold
-            uppercase
-            tracking-[0.3em]
-            text-slate-600
-            dark:text-slate-300
-          "
-        >
-          Built for Scale
-        </span>
-        <Zap size={12} className="text-[#286b94] dark:text-[#6ea1ff]" />
-      </div>
     </section>
   );
 };
