@@ -130,6 +130,7 @@ const NaturalLanguageProcessingPage = lazy(() => import("./pages/NLP"));
 const LlmDevelopmentPage = lazy(() => import("./pages/LlmDevelopmentPage"));
 const AiConsultingPage = lazy(() => import("./pages/AiConsultingPage"));
 const Team = lazy(() => import("./pages/Team"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => {
   return (
@@ -337,6 +338,7 @@ const App = () => {
             <Route path="ppc-services" element={<PpcCampaignsPage />} />
             <Route path="best-orm-services" element={<OrmServicesPage />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </>
