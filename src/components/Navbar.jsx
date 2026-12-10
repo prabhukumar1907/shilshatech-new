@@ -641,8 +641,7 @@ const Navbar = () => {
             : "border-slate-200/60 bg-white/90 shadow-md dark:border-[#286b94]/20 dark:bg-[#070d18]/90 dark:shadow-[0_4px_20px_rgba(40,107,148,0.1)]"
         }`}
       >
-        {/* LOGO */}
-
+        {/* Logo */}
         <Link
           to="/"
           onClick={closeMenus}
@@ -660,20 +659,17 @@ const Navbar = () => {
           />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
-
+        {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center gap-1 lg:flex"
         >
-          {/* HOME */}
-
+          {/* Home */}
           <NavLink to="/" onClick={closeMenus}>
             Home
           </NavLink>
 
-          {/* SERVICES */}
-
+          {/* Services */}
           <div className="relative flex items-center">
             <Link
               to="/services"
@@ -713,8 +709,7 @@ const Navbar = () => {
               />
             </button>
 
-            {/* SERVICES DROPDOWN */}
-
+            {/* Services Dropdown */}
             <div
               onMouseEnter={() => setDesktopDropdown("services")}
               onMouseLeave={() => setDesktopDropdown(null)}
@@ -761,8 +756,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* HIRE DEVELOPERS */}
-
+          {/* Hire Developers */}
           <div className="relative flex items-center">
             <Link
               to="/hire-developers"
@@ -802,8 +796,7 @@ const Navbar = () => {
               />
             </button>
 
-            {/* HIRE DROPDOWN */}
-
+            {/* Hire Dropdown */}
             <div
               onMouseEnter={() => setDesktopDropdown("hire")}
               onMouseLeave={() => setDesktopDropdown(null)}
@@ -862,8 +855,7 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* TECHNOLOGIES */}
-
+          {/* Technologies */}
           <div className="relative">
             <button
               type="button"
@@ -891,8 +883,7 @@ const Navbar = () => {
               />
             </button>
 
-            {/* TECHNOLOGIES DROPDOWN */}
-
+            {/* Technologies Dropdown */}
             <div
               onMouseEnter={() => setDesktopDropdown("technologies")}
               onMouseLeave={() => setDesktopDropdown(null)}
@@ -949,15 +940,16 @@ const Navbar = () => {
               </div>
             </div>
           </div>
-
-          {/* ABOUT */}
-
+           {/* Career */}
+          <NavLink to="/careers" onClick={closeMenus}>
+            Careers
+          </NavLink>
+          {/* About */}
           <NavLink to="/about-us" onClick={closeMenus}>
             About us
           </NavLink>
 
-          {/* CONTACT */}
-
+          {/* Contact */}
           <NavLink to="/contact-us" onClick={closeMenus}>
             Contact us
           </NavLink>
@@ -1247,6 +1239,16 @@ const Navbar = () => {
             className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
           >
             About
+          </Link>
+
+          {/* CAREERS */}
+
+          <Link
+            to="/careers"
+            onClick={closeMenus}
+            className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
+          >
+            Careers
           </Link>
 
           {/* CONTACT */}

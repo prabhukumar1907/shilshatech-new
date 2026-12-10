@@ -982,7 +982,7 @@ ${formData.name}
                   className="text-xs font-black uppercase tracking-[0.25em]"
                   style={{ color: theme.primary }}
                 >
-                  Why Shilsha
+                  Why Shilsha Technologies?
                 </p>
 
                 <h2 className="mt-4 max-w-xl text-4xl font-black tracking-[-0.04em] sm:text-5xl">
