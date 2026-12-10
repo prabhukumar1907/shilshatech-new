@@ -110,7 +110,7 @@ const ReasonsWhySection = () => {
         overflow-hidden
         bg-slate-50
         px-4
-        py-16
+        py-8
         font-sans
         text-slate-900
         transition-colors
@@ -118,9 +118,9 @@ const ReasonsWhySection = () => {
         dark:bg-[#070d18]
         dark:text-white
         sm:px-6
-        sm:py-20
+        sm:py-12
         lg:px-8
-        lg:py-24
+        lg:py-12
       "
     >
       <motion.div
