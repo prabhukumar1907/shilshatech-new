@@ -1004,8 +1004,7 @@ const Navbar = () => {
             />
           </Link>
 
-          {/* MOBILE MENU BUTTON */}
-
+          {/* Mobile menu button */}
           <button
             type="button"
             onClick={toggleMobileMenu}
@@ -1231,18 +1230,7 @@ const Navbar = () => {
             </div>
           )}
 
-          {/* ABOUT */}
-
-          <Link
-            to="/about-us"
-            onClick={closeMenus}
-            className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
-          >
-            About
-          </Link>
-
-          {/* CAREERS */}
-
+          {/* Careers */}
           <Link
             to="/careers"
             onClick={closeMenus}
@@ -1251,8 +1239,16 @@ const Navbar = () => {
             Careers
           </Link>
 
-          {/* CONTACT */}
+          {/* About us */}
+          <Link
+            to="/about-us"
+            onClick={closeMenus}
+            className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
+          >
+            About us
+          </Link>
 
+          {/* Contact us */}
           <Link
             to="/contact-us"
             onClick={closeMenus}
@@ -1264,12 +1260,17 @@ const Navbar = () => {
           <Link
             to="/contact-us"
             onClick={closeMenus}
-            className="mt-2 cursor-pointer rounded-xl py-2.5 text-center text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]"
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]"
             style={{
               background: `linear-gradient(135deg, ${theme.primary}, ${theme.glow}, ${theme.secondary})`,
             }}
           >
-            Get a Quote
+            <span>Get a Quote</span>
+            <ArrowUpRight
+              size={14}
+              strokeWidth={2}
+              className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </Link>
         </nav>
       </div>

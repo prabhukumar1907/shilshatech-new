@@ -220,10 +220,16 @@ const ContactInformation = memo(function ContactInformation() {
       const istTime = new Date(now.getTime() + istOffset);
       
       const day = istTime.getDay(); // 0 = Sunday, 6 = Saturday
+      const hours = istTime.getHours();
       
       // Check if it's a weekday (Monday = 1 to Friday = 5)
       if (day >= 1 && day <= 5) {
-        setIsAvailable(true);
+        // Check if it's between 9 AM and 7 PM
+        if (hours >= 9 && hours < 19) {
+          setIsAvailable(true);
+        } else {
+          setIsAvailable(false);
+        }
       } else {
         // Weekend (Saturday or Sunday)
         setIsAvailable(false);
@@ -342,6 +348,13 @@ const ContactInformation = memo(function ContactInformation() {
           <span className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`} />
             {isAvailable ? "Available" : "Closed"}
+          </span>
+        </div>
+
+        <div className="mt-4 flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Closed on Saturday & Sunday
           </span>
         </div>
       </div>
