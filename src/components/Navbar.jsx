@@ -181,7 +181,7 @@ const services = [
   },
   {
     label: "Model Training",
-    href: "/ai-modal-training",
+    href: "/ai-model-training",
     desc: "Fine-tuning & optimization",
     icon: <Server className="shrink-0 text-green-600" size={16} />,
   },
