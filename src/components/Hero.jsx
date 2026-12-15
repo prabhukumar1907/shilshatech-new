@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import heroImage from "../assets/images/Hero-image.png";
+import heroImage from "../assets/images/Hero-image1.png";
 import heroVideo from "../assets/videos/hero_video.mp4";
 import {
   ArrowUpRight,
@@ -260,14 +260,15 @@ const TypingHeadline = memo(function TypingHeadline() {
         <span
           className="
             bg-linear-to-r
-            from-[#6ea1ff]
-            via-[#6ea1ff]
-            to-[#38bdf8]
+            from-[#a5c8ff]
+            via-[#dbeafe]
+            to-[#7dd3fc]
             bg-clip-text
             text-transparent
-            dark:from-[#6ea1ff]
-            dark:via-[#60a5fa]
-            dark:to-[#a5b4fc]
+            drop-shadow-[0_1px_6px_rgba(2,8,23,0.8)]
+            dark:from-[#a5c8ff]
+            dark:via-[#dbeafe]
+            dark:to-[#7dd3fc]
           "
         >
           {currentText}
@@ -900,8 +901,14 @@ const Hero = () => {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden bg-[#050b14]"
       >
+        <img
+          src={heroImage}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[30%_center] lg:left-0 lg:right-auto lg:w-[65%] lg:object-right lg:transform-[scaleX(-1)]"
+        />
         <video
           autoPlay
           loop
@@ -909,7 +916,13 @@ const Hero = () => {
           playsInline
           preload="metadata"
           poster={heroImage}
-          className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+          className="absolute right-0 top-0 h-full w-full object-cover object-[30%_center] lg:w-[43%] lg:object-[90%_center]"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent 0%, #000 15%, #000 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, #000 15%, #000 100%)",
+          }}
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
