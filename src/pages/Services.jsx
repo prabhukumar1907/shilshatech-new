@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import img1 from "../assets/images/41Z_2106.w009.n001.5B.p8.5.jpg";
+import img1 from "../assets/images/service_image.webp";
 import img2 from "../assets/images/mobside6.png";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
