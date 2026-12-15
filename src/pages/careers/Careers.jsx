@@ -95,6 +95,11 @@ const Careers = () => {
 
   const revealRefs = useRef([]);
 
+  const filteredJobs =
+    selectedDepartment === "All"
+      ? jobs
+      : jobs.filter((job) => job.department === selectedDepartment);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -116,6 +121,19 @@ const Careers = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  // Immediately make job cards visible when department changes (fast filtering)
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      revealRefs.current.forEach((element) => {
+        if (element) {
+          element.classList.add("careers-visible");
+        }
+      });
+    }, 50);
+
+    return () => clearTimeout(timeoutId);
+  }, [selectedDepartment]);
 
   const addRevealRef = (element) => {
     if (element && !revealRefs.current.includes(element)) {
@@ -193,11 +211,6 @@ ${formData.name}
       block: "start",
     });
   };
-
-  const filteredJobs =
-    selectedDepartment === "All"
-      ? jobs
-      : jobs.filter((job) => job.department === selectedDepartment);
 
   const departments = ["All", ...new Set(jobs.map((job) => job.department))];
 
@@ -371,16 +384,16 @@ ${formData.name}
         }
 
         .career-float {
-          animation: careerFloat 6s ease-in-out infinite;
+          animation: careerFloat 4s ease-in-out infinite;
         }
 
         .career-pulse {
-          animation: careerPulse 5s ease-in-out infinite;
+          animation: careerPulse 3s ease-in-out infinite;
         }
 
         .career-gradient {
           background-size: 200% 200%;
-          animation: careerGradient 8s ease infinite;
+          animation: careerGradient 5s ease infinite;
         }
 
         .career-shine {
@@ -411,8 +424,8 @@ ${formData.name}
           opacity: 0;
           transform: translateY(28px);
           transition:
-            opacity .7s cubic-bezier(.22,1,.36,1),
-            transform .7s cubic-bezier(.22,1,.36,1);
+            opacity .3s cubic-bezier(.22,1,.36,1),
+            transform .3s cubic-bezier(.22,1,.36,1);
         }
 
         .careers-visible {
@@ -422,9 +435,9 @@ ${formData.name}
 
         .career-card {
           transition:
-            transform .35s cubic-bezier(.22,1,.36,1),
-            box-shadow .35s ease,
-            border-color .35s ease;
+            transform .2s cubic-bezier(.22,1,.36,1),
+            box-shadow .2s ease,
+            border-color .2s ease;
         }
 
         .career-card:hover {
@@ -1004,7 +1017,7 @@ ${formData.name}
                   ref={addRevealRef}
                   className="careers-reveal career-card group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/2.5"
                   style={{
-                    transitionDelay: `${index * 80}ms`,
+                    transitionDelay: `${index * 30}ms`,
                   }}
                 >
                   <div className="flex items-start justify-between">
@@ -1131,14 +1144,14 @@ ${formData.name}
             </div>
           </div>
 
-          <div className="mt-8 space-y-4">
+          <div key={selectedDepartment} className="mt-8 space-y-4">
             {filteredJobs.map((job, index) => (
               <div
                 key={job.title}
                 ref={addRevealRef}
                 className="careers-reveal career-card group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/2.5"
                 style={{
-                  transitionDelay: `${index * 80}ms`,
+                  transitionDelay: `${index * 30}ms`,
                 }}
               >
                 {/* Hover accent */}
