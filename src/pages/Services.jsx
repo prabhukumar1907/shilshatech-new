@@ -4,6 +4,7 @@ import img2 from "../assets/images/mobside6.png";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { Bot, CloudCog, LifeBuoy, TestTube } from "lucide-react";
 
 const ServicesPage = () => {
   const [activeFaq, setActiveFaq] = useState(0);
@@ -17,9 +18,10 @@ const ServicesPage = () => {
 
   const services = [
     {
-      title: "Web Development",
-      desc: "Captivating, highly responsive web solutions empowering scalable online success and enterprise growth.",
+      title: "Web Application Development",
+      desc: "Custom web applications, SaaS platforms, and enterprise portals built for responsive experiences, secure integrations, and long-term growth.",
       category: "Web & Digital",
+      path: "/services/web-application-development",
       icon: (
         <svg
           className="w-5 h-5 text-sky-600 dark:text-sky-400"
@@ -38,9 +40,10 @@ const ServicesPage = () => {
       featured: true,
     },
     {
-      title: "Software Development",
-      desc: "Custom-engineered digital solutions built to drive seamless operational efficiency and integration.",
+      title: "Custom Software Development",
+      desc: "Purpose-built software that connects your workflows, teams, and systems, from the first product release through ongoing growth.",
       category: "Core Engineering",
+      path: "/services/custom-software-development",
       icon: (
         <svg
           className="w-5 h-5 text-indigo-600 dark:text-indigo-400"
@@ -61,6 +64,7 @@ const ServicesPage = () => {
       title: "IT Consulting Services",
       desc: "Strategic technological guidance to optimize software architecture for maximum speed and security.",
       category: "Core Engineering",
+      path: "/contact-us",
       icon: (
         <svg
           className="w-5 h-5 text-blue-600 dark:text-blue-400"
@@ -79,8 +83,9 @@ const ServicesPage = () => {
     },
     {
       title: "Mobile App Development",
-      desc: "Native and cross-platform mobile solutions delivering fluid experiences on iOS and Android.",
+      desc: "Native iOS and Android apps, plus cross-platform products with thoughtful UX, dependable APIs, and room to scale.",
       category: "Web & Digital",
+      path: "/services/mobile-app-development",
       icon: (
         <svg
           className="w-5 h-5 text-sky-600 dark:text-sky-400"
@@ -101,6 +106,7 @@ const ServicesPage = () => {
       title: "UI / UX Development",
       desc: "Intuitive design systems and seamless visual journeys that elevate customer brand perception.",
       category: "Web & Digital",
+      path: "/technologies/ui-ux-design",
       icon: (
         <svg
           className="w-5 h-5 text-cyan-600 dark:text-cyan-400"
@@ -121,6 +127,7 @@ const ServicesPage = () => {
       title: "Product Engineering",
       desc: "Transforming complex product visions into reliable, enterprise-grade software products.",
       category: "Core Engineering",
+      path: "/services/custom-software-development",
       icon: (
         <svg
           className="w-5 h-5 text-indigo-600 dark:text-indigo-400"
@@ -136,6 +143,34 @@ const ServicesPage = () => {
           />
         </svg>
       ),
+    },
+    {
+      title: "Quality Assurance & Test Automation",
+      desc: "Improve release confidence with structured test strategies, automation, and quality checks across your applications.",
+      category: "Core Engineering",
+      path: "/technologies/qa-automation",
+      icon: <TestTube className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
+    },
+    {
+      title: "Application Support & Maintenance",
+      desc: "Keep business-critical applications reliable with ongoing maintenance, issue resolution, and practical improvements.",
+      category: "Core Engineering",
+      path: "/services/application-support",
+      icon: <LifeBuoy className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
+    },
+    {
+      title: "AI & RPA Solutions",
+      desc: "Streamline repetitive workflows and bring intelligent automation into the tools and processes your teams already use.",
+      category: "AI & Data",
+      path: "/services/ai-rpa-solutions",
+      icon: <Bot className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />,
+    },
+    {
+      title: "Cloud & DevOps",
+      desc: "Plan cloud infrastructure and delivery workflows that support secure releases, smoother operations, and future growth.",
+      category: "Core Engineering",
+      path: "/contact-us",
+      icon: <CloudCog className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />,
     },
   ];
 
@@ -309,12 +344,7 @@ const ServicesPage = () => {
   const filteredServices =
     activeCategory === "All"
       ? services
-      : services.filter(
-          (service) =>
-            service.category === activeCategory ||
-            (activeCategory === "AI & Data" &&
-              service.category === "Core Engineering"),
-        );
+      : services.filter((service) => service.category === activeCategory);
 
   return (
     <>
@@ -429,16 +459,21 @@ const ServicesPage = () => {
                 </div>
 
                 <h3 className="text-lg font-bold text-slate-950 transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
-                  {service.title}
+                  <Link to={service.path}>{service.title}</Link>
                 </h3>
 
                 <p className="mt-2 max-w-md text-xs leading-5 text-slate-600 dark:text-slate-400">
                   {service.desc}
                 </p>
 
-                <div className="mt-4 text-[10px] font-bold uppercase tracking-wider text-sky-600 opacity-0 transition-opacity group-hover:opacity-100 dark:text-sky-400">
-                  Explore Technical Stack →
-                </div>
+                <Link
+                  to={service.path}
+                  className="mt-4 inline-block text-[10px] font-bold uppercase tracking-wider text-sky-600 transition-colors hover:text-indigo-600 dark:text-sky-400 dark:hover:text-indigo-300"
+                >
+                  {service.path === "/contact-us"
+                    ? "Discuss this service →"
+                    : "Explore service →"}
+                </Link>
               </article>
             ))}
           </div>
@@ -458,6 +493,12 @@ const ServicesPage = () => {
                 High-efficiency native iOS & Android applications built for
                 seamless enterprise deployment.
               </p>
+              <Link
+                to="/services/mobile-app-development"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 transition-colors hover:text-indigo-600 dark:text-sky-400 dark:hover:text-indigo-300"
+              >
+                Explore mobile app development →
+              </Link>
             </div>
 
             <div className="overflow-hidden border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
