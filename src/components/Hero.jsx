@@ -403,7 +403,7 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
               w-2
               shrink-0
               rounded-full
-              bg-gradient-to-br
+              bg-linear-to-br
               from-[#286b94]
               to-[#6ea1ff]
               shadow-[0_0_10px_rgba(110,161,255,0.8)]
@@ -419,8 +419,8 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
               h-px
               w-10
               ${isLeft
-                ? "bg-gradient-to-r from-[#286b94]/60 to-transparent"
-                : "bg-gradient-to-l from-[#286b94]/60 to-transparent"
+                ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
+                : "bg-linear-to-l from-[#286b94]/60 to-transparent"
               }
             `}
           />
@@ -1543,7 +1543,6 @@ const Hero = () => {
                 border-slate-200/50
                 bg-white/60
                 p-4
-                p-5
                 shadow-lg
                 backdrop-blur-md
                 transition-all
@@ -1637,7 +1636,7 @@ const Hero = () => {
 
           <h3 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
             The right tools.{" "}
-            <span className="bg-gradient-to-r from-[#286b94] via-[#4f83d8] to-[#38bdf8] bg-clip-text text-transparent dark:from-[#8ab7ff] dark:to-[#67d8ff]">
+            <span className="bg-linear-to-r from-[#286b94] via-[#4f83d8] to-[#38bdf8] bg-clip-text text-transparent dark:from-[#8ab7ff] dark:to-[#67d8ff]">
               Built for what’s next.
             </span>
           </h3>
@@ -1700,7 +1699,7 @@ const Hero = () => {
                   key={`${reverse ? "reverse" : "forward"}-${tech}-${index}`}
                   className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
                   {tech}
                 </div>
               ))}
@@ -1711,7 +1710,7 @@ const Hero = () => {
         <div className="mt-4 grid grid-cols-2 gap-3 border-0 pt-4 sm:mt-6 sm:grid-cols-[1.15fr_1fr_1fr_1fr] sm:items-stretch sm:gap-3 sm:pt-6">
 
           <div className="flex items-center justify-center gap-3 sm:justify-start">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#286b94] to-[#38bdf8] text-white dark:from-[#6ea1ff] dark:to-[#286b94]">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#286b94] to-[#38bdf8] text-white dark:from-[#6ea1ff] dark:to-[#286b94]">
               <Zap size={20} />
             </span>
 
@@ -1734,7 +1733,7 @@ const Hero = () => {
               key={item.title}
               className="flex items-center justify-center gap-3 border-0 bg-transparent px-3 py-4 text-left shadow-none transition-all duration-300 hover:-translate-y-1 sm:justify-start"
             >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#286b94] to-[#38bdf8]" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-linear-to-r from-[#286b94] to-[#38bdf8]" />
 
               <span>
                 <span className="block text-sm font-extrabold text-slate-800 dark:text-slate-200">
