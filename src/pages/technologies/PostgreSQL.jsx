@@ -89,7 +89,7 @@ const PostgresqlServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.4 }}
               className="relative"
             >
               {/* Top eyebrow */}
@@ -144,7 +144,7 @@ const PostgresqlServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, x: 25 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="
                   pb-1
                   lg:border-l
@@ -165,7 +165,7 @@ const PostgresqlServicesPage = () => {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, delay: 0.4 }}
+                transition={{ duration: 0.9, delay: 0.15 }}
                 className="mt-10 origin-left h-0.5 w-full"
                 style={{
                   background: `linear-gradient(90deg, ${accent}, ${lightAccent}, transparent)`,
@@ -182,7 +182,7 @@ const PostgresqlServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-4"
               >
                 <span
@@ -215,7 +215,7 @@ const PostgresqlServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="lg:col-span-8"
               >
                 <p
@@ -327,8 +327,8 @@ const PostgresqlServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.08,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className="
                   group
@@ -342,7 +342,7 @@ const PostgresqlServicesPage = () => {
                   border-slate-200
                   dark:border-slate-800
                   transition-all
-                  duration-300
+                  duration-200
                   hover:px-2
                 "
                 >
@@ -410,7 +410,7 @@ const PostgresqlServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-5"
               >
                 <span
@@ -454,7 +454,7 @@ const PostgresqlServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-7"
               >
                 <div
@@ -518,7 +518,7 @@ const PostgresqlServicesPage = () => {
                         dark:text-slate-700
                         group-hover:text-blue-500
                         transition-all
-                        duration-300
+                        duration-200
                       "
                       />
                     </motion.div>

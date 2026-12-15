@@ -88,7 +88,7 @@ const PpcCampaignsPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
               >
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3 mb-5">
@@ -145,7 +145,7 @@ const PpcCampaignsPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, rotate: 4 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-65 sm:w-[320px] h-67.5 sm:h-82.5">
@@ -174,7 +174,7 @@ const PpcCampaignsPage = () => {
                         rotate: [0, 2, 0],
                       }}
                       transition={{
-                        duration: 5,
+                        duration: 3,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
@@ -191,7 +191,7 @@ const PpcCampaignsPage = () => {
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
-                      duration: 4,
+                      duration: 2.5,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -206,7 +206,7 @@ const PpcCampaignsPage = () => {
                   <motion.div
                     animate={{ y: [0, 7, 0] }}
                     transition={{
-                      duration: 4.5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -240,8 +240,8 @@ const PpcCampaignsPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`
                     relative py-7 sm:py-8
@@ -266,7 +266,7 @@ const PpcCampaignsPage = () => {
                         size={20}
                         strokeWidth={1.7}
                         style={{ color: theme.primary }}
-                        className="transition-transform duration-300 group-hover:scale-110"
+                        className="transition-transform duration-200 group-hover:scale-110"
                       />
                     </div>
 
@@ -279,7 +279,7 @@ const PpcCampaignsPage = () => {
                     </p>
 
                     <div
-                      className="mt-6 h-px w-10 transition-all duration-300 group-hover:w-20"
+                      className="mt-6 h-px w-10 transition-all duration-200 group-hover:w-20"
                       style={{ background: theme.primary }}
                     />
                   </motion.div>
@@ -313,7 +313,7 @@ const PpcCampaignsPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="space-y-5"
               >
                 <p className="text-lg sm:text-xl leading-8 text-slate-600 dark:text-slate-300">

@@ -130,7 +130,7 @@ const JavaServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, x: -25 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.65 }}
+                  transition={{ duration: 0.3 }}
                   className="lg:col-span-8"
                 >
                   <div className="flex items-center gap-3 mb-6">
@@ -166,7 +166,7 @@ const JavaServicesPage = () => {
                   <div className="flex flex-wrap items-center gap-5 mt-8">
                     <Link
                       to="/contact-us"
-                      className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                      className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
                       style={{
                         background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                         boxShadow: "0 12px 35px rgba(234,88,12,0.18)",
@@ -175,7 +175,7 @@ const JavaServicesPage = () => {
                       Hire Java Developers
                       <ArrowRight
                         size={16}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        className="transition-transform duration-200 group-hover:translate-x-1"
                       />
                     </Link>
 
@@ -205,14 +205,14 @@ const JavaServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.7, delay: 0.15 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="lg:col-span-4 flex justify-center lg:justify-end"
                 >
                   <div className="relative w-55 h-55 sm:w-67.5 sm:h-67.5">
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{
-                        duration: 28,
+                        duration: 20,
                         repeat: Infinity,
                         ease: "linear",
                       }}
@@ -222,7 +222,7 @@ const JavaServicesPage = () => {
                     <motion.div
                       animate={{ rotate: -360 }}
                       transition={{
-                        duration: 38,
+                        duration: 26,
                         repeat: Infinity,
                         ease: "linear",
                       }}
@@ -263,7 +263,7 @@ const JavaServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
+                    transition={{ delay: index * 0.05 }}
                     className="py-6 sm:py-7 border-r last:border-r-0 border-slate-200 dark:border-white/[0.07] px-4 sm:px-5 first:pl-0"
                   >
                     <div
@@ -367,7 +367,7 @@ const JavaServicesPage = () => {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.08 }}
+                      transition={{ delay: index * 0.05 }}
                       className="group border-t border-slate-200 dark:border-white/8 py-7 sm:py-8 grid grid-cols-12 gap-4 sm:gap-8 items-start"
                     >
                       <div className="col-span-2 sm:col-span-1">
@@ -422,7 +422,7 @@ const JavaServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.06 }}
+                    transition={{ delay: index * 0.05 }}
                     className="group border-t border-slate-200 dark:border-white/8 py-7"
                   >
                     <div className="flex items-start gap-4">

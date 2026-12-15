@@ -74,7 +74,7 @@ const DockerServicesPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             className="
             grid
             grid-cols-1
@@ -88,7 +88,7 @@ const DockerServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -15 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 }}
+                transition={{ delay: 0.1 }}
                 className="
                 inline-flex
                 items-center
@@ -109,7 +109,7 @@ const DockerServicesPage = () => {
               <motion.h1
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
+                transition={{ delay: 0.1 }}
                 className="
                 text-4xl
                 sm:text-5xl
@@ -130,7 +130,7 @@ const DockerServicesPage = () => {
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.2 }}
                 className="
                 mt-5
                 max-w-2xl
@@ -150,7 +150,7 @@ const DockerServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: 0.2 }}
                 className="mt-7 flex flex-wrap items-center gap-5"
               >
                 <Link
@@ -166,7 +166,7 @@ const DockerServicesPage = () => {
                   text-xs
                   font-semibold
                   transition-all
-                  duration-300
+                  duration-200
                   hover:-translate-y-0.5
                   hover:shadow-lg
                 "
@@ -188,7 +188,7 @@ const DockerServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
               className="
               relative
               flex
@@ -215,7 +215,7 @@ const DockerServicesPage = () => {
                   text-[#2496ED]
                   dark:text-[#60a5fa]
                   transition-transform
-                  duration-500
+                  duration-200
                   hover:scale-105
                 "
                 />
@@ -251,8 +251,8 @@ const DockerServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.1,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className="
                   py-5
@@ -269,7 +269,7 @@ const DockerServicesPage = () => {
                       shrink-0
                       text-sky-500
                       transition-transform
-                      duration-300
+                      duration-200
                       group-hover:scale-110
                     "
                     >
@@ -303,7 +303,7 @@ const DockerServicesPage = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             className="max-w-5xl"
           >
             <div className="flex items-center gap-3 mb-5">
@@ -374,7 +374,7 @@ const DockerServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
             >
               <div className="flex items-center gap-3 mb-5">
                 <span

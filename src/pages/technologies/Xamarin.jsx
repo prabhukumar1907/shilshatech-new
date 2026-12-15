@@ -73,7 +73,7 @@ const DotNetMauiServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="relative"
               >
                 {/* Eyebrow */}
@@ -134,7 +134,7 @@ const DotNetMauiServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center">
@@ -149,7 +149,7 @@ const DotNetMauiServicesPage = () => {
                       rotate: [0, 2, 0],
                     }}
                     transition={{
-                      duration: 5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -210,7 +210,7 @@ const DotNetMauiServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="max-w-5xl"
             >
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-4">
@@ -251,8 +251,8 @@ const DotNetMauiServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className={`py-5 md:py-2 ${
                     index === 0
@@ -289,7 +289,7 @@ const DotNetMauiServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.4 }}
               >
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 mb-3">
                   Why .NET MAUI
@@ -307,7 +307,7 @@ const DotNetMauiServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="space-y-5"
               >
                 <p className="text-sm sm:text-base lg:text-lg leading-7 text-slate-600 dark:text-slate-300">
@@ -340,7 +340,7 @@ const DotNetMauiServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
                 <div>
@@ -369,7 +369,7 @@ const DotNetMauiServicesPage = () => {
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.4,
-                      delay: index * 0.04,
+                      delay: index * 0.05,
                     }}
                     className="group flex items-center justify-between gap-5 py-4 border-b border-slate-200 dark:border-slate-800"
                   >
@@ -400,7 +400,7 @@ const DotNetMauiServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="relative overflow-hidden border-t border-b border-indigo-500/20 py-8 sm:py-10"
             >
               <div

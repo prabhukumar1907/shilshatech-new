@@ -94,7 +94,7 @@ const GraphicDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 {/* eyebrow */}
 
@@ -142,7 +142,7 @@ const GraphicDesignServicesPage = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-5">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-purple-500/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-purple-500/30"
+                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-purple-500/15 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-purple-500/30"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                     }}
@@ -150,7 +150,7 @@ const GraphicDesignServicesPage = () => {
                     Start a design project
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
                     />
                   </Link>
 
@@ -173,7 +173,7 @@ const GraphicDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, rotate: 4 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-70 sm:w-87.5 h-82.5 sm:h-100">
@@ -222,7 +222,7 @@ const GraphicDesignServicesPage = () => {
                             scale: [1, 1.04, 1],
                           }}
                           transition={{
-                            duration: 6,
+                            duration: 4,
                             repeat: Infinity,
                             ease: "easeInOut",
                           }}
@@ -239,7 +239,7 @@ const GraphicDesignServicesPage = () => {
                         <motion.span
                           animate={{ y: [-5, 5, -5] }}
                           transition={{
-                            duration: 3,
+                            duration: 2,
                             repeat: Infinity,
                           }}
                           className="absolute -top-5 -right-8 w-3 h-3 rounded-full"
@@ -287,8 +287,8 @@ const GraphicDesignServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`group relative py-8 sm:py-10 ${
                       index !== 0
@@ -305,7 +305,7 @@ const GraphicDesignServicesPage = () => {
                         <Icon
                           size={21}
                           strokeWidth={1.6}
-                          className="text-purple-500 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110"
+                          className="text-purple-500 transition-transform duration-200 group-hover:rotate-6 group-hover:scale-110"
                         />
                       </div>
 
@@ -418,7 +418,7 @@ const GraphicDesignServicesPage = () => {
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.4,
-                      delay: index * 0.04,
+                      delay: index * 0.05,
                     }}
                     className="group flex items-center justify-between gap-5 py-5 sm:py-6 border-b border-slate-200 dark:border-white/10"
                   >
@@ -434,7 +434,7 @@ const GraphicDesignServicesPage = () => {
 
                     <MoveUpRight
                       size={17}
-                      className="shrink-0 text-slate-400 transition-all duration-300 group-hover:text-purple-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="shrink-0 text-slate-400 transition-all duration-200 group-hover:text-purple-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </motion.div>
                 ))}
@@ -477,7 +477,7 @@ const GraphicDesignServicesPage = () => {
 
                 <Link
                   to="/contact-us"
-                  className="group shrink-0 inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-purple-500/20 transition-all duration-300 hover:-translate-y-0.5"
+                  className="group shrink-0 inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-purple-500/20 transition-all duration-200 hover:-translate-y-0.5"
                   style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                   }}

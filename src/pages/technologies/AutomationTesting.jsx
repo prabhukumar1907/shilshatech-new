@@ -61,7 +61,7 @@ const AutomationTestingServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="relative"
             >
               {/* Eyebrow */}
@@ -113,8 +113,8 @@ const AutomationTestingServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.1,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className="relative pl-11"
                 >
@@ -141,7 +141,7 @@ const AutomationTestingServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
               className="grid lg:grid-cols-12 gap-8 lg:gap-14"
             >
               {/* Heading */}
@@ -185,7 +185,7 @@ const AutomationTestingServicesPage = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
             >
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
                 <div>
@@ -213,8 +213,8 @@ const AutomationTestingServicesPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.35,
-                      delay: index * 0.05,
+                      duration: 0.3,
+                      delay: index * 0.04,
                     }}
                     className="group flex items-center justify-between gap-5 py-4 border-b border-slate-200 dark:border-slate-800"
                   >
@@ -245,7 +245,7 @@ const AutomationTestingServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
               className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start"
             >
               <div className="lg:col-span-5">
@@ -300,7 +300,7 @@ const AutomationTestingServicesPage = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
             >
               <Code2 size={30} className="mx-auto mb-4 text-emerald-500" />
 

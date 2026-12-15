@@ -122,7 +122,7 @@ const stagger = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.07,
+      staggerChildren: 0.04,
     },
   },
 };
@@ -227,7 +227,7 @@ const AboutUs = () => {
               >
                 <motion.div
                   variants={fadeUp}
-                  transition={{ duration: 0.45 }}
+                  transition={{ duration: 0.3 }}
                   className="flex items-center gap-3 mb-5"
                 >
                   <span className="w-8 h-px bg-[#276ea5]" />
@@ -239,7 +239,7 @@ const AboutUs = () => {
 
                 <motion.h1
                   variants={fadeUp}
-                  transition={{ duration: 0.55 }}
+                  transition={{ duration: 0.35 }}
                   className="text-5xl sm:text-6xl lg:text-[76px] font-black tracking-[-0.045em] leading-[0.98]"
                 >
                   Engineering
@@ -251,7 +251,7 @@ const AboutUs = () => {
 
                 <motion.p
                   variants={fadeUp}
-                  transition={{ duration: 0.55 }}
+                  transition={{ duration: 0.35 }}
                   className="mt-6 max-w-2xl text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed"
                 >
                   Shilsha Technologies builds high-performance web, mobile,
@@ -261,7 +261,7 @@ const AboutUs = () => {
 
                 <motion.div
                   variants={fadeUp}
-                  transition={{ duration: 0.55 }}
+                  transition={{ duration: 0.35 }}
                   className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5"
                 >
                   {[
@@ -286,7 +286,7 @@ const AboutUs = () => {
                 className="lg:col-span-4 relative"
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
+                transition={{ duration: 0.45, delay: 0.15 }}
               >
                 <div className="relative aspect-square max-w-80 mx-auto">
                   {/* Rings */}
@@ -312,7 +312,7 @@ const AboutUs = () => {
                           opacity: [0.4, 0.1, 0.4],
                         }}
                         transition={{
-                          duration: 3,
+                          duration: 2,
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
@@ -353,7 +353,7 @@ const AboutUs = () => {
               className="mt-10 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-6"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              transition={{ duration: 0.35, delay: 0.25 }}
             >
               {[
                 ["01", "Product Engineering"],
@@ -403,7 +403,7 @@ const AboutUs = () => {
               <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
                 <motion.div
                   variants={fadeUp}
-                  transition={{ duration: 0.5, delay: 0.1 }}
+                  transition={{ duration: 0.35, delay: 0.08 }}
                   className="relative pl-12"
                 >
                   <div className="absolute left-0 top-0 w-9 h-9 rounded-full bg-[#276ea5]/10 dark:bg-[#38bdf8]/10 flex items-center justify-center">
@@ -430,7 +430,7 @@ const AboutUs = () => {
 
                 <motion.div
                   variants={fadeUp}
-                  transition={{ duration: 0.5, delay: 0.18 }}
+                  transition={{ duration: 0.35, delay: 0.12 }}
                   className="relative pl-12"
                 >
                   <div className="absolute left-0 top-0 w-9 h-9 rounded-full bg-[#276ea5]/10 dark:bg-[#38bdf8]/10 flex items-center justify-center">
@@ -475,7 +475,7 @@ const AboutUs = () => {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                transition={{ duration: 0.55 }}
+                transition={{ duration: 0.35 }}
               >
                 <p className="text-[11px] uppercase tracking-[0.25em] text-[#38bdf8] font-bold mb-4">
                   Why We Build
@@ -492,7 +492,7 @@ const AboutUs = () => {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: 0.1 }}
+                transition={{ duration: 0.35, delay: 0.08 }}
               >
                 From the first product concept to deployment and continuous
                 improvement, we focus on creating digital systems that are
@@ -526,8 +526,8 @@ const AboutUs = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: Number(number) * 0.06,
+                    duration: 0.3,
+                    delay: Number(number) * 0.04,
                   }}
                 >
                   <span className="text-[11px] font-bold text-[#38bdf8]">

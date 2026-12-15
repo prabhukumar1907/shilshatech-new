@@ -52,14 +52,14 @@ const OrmServicesPage = () => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.4 }}
             className="relative"
           >
             {/* Small label */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
               className="flex items-center gap-2 mb-5 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-purple-600 dark:text-purple-300"
             >
               <span className="w-8 h-px bg-purple-500" />
@@ -72,7 +72,7 @@ const OrmServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
               >
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight leading-[0.95]">
                   Shape the way
@@ -93,7 +93,7 @@ const OrmServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
+                transition={{ duration: 0.4, delay: 0.2 }}
                 className="flex lg:justify-end"
               >
                 <div className="relative">
@@ -115,7 +115,7 @@ const OrmServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
               className="mt-8 max-w-3xl"
             >
               <p className="text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -136,7 +136,7 @@ const OrmServicesPage = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.3 }}
             >
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-600 dark:text-purple-300 mb-3">
                 What we do
@@ -165,8 +165,8 @@ const OrmServicesPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.12,
+                      duration: 0.3,
+                      delay: index * 0.06,
                     }}
                     className="group py-6 sm:py-7 grid grid-cols-[45px_1fr] sm:grid-cols-[60px_1fr] gap-4"
                   >
@@ -180,7 +180,7 @@ const OrmServicesPage = () => {
                         <Icon
                           size={19}
                           strokeWidth={1.8}
-                          className="text-purple-500 dark:text-purple-300 transition-transform duration-300 group-hover:scale-110"
+                          className="text-purple-500 dark:text-purple-300 transition-transform duration-200 group-hover:scale-110"
                         />
 
                         <h3 className="text-base sm:text-lg font-bold group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
@@ -204,7 +204,7 @@ const OrmServicesPage = () => {
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             className="relative"
           >
             <div className="grid lg:grid-cols-[1fr_1.5fr] gap-8 lg:gap-20 items-start">
@@ -250,7 +250,7 @@ const OrmServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.3 }}
               >
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-600 dark:text-purple-300 mb-3">
                   Why ORM matters
@@ -266,7 +266,7 @@ const OrmServicesPage = () => {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-4">
                     <span className="mt-2 w-2 h-2 rounded-full bg-purple-500 shrink-0" />
@@ -283,7 +283,7 @@ const OrmServicesPage = () => {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
+                  transition={{ duration: 0.3, delay: 0.1 }}
                 >
                   <div className="flex items-start gap-4">
                     <span className="mt-2 w-2 h-2 rounded-full bg-purple-500 shrink-0" />
@@ -306,7 +306,7 @@ const OrmServicesPage = () => {
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             className="relative overflow-hidden"
           >
             <div

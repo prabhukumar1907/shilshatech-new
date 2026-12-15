@@ -84,7 +84,7 @@ const AzureServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3 mb-7">
@@ -175,7 +175,7 @@ const AzureServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex items-center justify-center min-h-95"
               >
                 <div className="absolute w-70 h-70 sm:w-90 sm:h-90 rounded-full border border-sky-500/10" />
@@ -188,7 +188,7 @@ const AzureServicesPage = () => {
                     y: [0, -10, 0],
                   }}
                   transition={{
-                    duration: 4,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -227,8 +227,8 @@ const AzureServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className={`py-9 md:px-8 ${
                     index !== 0
@@ -269,7 +269,7 @@ const AzureServicesPage = () => {
                 initial={{ opacity: 0, x: -25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-5"
               >
                 <p className="text-xs uppercase tracking-[0.25em] font-bold text-sky-500 mb-5">
@@ -287,7 +287,7 @@ const AzureServicesPage = () => {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="lg:col-span-7"
               >
                 <div className="space-y-7 text-base sm:text-lg leading-8 text-slate-600 dark:text-slate-400">
@@ -336,7 +336,7 @@ const AzureServicesPage = () => {
                 initial={{ opacity: 0, x: -25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-4"
               >
                 <p className="text-xs uppercase tracking-[0.25em] font-bold text-sky-500 mb-5">
@@ -365,7 +365,7 @@ const AzureServicesPage = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{
-                        duration: 0.45,
+                        duration: 0.3,
                         delay: index * 0.05,
                       }}
                       className="group flex items-center gap-5 py-6 border-b border-slate-300 dark:border-white/10"
@@ -396,7 +396,7 @@ const AzureServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="max-w-4xl"
             >
               <p className="text-xs uppercase tracking-[0.25em] font-bold text-sky-500 mb-5">
@@ -430,8 +430,8 @@ const AzureServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.06,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className="flex gap-4 items-start"
                 >

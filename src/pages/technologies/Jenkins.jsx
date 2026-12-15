@@ -66,7 +66,7 @@ const JenkinsServicesPage = () => {
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: "100%" }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.4 }}
             className="h-px mb-8 origin-left"
             style={{
               background: `linear-gradient(90deg, ${theme.primary}, ${theme.glow}, transparent)`,
@@ -77,7 +77,7 @@ const JenkinsServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, x: -25 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               {/* Label */}
               <div className="flex items-center gap-2 mb-5">
@@ -151,7 +151,7 @@ const JenkinsServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
               className="relative flex justify-center lg:justify-end"
             >
               <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
@@ -181,7 +181,7 @@ const JenkinsServicesPage = () => {
                     rotate: [0, 1, 0, -1, 0],
                   }}
                   transition={{
-                    duration: 5,
+                    duration: 3,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -198,7 +198,7 @@ const JenkinsServicesPage = () => {
                 <motion.div
                   animate={{ y: [0, -5, 0] }}
                   transition={{
-                    duration: 3,
+                    duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -211,7 +211,7 @@ const JenkinsServicesPage = () => {
                 <motion.div
                   animate={{ y: [0, 5, 0] }}
                   transition={{
-                    duration: 3.5,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -235,14 +235,14 @@ const JenkinsServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className="py-7 md:px-7 first:md:pl-0 last:md:pr-0 group"
                 >
                   <div className="flex gap-4">
                     <div
-                      className="shrink-0 w-9 h-9 flex items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110"
+                      className="shrink-0 w-9 h-9 flex items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110"
                       style={{
                         background: `${theme.primary}10`,
                         color: theme.primary,
@@ -281,7 +281,7 @@ const JenkinsServicesPage = () => {
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
               {/* Heading */}
@@ -350,7 +350,7 @@ const JenkinsServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-5"
               >
                 <span
@@ -380,7 +380,7 @@ const JenkinsServicesPage = () => {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  transition={{ duration: 0.4 }}
                   className="relative pl-5 border-l-2"
                   style={{ borderColor: theme.primary }}
                 >
@@ -399,7 +399,7 @@ const JenkinsServicesPage = () => {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
+                  transition={{ duration: 0.4, delay: 0.1 }}
                   className="relative pl-5 border-l-2 border-slate-300 dark:border-slate-700"
                 >
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
@@ -417,7 +417,7 @@ const JenkinsServicesPage = () => {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="relative pl-5 border-l-2 border-slate-300 dark:border-slate-700"
                 >
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
@@ -440,7 +440,7 @@ const JenkinsServicesPage = () => {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
             className="relative overflow-hidden"
           >
             <div

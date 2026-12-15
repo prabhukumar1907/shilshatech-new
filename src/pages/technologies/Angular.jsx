@@ -139,7 +139,7 @@ export const AngularServicePage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-7 relative"
               >
                 {/* Eyebrow */}
@@ -232,7 +232,7 @@ export const AngularServicePage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="lg:col-span-5 relative min-h-125 flex items-center justify-center"
               >
                 {/* Decorative orbit */}
@@ -249,7 +249,7 @@ export const AngularServicePage = () => {
                     rotate: [0, 2, 0, -2, 0],
                   }}
                   transition={{
-                    duration: 7,
+                    duration: 3,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -277,7 +277,7 @@ export const AngularServicePage = () => {
                 <motion.div
                   animate={{ y: [0, 8, 0] }}
                   transition={{
-                    duration: 4,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -295,7 +295,7 @@ export const AngularServicePage = () => {
                 <motion.div
                   animate={{ y: [0, -8, 0] }}
                   transition={{
-                    duration: 5,
+                    duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -327,7 +327,7 @@ export const AngularServicePage = () => {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
+                    transition={{ delay: index * 0.04 }}
                     className="relative px-4 first:pl-0 md:border-r md:last:border-r-0 border-slate-200 dark:border-white/10"
                   >
                     <p className="text-sm font-black">{title}</p>
@@ -374,7 +374,7 @@ export const AngularServicePage = () => {
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: index * 0.08 }}
+                        transition={{ delay: index * 0.04 }}
                         className="group py-8 grid grid-cols-[50px_1fr_auto] sm:grid-cols-[70px_1fr_auto] gap-5 items-start"
                       >
                         <span className="text-xs font-mono text-slate-400 pt-1">
@@ -669,7 +669,7 @@ export const AngularServicePage = () => {
                         >
                           <ChevronDown
                             size={15}
-                            className={`transition-transform duration-300 ${
+                            className={`transition-transform duration-200 ${
                               isOpen ? "rotate-180" : ""
                             }`}
                           />

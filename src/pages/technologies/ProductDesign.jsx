@@ -46,7 +46,7 @@ const ProductDesignServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.3 }}
               className="relative"
             >
               {/* Accent */}
@@ -84,7 +84,7 @@ const ProductDesignServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="hidden lg:flex justify-end"
                 >
                   <div className="relative w-44 h-44">
@@ -142,7 +142,7 @@ const ProductDesignServicesPage = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="max-w-5xl"
             >
               <div className="flex items-center gap-3 mb-5">
@@ -188,7 +188,7 @@ const ProductDesignServicesPage = () => {
                 initial={{ opacity: 0, x: -15 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
+                transition={{ duration: 0.3 }}
                 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-tight"
               >
                 Bridge Vision and Execution with Expert Product Engineering
