@@ -749,7 +749,7 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("services")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`absolute left-0 top-full w-130 max-w-[calc(100vw-24px)] pt-3 transition-all duration-200 ${
+              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
                 desktopDropdown === "services"
                   ? "visible translate-y-0 opacity-100"
                   : "invisible pointer-events-none translate-y-2 opacity-0"
@@ -774,7 +774,7 @@ const Navbar = () => {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 xl:grid-cols-3">
                   {services.map((service) => (
                     <Link
                       key={service.label}
@@ -847,7 +847,7 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("hire")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`absolute left-0 top-full w-180 max-w-[calc(100vw-24px)] pt-3 transition-all duration-200 ${
+              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
                 desktopDropdown === "hire"
                   ? "visible translate-y-0 opacity-100"
                   : "invisible pointer-events-none translate-y-2 opacity-0"
@@ -934,13 +934,13 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("technologies")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`absolute left-1/2 top-full w-280 max-w-[calc(100vw-24px)] -translate-x-1/2 pt-3 transition-all duration-200 ${
+              className={`navbar-dropdown-scrollbar absolute left-1/2 top-full max-h-[calc(100vh-6rem)] w-280 max-w-[calc(100vw-24px)] -translate-x-1/2 overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
                 desktopDropdown === "technologies"
                   ? "visible translate-y-0 opacity-100"
                   : "invisible pointer-events-none translate-y-2 opacity-0"
               }`}
             >
-              <div className="relative grid grid-cols-4 gap-x-6 gap-y-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+              <div className="relative grid grid-cols-1 gap-x-6 gap-y-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div
                   className="absolute left-0 top-0 h-0.5 w-full"
                   style={{
