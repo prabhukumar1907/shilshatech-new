@@ -98,7 +98,7 @@ const IOSServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 35 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
               className="
               relative
               grid
@@ -117,7 +117,7 @@ const IOSServicesPage = () => {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="absolute top-0 left-0 w-full h-0.5 origin-left"
                 style={{
                   background: `linear-gradient(90deg, ${theme.primary}, ${theme.glow})`,
@@ -144,7 +144,7 @@ const IOSServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="lg:col-span-8 flex flex-col gap-6 pt-8"
               >
                 {/* Label */}
@@ -225,7 +225,7 @@ const IOSServicesPage = () => {
                     text-sm
                     font-semibold
                     transition-all
-                    duration-300
+                    duration-200
                     hover:bg-slate-800
                     dark:hover:bg-slate-200
                     hover:shadow-lg
@@ -242,8 +242,8 @@ const IOSServicesPage = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{
-                  duration: 0.7,
-                  delay: 0.35,
+                  duration: 0.4,
+                  delay: 0.1,
                   ease: "easeOut",
                 }}
                 className="
@@ -258,7 +258,7 @@ const IOSServicesPage = () => {
                     y: [0, -8, 0],
                   }}
                   transition={{
-                    duration: 4,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -282,7 +282,7 @@ const IOSServicesPage = () => {
                     text-slate-800
                     dark:text-slate-200
                     transition-transform
-                    duration-500
+                    duration-200
                   "
                     size={190}
                   />
@@ -313,8 +313,8 @@ const IOSServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.12,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className="
                   py-8
@@ -377,7 +377,7 @@ const IOSServicesPage = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="max-w-5xl">
                 <p
@@ -473,7 +473,7 @@ const IOSServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="max-w-5xl">
                 <p
@@ -560,7 +560,7 @@ const IOSServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="max-w-5xl">
                 <p
@@ -621,7 +621,7 @@ const IOSServicesPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.45,
+                      duration: 0.3,
                       delay: index * 0.05,
                     }}
                     className="
@@ -694,7 +694,7 @@ const IOSServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="
               border-y
               border-slate-300
@@ -767,7 +767,7 @@ const IOSServicesPage = () => {
                 text-sm
                 font-semibold
                 transition-all
-                duration-300
+                duration-200
                 hover:bg-slate-800
                 dark:hover:bg-slate-200
                 hover:shadow-lg

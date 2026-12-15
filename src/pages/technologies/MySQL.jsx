@@ -116,7 +116,7 @@ const MysqlServicesPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
             className="flex items-center gap-3 mb-8"
           >
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#00758F]/10 dark:bg-[#38bdf8]/10">
@@ -142,7 +142,7 @@ const MysqlServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.4 }}
             >
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] leading-[0.98]">
                 MySQL Database
@@ -160,12 +160,12 @@ const MysqlServicesPage = () => {
               <div className="flex flex-wrap items-center gap-4 mt-9">
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#00758F] hover:bg-[#005466] text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-[#00758F]/20"
+                  className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#00758F] hover:bg-[#005466] text-white text-sm font-semibold transition-all duration-200 shadow-lg shadow-[#00758F]/20"
                 >
                   Hire MySQL Experts
                   <ArrowRight
                     size={17}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
 
@@ -182,7 +182,7 @@ const MysqlServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
               className="relative flex justify-center lg:justify-end"
             >
               <div className="relative w-65 h-65 sm:w-85 sm:h-85">
@@ -220,7 +220,7 @@ const MysqlServicesPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-0 mt-20 border-y border-slate-200 dark:border-white/10"
           >
             {[
@@ -321,7 +321,7 @@ const MysqlServicesPage = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.05 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
                   className="group grid md:grid-cols-[80px_60px_1fr] gap-5 md:gap-8 items-start py-8 sm:py-10"
                 >
                   <span className="text-sm font-bold text-[#00758F] dark:text-[#38bdf8]">
@@ -331,12 +331,12 @@ const MysqlServicesPage = () => {
                   <div className="w-11 h-11 flex items-center justify-center">
                     <Icon
                       size={22}
-                      className="text-slate-500 group-hover:text-[#00758F] dark:text-slate-500 dark:group-hover:text-[#38bdf8] transition-colors duration-300"
+                      className="text-slate-500 group-hover:text-[#00758F] dark:text-slate-500 dark:group-hover:text-[#38bdf8] transition-colors duration-200"
                     />
                   </div>
 
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold group-hover:text-[#00758F] dark:group-hover:text-[#38bdf8] transition-colors duration-300">
+                    <h3 className="text-xl sm:text-2xl font-bold group-hover:text-[#00758F] dark:group-hover:text-[#38bdf8] transition-colors duration-200">
                       {feature.title}
                     </h3>
 

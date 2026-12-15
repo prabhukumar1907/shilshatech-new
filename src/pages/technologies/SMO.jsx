@@ -98,7 +98,7 @@ const SmoServicesPage = () => {
         keywords="SMO services, social media optimization company, social media marketing services, social media management, social media strategy, social media optimization, social media marketing, Instagram marketing, Facebook marketing, LinkedIn branding, social media content strategy, creative social media posts, social media analytics, brand reputation management"
         canonical="https://shilshatech.com/technologies/smo-services-company"
       />
-      <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-300">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
         <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24">
           <div
             className="absolute top-10 -right-40 w-125 h-125 rounded-full blur-[140px] opacity-20 pointer-events-none"
@@ -116,7 +116,7 @@ const SmoServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className="relative z-10"
               >
                 {/* Eyebrow */}
@@ -168,7 +168,7 @@ const SmoServicesPage = () => {
                       Hire SMO Experts
                       <ArrowRight
                         size={16}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        className="transition-transform duration-200 group-hover:translate-x-1"
                       />
                     </Link>
                   </motion.div>
@@ -204,7 +204,7 @@ const SmoServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.88, rotate: 3 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-72.5 sm:w-92.5 h-87.5 sm:h-107.5">
@@ -334,7 +334,7 @@ const SmoServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
-                      duration: 3,
+                      duration: 2,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -371,8 +371,8 @@ const SmoServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`group py-8 md:px-7 ${
                       index !== 0
@@ -511,8 +511,8 @@ const SmoServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.08,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     whileHover={{ y: -4 }}
                     className="group bg-white dark:bg-[#0b1528] p-7 sm:p-8 transition-all"
@@ -574,7 +574,7 @@ const SmoServicesPage = () => {
                   viewport={{ once: true }}
                   transition={{
                     duration: 0.4,
-                    delay: index * 0.04,
+                    delay: index * 0.05,
                   }}
                   className="group flex items-center justify-between py-5 sm:py-6 border-b border-slate-200 dark:border-white/10"
                 >
@@ -590,7 +590,7 @@ const SmoServicesPage = () => {
 
                   <ArrowRight
                     size={18}
-                    className="text-slate-300 group-hover:text-pink-500 group-hover:translate-x-1 transition-all duration-300"
+                    className="text-slate-300 group-hover:text-pink-500 group-hover:translate-x-1 transition-all duration-200"
                   />
                 </motion.div>
               ))}

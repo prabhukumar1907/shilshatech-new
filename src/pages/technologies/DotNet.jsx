@@ -121,7 +121,7 @@ const DotNetServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.65 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-8"
               >
                 <div className="flex items-center gap-3 mb-5">
@@ -157,7 +157,7 @@ const DotNetServicesPage = () => {
                 <div className="flex flex-wrap items-center gap-5 mt-7">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                       boxShadow: "0 10px 30px rgba(81,43,212,0.18)",
@@ -196,14 +196,14 @@ const DotNetServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.75, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="lg:col-span-4 flex justify-center lg:justify-end"
               >
                 <div className="relative w-55 h-55 sm:w-70 sm:h-70">
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{
-                      duration: 28,
+                      duration: 20,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -213,7 +213,7 @@ const DotNetServicesPage = () => {
                   <motion.div
                     animate={{ rotate: -360 }}
                     transition={{
-                      duration: 40,
+                      duration: 28,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -256,7 +256,7 @@ const DotNetServicesPage = () => {
                       initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
+                      transition={{ delay: index * 0.05 }}
                       className={`py-7 sm:py-8 md:px-7 ${
                         index !== 0
                           ? "border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/[0.07]"
@@ -364,7 +364,7 @@ const DotNetServicesPage = () => {
                       initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.08 }}
+                      transition={{ delay: index * 0.04 }}
                       className="grid grid-cols-12 gap-4 sm:gap-8 items-start py-6 border-b border-slate-200 dark:border-white/8"
                     >
                       <span className="col-span-2 sm:col-span-1 text-xs font-mono text-indigo-500">
@@ -417,7 +417,7 @@ const DotNetServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.07 }}
+                    transition={{ delay: index * 0.04 }}
                     className="group border-t border-slate-200 dark:border-white/8 py-6"
                   >
                     <div className="flex items-start gap-4">

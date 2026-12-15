@@ -88,7 +88,7 @@ const MobileAppDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="relative z-10"
               >
                 {/* Eyebrow */}
@@ -162,7 +162,7 @@ const MobileAppDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-70 sm:w-82.5 h-107.5 sm:h-125">
@@ -176,7 +176,7 @@ const MobileAppDesignServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, -10, 0] }}
                     transition={{
-                      duration: 5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -231,7 +231,7 @@ const MobileAppDesignServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, 8, 0], rotate: [8, 7, 8] }}
                     transition={{
-                      duration: 5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -242,7 +242,7 @@ const MobileAppDesignServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
-                      duration: 4,
+                      duration: 2.5,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -255,7 +255,7 @@ const MobileAppDesignServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, 8, 0] }}
                     transition={{
-                      duration: 4.5,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -286,8 +286,8 @@ const MobileAppDesignServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.45,
-                      delay: index * 0.1,
+                      duration: 0.3,
+                      delay: index * 0.05,
                     }}
                     className="py-7 md:px-8 first:pl-0 last:pr-0"
                   >
@@ -389,7 +389,7 @@ const MobileAppDesignServicesPage = () => {
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.4,
-                      delay: index * 0.06,
+                      delay: index * 0.05,
                     }}
                     className="flex items-center gap-4 py-5 border-b border-slate-200 dark:border-white/10 sm:odd:border-r sm:px-5 first:pl-0"
                   >
@@ -451,8 +451,8 @@ const MobileAppDesignServicesPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  duration: 0.45,
-                  delay: index * 0.1,
+                  duration: 0.3,
+                  delay: index * 0.05,
                 }}
                 className="border-t border-slate-200 dark:border-white/10 pt-5"
               >

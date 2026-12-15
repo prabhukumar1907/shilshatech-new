@@ -83,7 +83,7 @@ const fadeUp = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
+      duration: 0.35,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -93,7 +93,7 @@ const stagger = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.05,
     },
   },
 };
@@ -130,7 +130,7 @@ const ReasonsWhySection = () => {
           scale: [1, 1.08, 1],
         }}
         transition={{
-          duration: 12,
+          duration: 8,
           repeat: Infinity,
           ease: "easeInOut",
         }}
@@ -155,7 +155,7 @@ const ReasonsWhySection = () => {
           scale: [1, 1.06, 1],
         }}
         transition={{
-          duration: 10,
+          duration: 7,
           repeat: Infinity,
           ease: "easeInOut",
         }}
@@ -213,7 +213,7 @@ const ReasonsWhySection = () => {
                 whileInView={{ width: 40 }}
                 viewport={{ once: true }}
                 transition={{
-                  duration: 0.7,
+                  duration: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="
@@ -386,8 +386,8 @@ const ReasonsWhySection = () => {
                   once: true,
                 }}
                 transition={{
-                  delay: 0.25,
-                  duration: 0.5,
+                  delay: 0.15,
+                  duration: 0.35,
                 }}
                 className="
                   absolute
@@ -437,7 +437,7 @@ const ReasonsWhySection = () => {
                     once: true,
                   }}
                   transition={{
-                    delay: 0.2,
+                    delay: 0.12,
                     type: "spring",
                     stiffness: 180,
                   }}
@@ -556,7 +556,7 @@ const ReasonsWhySection = () => {
                       scaleX: 1,
                     }}
                     transition={{
-                      duration: 0.3,
+                      duration: 0.2,
                     }}
                     className="
                       pointer-events-none

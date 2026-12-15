@@ -131,7 +131,7 @@ export default function FAQSectionShilsha() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.35 }}
           >
             <span
               className="
@@ -160,7 +160,7 @@ export default function FAQSectionShilsha() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.05 }}
+            transition={{ duration: 0.4, delay: 0.04 }}
             className="
               text-3xl
               font-extrabold
@@ -189,7 +189,7 @@ export default function FAQSectionShilsha() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
             className="
               mx-auto
               mt-4
@@ -209,7 +209,7 @@ export default function FAQSectionShilsha() {
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.1 }}
             className="relative mx-auto mt-8 max-w-xl"
           >
             <Search
@@ -410,8 +410,8 @@ export default function FAQSectionShilsha() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.04,
+                    duration: 0.3,
+                    delay: index * 0.03,
                   }}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
@@ -437,7 +437,7 @@ export default function FAQSectionShilsha() {
                       scaleX: isOpen ? 1 : 0,
                       opacity: isOpen ? 1 : 0,
                     }}
-                    transition={{ duration: 0.35 }}
+                    transition={{ duration: 0.25 }}
                     className="
                       absolute
                       inset-x-0
@@ -582,7 +582,7 @@ export default function FAQSectionShilsha() {
                           : "transparent",
                         color: isOpen ? item.color : undefined,
                       }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.2 }}
                       className={`
                         flex
                         h-8

@@ -91,7 +91,7 @@ const MongodbServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.4 }}
             >
               {/* Brand label */}
               <div className="mb-7 flex items-center gap-3 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
@@ -124,12 +124,12 @@ const MongodbServicesPage = () => {
               <div className="mt-10 flex flex-wrap items-center gap-5">
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#47A248] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-[#388e3c] hover:shadow-[0_15px_40px_rgba(71,162,72,0.3)]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#47A248] px-7 py-4 text-sm font-bold text-white transition-all duration-200 hover:bg-[#388e3c] hover:shadow-[0_15px_40px_rgba(71,162,72,0.3)]"
                 >
                   Talk to MongoDB Experts
                   <ArrowRight
                     size={17}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
 
@@ -158,7 +158,7 @@ const MongodbServicesPage = () => {
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{
-                  duration: 35,
+                  duration: 18,
                   repeat: Infinity,
                   ease: "linear",
                 }}
@@ -168,7 +168,7 @@ const MongodbServicesPage = () => {
               <motion.div
                 animate={{ rotate: -360 }}
                 transition={{
-                  duration: 25,
+                  duration: 18,
                   repeat: Infinity,
                   ease: "linear",
                 }}
@@ -184,7 +184,7 @@ const MongodbServicesPage = () => {
                   y: [0, -12, 0],
                 }}
                 transition={{
-                  duration: 4,
+                  duration: 2.5,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
@@ -218,7 +218,7 @@ const MongodbServicesPage = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.4 }}
               className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr]"
             >
               <div>
@@ -273,19 +273,19 @@ const MongodbServicesPage = () => {
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
                   className="group grid grid-cols-[55px_1fr] gap-6 py-9 md:grid-cols-[80px_60px_1fr] md:items-center"
                 >
                   <span className="text-sm font-bold text-emerald-500/70">
                     {feature.number}
                   </span>
 
-                  <div className="hidden h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-all duration-300 group-hover:bg-[#47A248] group-hover:text-white dark:bg-emerald-500/10 dark:text-emerald-400 md:flex">
+                  <div className="hidden h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-all duration-200 group-hover:bg-[#47A248] group-hover:text-white dark:bg-emerald-500/10 dark:text-emerald-400 md:flex">
                     {feature.icon}
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-[#47A248] sm:text-2xl">
+                    <h3 className="text-xl font-bold transition-colors duration-200 group-hover:text-[#47A248] sm:text-2xl">
                       {feature.title}
                     </h3>
 
@@ -308,7 +308,7 @@ const MongodbServicesPage = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.4 }}
               className="max-w-5xl"
             >
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
@@ -372,7 +372,7 @@ const MongodbServicesPage = () => {
                     transition={{ duration: 0.4, delay: index * 0.05 }}
                     className="group flex items-center gap-5 py-5"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-all duration-300 group-hover:bg-[#47A248] group-hover:text-white dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 transition-all duration-200 group-hover:bg-[#47A248] group-hover:text-white dark:bg-emerald-500/10 dark:text-emerald-400">
                       <Check size={14} />
                     </span>
 
@@ -382,7 +382,7 @@ const MongodbServicesPage = () => {
 
                     <ArrowRight
                       size={16}
-                      className="ml-auto text-slate-300 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 dark:text-slate-600"
+                      className="ml-auto text-slate-300 opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 dark:text-slate-600"
                     />
                   </motion.div>
                 ))}

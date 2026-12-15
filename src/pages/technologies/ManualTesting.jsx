@@ -86,7 +86,7 @@ const ManualTestingServicesPage = () => {
         canonical="https://shilshatech.com/technologies/manual-testing"
       />
       <main
-        className="min-h-screen overflow-hidden bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300"
+        className="min-h-screen overflow-hidden bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200"
         style={{
           "--brand": theme.primary,
           "--brand-dark": theme.secondary,
@@ -105,7 +105,7 @@ const ManualTestingServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3 mb-6">
@@ -156,7 +156,7 @@ const ManualTestingServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="hidden lg:flex justify-end"
               >
                 <div className="relative w-64 h-64">
@@ -219,7 +219,7 @@ const ManualTestingServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
                     className="py-7 md:px-8 first:md:pl-0 last:md:pr-0"
                   >
                     <div className="flex gap-4">
@@ -255,7 +255,7 @@ const ManualTestingServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20"
             >
               <div>
@@ -301,7 +301,7 @@ const ManualTestingServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="max-w-2xl mb-10"
             >
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">
@@ -326,7 +326,7 @@ const ManualTestingServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
+                    duration: 0.3,
                     delay: index * 0.05,
                   }}
                   className="group flex gap-4 py-5 border-t border-slate-200 dark:border-slate-800"
@@ -363,7 +363,7 @@ const ManualTestingServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start"
             >
               <div>

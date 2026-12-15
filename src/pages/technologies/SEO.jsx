@@ -104,7 +104,7 @@ const SeoServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className="relative z-10"
               >
                 {/* Eyebrow */}
@@ -144,7 +144,7 @@ const SeoServicesPage = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-5">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 px-5 py-3 rounded-full text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
+                    className="group inline-flex items-center gap-3 px-5 py-3 rounded-full text-white text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/20"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                     }}
@@ -152,7 +152,7 @@ const SeoServicesPage = () => {
                     Hire SEO Experts
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
                     />
                   </Link>
 
@@ -166,7 +166,7 @@ const SeoServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-72.5 sm:w-90 h-75 sm:h-87.5">
@@ -291,8 +291,8 @@ const SeoServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.08,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className={`py-6 sm:py-7 flex items-center gap-4 ${
                     index !== 0
@@ -324,7 +324,7 @@ const SeoServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.4 }}
               >
                 <p
                   className="text-xs font-bold tracking-[0.2em] uppercase mb-4"
@@ -343,7 +343,7 @@ const SeoServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="space-y-6"
               >
                 <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-8">
@@ -375,7 +375,7 @@ const SeoServicesPage = () => {
                   Build your SEO strategy
                   <ArrowRight
                     size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
               </motion.div>
@@ -418,7 +418,7 @@ const SeoServicesPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.45,
+                      duration: 0.3,
                       delay: index * 0.05,
                     }}
                     className="group grid md:grid-cols-[60px_48px_1fr_32px] items-center gap-4 sm:gap-5 py-6 border-b border-slate-200 dark:border-white/10"
@@ -430,7 +430,7 @@ const SeoServicesPage = () => {
 
                     {/* Icon */}
                     <div
-                      className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 group-hover:bg-blue-500/10"
+                      className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 group-hover:bg-blue-500/10"
                       style={{ color: theme.primary }}
                     >
                       <Icon size={20} strokeWidth={1.8} />
@@ -450,7 +450,7 @@ const SeoServicesPage = () => {
                     {/* Arrow */}
                     <ArrowRight
                       size={18}
-                      className="text-slate-400 transition-all duration-300 group-hover:text-blue-500 group-hover:translate-x-1"
+                      className="text-slate-400 transition-all duration-200 group-hover:text-blue-500 group-hover:translate-x-1"
                     />
                   </motion.div>
                 );
@@ -504,7 +504,7 @@ const SeoServicesPage = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
                 className="relative"
               >
                 <div className="relative border-y border-slate-200 dark:border-white/10 py-8">
@@ -552,7 +552,7 @@ const SeoServicesPage = () => {
                             viewport={{ once: true }}
                             transition={{
                               duration: 0.9,
-                              delay: index * 0.12,
+                              delay: index * 0.05,
                               ease: "easeOut",
                             }}
                             className="h-full rounded-full"
@@ -609,7 +609,7 @@ const SeoServicesPage = () => {
 
                 <Link
                   to="/contact-us"
-                  className="group shrink-0 inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full text-white text-sm font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
+                  className="group shrink-0 inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full text-white text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/20"
                   style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                   }}

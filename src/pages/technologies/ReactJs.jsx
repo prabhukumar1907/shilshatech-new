@@ -119,7 +119,7 @@ const ReactServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className="lg:col-span-7 relative z-10"
               >
                 <div className="flex items-center gap-3 mb-8">
@@ -230,7 +230,7 @@ const ReactServicesPage = () => {
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{
                   duration: 1,
-                  delay: 0.2,
+                  delay: 0.15,
                   ease: "easeOut",
                 }}
                 className="lg:col-span-5 relative min-h-125 flex items-center justify-center"
@@ -247,7 +247,7 @@ const ReactServicesPage = () => {
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{
-                    duration: 30,
+                    duration: 20,
                     repeat: Infinity,
                     ease: "linear",
                   }}
@@ -268,7 +268,7 @@ const ReactServicesPage = () => {
                 <motion.div
                   animate={{ rotate: -360 }}
                   transition={{
-                    duration: 22,
+                    duration: 15,
                     repeat: Infinity,
                     ease: "linear",
                   }}
@@ -293,7 +293,7 @@ const ReactServicesPage = () => {
                     y: [0, -12, 0],
                   }}
                   transition={{
-                    duration: 4,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -323,7 +323,7 @@ const ReactServicesPage = () => {
                 <motion.div
                   animate={{ y: [0, -8, 0] }}
                   transition={{
-                    duration: 3,
+                    duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -339,7 +339,7 @@ const ReactServicesPage = () => {
                 <motion.div
                   animate={{ y: [0, 8, 0] }}
                   transition={{
-                    duration: 3.5,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -435,7 +435,7 @@ const ReactServicesPage = () => {
                       once: true,
                     }}
                     transition={{
-                      delay: index * 0.12,
+                      delay: index * 0.05,
                     }}
                     className={`
                     py-10
@@ -555,7 +555,7 @@ const ReactServicesPage = () => {
                             once: true,
                           }}
                           transition={{
-                            delay: index * 0.06,
+                            delay: index * 0.05,
                           }}
                           className="
                           group
@@ -657,7 +657,7 @@ const ReactServicesPage = () => {
                     once: true,
                   }}
                   transition={{
-                    delay: index * 0.1,
+                    delay: index * 0.05,
                   }}
                   className={`
                   relative
@@ -725,7 +725,7 @@ const ReactServicesPage = () => {
                           shrink-0
                           text-blue-500
                           transition-transform
-                          duration-300
+                          duration-200
                           ${isOpen ? "rotate-180" : ""}
                         `}
                         />

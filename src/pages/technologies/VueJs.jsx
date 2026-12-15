@@ -120,7 +120,7 @@ export const VueJsServicePage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-7"
               >
                 <div className="mb-7 flex items-center gap-3">
@@ -167,7 +167,7 @@ export const VueJsServicePage = () => {
                 <div className="mt-9 flex flex-wrap items-center gap-5">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                    className="group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-1"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                       boxShadow: "0 15px 40px rgba(16,185,129,0.25)",
@@ -190,7 +190,7 @@ export const VueJsServicePage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex min-h-105 items-center justify-center lg:col-span-5"
               >
                 {/* Orbit */}
@@ -216,7 +216,7 @@ export const VueJsServicePage = () => {
                     rotate: [0, 2, 0, -2, 0],
                   }}
                   transition={{
-                    duration: 6,
+                    duration: 4,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -324,7 +324,7 @@ export const VueJsServicePage = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.05 }}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
                     className="group grid grid-cols-12 items-center gap-5 py-8 sm:py-10"
                   >
                     <div className="col-span-2 sm:col-span-1">
@@ -336,7 +336,7 @@ export const VueJsServicePage = () => {
                     <div className="col-span-2 sm:col-span-1">
                       <Icon
                         size={22}
-                        className="text-emerald-500 transition-transform duration-300 group-hover:scale-125"
+                        className="text-emerald-500 transition-transform duration-200 group-hover:scale-125"
                       />
                     </div>
 
@@ -386,7 +386,7 @@ export const VueJsServicePage = () => {
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
+                    transition={{ delay: index * 0.05 }}
                     className="group flex items-center gap-4 border-b border-slate-200 py-5 dark:border-white/10"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">

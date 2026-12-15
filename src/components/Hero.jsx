@@ -298,7 +298,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
             x: [0, (Math.random() - 0.5) * 50],
           }}
           transition={{
-            duration: 8 + particle.speed * 4,
+            duration: 5 + particle.speed * 3,
             repeat: Infinity,
             delay: particle.delay,
             ease: "easeInOut",
@@ -368,7 +368,7 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             x: isLeft ? -20 : 20,
           }}
           transition={{
-            duration: 0.65,
+            duration: 0.4,
             ease: "easeOut",
           }}
           className={`
@@ -498,7 +498,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                   y: isActive ? -4 : 0,
                 }}
                 transition={{
-                  duration: 0.4,
+                  duration: 0.3,
                   ease: "easeOut",
                 }}
                 className="
@@ -524,7 +524,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           scale: [0.9, 1.4, 0.9],
                         }}
                         transition={{
-                          duration: 1.8,
+                          duration: 1.2,
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
@@ -543,7 +543,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           opacity: [0.5, 0, 0.5],
                         }}
                         transition={{
-                          duration: 1.8,
+                          duration: 1.2,
                           repeat: Infinity,
                         }}
                         className="
@@ -563,7 +563,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       scale: isActive ? 1.12 : 1,
                     }}
                     transition={{
-                      duration: 0.35,
+                      duration: 0.25,
                     }}
                     className={`
                       relative
@@ -691,7 +691,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       opacity: index < active ? 0.9 : 0.35,
                     }}
                     transition={{
-                      duration: 1.2,
+                      duration: 0.8,
                       repeat: index === active ? Infinity : 0,
                       ease: "easeInOut",
                     }}
@@ -725,7 +725,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             opacity: [0.35, 1, 0.35],
           }}
           transition={{
-            duration: 1.5,
+            duration: 1.0,
             repeat: Infinity,
           }}
           className="
@@ -753,7 +753,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
               y: -4,
             }}
             transition={{
-              duration: 0.25,
+              duration: 0.2,
             }}
             className="
               text-[10px]
@@ -995,7 +995,7 @@ const Hero = () => {
           opacity: 1,
         }}
         transition={{
-          duration: 1,
+          duration: 0.6,
           ease: "easeOut",
         }}
         className="
@@ -1042,7 +1042,7 @@ const Hero = () => {
             y: 0,
           }}
           transition={{
-            duration: 0.7,
+            duration: 0.4,
           }}
           className="
             flex
@@ -1100,8 +1100,8 @@ const Hero = () => {
             y: 0,
           }}
           transition={{
-            duration: 0.9,
-            delay: 0.15,
+            duration: 0.35,
+            delay: 0.06,
             ease: "easeOut",
           }}
           className="
@@ -1144,8 +1144,8 @@ const Hero = () => {
             y: 0,
           }}
           transition={{
-            duration: 0.8,
-            delay: 0.25,
+            duration: 0.3,
+            delay: 0.08,
           }}
           className="
             mt-4
@@ -1172,8 +1172,8 @@ const Hero = () => {
             y: 0,
           }}
           transition={{
-            duration: 0.8,
-            delay: 0.35,
+            duration: 0.3,
+            delay: 0.12,
           }}
           className="
             mt-7
@@ -1203,8 +1203,8 @@ const Hero = () => {
             y: 0,
           }}
           transition={{
-            duration: 0.8,
-            delay: 0.5,
+            duration: 0.3,
+            delay: 0.15,
           }}
           className="
             mt-9
@@ -1365,8 +1365,8 @@ const Hero = () => {
           y: 0,
         }}
         transition={{
-          duration: 0.8,
-          delay: 0.7,
+          duration: 0.3,
+          delay: 0.2,
         }}
         className="
           relative
@@ -1492,8 +1492,8 @@ const Hero = () => {
           y: 0,
         }}
         transition={{
-          duration: 0.8,
-          delay: 0.9,
+          duration: 0.3,
+          delay: 0.25,
         }}
         className="
           relative

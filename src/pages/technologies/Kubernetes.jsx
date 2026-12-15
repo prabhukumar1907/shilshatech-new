@@ -52,7 +52,7 @@ const KubernetesServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="relative"
             >
               {/* Eyebrow */}
@@ -91,7 +91,7 @@ const KubernetesServicesPage = () => {
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/20"
                   style={{
                     background: `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`,
                   }}
@@ -99,7 +99,7 @@ const KubernetesServicesPage = () => {
                   Hire Kubernetes Experts
                   <ArrowRight
                     size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
 
@@ -113,7 +113,7 @@ const KubernetesServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
+              transition={{ duration: 0.4, delay: 0.15 }}
               className="relative flex justify-center lg:justify-end"
             >
               <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
@@ -134,7 +134,7 @@ const KubernetesServicesPage = () => {
                     y: [0, -8, 0],
                   }}
                   transition={{
-                    duration: 4,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
@@ -155,7 +155,7 @@ const KubernetesServicesPage = () => {
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
             className="mt-10 h-px w-full origin-left"
             style={{
               background: `linear-gradient(90deg, ${theme.primary}, transparent)`,
@@ -172,13 +172,13 @@ const KubernetesServicesPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  duration: 0.5,
-                  delay: index * 0.12,
+                  duration: 0.4,
+                  delay: index * 0.05,
                 }}
                 className="group py-5 md:px-7 first:md:pl-0 last:md:pr-0 border-b md:border-b-0 border-slate-200 dark:border-slate-800"
               >
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 text-blue-600 dark:text-blue-400 transition-transform duration-300 group-hover:scale-110">
+                  <div className="mt-0.5 text-blue-600 dark:text-blue-400 transition-transform duration-200 group-hover:scale-110">
                     {feature.icon}
                   </div>
 
@@ -203,7 +203,7 @@ const KubernetesServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16"
             >
               {/* Heading */}
@@ -261,7 +261,7 @@ const KubernetesServicesPage = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
             >
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
                 Why Kubernetes
@@ -277,7 +277,7 @@ const KubernetesServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.4 }}
                 className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-300"
               >
                 As a premier DevOps and cloud engineering partner, we help
@@ -292,7 +292,7 @@ const KubernetesServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-300"
               >
                 Partner with our Kubernetes specialists to build, secure, and

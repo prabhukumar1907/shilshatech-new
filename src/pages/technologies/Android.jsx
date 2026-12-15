@@ -71,7 +71,7 @@ const AndroidServicesPage = () => {
         dark:text-slate-100
         font-sans
         transition-colors
-        duration-300
+        duration-200
         selection:bg-green-500
         selection:text-white
       "
@@ -112,7 +112,7 @@ const AndroidServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-7"
               >
                 <div
@@ -252,8 +252,8 @@ const AndroidServicesPage = () => {
                   scale: 1,
                 }}
                 transition={{
-                  duration: 0.8,
-                  delay: 0.15,
+                  duration: 0.4,
+                  delay: 0.1,
                 }}
                 className="
                 lg:col-span-5
@@ -306,7 +306,7 @@ const AndroidServicesPage = () => {
                         y: [0, -8, 0],
                       }}
                       transition={{
-                        duration: 4,
+                        duration: 2.5,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
@@ -377,8 +377,8 @@ const AndroidServicesPage = () => {
                     once: true,
                   }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className="
                   py-6
@@ -460,7 +460,7 @@ const AndroidServicesPage = () => {
                 once: true,
               }}
               transition={{
-                duration: 0.6,
+                duration: 0.4,
               }}
               className="max-w-5xl"
             >
@@ -649,7 +649,7 @@ const AndroidServicesPage = () => {
                         once: true,
                       }}
                       transition={{
-                        delay: index * 0.05,
+                        delay: index * 0.04,
                       }}
                       className="
                       flex

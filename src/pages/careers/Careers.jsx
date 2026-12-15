@@ -417,15 +417,15 @@ ${formData.name}
         }
 
         .career-shine:hover::after {
-          animation: careerShine .8s ease;
+          animation: careerShine .4s ease;
         }
 
         .careers-reveal {
           opacity: 0;
           transform: translateY(28px);
           transition:
-            opacity .3s cubic-bezier(.22,1,.36,1),
-            transform .3s cubic-bezier(.22,1,.36,1);
+            opacity .2s cubic-bezier(.22,1,.36,1),
+            transform .2s cubic-bezier(.22,1,.36,1);
         }
 
         .careers-visible {
@@ -435,9 +435,9 @@ ${formData.name}
 
         .career-card {
           transition:
-            transform .2s cubic-bezier(.22,1,.36,1),
-            box-shadow .2s ease,
-            border-color .2s ease;
+            transform .15s cubic-bezier(.22,1,.36,1),
+            box-shadow .15s ease,
+            border-color .15s ease;
         }
 
         .career-card:hover {
@@ -1017,7 +1017,7 @@ ${formData.name}
                   ref={addRevealRef}
                   className="careers-reveal career-card group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/2.5"
                   style={{
-                    transitionDelay: `${index * 30}ms`,
+                    transitionDelay: `${index * 15}ms`,
                   }}
                 >
                   <div className="flex items-start justify-between">

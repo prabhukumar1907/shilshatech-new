@@ -129,7 +129,7 @@ const NodeJsServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 25 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7 }}
+                  transition={{ duration: 0.4 }}
                   className="lg:col-span-8"
                 >
                   <div className="flex items-center gap-3 mb-6">
@@ -165,7 +165,7 @@ const NodeJsServicesPage = () => {
                   <div className="flex flex-wrap items-center gap-5 mt-8">
                     <Link
                       to="/contact-us"
-                      className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-300 hover:-translate-y-1"
+                      className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-200 hover:-translate-y-1"
                       style={{
                         background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                         boxShadow: "0 12px 30px rgba(22,163,74,0.18)",
@@ -204,14 +204,14 @@ const NodeJsServicesPage = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="lg:col-span-4 flex justify-center lg:justify-end"
                 >
                   <div className="relative w-60 h-60 sm:w-75 sm:h-75">
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{
-                        duration: 28,
+                        duration: 20,
                         repeat: Infinity,
                         ease: "linear",
                       }}
@@ -221,7 +221,7 @@ const NodeJsServicesPage = () => {
                     <motion.div
                       animate={{ rotate: -360 }}
                       transition={{
-                        duration: 36,
+                        duration: 25,
                         repeat: Infinity,
                         ease: "linear",
                       }}
@@ -373,7 +373,7 @@ const NodeJsServicesPage = () => {
                       initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.08 }}
+                      transition={{ delay: index * 0.05 }}
                       className="group border-t border-slate-200 dark:border-white/8 py-7 grid grid-cols-12 gap-5 sm:gap-8"
                     >
                       <div className="col-span-2 sm:col-span-1">
@@ -428,7 +428,7 @@ const NodeJsServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.06 }}
+                    transition={{ delay: index * 0.05 }}
                     className="group border-t border-slate-200 dark:border-white/8 py-7"
                   >
                     <div className="flex items-start gap-4">

@@ -74,7 +74,7 @@ const WebDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 <div className="flex items-center gap-3 mb-6">
                   <span className="h-px w-8 bg-blue-500" />
@@ -117,7 +117,7 @@ const WebDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative hidden lg:flex justify-center"
               >
                 <div className="relative w-70 h-85">
@@ -184,8 +184,8 @@ const WebDesignServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`
                     py-7 sm:py-8
@@ -231,7 +231,7 @@ const WebDesignServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-24"
             >
               <div>

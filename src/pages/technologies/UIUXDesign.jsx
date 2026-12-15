@@ -110,7 +110,7 @@ const UiUxDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="relative z-10"
               >
                 <div className="flex items-center gap-3 mb-7">
@@ -143,7 +143,7 @@ const UiUxDesignServicesPage = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-5">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/20"
+                    className="group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/20"
                     style={{
                       background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                     }}
@@ -183,7 +183,7 @@ const UiUxDesignServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-72.5 sm:w-92.5 h-87.5 sm:h-107.5">
@@ -191,7 +191,7 @@ const UiUxDesignServicesPage = () => {
                   <motion.div
                     animate={{ rotate: [0, 4, 0], y: [0, -8, 0] }}
                     transition={{
-                      duration: 6,
+                      duration: 4,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -201,7 +201,7 @@ const UiUxDesignServicesPage = () => {
                   <motion.div
                     animate={{ rotate: [0, -5, 0], y: [0, 7, 0] }}
                     transition={{
-                      duration: 7,
+                      duration: 5,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -301,8 +301,8 @@ const UiUxDesignServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`group py-8 sm:py-10 md:px-8 ${
                       index > 0
@@ -319,7 +319,7 @@ const UiUxDesignServicesPage = () => {
                         <Icon
                           size={21}
                           strokeWidth={1.7}
-                          className="text-pink-500 mb-5 transition-transform duration-300 group-hover:scale-110"
+                          className="text-pink-500 mb-5 transition-transform duration-200 group-hover:scale-110"
                         />
 
                         <h3 className="text-xl font-bold tracking-tight">
@@ -438,7 +438,7 @@ const UiUxDesignServicesPage = () => {
                     viewport={{ once: true }}
                     transition={{
                       duration: 0.4,
-                      delay: index * 0.04,
+                      delay: index * 0.05,
                     }}
                     className="group flex items-center justify-between py-5 border-b border-slate-300 dark:border-white/10"
                   >
@@ -493,8 +493,8 @@ const UiUxDesignServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: index * 0.08,
+                    duration: 0.4,
+                    delay: index * 0.05,
                   }}
                   className={`py-7 pr-7 ${
                     index % 2 !== 0 ? "sm:pl-7 sm:border-l" : ""
@@ -606,7 +606,7 @@ const UiUxDesignServicesPage = () => {
 
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold text-white whitespace-nowrap transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-pink-500/20"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold text-white whitespace-nowrap transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-pink-500/20"
                   style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                   }}

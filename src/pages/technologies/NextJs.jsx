@@ -106,7 +106,7 @@ const NextJsServicePage = () => {
                 <motion.div
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7 }}
+                  transition={{ duration: 0.4 }}
                   className="lg:col-span-7"
                 >
                   {/* Label */}
@@ -155,7 +155,7 @@ const NextJsServicePage = () => {
                   <div className="mt-10 flex flex-wrap items-center gap-5">
                     <Link
                       to="/contact-us"
-                      className="group inline-flex items-center gap-3 rounded-xl px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                      className="group inline-flex items-center gap-3 rounded-xl px-7 py-4 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-1"
                       style={{
                         background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                         boxShadow: `0 15px 35px ${theme.primary}35`,
@@ -164,7 +164,7 @@ const NextJsServicePage = () => {
                       Hire Next.js Developers
                       <ArrowRight
                         size={17}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        className="transition-transform duration-200 group-hover:translate-x-1"
                       />
                     </Link>
 
@@ -196,7 +196,7 @@ const NextJsServicePage = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.15 }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
                   className="flex justify-center lg:col-span-5 lg:justify-end"
                 >
                   <div className="relative h-80 w-[320px] sm:h-100 sm:w-100">
@@ -222,7 +222,7 @@ const NextJsServicePage = () => {
                           scale: [1, 1.04, 1],
                         }}
                         transition={{
-                          duration: 4,
+                          duration: 2.5,
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
@@ -257,7 +257,7 @@ const NextJsServicePage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.4 }}
               className="max-w-5xl"
             >
               <div className="mb-7 flex items-center gap-4">
@@ -307,8 +307,8 @@ const NextJsServicePage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className="group border-t border-slate-200 py-10 dark:border-white/10 sm:py-14"
                   >
@@ -323,7 +323,7 @@ const NextJsServicePage = () => {
                         <div className="flex items-center gap-4">
                           <Icon
                             size={22}
-                            className="text-blue-600 transition-transform duration-300 group-hover:scale-110 dark:text-blue-400"
+                            className="text-blue-600 transition-transform duration-200 group-hover:scale-110 dark:text-blue-400"
                           />
 
                           <h3 className="text-lg font-bold sm:text-xl">
@@ -351,7 +351,7 @@ const NextJsServicePage = () => {
                 initial={{ opacity: 0, x: -25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
               >
                 <div className="mb-6 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
@@ -385,7 +385,7 @@ const NextJsServicePage = () => {
                   Talk to our Next.js architects
                   <ArrowRight
                     size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
               </motion.div>
@@ -395,7 +395,7 @@ const NextJsServicePage = () => {
                 initial={{ opacity: 0, x: 25 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
               >
                 {architecture.map((item) => (
                   <div
@@ -418,7 +418,7 @@ const NextJsServicePage = () => {
 
                     <ArrowRight
                       size={16}
-                      className="text-slate-400 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-500"
+                      className="text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-blue-500"
                     />
                   </div>
                 ))}
@@ -431,7 +431,7 @@ const NextJsServicePage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="relative overflow-hidden border-y border-slate-200 py-12 dark:border-white/10 sm:py-20"
             >
               <div
@@ -458,12 +458,12 @@ const NextJsServicePage = () => {
 
                 <Link
                   to="/contact-us"
-                  className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-slate-900 px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 dark:bg-white dark:text-slate-900"
+                  className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-slate-900 px-7 py-4 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-1 dark:bg-white dark:text-slate-900"
                 >
                   Start a conversation
                   <ArrowRight
                     size={17}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
                   />
                 </Link>
               </div>

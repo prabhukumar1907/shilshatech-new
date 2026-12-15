@@ -47,7 +47,7 @@ const stagger = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.07,
+      staggerChildren: 0.04,
     },
   },
 };
@@ -754,7 +754,7 @@ const ContactUs = () => {
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{
-                      duration: 18,
+                      duration: 12,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -798,7 +798,7 @@ const ContactUs = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55 }}
+                transition={{ duration: 0.35 }}
                 className="space-y-7 lg:col-span-5"
               >
                 <ContactInformation />
@@ -811,7 +811,7 @@ const ContactUs = () => {
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55 }}
+                transition={{ duration: 0.35 }}
                 className="lg:col-span-7"
               >
                 <ContactForm

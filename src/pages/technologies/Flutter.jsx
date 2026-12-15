@@ -208,7 +208,7 @@ const FlutterServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-8"
               >
                 <div className="flex items-center gap-3 mb-6">
@@ -271,7 +271,7 @@ const FlutterServicesPage = () => {
                     text-sm
                     font-bold
                     transition-all
-                    duration-300
+                    duration-200
                     hover:-translate-y-1
                     hover:shadow-xl
                   "
@@ -289,7 +289,7 @@ const FlutterServicesPage = () => {
                       size={16}
                       className="
                       transition-transform
-                      duration-300
+                      duration-200
                       group-hover:translate-x-1
                     "
                     />
@@ -334,14 +334,14 @@ const FlutterServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="lg:col-span-4 flex justify-center lg:justify-end"
               >
                 <div className="relative w-57.5 h-57.5 sm:w-70 sm:h-70">
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{
-                      duration: 26,
+                      duration: 20,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -351,7 +351,7 @@ const FlutterServicesPage = () => {
                   <motion.div
                     animate={{ rotate: -360 }}
                     transition={{
-                      duration: 34,
+                      duration: 28,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -382,7 +382,7 @@ const FlutterServicesPage = () => {
                         y: [0, -8, 0],
                       }}
                       transition={{
-                        duration: 3,
+                        duration: 2,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
@@ -422,7 +422,7 @@ const FlutterServicesPage = () => {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
+                      transition={{ delay: index * 0.05 }}
                       className="
                       py-8
                       sm:py-9
@@ -620,7 +620,7 @@ const FlutterServicesPage = () => {
                     border-slate-200
                     dark:border-white/8
                     transition-all
-                    duration-300
+                    duration-200
                     hover:bg-sky-50/50
                     dark:hover:bg-sky-500/3
                   "
@@ -638,7 +638,7 @@ const FlutterServicesPage = () => {
                       text-sky-600
                       dark:text-sky-400
                       transition-transform
-                      duration-300
+                      duration-200
                       group-hover:scale-110
                     "
                     >
@@ -784,7 +784,7 @@ const FlutterServicesPage = () => {
                         text-sky-600
                         dark:text-sky-400
                         transition-transform
-                        duration-300
+                        duration-200
                         group-hover:scale-110
                       "
                       >

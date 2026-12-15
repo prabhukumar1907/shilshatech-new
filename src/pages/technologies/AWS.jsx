@@ -73,7 +73,7 @@ const AwsServicesPage = () => {
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.4 }}
               className="h-px bg-linear-to-r from-orange-500 via-orange-300 to-transparent mb-8"
             />
 
@@ -82,7 +82,7 @@ const AwsServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -25 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 {/* Label */}
                 <div className="inline-flex items-center gap-2 mb-5 text-xs font-semibold tracking-wide uppercase text-orange-600 dark:text-orange-400">
@@ -107,12 +107,12 @@ const AwsServicesPage = () => {
                 <div className="flex flex-wrap items-center gap-4 mt-7">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all duration-300 shadow-lg shadow-orange-500/20"
+                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all duration-200 shadow-lg shadow-orange-500/20"
                   >
                     Hire AWS Experts
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
                     />
                   </Link>
 
@@ -126,7 +126,7 @@ const AwsServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative">
@@ -145,7 +145,7 @@ const AwsServicesPage = () => {
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
-                      duration: 3,
+                      duration: 2,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
@@ -177,8 +177,8 @@ const AwsServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
+                      duration: 0.3,
+                      delay: index * 0.05,
                     }}
                     className="py-7 md:px-7 first:md:pl-0 last:md:pr-0 group"
                   >
@@ -216,7 +216,7 @@ const AwsServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="max-w-4xl">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
@@ -296,14 +296,14 @@ const AwsServicesPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.4,
-                      delay: index * 0.05,
+                      duration: 0.3,
+                      delay: index * 0.04,
                     }}
                     className="group flex items-center gap-4 py-3.5 border-b border-slate-200 dark:border-slate-800 first:border-t"
                   >
                     <CheckCircle2
                       size={17}
-                      className="shrink-0 text-orange-500 transition-transform duration-300 group-hover:scale-110"
+                      className="shrink-0 text-orange-500 transition-transform duration-200 group-hover:scale-110"
                     />
 
                     <span className="flex-1 text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-orange-500 transition-colors">
@@ -312,7 +312,7 @@ const AwsServicesPage = () => {
 
                     <ArrowRight
                       size={15}
-                      className="text-slate-400 dark:text-slate-600 transition-all duration-300 group-hover:text-orange-500 group-hover:translate-x-1"
+                      className="text-slate-400 dark:text-slate-600 transition-all duration-200 group-hover:text-orange-500 group-hover:translate-x-1"
                     />
                   </motion.div>
                 ))}
@@ -327,7 +327,7 @@ const AwsServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="max-w-5xl"
             >
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
@@ -423,7 +423,7 @@ const AwsServicesPage = () => {
 
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 transition-all duration-300"
+                  className="group inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 transition-all duration-200"
                 >
                   Start a Conversation
                   <ArrowRight

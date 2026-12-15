@@ -84,7 +84,7 @@ const LaravelServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
                 className="lg:col-span-8"
               >
                 <div className="flex items-center gap-3 mb-5">
@@ -121,7 +121,7 @@ const LaravelServicesPage = () => {
                 <div className="flex flex-wrap items-center gap-6 mt-8">
                   <Link
                     to="/contact-us"
-                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-bold transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
                     style={{
                       background: `linear-gradient(
                       135deg,
@@ -134,7 +134,7 @@ const LaravelServicesPage = () => {
                     Hire Laravel Developers
                     <ArrowRight
                       size={16}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
                     />
                   </Link>
 
@@ -162,14 +162,14 @@ const LaravelServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="lg:col-span-4 flex justify-center lg:justify-end"
               >
                 <div className="relative w-57.5 h-57.5 sm:w-70 sm:h-70">
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{
-                      duration: 26,
+                      duration: 18,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -179,7 +179,7 @@ const LaravelServicesPage = () => {
                   <motion.div
                     animate={{ rotate: -360 }}
                     transition={{
-                      duration: 34,
+                      duration: 24,
                       repeat: Infinity,
                       ease: "linear",
                     }}
@@ -340,7 +340,7 @@ const LaravelServicesPage = () => {
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.07 }}
+                    transition={{ delay: index * 0.05 }}
                     className="
                     flex items-center gap-3
                     py-5

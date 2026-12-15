@@ -62,7 +62,7 @@ const SeleniumServicesPage = () => {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="relative"
             >
               {/* Eyebrow */}
@@ -114,8 +114,8 @@ const SeleniumServicesPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.45,
-                    delay: index * 0.1,
+                    duration: 0.3,
+                    delay: index * 0.05,
                   }}
                   className="relative pl-11"
                 >
@@ -142,7 +142,7 @@ const SeleniumServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-12 gap-8 lg:gap-14"
             >
               {/* Heading */}
@@ -187,7 +187,7 @@ const SeleniumServicesPage = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
             >
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
                 <div>
@@ -248,7 +248,7 @@ const SeleniumServicesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
               className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start"
             >
               <div className="lg:col-span-5">
@@ -301,7 +301,7 @@ const SeleniumServicesPage = () => {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.4 }}
             >
               <SiSelenium
                 size={32}

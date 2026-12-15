@@ -67,7 +67,7 @@ const QaAutomationServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.4 }}
               >
                 {/* Label */}
                 <div className="flex items-center gap-3 mb-5">
@@ -134,7 +134,7 @@ const QaAutomationServicesPage = () => {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
                 <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
@@ -185,8 +185,8 @@ const QaAutomationServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.12,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className={`
                     relative py-8 sm:py-10
@@ -232,7 +232,7 @@ const QaAutomationServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <span className="h-px w-8 bg-violet-500" />
@@ -254,7 +254,7 @@ const QaAutomationServicesPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
                 className="space-y-6"
               >
                 <p className="text-base sm:text-lg leading-8 text-slate-600 dark:text-slate-300">
@@ -294,7 +294,7 @@ const QaAutomationServicesPage = () => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.4 }}
               >
                 <span className="text-xs font-bold tracking-[0.2em] uppercase text-violet-600 dark:text-violet-400">
                   Our Approach
@@ -334,8 +334,8 @@ const QaAutomationServicesPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.08,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
                     className="py-6 first:pt-0 last:pb-0"
                   >
@@ -365,7 +365,7 @@ const QaAutomationServicesPage = () => {
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.4 }}
               className="max-w-4xl"
             >
               <span className="text-xs font-bold tracking-[0.2em] uppercase text-violet-600 dark:text-violet-400">
