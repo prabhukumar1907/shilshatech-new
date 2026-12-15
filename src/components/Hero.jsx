@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import heroImage from "../assets/images/Hero-image.png";
 import {
   ArrowUpRight,
   Sparkles,
@@ -142,54 +143,54 @@ const pipelineStages = [
 const leftTagsPool = [
   {
     label: "LLM Integrations",
-    offset: "top-[24%]",
+    offset: "top-[28%]",
   },
   {
     label: "Cloud Architecture",
-    offset: "top-[50%]",
+    offset: "top-[44%]",
   },
   {
     label: "Automated CI/CD",
-    offset: "top-[76%]",
+    offset: "top-[60%]",
   },
   {
     label: "Neural Search",
-    offset: "top-[24%]",
+    offset: "top-[28%]",
   },
   {
     label: "Microservices",
-    offset: "top-[50%]",
+    offset: "top-[44%]",
   },
   {
     label: "Enterprise Security",
-    offset: "top-[76%]",
+    offset: "top-[60%]",
   },
 ];
 
 const rightTagsPool = [
   {
-    label: "Fullstack Apps",
-    offset: "top-[24%]",
+    label: "AI Solutions",
+    offset: "top-[28%]",
   },
   {
-    label: "Kubernetes",
-    offset: "top-[50%]",
+    label: "Cloud Platforms",
+    offset: "top-[44%]",
   },
   {
-    label: "Enterprise MLOps",
-    offset: "top-[76%]",
+    label: "Web Applications",
+    offset: "top-[60%]",
   },
   {
-    label: "Real-time Analytics",
-    offset: "top-[24%]",
+    label: "Mobile Development",
+    offset: "top-[28%]",
   },
   {
-    label: "Cross-Platform",
-    offset: "top-[50%]",
+    label: "Quality Engineering",
+    offset: "top-[44%]",
   },
   {
-    label: "Automated Testing",
-    offset: "top-[76%]",
+    label: "Data Analytics",
+    offset: "top-[60%]",
   },
 ];
 
@@ -247,35 +248,44 @@ const TypingHeadline = memo(function TypingHeadline() {
   }, [currentText, isDeleting, phraseIndex]);
 
   return (
-    <span className="relative inline-block">
+    <span className="relative ml-[-0.04em] inline-grid min-h-[1.1em] align-baseline whitespace-nowrap text-[clamp(0.65em,4vw,0.78em)] leading-[1.1]">
       <span
-        className="
-          bg-linear-to-r
-          from-[#286b94]
-          via-[#6ea1ff]
-          to-[#38bdf8]
-          bg-clip-text
-          text-transparent
-          dark:from-[#6ea1ff]
-          dark:via-[#60a5fa]
-          dark:to-[#a5b4fc]
-        "
-      >
-        {currentText}
-      </span>
-
-      <span
-        className="
-          ml-1
-          inline-block
-          animate-pulse
-          font-light
-          text-[#286b94]
-          dark:text-[#6ea1ff]
-        "
         aria-hidden="true"
+        className="invisible col-start-1 row-start-1 whitespace-nowrap"
       >
-        |
+        Digital Transformation
+      </span>
+      <span className="col-start-1 row-start-1 whitespace-nowrap text-left">
+        <span
+          className="
+            bg-linear-to-r
+            from-[#6ea1ff]
+            via-[#6ea1ff]
+            to-[#38bdf8]
+            bg-clip-text
+            text-transparent
+            dark:from-[#6ea1ff]
+            dark:via-[#60a5fa]
+            dark:to-[#a5b4fc]
+          "
+        >
+          {currentText}
+        </span>
+
+        <span
+          className="
+            ml-1
+            inline-block
+            w-[0.5ch]
+            animate-pulse
+            font-light
+            text-[#6ea1ff]
+            dark:text-[#6ea1ff]
+          "
+          aria-hidden="true"
+        >
+          |
+        </span>
       </span>
     </span>
   );
@@ -373,6 +383,7 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
           }}
           className={`
             absolute
+            z-30
             ${offset}
             ${isLeft ? "left-4 2xl:left-12" : "right-4 2xl:right-12"}
             hidden
@@ -391,10 +402,10 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             text-[10px]
             font-semibold
             tracking-wide
-            text-slate-600
+            text-slate-950
             dark:border-[#6ea1ff]/25
             dark:bg-[#0a1929]/70
-            dark:text-slate-300
+            dark:text-white
           `}
         >
           <span
@@ -444,16 +455,15 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
   }, [inView]);
 
   return (
-    <div className="mt-14 w-full max-w-4xl px-2 sm:px-4">
+    <div className="mx-auto mt-14 w-full max-w-4xl px-2 sm:px-4">
       {/* Heading */}
       <div className="mb-8 flex items-center justify-center gap-3">
         <span
           className="
             h-px
             w-8
-            bg-[#286b94]/30
+            bg-[#6ea1ff]/30
             sm:w-12
-            dark:bg-[#6ea1ff]/30
           "
         />
 
@@ -463,8 +473,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             font-bold
             uppercase
             tracking-[0.25em]
-            text-slate-600
-            dark:text-slate-300
+            text-slate-100
           "
         >
           How We Deliver
@@ -474,9 +483,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
           className="
             h-px
             w-8
-            bg-[#286b94]/30
+            bg-[#6ea1ff]/30
             sm:w-12
-            dark:bg-[#6ea1ff]/30
           "
         />
       </div>
@@ -590,12 +598,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           `
                         : isComplete
                           ? `
-                              border-[#286b94]/50
-                              bg-[#286b94]/15
-                              text-[#286b94]
-                              dark:border-[#6ea1ff]/50
-                              dark:bg-[#6ea1ff]/15
-                              dark:text-[#6ea1ff]
+                              border-[#6ea1ff]/50
+                              bg-[#6ea1ff]/15
+                              text-[#6ea1ff]
                             `
                           : `
                               border-slate-300
@@ -627,9 +632,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           h-2
                           w-2
                           rounded-full
-                          bg-[#286b94]
+                          bg-[#6ea1ff]
                           shadow-[0_0_12px_rgba(110,161,255,0.9)]
-                          dark:bg-[#6ea1ff]
                         "
                       />
                     )}
@@ -649,8 +653,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     tracking-[0.12em]
                     sm:text-[11px]
                     ${isActive
-                      ? "text-[#286b94] dark:text-[#6ea1ff]"
-                      : "text-slate-600 dark:text-slate-300"
+                      ? "text-[#6ea1ff]"
+                      : "text-slate-200"
                     }
                   `}
                 >
@@ -665,8 +669,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     text-[9px]
                     font-medium
                     leading-4
-                    text-slate-500
-                    dark:text-slate-400
+                    text-slate-300
                     sm:block
                   "
                 >
@@ -702,8 +705,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       items-center
                       justify-center
                       rounded-full
-                      text-[#286b94]
-                      dark:text-[#6ea1ff]
+                      text-[#6ea1ff]
                       sm:h-7
                       sm:w-7
                     "
@@ -732,8 +734,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             h-1.5
             w-1.5
             rounded-full
-            bg-[#286b94]
-            dark:bg-[#6ea1ff]
+            bg-[#6ea1ff]
           "
         />
 
@@ -758,16 +759,14 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             className="
               text-[10px]
               font-medium
-              text-slate-600
-              dark:text-slate-400
+              text-slate-200
             "
           >
             Currently focused on{" "}
             <span
               className="
                 font-bold
-                text-[#286b94]
-                dark:text-[#6ea1ff]
+                text-[#6ea1ff]
               "
             >
               {pipelineStages[active].label}
@@ -899,6 +898,18 @@ const Hero = () => {
       "
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden"
+      >
+        <img
+          src={heroImage}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+        />
+      </div>
+
+      <div
         ref={glowRef}
         className="
           pointer-events-none
@@ -1015,22 +1026,25 @@ const Hero = () => {
         "
       />
 
-      <TagCloud pool={leftTagsPool} side="left" inView={inView} />
-      <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-190">
+        <TagCloud pool={leftTagsPool} side="left" inView={inView} />
+        <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+      </div>
 
       <div
         className="
           relative
           z-20
           mx-auto
-          flex
           w-full
-          max-w-6xl
-          flex-col
+          max-w-7xl
+          grid
+          grid-cols-1
           items-center
-          text-center
+          gap-10
         "
       >
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         {/* Eyebrow */}
         <motion.div
           initial={{
@@ -1052,8 +1066,7 @@ const Hero = () => {
             font-bold
             uppercase
             tracking-[0.22em]
-            text-[#286b94]
-            dark:text-[#6ea1ff]
+            text-[#6ea1ff]
           "
         >
           <span
@@ -1062,17 +1075,15 @@ const Hero = () => {
               w-1.5
               animate-pulse
               rounded-full
-              bg-[#286b94]
+              bg-[#6ea1ff]
               shadow-[0_0_12px_rgba(110,161,255,0.8)]
-              dark:bg-[#6ea1ff]
             "
           />
 
           <Sparkles
             size={14}
             className="
-              text-[#286b94]
-              dark:text-[#6ea1ff]
+              text-[#6ea1ff]
             "
           />
 
@@ -1082,9 +1093,8 @@ const Hero = () => {
             className="
               h-px
               w-8
-              bg-[#286b94]/50
+              bg-[#6ea1ff]/50
               sm:w-14
-              dark:bg-[#6ea1ff]/50
             "
           />
         </motion.div>
@@ -1106,16 +1116,16 @@ const Hero = () => {
           }}
           className="
             mt-7
+            w-full
             max-w-5xl
             text-3xl
             font-black
             leading-[1.1]
             tracking-[-0.04em]
-            text-slate-950
-            dark:text-white
+            text-white
             sm:text-5xl
-            lg:text-6xl
-            xl:text-[68px]
+            lg:text-5xl
+            xl:text-6xl
           "
         >
           Engineering Excellence
@@ -1123,8 +1133,7 @@ const Hero = () => {
           <span className="relative">
             <span
               className="
-                text-slate-950
-                dark:text-white
+                text-white
               "
             >
               for{" "}
@@ -1153,8 +1162,7 @@ const Hero = () => {
             text-lg
             font-bold
             leading-snug
-            text-slate-700
-            dark:text-slate-300
+            text-slate-100
             sm:text-xl
           "
         >
@@ -1181,8 +1189,7 @@ const Hero = () => {
             text-sm
             font-medium
             leading-7
-            text-slate-700
-            dark:text-slate-200
+            text-slate-200
             sm:text-base
             lg:text-lg
           "
@@ -1351,8 +1358,12 @@ const Hero = () => {
           </Link>
         </motion.div>
 
-        {/* Delivery Pipeline */}
-        <DeliveryPipeline inView={inView} />
+        </div>
+
+        <div className="w-full">
+          {/* Delivery Pipeline */}
+          <DeliveryPipeline inView={inView} />
+        </div>
       </div>
 
       <motion.div
