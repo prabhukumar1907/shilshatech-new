@@ -5,6 +5,41 @@
   <!-- Essential -->
   <meta charset="UTF-8" />
 
+  <script>
+    (() => {
+      const url = new URL(window.location.href);
+      const isIndexPage = /^\/index\.html$/i.test(url.pathname);
+      const hasHtmlExtension = /\.html$/.test(url.pathname);
+      const isNonWwwDomain = url.hostname.toLowerCase() === "shilshatech.com";
+      const legacyRedirects = {
+        "/service.html": "/services",
+        "/about-shilshatech.html": "/about-us",
+        "/contact.html": "/contact-us",
+      };
+      const legacyRedirectPath = legacyRedirects[url.pathname];
+
+      if (
+        legacyRedirectPath ||
+        isIndexPage ||
+        hasHtmlExtension ||
+        isNonWwwDomain
+      ) {
+        url.protocol = "https:";
+        url.hostname = "www.shilshatech.com";
+
+        if (legacyRedirectPath) {
+          url.pathname = legacyRedirectPath;
+        } else if (isIndexPage) {
+          url.pathname = "/";
+        } else if (hasHtmlExtension) {
+          url.pathname = url.pathname.slice(0, -5);
+        }
+
+        window.location.replace(url.href);
+      }
+    })();
+  </script>
+
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

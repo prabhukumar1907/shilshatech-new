@@ -1,13 +1,9 @@
-
 RewriteEngine On
 
-# 1. Redirect non-www to www (HTTPS)
-RewriteCond %{HTTP_HOST} ^shilshatech\.com$ [NC]
-RewriteRule ^ https://www.shilshatech.com%{REQUEST_URI} [R=301,L]
+# Let Apache serve existing files and directories directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
 
-# 2. Remove .html extension from URLs
-RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
-RewriteRule ^(.+)\.html$ https://www.shilshatech.com/$1 [R=301,L,NE]
-
-# 3. Redirect index.html to homepage
-RewriteRule ^index\.html$ https://www.shilshatech.com/ [R=301,L,NC]
+# Let the client-side router handle application routes.
+RewriteRule ^ index.html [L]
