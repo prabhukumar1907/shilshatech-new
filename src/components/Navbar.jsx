@@ -197,6 +197,42 @@ const services = [
     desc: "Enterprise AI integrations",
     icon: <Code2 className="shrink-0 text-blue-600" size={16} />,
   },
+  {
+    label: "Web Application Development",
+    href: "/services/web-application-development",
+    desc: "Custom web apps, SaaS & portals",
+    icon: <Globe className="shrink-0 text-sky-600" size={16} />,
+  },
+  {
+    label: "Mobile App Development",
+    href: "/services/mobile-app-development",
+    desc: "Native iOS, Android & cross-platform",
+    icon: <Smartphone className="shrink-0 text-indigo-500" size={16} />,
+  },
+  {
+    label: "Custom Software Development",
+    href: "/services/custom-software-development",
+    desc: "Software tailored to your workflows",
+    icon: <Code2 className="shrink-0 text-blue-600" size={16} />,
+  },
+  {
+    label: "AI & RPA Solutions",
+    href: "/services/ai-rpa-solutions",
+    desc: "Intelligent business process automation",
+    icon: <Cpu className="shrink-0 text-purple-500" size={16} />,
+  },
+  {
+    label: "Application Support",
+    href: "/services/application-support",
+    desc: "Maintenance, updates & issue resolution",
+    icon: <Server className="shrink-0 text-green-600" size={16} />,
+  },
+  {
+    label: "QA & Test Automation",
+    href: "/technologies/qa-automation",
+    desc: "Reliable releases through software testing",
+    icon: <ShieldCheck className="shrink-0 text-emerald-500" size={16} />,
+  },
 ];
 
 const hireDevelopers = [
@@ -720,15 +756,25 @@ const Navbar = () => {
               }`}
             >
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-                <div className="mb-3 flex items-center gap-2 border-b border-slate-200 px-3 py-2 text-[#286b94] dark:border-[#286b94]/30 dark:text-[#6ea1ff]">
-                  <Sparkles size={14} className="shrink-0" />
+                <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-[#286b94]/30">
+                  <div className="flex min-w-0 items-center gap-2 text-[#286b94] dark:text-[#6ea1ff]">
+                    <Sparkles size={14} className="shrink-0" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider">
+                      AI, Software & Digital Services
+                    </span>
+                  </div>
 
-                  <span className="text-[11px] font-bold uppercase tracking-wider">
-                    AI & Digital Services
-                  </span>
+                  <Link
+                    to="/services"
+                    onClick={closeMenus}
+                    className="inline-flex shrink-0 items-center gap-1 text-[10px] font-bold text-[#286b94] transition-colors hover:text-[#1e3a8a] hover:underline dark:text-sky-400 dark:hover:text-white"
+                  >
+                    View All
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </Link>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {services.map((service) => (
                     <Link
                       key={service.label}
@@ -752,6 +798,7 @@ const Navbar = () => {
                     </Link>
                   ))}
                 </div>
+
               </div>
             </div>
           </div>
@@ -1089,22 +1136,34 @@ const Navbar = () => {
           </div>
 
           {mobileServicesOpen && (
-            <div className="ml-3 grid grid-cols-2 gap-1.5 border-l border-blue-500/20 pl-3">
-              {services.map((service) => (
+            <div className="ml-3 border-l border-blue-500/20 pl-3">
+              <div className="flex justify-end pb-1">
                 <Link
-                  key={service.label}
-                  to={service.href}
+                  to="/services"
                   onClick={closeMenus}
-                  className="group flex cursor-pointer items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-[#286b94] transition-colors hover:text-[#1e3a8a] hover:underline dark:text-sky-400 dark:hover:text-white"
                 >
-                  <span className="flex shrink-0 items-center justify-center rounded bg-blue-50 p-1 dark:bg-[#286b94]/20">
-                    {service.icon}
-                  </span>
-                  <span className="block text-[11px] font-bold leading-tight">
-                    {service.label}
-                  </span>
+                  View All
+                  <ArrowUpRight size={12} aria-hidden="true" />
                 </Link>
-              ))}
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {services.map((service) => (
+                  <Link
+                    key={service.label}
+                    to={service.href}
+                    onClick={closeMenus}
+                    className="group flex cursor-pointer items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-slate-900 hover:bg-blue-50 dark:bg-[#286b94]/10 dark:text-white dark:hover:bg-[#286b94]/30"
+                  >
+                    <span className="flex shrink-0 items-center justify-center rounded bg-blue-50 p-1 dark:bg-[#286b94]/20">
+                      {service.icon}
+                    </span>
+                    <span className="block text-[11px] font-bold leading-tight">
+                      {service.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 

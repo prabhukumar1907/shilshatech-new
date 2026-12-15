@@ -7,6 +7,9 @@ import PageLoader from "./lib/PageLoader";
 const Home = lazy(() => import("./pages/Home"));
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
+const CustomSoftwareDevelopment = lazy(
+  () => import("./pages/services/CustomSoftwareDevelopment"),
+);
 const AppSupport = lazy(() => import("./pages/services/AppSupport"));
 const AIRPASolutions = lazy(() => import("./pages/services/AIRPASolutions"));
 const Careers = lazy(() => import("./pages/careers/Careers"));
@@ -154,6 +157,11 @@ const App = () => {
           <Route
             path="/services/web-application-development"
             element={<WebAppDevelopment />}
+          />
+
+          <Route
+            path="/services/custom-software-development"
+            element={<CustomSoftwareDevelopment />}
           />
 
           <Route
