@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  BrainCircuit,
   ChevronDown,
   Menu,
   Moon,
@@ -11,10 +12,12 @@ import {
   Cpu,
   Globe,
   Database,
+  LifeBuoy,
   ShieldCheck,
   Palette,
   Megaphone,
   Smartphone,
+  TabletSmartphone,
   Star,
   PieChart,
   MessageCircle,
@@ -195,7 +198,7 @@ const services = [
     label: "LLM Development",
     href: "/llm-development",
     desc: "Enterprise AI integrations",
-    icon: <Code2 className="shrink-0 text-blue-600" size={16} />,
+    icon: <BrainCircuit className="shrink-0 text-cyan-600" size={16} />,
   },
   {
     label: "Web Application Development",
@@ -207,7 +210,7 @@ const services = [
     label: "Mobile App Development",
     href: "/services/mobile-app-development",
     desc: "Native iOS, Android & cross-platform",
-    icon: <Smartphone className="shrink-0 text-indigo-500" size={16} />,
+    icon: <TabletSmartphone className="shrink-0 text-indigo-500" size={16} />,
   },
   {
     label: "Custom Software Development",
@@ -225,11 +228,11 @@ const services = [
     label: "Application Support",
     href: "/services/application-support",
     desc: "Maintenance, updates & issue resolution",
-    icon: <Server className="shrink-0 text-green-600" size={16} />,
+    icon: <LifeBuoy className="shrink-0 text-green-600" size={16} />,
   },
   {
     label: "QA & Test Automation",
-    href: "/technologies/qa-automation",
+    href: "/services/qa-automation",
     desc: "Reliable releases through software testing",
     icon: <ShieldCheck className="shrink-0 text-emerald-500" size={16} />,
   },

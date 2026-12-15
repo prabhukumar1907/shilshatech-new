@@ -155,7 +155,7 @@ const ServicesPage = () => {
       desc: "Improve release confidence with structured test strategies, automation, and quality checks across your applications.",
       category: "Core Engineering",
       accentColor: "#059669",
-      path: "/technologies/qa-automation",
+      path: "/services/qa-automation",
       icon: <TestTube className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
     },
     {

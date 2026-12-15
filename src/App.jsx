@@ -10,6 +10,9 @@ const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"
 const CustomSoftwareDevelopment = lazy(
   () => import("./pages/services/CustomSoftwareDevelopment"),
 );
+const QualityAssurance = lazy(
+  () => import("./pages/services/QualityAssurance"),
+);
 const AppSupport = lazy(() => import("./pages/services/AppSupport"));
 const AIRPASolutions = lazy(() => import("./pages/services/AIRPASolutions"));
 const Careers = lazy(() => import("./pages/careers/Careers"));
@@ -162,6 +165,11 @@ const App = () => {
           <Route
             path="/services/custom-software-development"
             element={<CustomSoftwareDevelopment />}
+          />
+
+          <Route
+            path="/services/qa-automation"
+            element={<QualityAssurance />}
           />
 
           <Route
