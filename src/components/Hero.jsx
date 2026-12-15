@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImage from "../assets/images/Hero-image.png";
+import heroVideo from "../assets/videos/hero_video.mp4";
 import {
   ArrowUpRight,
   Sparkles,
@@ -901,12 +902,17 @@ const Hero = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden"
       >
-        <img
-          src={heroImage}
-          alt=""
-          fetchPriority="high"
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={heroImage}
           className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
-        />
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
       </div>
 
       <div
