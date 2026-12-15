@@ -1,10 +1,37 @@
 import React, { useState } from "react";
 import img1 from "../assets/images/service_image.webp";
 import img2 from "../assets/images/mobside6.png";
+import webDevelopmentImage from "../assets/images/web_dev_img.avif";
+import webPortfolioImage from "../assets/images/web_dev_portfolio.jpg";
+import socialMarketingImage from "../assets/images/social-media-marketing-concept-marketing-with-applications_23-2150063169.jpg";
+import softwareTestingImage from "../assets/images/software_testing_img.avif";
 import Footer from "../components/Footer";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { Bot, CloudCog, LifeBuoy, TestTube } from "lucide-react";
+
+const heroImages = [
+  {
+    src: webDevelopmentImage,
+    alt: "Web application development illustration",
+    label: "Web Development",
+  },
+  {
+    src: webPortfolioImage,
+    alt: "Digital product and web development illustration",
+    label: "Digital Products",
+  },
+  {
+    src: socialMarketingImage,
+    alt: "Social media marketing on mobile devices",
+    label: "Social Media",
+  },
+  {
+    src: softwareTestingImage,
+    alt: "Software testing and quality assurance",
+    label: "Quality Assurance",
+  },
+];
 
 const ServicesPage = () => {
   const [activeFaq, setActiveFaq] = useState(0);
@@ -21,6 +48,7 @@ const ServicesPage = () => {
       title: "Web Application Development",
       desc: "Custom web applications, SaaS platforms, and enterprise portals built for responsive experiences, secure integrations, and long-term growth.",
       category: "Web & Digital",
+      accentColor: "#0284c7",
       path: "/services/web-application-development",
       icon: (
         <svg
@@ -43,6 +71,7 @@ const ServicesPage = () => {
       title: "Custom Software Development",
       desc: "Purpose-built software that connects your workflows, teams, and systems, from the first product release through ongoing growth.",
       category: "Core Engineering",
+      accentColor: "#4f46e5",
       path: "/services/custom-software-development",
       icon: (
         <svg
@@ -64,6 +93,7 @@ const ServicesPage = () => {
       title: "IT Consulting Services",
       desc: "Strategic technological guidance to optimize software architecture for maximum speed and security.",
       category: "Core Engineering",
+      accentColor: "#2563eb",
       path: "/contact-us",
       icon: (
         <svg
@@ -85,6 +115,7 @@ const ServicesPage = () => {
       title: "Mobile App Development",
       desc: "Native iOS and Android apps, plus cross-platform products with thoughtful UX, dependable APIs, and room to scale.",
       category: "Web & Digital",
+      accentColor: "#0284c7",
       path: "/services/mobile-app-development",
       icon: (
         <svg
@@ -106,6 +137,7 @@ const ServicesPage = () => {
       title: "UI / UX Development",
       desc: "Intuitive design systems and seamless visual journeys that elevate customer brand perception.",
       category: "Web & Digital",
+      accentColor: "#0891b2",
       path: "/technologies/ui-ux-design",
       icon: (
         <svg
@@ -127,6 +159,7 @@ const ServicesPage = () => {
       title: "Product Engineering",
       desc: "Transforming complex product visions into reliable, enterprise-grade software products.",
       category: "Core Engineering",
+      accentColor: "#4f46e5",
       path: "/services/custom-software-development",
       icon: (
         <svg
@@ -148,13 +181,15 @@ const ServicesPage = () => {
       title: "Quality Assurance & Test Automation",
       desc: "Improve release confidence with structured test strategies, automation, and quality checks across your applications.",
       category: "Core Engineering",
-      path: "/technologies/qa-automation",
+      accentColor: "#059669",
+      path: "/services/qa-automation",
       icon: <TestTube className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />,
     },
     {
       title: "Application Support & Maintenance",
       desc: "Keep business-critical applications reliable with ongoing maintenance, issue resolution, and practical improvements.",
       category: "Core Engineering",
+      accentColor: "#2563eb",
       path: "/services/application-support",
       icon: <LifeBuoy className="h-5 w-5 text-blue-600 dark:text-blue-400" />,
     },
@@ -162,6 +197,7 @@ const ServicesPage = () => {
       title: "AI & RPA Solutions",
       desc: "Streamline repetitive workflows and bring intelligent automation into the tools and processes your teams already use.",
       category: "AI & Data",
+      accentColor: "#4f46e5",
       path: "/services/ai-rpa-solutions",
       icon: <Bot className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />,
     },
@@ -169,6 +205,7 @@ const ServicesPage = () => {
       title: "Cloud & DevOps",
       desc: "Plan cloud infrastructure and delivery workflows that support secure releases, smoother operations, and future growth.",
       category: "Core Engineering",
+      accentColor: "#0891b2",
       path: "/contact-us",
       icon: <CloudCog className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />,
     },
@@ -359,24 +396,49 @@ const ServicesPage = () => {
 
         {/* HERO */}
         <section className="mx-auto max-w-7xl px-5 pb-10 pt-28 sm:px-6 sm:pt-32">
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 border-b border-sky-500/30 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-500" />
-              Shilsha Technologies • Software & AI Engineering
+          <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto max-w-4xl text-center lg:mx-0 lg:text-left">
+              <div className="mb-5 inline-flex items-center gap-2 border-b border-sky-500/30 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-500" />
+                Shilsha Technologies • Software & AI Engineering
+              </div>
+
+              <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+                Architecting{" "}
+                <span className="bg-linear-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-blue-400 dark:to-indigo-400">
+                  Digital Breakthroughs
+                </span>{" "}
+                For Tomorrow
+              </h1>
+
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base lg:mx-0">
+                High-velocity full-stack engineering, cloud architectures, and
+                modern enterprise AI systems designed for scale and resilience.
+              </p>
             </div>
 
-            <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
-              Architecting{" "}
-              <span className="bg-linear-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-blue-400 dark:to-indigo-400">
-                Digital Breakthroughs
-              </span>{" "}
-              For Tomorrow
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-base">
-              High-velocity full-stack engineering, cloud architectures, and
-              modern enterprise AI systems designed for scale and resilience.
-            </p>
+            <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4">
+              {heroImages.map((image, index) => (
+                <div
+                  key={image.label}
+                  className={`group relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md dark:border-slate-800 dark:bg-slate-900 ${
+                    index % 2 === 1 ? "sm:translate-y-4" : ""
+                  }`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    className="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-slate-950/80 to-transparent px-3 pb-2.5 pt-7">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-white sm:text-xs">
+                      {image.label}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Metrics — compact grid instead of card */}
@@ -442,9 +504,10 @@ const ServicesPage = () => {
             {filteredServices.map((service, index) => (
               <article
                 key={index}
-                className={`group border-b border-slate-200 py-6 dark:border-slate-800 ${
+                style={{ "--service-accent": service.accentColor }}
+                className={`group border-b border-l-2 border-l-transparent border-b-slate-200 px-4 py-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-b-(--service-accent) hover:border-l-(--service-accent) hover:shadow-md focus-within:border-b-(--service-accent) focus-within:border-l-(--service-accent) dark:border-b-slate-800 ${
                   service.featured
-                    ? "sm:col-span-2 lg:col-span-1 lg:border-l-2 lg:border-sky-500/50 lg:pl-6"
+                    ? "sm:col-span-2 lg:col-span-1 lg:pl-6"
                     : ""
                 }`}
               >
@@ -453,12 +516,15 @@ const ServicesPage = () => {
                     {service.icon}
                   </div>
 
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  <span
+                    className="text-[9px] font-bold uppercase tracking-wider"
+                    style={{ color: service.accentColor }}
+                  >
                     {service.category}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-950 transition-colors group-hover:text-sky-600 dark:text-white dark:group-hover:text-sky-400">
+                <h3 className="text-lg font-bold text-slate-950 transition-colors group-hover:text-(--service-accent) dark:text-white">
                   <Link to={service.path}>{service.title}</Link>
                 </h3>
 
@@ -468,7 +534,7 @@ const ServicesPage = () => {
 
                 <Link
                   to={service.path}
-                  className="mt-4 inline-block text-[10px] font-bold uppercase tracking-wider text-sky-600 transition-colors hover:text-indigo-600 dark:text-sky-400 dark:hover:text-indigo-300"
+                  className="mt-4 inline-block text-[10px] font-bold uppercase tracking-wider text-sky-600 transition-colors group-hover:text-(--service-accent) dark:text-sky-400"
                 >
                   {service.path === "/contact-us"
                     ? "Discuss this service →"
@@ -501,11 +567,12 @@ const ServicesPage = () => {
               </Link>
             </div>
 
-            <div className="overflow-hidden border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
               <img
                 src={img2}
                 alt="Shilsha Technologies Mobile Showcase"
-                className="h-48 w-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                loading="lazy"
+                className="aspect-16/10 w-full object-cover object-top transition-transform duration-700 hover:scale-105"
               />
             </div>
           </div>
@@ -641,11 +708,12 @@ const ServicesPage = () => {
         <section className="border-y border-slate-200 py-10 dark:border-slate-800">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
                 <img
                   src={img1}
                   alt="Why Choose Shilsha Technologies"
-                  className="h-auto w-full object-cover"
+                  loading="lazy"
+                  className="aspect-4/3 w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
             </div>

@@ -33,7 +33,7 @@ export default function Footer() {
     },
     {
       label: "QA & Automation",
-      url: "/technologies/qa-automation",
+      url: "/services/qa-automation",
     },
     {
       label: "Application Support",
