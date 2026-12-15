@@ -33,18 +33,21 @@ const GenerativeAiPage = () => {
   const features = [
     {
       icon: <Sparkles size={21} />,
+      slug: "content-engines",
       title: "Custom LLM Content Engines",
       desc: "Deploy proprietary content creation models trained on your brand tone for automated marketing, reports, and documentation.",
       tag: "Pillar 01",
     },
     {
       icon: <Layers size={21} />,
+      slug: "multimodal-integrations",
       title: "Multi-Modal AI Integrations",
       desc: "Unify text, image, audio, and video generation workflows into a single seamless interface for enhanced enterprise productivity.",
       tag: "Pillar 02",
     },
     {
       icon: <Cpu size={21} />,
+      slug: "enterprise-rag",
       title: "Secure Enterprise RAG Systems",
       desc: "Connect your internal knowledge bases securely to generative models with zero data leakage and real-time semantic retrieval.",
       tag: "Pillar 03",
@@ -753,9 +756,9 @@ const GenerativeAiPage = () => {
 
               <div className="absolute bottom-6 left-6 right-6 h-px bg-slate-100 dark:bg-slate-800" />
 
-              <div className="absolute bottom-2.5 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                <ArrowRight size={15} className="text-blue-500" />
-              </div>
+              <Link to={`/generative-ai/${feature.slug}`} className="absolute bottom-2.5 right-6 inline-flex items-center gap-1 text-xs font-bold text-blue-600 transition-opacity dark:text-blue-400 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+                Explore capability <ArrowRight size={15} />
+              </Link>
             </motion.div>
           ))}
         </div>

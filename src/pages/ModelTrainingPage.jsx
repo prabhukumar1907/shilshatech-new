@@ -33,16 +33,19 @@ const ModelTrainingPage = () => {
   const features = [
     {
       icon: Database,
+      slug: "data-curation",
       title: "Data Curation",
       desc: "Clean, label, transform, and structure complex datasets to create reliable foundations for machine learning.",
     },
     {
       icon: Cpu,
+      slug: "model-training",
       title: "Model Training",
       desc: "Train and fine-tune models around your industry requirements, proprietary data, terminology, and workflows.",
     },
     {
       icon: Layers,
+      slug: "mlops-deployment",
       title: "MLOps & Deployment",
       desc: "Build reliable ML pipelines with evaluation, versioning, monitoring, optimization, and production deployment.",
     },
@@ -802,7 +805,8 @@ const ModelTrainingPage = () => {
                     {feature.desc}
                   </p>
 
-                  <div
+                  <Link
+                    to={`/ai-model-training/${feature.slug}`}
                     className="
                       mt-4
                       flex
@@ -819,7 +823,7 @@ const ModelTrainingPage = () => {
                       size={12}
                       className="group-hover:translate-x-1 transition-transform"
                     />
-                  </div>
+                  </Link>
                 </motion.div>
               );
             })}

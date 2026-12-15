@@ -130,6 +130,7 @@ const PpcCampaignsPage = lazy(
 );
 const OrmServicesPage = lazy(() => import("./pages/technologies/ORM"));
 const AiDevelopmentPage = lazy(() => import("./pages/AiDevelopmentPage"));
+const AiCapabilityPage = lazy(() => import("./pages/AiCapabilityPage"));
 const GenerativeAiPage = lazy(() => import("./pages/GenerativeAI"));
 const ModelTrainingPage = lazy(() => import("./pages/ModelTrainingPage"));
 const NaturalLanguageProcessingPage = lazy(() => import("./pages/NLP"));
@@ -147,9 +148,25 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ai-development" element={<AiDevelopmentPage />} />
+          <Route
+            path="/ai-development/:capability"
+            element={<AiCapabilityPage />}
+          />
           <Route path="/ai-consulting-company" element={<AiConsultingPage />} />
+          <Route
+            path="/ai-consulting-company/:capability"
+            element={<AiCapabilityPage />}
+          />
           <Route path="/ai-model-training" element={<ModelTrainingPage />} />
+          <Route
+            path="/ai-model-training/:capability"
+            element={<AiCapabilityPage />}
+          />
           <Route path="/generative-ai" element={<GenerativeAiPage />} />
+          <Route
+            path="/generative-ai/:capability"
+            element={<AiCapabilityPage />}
+          />
           <Route path="/careers" element={<Careers />} />
           <Route path="/team" element={<Team />} />
           <Route
@@ -185,6 +202,10 @@ const App = () => {
           <Route
             path="/natural-language-processing"
             element={<NaturalLanguageProcessingPage />}
+          />
+          <Route
+            path="/natural-language-processing/:capability"
+            element={<AiCapabilityPage />}
           />
           <Route path="/llm-development" element={<LlmDevelopmentPage />} />
           <Route path="/hire-developers" element={<HireADeveloper />} />

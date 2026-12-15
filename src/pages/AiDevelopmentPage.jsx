@@ -35,6 +35,7 @@ const AiDevelopmentPage = () => {
   const services = [
     {
       number: "01",
+      slug: "generative-ai",
       icon: Sparkles,
       title: "Generative AI",
       description:
@@ -43,6 +44,7 @@ const AiDevelopmentPage = () => {
     },
     {
       number: "02",
+      slug: "ai-agents",
       icon: Bot,
       title: "AI Agents",
       description:
@@ -51,6 +53,7 @@ const AiDevelopmentPage = () => {
     },
     {
       number: "03",
+      slug: "machine-learning",
       icon: BarChart3,
       title: "Machine Learning",
       description:
@@ -681,13 +684,16 @@ const AiDevelopmentPage = () => {
                       ))}
                     </div>
 
-                    <div className="mt-8 flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400">
+                    <Link
+                      to={`/ai-development/${service.slug}`}
+                      className="mt-8 inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400"
+                    >
                       Explore capability
                       <ArrowRight
                         size={14}
                         className="transition-transform group-hover:translate-x-1"
                       />
-                    </div>
+                    </Link>
                   </div>
                 </motion.div>
               );

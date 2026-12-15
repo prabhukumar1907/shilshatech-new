@@ -943,7 +943,7 @@ ${formData.name}
                 {/* Status */}
                 <div
                   className="
-                    absolute -right-3 top-8
+                    absolute -right-3 -top-4 z-10
                     hidden rounded-2xl
                     border
                     border-slate-200/80
