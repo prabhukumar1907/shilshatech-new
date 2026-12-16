@@ -326,7 +326,7 @@ ${
   formData.resume
     ? `Selected file: ${formData.resume.name}
 
-Please attach this resume manually before sending this email.`
+IMPORTANT: PLEASE ATTACH YOUR RESUME MANUALLY BEFORE SENDING THIS EMAIL.`
     : "No resume selected."
 }
 
