@@ -59,9 +59,21 @@ const PageLoader = () => {
             background-position: 200% center;
           }
         }
+
+        @media (max-width: 480px) {
+          .page-loader-root {
+            gap: 24px !important;
+            padding: 12px !important;
+          }
+
+          .page-loader-circle {
+            transform: scale(0.9);
+          }
+        }
       `}</style>
 
       <div
+        className="page-loader-root"
         style={{
           position: "absolute",
           inset: 0,
@@ -70,11 +82,13 @@ const PageLoader = () => {
           justifyContent: "center",
           alignItems: "center",
           gap: 32,
+          padding: 16,
           background: "transparent",
         }}
       >
         {/* Main Loader Container */}
         <div
+          className="page-loader-circle"
           style={{
             position: "relative",
             width: 80,
@@ -114,7 +128,7 @@ const PageLoader = () => {
           <div
             style={{
               position: "absolute",
-              inset: 16,
+              inset: 20,
               borderRadius: "50%",
               border: "2px solid transparent",
               borderTop: `2px solid ${theme.glow}`,
@@ -125,7 +139,7 @@ const PageLoader = () => {
           {/* Pulsing Dots */}
           {dots.map((_, i) => {
             const angle = (i * 45) * (Math.PI / 180);
-            const radius = 28;
+            const radius = 24;
             const x = Math.cos(angle) * radius;
             const y = Math.sin(angle) * radius;
 
@@ -150,8 +164,8 @@ const PageLoader = () => {
           {/* Center Glow */}
           <div
             style={{
-              width: 20,
-              height: 20,
+              width: 16,
+              height: 16,
               borderRadius: "50%",
               background: `radial-gradient(circle, ${theme.primary} 0%, ${theme.glow} 50%, transparent 70%)`,
               animation: "pulseRing 2s ease-in-out infinite",

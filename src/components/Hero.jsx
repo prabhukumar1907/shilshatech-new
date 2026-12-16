@@ -458,9 +458,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
   }, [inView]);
 
   return (
-    <div className="mx-auto mt-14 w-full max-w-4xl px-2 sm:px-4">
+    <div className="mx-auto mt-3 flex w-full max-w-4xl flex-col px-2 pt-4 pb-12 sm:mt-5 sm:px-4 sm:pt-0 sm:pb-10 lg:mt-6">
       {/* Heading */}
-      <div className="mb-8 flex items-center justify-center gap-3">
+      <div className="order-1 mb-6 flex items-center justify-center gap-3 sm:mb-3">
         <span
           className="
             h-px
@@ -476,7 +476,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             font-bold
             uppercase
             tracking-[0.25em]
-            text-slate-100
+            text-white
           "
         >
           How We Deliver
@@ -492,8 +492,41 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
         />
       </div>
 
+      {/* Active status */}
+      <div className="order-3 mb-0 mt-3 flex items-center justify-center gap-2 py-2 sm:order-2 sm:mb-6 sm:mt-0 sm:py-0">
+        <motion.span
+          animate={{
+            scale: [1, 1.5, 1],
+            opacity: [0.35, 1, 0.35],
+          }}
+          transition={{
+            duration: 1.0,
+            repeat: Infinity,
+          }}
+          className="h-1.5 w-1.5 rounded-full bg-[#6ea1ff]"
+        />
+
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={pipelineStages[active].label}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            role="status"
+            aria-live="polite"
+            className="text-[10px] font-medium text-white"
+          >
+            Currently focused on{" "}
+            <span className="font-bold text-[#6ea1ff]">
+              {pipelineStages[active].label}
+            </span>
+          </motion.span>
+        </AnimatePresence>
+      </div>
+
       {/* Pipeline */}
-      <div className="flex w-full items-start justify-center">
+      <div className="order-2 flex w-full items-start justify-center sm:order-3">
         {pipelineStages.map((stage, index) => {
           const Icon = stage.Icon;
 
@@ -505,7 +538,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
               {/* Stage */}
               <motion.div
                 animate={{
-                  opacity: isActive ? 1 : 0.78,
+                  opacity: isActive ? 1 : 0.92,
                   y: isActive ? -4 : 0,
                 }}
                 transition={{
@@ -656,7 +689,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     uppercase
                     tracking-[0.12em]
                     sm:text-[11px]
-                    ${isActive ? "text-[#6ea1ff]" : "text-slate-200"}
+                    ${isActive ? "text-[#6ea1ff]" : "text-white"}
                   `}
                 >
                   {stage.label}
@@ -670,7 +703,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     text-[9px]
                     font-medium
                     leading-4
-                    text-slate-300
+                    text-slate-100
                     sm:block
                   "
                 >
@@ -702,7 +735,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     className="
                       flex
                       h-6
-                      w-6
+                      w-9
                       items-center
                       justify-center
                       rounded-full
@@ -718,62 +751,6 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             </React.Fragment>
           );
         })}
-      </div>
-
-      {/* Active status */}
-      <div className="mt-7 flex items-center justify-center gap-2">
-        <motion.span
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.35, 1, 0.35],
-          }}
-          transition={{
-            duration: 1.0,
-            repeat: Infinity,
-          }}
-          className="
-            h-1.5
-            w-1.5
-            rounded-full
-            bg-[#6ea1ff]
-          "
-        />
-
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={pipelineStages[active].label}
-            initial={{
-              opacity: 0,
-              y: 4,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -4,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-            className="
-              text-[10px]
-              font-medium
-              text-slate-200
-            "
-          >
-            Currently focused on{" "}
-            <span
-              className="
-                font-bold
-                text-[#6ea1ff]
-              "
-            >
-              {pipelineStages[active].label}
-            </span>
-          </motion.span>
-        </AnimatePresence>
       </div>
     </div>
   );
@@ -1417,7 +1394,12 @@ const Hero = () => {
         className="
           relative
           z-20
-          mt-12
+          mt-28
+          sm:mt-36
+          lg:mt-14
+          mb-8
+          sm:mb-0
+          pt-4
           grid
           w-full
           max-w-5xl
@@ -1435,9 +1417,9 @@ const Hero = () => {
           dark:border-[#6ea1ff]/30
           dark:bg-[#0a1929]/50
           dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]
-          sm:mt-16
-          sm:grid-cols-4
-          sm:divide-y-0
+          sm:pt-6
+          md:grid-cols-4
+          md:divide-y-0
         "
       >
         {stats.map(({ value, label, icon: Icon }) => (
@@ -1454,10 +1436,12 @@ const Hero = () => {
               flex-col
               items-center
               justify-center
-              px-4
+              min-w-0
+              px-2
               py-6
               text-center
               transition-colors
+              sm:px-4
               sm:py-7
             "
           >
@@ -1479,7 +1463,7 @@ const Hero = () => {
             />
 
             <Icon
-              size={20}
+              size={18}
               className="
                 mb-2
                 text-[#286b94]
@@ -1487,6 +1471,8 @@ const Hero = () => {
                 duration-300
                 group-hover:scale-110
                 dark:text-[#6ea1ff]
+                sm:h-5
+                sm:w-5
               "
             />
 
@@ -1497,7 +1483,7 @@ const Hero = () => {
                 via-[#6ea1ff]
                 to-[#38bdf8]
                 bg-clip-text
-                text-3xl
+                text-2xl
                 font-black
                 tracking-[-0.04em]
                 text-transparent
@@ -1513,12 +1499,15 @@ const Hero = () => {
             <span
               className="
                 mt-1
-                text-[10px]
+                text-[9px]
                 font-bold
                 uppercase
-                tracking-[0.12em]
+                leading-tight
+                tracking-widest
                 text-slate-600
                 dark:text-slate-300
+                sm:text-[10px]
+                sm:tracking-[0.12em]
               "
             >
               {label}
@@ -1544,15 +1533,17 @@ const Hero = () => {
         className="
           relative
           z-20
-          mt-10
+          mt-8
           grid
           w-full
           max-w-5xl
           grid-cols-1
           gap-3
           sm:mt-12
-          sm:gap-4
+          sm:gap-2
           sm:grid-cols-3
+          lg:mt-14
+          lg:gap-4
         "
       >
         {[
