@@ -389,7 +389,7 @@ const NodejsDeveloper = () => {
                   >
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full flex items-center justify-between p-5 text-left font-bold text-sm sm:text-base focus:outline-none"
+                      className="w-full flex items-center cursor-pointer justify-between p-5 text-left font-bold text-sm sm:text-base focus:outline-none"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
