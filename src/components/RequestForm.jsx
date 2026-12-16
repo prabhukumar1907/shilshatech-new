@@ -1,118 +1,516 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, ChevronDown, Globe2, Mail, Send } from "lucide-react";
+
+const COUNTRY_API = "https://countriesnow.space/api/v0.1/countries/codes";
+const FALLBACK_COUNTRIES = [
+  { name: "Australia", code: "AU", dial_code: "+61" },
+  { name: "Canada", code: "CA", dial_code: "+1" },
+  { name: "France", code: "FR", dial_code: "+33" },
+  { name: "Germany", code: "DE", dial_code: "+49" },
+  { name: "India", code: "IN", dial_code: "+91" },
+  { name: "Ireland", code: "IE", dial_code: "+353" },
+  { name: "Japan", code: "JP", dial_code: "+81" },
+  { name: "Netherlands", code: "NL", dial_code: "+31" },
+  { name: "New Zealand", code: "NZ", dial_code: "+64" },
+  { name: "Singapore", code: "SG", dial_code: "+65" },
+  { name: "United Arab Emirates", code: "AE", dial_code: "+971" },
+  { name: "United Kingdom", code: "GB", dial_code: "+44" },
+  { name: "United States", code: "US", dial_code: "+1" },
+];
 
 const RequestForm = ({
   title = "Request Expert",
-  subtitle = "Fill out the form below and get connected with matched developers in less than 24 hours.",
+  subtitle = "Tell us what you’re building and we’ll help match you with the right developers.",
   badgeText = "Quick Hire",
-  buttonText = "Submit Hiring Request",
+  buttonText = "Prepare hiring request",
   textareaPlaceholder = "Tell us about your tech stack and hiring needs...",
   theme = { primary: "#286b94", secondary: "#1e3a8a" },
   className = "",
 }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [countryError, setCountryError] = useState(false);
+  const [phoneError, setPhoneError] = useState(false);
+  const [messageError, setMessageError] = useState(false);
+  const [countries, setCountries] = useState([]);
+  const [loadingCountries, setLoadingCountries] = useState(true);
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState(false);
+  const countryDropdownRef = useRef(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    country: "",
+    countryCode: "+91",
+    phone: "",
+    message: "",
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => setFormSubmitted(false), 5000);
-    setFormData({ name: "", email: "", phone: "", message: "" });
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadCountries = async () => {
+      let availableCountries = FALLBACK_COUNTRIES;
+
+      try {
+        const response = await fetch(COUNTRY_API, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Country list unavailable");
+
+        const result = await response.json();
+        if (!result.error && Array.isArray(result.data) && result.data.length) {
+          availableCountries = result.data
+            .filter((country) => country.name && country.dial_code)
+            .sort((first, second) => first.name.localeCompare(second.name));
+        }
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+
+      setCountries(availableCountries);
+      const india = availableCountries.find(
+        (country) => country.code === "IN" || country.name === "India",
+      );
+      if (india) {
+        setSelectedCountry(india);
+        setFormData((current) => ({
+          ...current,
+          country: india.name,
+          countryCode: india.dial_code,
+        }));
+      }
+      setLoadingCountries(false);
+    };
+
+    loadCountries();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!isCountryDropdownOpen) return undefined;
+
+    const handleOutsideClick = (event) => {
+      if (!countryDropdownRef.current?.contains(event.target)) {
+        setIsCountryDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [isCountryDropdownOpen]);
+
+  const filteredCountries = useMemo(() => {
+    const query = countrySearch.trim().toLowerCase();
+    if (!query) return countries;
+
+    return countries.filter(
+      (country) =>
+        country.name.toLowerCase().includes(query) ||
+        country.dial_code.includes(query),
+    );
+  }, [countries, countrySearch]);
+
+  const handleChange = (event) => {
+    const { name } = event.target;
+    const value =
+      name === "phone"
+        ? event.target.value.replace(/\D/g, "").slice(0, 15)
+        : event.target.value;
+    setFormData((current) => ({ ...current, [name]: value }));
+    setFormSubmitted(false);
+    if (name === "phone") {
+      const digitCount = value.replace(/\D/g, "").length;
+      setPhoneError(
+        digitCount > 15 || (phoneError && value.length > 0 && digitCount < 7),
+      );
+    }
+    if (name === "message" && messageError) {
+      setMessageError(value.trim().length < 20);
+    }
   };
+
+  const validatePhone = (value) => {
+    const digitCount = value.replace(/\D/g, "").length;
+    return digitCount >= 7 && digitCount <= 15;
+  };
+
+  const handleSelectCountry = (country) => {
+    setSelectedCountry(country);
+    setFormData((current) => ({
+      ...current,
+      country: country.name,
+      countryCode: country.dial_code,
+    }));
+    setCountrySearch("");
+    setIsCountryDropdownOpen(false);
+    setCountryError(false);
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!selectedCountry) {
+      setCountryError(true);
+      setIsCountryDropdownOpen(true);
+      return;
+    }
+
+    if (!validatePhone(formData.phone)) {
+      setPhoneError(true);
+      return;
+    }
+
+    if (formData.message.trim().length < 20) {
+      setMessageError(true);
+      return;
+    }
+
+    const subject = `Developer Hiring Request - ${title}`;
+    const body = `
+Hello Shilsha Technologies Team,
+
+I would like to discuss hiring developers for my project.
+
+Request Details
+-------------------------
+Request: ${title}
+Name: ${formData.name}
+Business email: ${formData.email}
+Country: ${formData.country || "Not provided"}
+Phone: ${formData.phone ? `${formData.countryCode} ${formData.phone}` : "Not provided"}
+
+Project requirements
+-------------------------
+${formData.message}
+
+Regards,
+${formData.name}
+`;
+
+    const mailto = `mailto:info@shilshatech.com?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+
+    setFormSubmitted(true);
+    window.location.href = mailto;
+  };
+
+  const inputClassName =
+    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#286b94] focus:ring-4 focus:ring-[#286b94]/10 dark:border-white/10 dark:bg-[#060c17] dark:text-white dark:placeholder:text-slate-500";
 
   return (
     <motion.div
       initial={{ opacity: 0, x: 30 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className={`rounded-3xl border p-8 border-slate-200/80 bg-white/90 shadow-2xl shadow-slate-200/50 dark:border-blue-500/30 dark:bg-[#0a1325]/90 backdrop-blur-2xl relative ${className}`}
+      className={`relative rounded-3xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl shadow-slate-200/50 backdrop-blur-2xl sm:p-8 dark:border-blue-500/25 dark:bg-[#0a1325]/95 dark:shadow-none ${className}`}
     >
       {badgeText && (
         <div
-          className="absolute -top-3 right-6 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white shadow-lg"
+          className="absolute -top-3 right-6 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg"
           style={{ background: theme.primary }}
         >
           {badgeText}
         </div>
       )}
 
-      <h3 className="text-xl font-extrabold mb-2">{title}</h3>
-      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+      <h3 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        {title}
+      </h3>
+      <p className="mb-6 mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
         {subtitle}
       </p>
 
-      {formSubmitted ? (
+      {formSubmitted && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="py-12 text-center space-y-3"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          role="status"
+          className="mb-5 flex gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/10"
         >
-          <div className="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
-            <CheckCircle2 size={28} />
-          </div>
-          <h4 className="font-bold text-lg text-emerald-600 dark:text-emerald-400">Request Received!</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Our technical team will reach out to you shortly.</p>
+          <CheckCircle2
+            size={18}
+            className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+          />
+          <p className="text-xs leading-5 text-emerald-800 dark:text-emerald-300">
+            Your email draft is being prepared. Review the details and send it
+            from your email app.
+          </p>
         </motion.div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Your Full Name</label>
+            <label
+              htmlFor="request-name"
+              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            >
+              Your full name <span className="text-red-500">*</span>
+            </label>
             <input
+              id="request-name"
+              name="name"
               type="text"
               required
-              placeholder="John Doe"
+              autoComplete="name"
+              placeholder="Your name"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-blue-500 dark:border-blue-500/20 dark:bg-[#060c17] dark:text-white"
+              onChange={handleChange}
+              className={inputClassName}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Business Email</label>
+            <label
+              htmlFor="request-email"
+              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            >
+              Business email <span className="text-red-500">*</span>
+            </label>
             <input
+              id="request-email"
+              name="email"
               type="email"
               required
-              placeholder="john@company.com"
+              autoComplete="email"
+              placeholder="you@company.com"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-blue-500 dark:border-blue-500/20 dark:bg-[#060c17] dark:text-white"
+              onChange={handleChange}
+              className={inputClassName}
             />
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="request-country"
+              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            >
+              Country <span className="text-red-500">*</span>
+            </label>
+
+            <div className="relative" ref={countryDropdownRef}>
+              <button
+                id="request-country"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={isCountryDropdownOpen}
+                aria-required="true"
+                aria-invalid={countryError}
+                aria-describedby={
+                  countryError ? "request-country-error" : undefined
+                }
+                disabled={loadingCountries}
+                onClick={() => setIsCountryDropdownOpen((open) => !open)}
+                className={`${inputClassName} flex items-center justify-between gap-2 text-left`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Globe2
+                    size={15}
+                    className="shrink-0 text-[#286b94] dark:text-blue-400"
+                  />
+                  <span className="truncate">
+                    {loadingCountries
+                      ? "Loading countries..."
+                      : selectedCountry
+                        ? selectedCountry.name
+                        : "Select country"}
+                  </span>
+                </span>
+                <ChevronDown
+                  size={15}
+                  className={`shrink-0 text-slate-400 transition-transform ${
+                    isCountryDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {isCountryDropdownOpen && !loadingCountries && (
+                <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                  <input
+                    type="search"
+                    value={countrySearch}
+                    onChange={(event) => setCountrySearch(event.target.value)}
+                    autoFocus
+                    placeholder="Search country or code..."
+                    aria-label="Search countries"
+                    className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-400 dark:border-slate-700 dark:bg-slate-950"
+                  />
+                  <div role="listbox" className="max-h-48 overflow-y-auto">
+                    {filteredCountries.length ? (
+                      filteredCountries.map((country) => (
+                        <button
+                          key={`${country.code}-${country.name}`}
+                          type="button"
+                          role="option"
+                          aria-selected={selectedCountry?.name === country.name}
+                          onClick={() => handleSelectCountry(country)}
+                          className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition-colors ${
+                            selectedCountry?.name === country.name
+                              ? "bg-blue-50 font-bold text-[#276ea5] dark:bg-blue-950/40 dark:text-sky-400"
+                              : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                          }`}
+                        >
+                          <span>{country.name}</span>
+                          <span className="font-mono text-[10px] text-slate-400">
+                            {country.dial_code}
+                          </span>
+                        </button>
+                      ))
+                    ) : (
+                      <p className="p-3 text-center text-xs text-slate-400">
+                        No country found
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+            {countryError && (
+              <p
+                id="request-country-error"
+                className="mt-1.5 text-xs text-red-600 dark:text-red-400"
+                role="alert"
+              >
+                Please select your country.
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Phone Number</label>
-            <input
-              type="tel"
-              placeholder="+1 (555) 000-0000"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-blue-500 dark:border-blue-500/20 dark:bg-[#060c17] dark:text-white"
-            />
+            <label
+              htmlFor="request-phone"
+              className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+            >
+              Mobile number <span className="text-red-500">*</span>
+            </label>
+            <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-all focus-within:border-[#286b94] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#286b94]/10 dark:border-white/10 dark:bg-[#060c17] dark:focus-within:bg-slate-950">
+              <span className="flex min-w-14 items-center justify-center border-r border-slate-200 bg-slate-100 px-3 font-mono text-xs font-bold text-slate-500 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300">
+                {formData.countryCode}
+              </span>
+              <input
+                id="request-phone"
+                name="phone"
+                type="tel"
+                required
+                autoComplete="tel-national"
+                aria-label="Mobile number"
+                aria-invalid={phoneError}
+                aria-describedby={
+                  phoneError ? "request-phone-error" : undefined
+                }
+                placeholder="9876543210"
+                maxLength={15}
+                inputMode="numeric"
+                value={formData.phone}
+                onChange={handleChange}
+                onBlur={() => {
+                  if (formData.phone && !validatePhone(formData.phone)) {
+                    setPhoneError(true);
+                  }
+                }}
+                className="w-full bg-transparent px-3.5 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white dark:placeholder:text-slate-500"
+              />
+            </div>
+            {phoneError && (
+              <p
+                id="request-phone-error"
+                className="mt-1.5 text-xs text-red-600 dark:text-red-400"
+                role="alert"
+              >
+                Enter a mobile number with 7 to 15 digits.
+              </p>
+            )}
           </div>
+        </div>
 
-          <div>
-            <label className="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-slate-300">Project Requirements</label>
-            <textarea
-              rows={3}
-              required
-              placeholder={textareaPlaceholder}
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-blue-500 dark:border-blue-500/20 dark:bg-[#060c17] dark:text-white resize-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full group inline-flex items-center justify-center gap-2.5 rounded-xl py-3.5 text-sm font-bold text-white shadow-xl transition-all hover:scale-[1.02]"
-            style={{ background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})` }}
+        <div>
+          <label
+            htmlFor="request-message"
+            className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
-            <span>{buttonText}</span>
-            <Send size={15} className="transition-transform group-hover:translate-x-1" />
-          </button>
-        </form>
-      )}
+            Project requirements
+          </label>
+          <textarea
+            id="request-message"
+            name="message"
+            rows={3}
+            required
+            minLength={20}
+            maxLength={2000}
+            aria-invalid={messageError}
+            aria-describedby={
+              messageError ? "request-message-error" : "request-message-count"
+            }
+            placeholder={textareaPlaceholder}
+            value={formData.message}
+            onChange={handleChange}
+            onBlur={() => {
+              if (formData.message.trim().length < 20) setMessageError(true);
+            }}
+            className={`${inputClassName} resize-y`}
+          />
+          <div className="mt-1.5 flex items-start justify-between gap-3">
+            {messageError ? (
+              <p
+                id="request-message-error"
+                className="text-xs text-red-600 dark:text-red-400"
+                role="alert"
+              >
+                Please enter at least 20 characters about your requirements.
+              </p>
+            ) : (
+              <span className="text-[11px] text-slate-400">
+                At least 20 characters
+              </span>
+            )}
+            <span
+              id="request-message-count"
+              className="shrink-0 text-[11px] text-slate-400"
+              aria-live="polite"
+            >
+              {formData.message.length}/2000
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-white/10 dark:bg-white/3">
+          <div className="flex items-start gap-2.5">
+            <Mail
+              size={16}
+              className="mt-0.5 shrink-0 text-[#286b94] dark:text-blue-400"
+            />
+            <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+              Submitting prepares an email to{" "}
+              <a
+                href="mailto:info@shilshatech.com"
+                className="font-semibold text-[#286b94] hover:underline dark:text-blue-400"
+              >
+                info@shilshatech.com
+              </a>
+              . Review it in your email app and send when ready.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl px-5 py-3.5 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-500/20"
+          style={{
+            background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
+          }}
+        >
+          <span>{buttonText}</span>
+          <Send
+            size={15}
+            className="transition-transform group-hover:translate-x-1"
+          />
+        </button>
+      </form>
     </motion.div>
   );
 };
