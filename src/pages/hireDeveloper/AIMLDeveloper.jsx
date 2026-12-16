@@ -126,7 +126,7 @@ const AIMLDeveloper = () => {
         title="Hire AI & ML Developers | Shilsha Technologies"
         description="Hire skilled AI and ML developers from Shilsha Technologies to build intelligent applications, automate workflows, and create custom machine learning solutions."
         keywords="hire AI ML developers, AI ML development, AI ML development services, AI ML development company, AI/ML development services, AI & ML development services, AI ML software development services, AI / ML development services, AI/ML development company, AI & ML development services company, AI and ML development company, AI-ML development services, AI/ML development services, AI & ML development company, custom AI ML software development services, AI & ML development service, AI ML development services company, AI ML development services provider, AI ML development solutions"
-        canonical="https://shilshatech.com/hire-developers/ai-ml-developer"
+        canonical="https://www.shilshatech.com/hire-developers/ai-ml-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         {/* Background Glow Orbs */}

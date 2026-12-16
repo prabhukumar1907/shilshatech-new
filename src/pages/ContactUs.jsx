@@ -657,7 +657,7 @@ const ContactUs = () => {
         title="Shilsha Technologies | Let's Connect"
         description="Connect with Shilsha Technologies to discuss your project needs, explore innovative IT solutions, and get expert support for your business goals."
         keywords=""
-        canonical="https://shilshatech.com/contact-us"
+        canonical="https://www.shilshatech.com/contact-us"
       />
       <main className="relative min-h-screen overflow-hidden bg-[#f7faff] font-sans text-slate-900 dark:bg-[#050a12] dark:text-white">
         {/* Background */}

@@ -83,7 +83,7 @@ const ManualTestingServicesPage = () => {
         title="Manual Testing Services | Shilsha Technologies"
         description="Ensure software quality with Shilsha Technologies' manual testing services, delivering comprehensive validation and user experience insights."
         keywords="manual testing services, software testing, quality assurance, user experience testing, software quality engineering"
-        canonical="https://shilshatech.com/technologies/manual-testing"
+        canonical="https://www.shilshatech.com/technologies/manual-testing"
       />
       <main
         className="min-h-screen overflow-hidden bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200"

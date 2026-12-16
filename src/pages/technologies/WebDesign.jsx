@@ -57,7 +57,7 @@ const WebDesignServicesPage = () => {
         title="Professional Web Design Services | Shilsha Tech"
         description="Build visually appealing and responsive websites with Shilsha Technologies' web design services, focused on usability, performance, and engagement."
         keywords="web design services, web design company, UI UX design, website development, responsive design"
-        canonical="https://shilshatech.com/technologies/web-design"
+        canonical="https://www.shilshatech.com/technologies/web-design"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden selection:bg-blue-200 selection:text-slate-900 dark:selection:bg-blue-500/30">
         <section className="relative pt-28 sm:pt-32 pb-14 sm:pb-20">

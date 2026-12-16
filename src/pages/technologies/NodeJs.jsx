@@ -104,7 +104,7 @@ const NodeJsServicesPage = () => {
         title="Node.js Development Services | Shilsha Technologies"
         description="Create fast and scalable backend solutions with Shilsha Technologies' Node.js development services, tailored to your application requirements."
         keywords="Node.js development services, Node.js development company, Node.js backend development, Node.js consulting, Node.js API development"
-        canonical="https://shilshatech.com/technologies/nodejs-development-services"
+        canonical="https://www.shilshatech.com/technologies/nodejs-development-services"
       />
       <div className="min-h-screen bg-[#fafafa] dark:bg-[#050914] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-green-500 selection:text-white">
         {/* Background */}

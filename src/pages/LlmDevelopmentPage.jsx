@@ -69,7 +69,7 @@ const LlmDevelopmentPage = () => {
         title="LLM Development Services | Shilsha Technologies"
         description="Build powerful AI applications with Shilsha Technologies' LLM development services, offering custom language models and intelligent AI solutions."
         keywords="LLM development services, LLM development company, custom LLM development, LLM application development, LLM app development, LLM product development, custom LLM development services, LLM application development company, LLM software development, LLM development solutions"
-        canonical="https://shilshatech.com/llm-development"
+        canonical="https://www.shilshatech.com/llm-development"
       />
       <div
       className="

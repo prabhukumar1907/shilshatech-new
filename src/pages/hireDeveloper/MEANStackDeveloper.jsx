@@ -124,7 +124,7 @@ const MEANStackDeveloper = () => {
         title="Hire MEAN Stack Developers | Shilsha Technologies"
         description="Hire MEAN stack developers from Shilsha Technologies to create scalable web applications with MongoDB, Express.js, Angular, and Node.js."
         keywords="hire MEAN stack developer, MEAN developers for hire, dedicated MEAN stack developer, MEAN stack development services, remote MEAN developer"
-        canonical="https://shilshatech.com/hire-developers/mean-stack-developer"
+        canonical="https://www.shilshatech.com/hire-developers/mean-stack-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

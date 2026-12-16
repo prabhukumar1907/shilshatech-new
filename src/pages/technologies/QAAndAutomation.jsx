@@ -46,7 +46,7 @@ const QaAutomationServicesPage = () => {
         title="QA Automation Services | Shilsha Technologies"
         description="Improve software quality with Shilsha Technologies' QA automation services, designed to streamline testing, reduce errors, and ensure reliable releases."
         keywords="QA automation services, QA automation testing company, automated quality assurance, test automation services, software QA automation, QA services, automation services, software testing, quality assurance, user experience testing, software quality engineering"
-        canonical="https://shilshatech.com/technologies/qa-automation"
+        canonical="https://www.shilshatech.com/technologies/qa-automation"
       />
       <main
         className="min-h-screen overflow-hidden bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans"

@@ -124,7 +124,7 @@ const NodejsDeveloper = () => {
         title="Hire Node.js Developers | Shilsha Technologies"
         description="Hire skilled Node.js developers from Shilsha Technologies to build secure, scalable, and high-performance web applications tailored to your business needs."
         keywords="hire Node.js developer, hire NodeJS developers, dedicated Node.js developer, Node.js developer for hire, remote Node.js developer, Node.js development services"
-        canonical="https://shilshatech.com/hire-developers/nodejs-developer"
+        canonical="https://www.shilshatech.com/hire-developers/nodejs-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

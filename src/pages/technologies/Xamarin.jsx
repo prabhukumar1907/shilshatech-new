@@ -57,7 +57,7 @@ const DotNetMauiServicesPage = () => {
         title="Xamarin App Development | Shilsha Technologies"
         description="Develop feature-rich cross-platform mobile apps with Shilsha Technologies' Xamarin expertise, delivering consistent experiences across devices."
         keywords="Xamarin app development company, Xamarin development services, Xamarin developers, cross platform mobile app development"
-        canonical="https://shilshatech.com/technologies/xamarin-app-development-company"
+        canonical="https://www.shilshatech.com/technologies/xamarin-app-development-company"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden">
         <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">

@@ -103,7 +103,7 @@ const JavaServicesPage = () => {
         title="Java Development Services | Shilsha Technologies"
         description="Build secure and scalable applications with Shilsha Technologies' Java development services, designed for reliable performance and business growth"
         keywords="Java development services, Java development company, Java software development, custom Java application development, Java developers"
-        canonical="https://shilshatech.com/technologies/java-development-services"
+        canonical="https://www.shilshatech.com/technologies/java-development-services"
       />
       <div className="min-h-screen bg-[#fafafa] dark:bg-[#050914] text-slate-900 dark:text-white overflow-hidden font-sans selection:bg-orange-500 selection:text-white">
         {/* Ambient Background */}

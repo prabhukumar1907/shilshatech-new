@@ -125,7 +125,7 @@ const FullStackDeveloper = () => {
         title="Hire Full Stack Developers | Shilsha Technologies"
         description="Hire skilled full stack developers from Shilsha Technologies to build scalable web applications with reliable frontend and backend expertise."
         keywords="full stack developer, full-stack developer, full-stack development, full stack development, full stack development bootcamp, full stack development services, full stack web developer bootcamp, hire full stack developer, full stack developer bootcamp, full stack developer recruitment, full stack development company, full stack web development"
-        canonical="https://shilshatech.com/hire-developers/full-stack-developer"
+        canonical="https://www.shilshatech.com/hire-developers/full-stack-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

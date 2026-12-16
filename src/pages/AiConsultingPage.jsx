@@ -105,7 +105,7 @@ const AiConsultingPage = () => {
         title="AI Consulting Services | Shilsha Technologies"
         description="Transform your business with Shilsha Technologies' AI consulting services. Discover smart AI strategies, automation, and intelligent business solutions."
         keywords="AI consulting company, AI consultant company, AI consulting services company, Gen AI consulting company, AI agent consulting company, AI consultancy company, AI technology consulting company"
-        canonical="https://shilshatech.com/ai-consulting-company"
+        canonical="https://www.shilshatech.com/ai-consulting-company"
       />
       <div className="min-h-screen mt-22 bg-[#f7faff] dark:bg-[#050a12] text-slate-900 dark:text-white overflow-hidden font-sans">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">

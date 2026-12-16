@@ -342,7 +342,7 @@ ${formData.name}
         title="Careers at Shilsha Technologies | Join Our Team"
         description="Explore career opportunities at Shilsha Technologies. Join our team of innovative professionals and contribute to building impactful digital products."
         keywords="Shilsha Technologies careers, job openings, software development jobs, design jobs, engineering careers, join our team"
-        canonical="https://shilshatech.com/careers"
+        canonical="https://www.shilshatech.com/careers"
       />
       <style>{`
         @keyframes careerFloat {

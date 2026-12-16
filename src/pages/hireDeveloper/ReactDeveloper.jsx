@@ -124,7 +124,7 @@ const ReactDeveloper = () => {
         title="Hire React Developers | Shilsha Technologies"
         description="Hire experienced React developers from Shilsha Technologies to build fast, responsive, and scalable web applications tailored to your business needs."
         keywords="hire React developer, hire ReactJS developer, dedicated React developer, React developer for hire, ReactJS development services, remote React developer"
-        canonical="https://shilshatech.com/hire-developers/react-developer"
+        canonical="https://www.shilshatech.com/hire-developers/react-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

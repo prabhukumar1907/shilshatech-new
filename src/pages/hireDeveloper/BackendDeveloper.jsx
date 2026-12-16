@@ -124,7 +124,7 @@ const BackendDeveloper = () => {
         title="Hire Backend Developers | Shilsha Technologies"
         description="Hire backend developers from Shilsha Technologies to build secure, scalable server-side systems, APIs, and database-driven applications."
         keywords="hire backend developer, backend developers for hire, dedicated backend developer, back end developer for hire, remote backend developer"
-        canonical="https://shilshatech.com/hire-developers/backend-developer"
+        canonical="https://www.shilshatech.com/hire-developers/backend-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

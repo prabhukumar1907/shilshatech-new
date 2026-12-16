@@ -124,7 +124,7 @@ const MERNStackDeveloper = () => {
         title="Hire MERN Stack Developers | Shilsha Technologies"
         description="Build dynamic web applications with MERN stack developers from Shilsha Technologies, using MongoDB, Express.js, React, and Node.js."
         keywords="hire MERN stack developer, MERN developers for hire, dedicated MERN stack developer, MERN stack development services, remote MERN developer"
-        canonical="https://shilshatech.com/hire-developers/mern-stack-developer"
+        canonical="https://www.shilshatech.com/hire-developers/mern-stack-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

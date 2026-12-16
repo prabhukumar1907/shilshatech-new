@@ -112,7 +112,7 @@ const NaturalLanguageProcessingPage = () => {
         title="Natural Language Processing Services | Shilsha Tech"
         description="Enhance business communication with Shilsha Technologies' NLP solutions for text analysis, language understanding, chatbots, and intelligent automation."
         keywords="NLP development services, hire NLP developers, NLP development company, NLP development, NLP developer, NLP developers, hire NLP developer, NLP business development services, NLP chatbot development"
-        canonical="https://shilshatech.com/natural-language-processing"
+        canonical="https://www.shilshatech.com/natural-language-processing"
       />
       <div
       className="

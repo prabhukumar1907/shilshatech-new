@@ -124,7 +124,7 @@ const FrontendDeveloper = () => {
         title="Hire Frontend Developers | Shilsha Technologies"
         description="Create responsive, engaging user interfaces with frontend developers from Shilsha Technologies, focused on usability, speed, and performance."
         keywords="hire frontend developer, frontend developers for hire, dedicated frontend developer, front end developer for hire, remote frontend developer"
-        canonical="https://shilshatech.com/hire-developers/frontend-developer"
+        canonical="https://www.shilshatech.com/hire-developers/frontend-developer"
       />
       <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
         <div

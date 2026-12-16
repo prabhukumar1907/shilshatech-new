@@ -49,7 +49,7 @@ const JenkinsServicesPage = () => {
         title="Jenkins DevOps Services | Shilsha Technologies"
         description="Accelerate software delivery with Shilsha Technologies' Jenkins services, automating CI/CD pipelines, testing, and deployment workflows."
         keywords="Jenkins DevOps services, Jenkins automation, CI/CD pipelines, software delivery, DevOps consulting"
-        canonical="https://shilshatech.com/technologies/jenkins"
+        canonical="https://www.shilshatech.com/technologies/jenkins"
       />
       <div className="min-h-screen pt-24 pb-10 bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 transition-colors duration-200 font-sans selection:bg-[#fca5a5] selection:text-white overflow-hidden">
         <section className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-12 lg:pb-16">
