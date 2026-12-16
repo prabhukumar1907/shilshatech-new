@@ -1,0 +1,27 @@
+# Shilsha Technologies
+
+> Shilsha Technologies is a software development company in Noida, India. It provides custom software, AI, web and mobile application development, cloud, and quality engineering services.
+
+Base URL: https://www.shilshatech.com/
+
+Use the linked pages for current service details, company information, and ways to contact Shilsha Technologies. The site is maintained by Shilsha Technologies.
+
+## Company
+
+- [About Shilsha Technologies](https://www.shilshatech.com/about-us): Company background, capabilities, and approach to software delivery.
+- [Contact Shilsha Technologies](https://www.shilshatech.com/contact-us): Contact details and the inquiry form for project discussions.
+- [Careers](https://www.shilshatech.com/careers): Current information about careers and opportunities.
+
+## Services
+
+- [Services overview](https://www.shilshatech.com/services): Overview of software development and technology services.
+- [AI development](https://www.shilshatech.com/ai-development): AI solution development services.
+- [AI consulting](https://www.shilshatech.com/ai-consulting-company): AI consulting and implementation services.
+- [Web application development](https://www.shilshatech.com/services/web-application-development): Web application design and development services.
+- [Mobile application development](https://www.shilshatech.com/services/mobile-app-development): Mobile application development services.
+- [Application support](https://www.shilshatech.com/services/application-support): Application maintenance and support services.
+
+## Policies
+
+- [Privacy policy](https://www.shilshatech.com/privacy-policy): Information about privacy practices.
+- [Terms and conditions](https://www.shilshatech.com/terms-and-conditions): Terms governing use of the website and its services.
