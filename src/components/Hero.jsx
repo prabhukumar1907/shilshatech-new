@@ -249,7 +249,7 @@ const TypingHeadline = memo(function TypingHeadline() {
   }, [currentText, isDeleting, phraseIndex]);
 
   return (
-    <span className="relative ml-[-0.04em] inline-grid min-h-[1.1em] align-baseline whitespace-nowrap text-[clamp(0.65em,4vw,0.78em)] leading-[1.1]">
+    <span className="relative ml-[-0.04em] inline-grid min-h-[1.1em] align-baseline whitespace-nowrap text-[0.86em] leading-[1.1] sm:text-[clamp(0.72em,4vw,0.78em)]">
       <span
         aria-hidden="true"
         className="invisible col-start-1 row-start-1 whitespace-nowrap"
@@ -1243,10 +1243,10 @@ const Hero = () => {
             className="
             mt-9
             flex
-            flex-wrap
+            flex-nowrap
             items-center
             justify-center
-            gap-4
+            gap-2
             sm:gap-6
           "
           >
@@ -1257,17 +1257,18 @@ const Hero = () => {
               group
               relative
               inline-flex
+              whitespace-nowrap
               items-center
-              gap-3
+              gap-2
               overflow-hidden
               rounded-full
               bg-linear-to-r
               from-[#286b94]
               via-[#6ea1ff]
               to-[#38bdf8]
-              px-6
-              py-3
-              text-sm
+              px-3
+              py-2.5
+              text-[11px]
               font-bold
               text-white
               shadow-[0_0_0_0_rgba(40,107,148,0.7),0_16px_40px_rgba(30,58,138,0.25)]
@@ -1280,8 +1281,10 @@ const Hero = () => {
               hover:shadow-[0_0_35px_rgba(40,107,148,0.5),0_22px_50px_rgba(30,58,138,0.35)]
               hover:ring-white/40
               active:translate-y-0
+              sm:gap-3
               sm:px-8
               sm:py-3.5
+              sm:text-sm
             "
             >
               <span
@@ -1319,15 +1322,16 @@ const Hero = () => {
               className="
               group
               inline-flex
+              whitespace-nowrap
               items-center
-              gap-2
+              gap-1
               rounded-full
               border
               border-slate-300
               bg-white/70
-              px-2
-              py-2.5
-              text-sm
+              px-1.5
+              py-2
+              text-[10px]
               font-bold
               text-slate-800
               shadow-md
@@ -1345,14 +1349,17 @@ const Hero = () => {
               dark:hover:bg-[#0a1929]/90
               dark:hover:text-[#6ea1ff]
               dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
+              sm:gap-2
+              sm:px-2
               sm:py-3
+              sm:text-sm
             "
             >
               <span
                 className="
                 flex
-                h-8
-                w-8
+                h-6
+                w-6
                 items-center
                 justify-center
                 rounded-full
@@ -1367,9 +1374,11 @@ const Hero = () => {
                 dark:border-[#6ea1ff]/40
                 dark:text-[#6ea1ff]
                 dark:group-hover:border-[#6ea1ff]
+                sm:h-8
+                sm:w-8
               "
               >
-                <Globe size={14} />
+                <Globe size={12} className="sm:h-3.5 sm:w-3.5" />
               </span>
 
               <span>Explore Our Services</span>
