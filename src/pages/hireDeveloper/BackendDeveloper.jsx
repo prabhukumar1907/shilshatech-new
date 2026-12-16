@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import {
   Server,
   Database,
@@ -11,11 +11,11 @@ import {
   Users,
   Clock,
   Award,
-  ChevronDown,
   Sparkles,
   Terminal,
 } from "lucide-react";
 import Footer from "../../components/Footer";
+import DeveloperFAQSection from "../../components/DeveloperFAQSection";
 import RequestForm from "../../components/RequestForm";
 import SEO from "../../components/SEO";
 
@@ -99,24 +99,37 @@ const comparisonData = [
 const faqs = [
   {
     q: "How fast can I hire a Backend Developer from Shilsha Technologies?",
-    a: "We can onboard vetted senior backend developers within 24 to 48 hours of initial requirement alignment.",
+    a: "We can onboard vetted senior backend developers within 24 to 48 hours of initial requirement " +
+      "alignment. To get started, we’ll confirm the project scope, seniority, required skills, and " +
+      "preferred engagement model. We then coordinate profile review and interviews, and agree on a " +
+      "start date once the fit and availability are confirmed.",
   },
   {
     q: "What tech stacks and databases do your backend developers specialize in?",
-    a: "Our backend engineers are proficient across multiple stacks including Node.js, Python, Java, Go, and relational/NoSQL databases like PostgreSQL, MongoDB, and Redis.",
+    a: "Our backend engineers are proficient across multiple stacks including Node.js, Python, Java, " +
+      "Go, and relational/NoSQL databases like PostgreSQL, MongoDB, and Redis. Tell us about your " +
+      "current architecture, preferred frameworks, integrations, and delivery practices. We’ll use " +
+      "those details to discuss a suitable skill match and identify the areas the developer will " +
+      "support.",
   },
   {
     q: "Can I interview the Backend developers before hiring?",
-    a: "Yes, absolutely. We encourage direct technical interviews so you can assess their architectural design skills, coding standards, and problem-solving abilities.",
+    a: "Yes, absolutely. We encourage direct technical interviews so you can assess their " +
+      "architectural design skills, coding standards, and problem-solving abilities. You can focus " +
+      "the conversation on practical tasks, architecture decisions, communication, and day-to-day " +
+      "collaboration. After you choose a candidate, we’ll align on onboarding details, access, and " +
+      "the initial project priorities.",
   },
   {
     q: "What if I am not satisfied with the developer's output?",
-    a: "We provide a risk-free 2-week trial period with an immediate, hassle-free replacement guarantee if expectations are not met.",
+    a: "We provide a risk-free 2-week trial period with an immediate, hassle-free replacement " +
+      "guarantee if expectations are not met. Share specific feedback with us so we can understand " +
+      "what is missing and agree on next steps. If a transition is needed, we’ll coordinate a " +
+      "handover and help match the replacement to your project context.",
   },
 ];
 
 const BackendDeveloper = () => {
-  const [openFaq, setOpenFaq] = useState(null);
 
   return (
     <>
@@ -362,63 +375,7 @@ const BackendDeveloper = () => {
             </div>
           </motion.div>
 
-          {/* FAQ Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full max-w-4xl"
-          >
-            <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-                Got questions about hiring backend developers? We have answers.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <div
-                    key={index}
-                    className="rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl overflow-hidden shadow-lg transition-all"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full flex items-center cursor-pointer justify-between p-5 text-left font-bold text-sm sm:text-base focus:outline-none"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`transition-transform duration-300 text-blue-500 shrink-0 ml-4 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-blue-500/10 pt-3">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
+          <DeveloperFAQSection faqs={faqs} subtitle="Got questions about hiring backend developers? We have answers." className="mt-16 w-full max-w-4xl" />
         </div>
       </section>
       <Footer />

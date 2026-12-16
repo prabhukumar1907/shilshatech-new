@@ -44,13 +44,17 @@ const SiVuedotjs = createLazyIcon(() =>
   import("react-icons/si").then(({ SiVuedotjs }) => ({ default: SiVuedotjs })),
 );
 const SiNextdotjs = createLazyIcon(() =>
-  import("react-icons/si").then(({ SiNextdotjs }) => ({ default: SiNextdotjs })),
+  import("react-icons/si").then(({ SiNextdotjs }) => ({
+    default: SiNextdotjs,
+  })),
 );
 const SiOpenjdk = createLazyIcon(() =>
   import("react-icons/si").then(({ SiOpenjdk }) => ({ default: SiOpenjdk })),
 );
 const SiNodedotjs = createLazyIcon(() =>
-  import("react-icons/si").then(({ SiNodedotjs }) => ({ default: SiNodedotjs })),
+  import("react-icons/si").then(({ SiNodedotjs }) => ({
+    default: SiNodedotjs,
+  })),
 );
 const SiDotnet = createLazyIcon(() =>
   import("react-icons/si").then(({ SiDotnet }) => ({ default: SiDotnet })),
@@ -152,7 +156,11 @@ const TbBrandAzure = createLazyIcon(() =>
 );
 
 const DeferredIcon = ({ children }) => (
-  <Suspense fallback={<span aria-hidden="true" className="inline-block h-4 w-4 shrink-0" />}>
+  <Suspense
+    fallback={
+      <span aria-hidden="true" className="inline-block h-4 w-4 shrink-0" />
+    }
+  >
     {children}
   </Suspense>
 );
@@ -273,7 +281,7 @@ const hireDevelopers = [
     label: "Python Developer",
     href: "/hire-developers/python-developer",
     desc: "Robust scripting, data analytics & APIs",
-    icon: <SiPython className="shrink-0 text-blue-600" size={16} />,
+    icon: <SiPython className="shrink-0 text-[#3D79AA]" size={16} />,
   },
   {
     label: "DevOps Engineer",
@@ -801,7 +809,6 @@ const Navbar = () => {
                     </Link>
                   ))}
                 </div>
-
               </div>
             </div>
           </div>
@@ -839,9 +846,7 @@ const Navbar = () => {
                 strokeWidth={2}
                 aria-hidden="true"
                 className={`shrink-0 transition-transform duration-200 ${
-                  desktopDropdown === "hire"
-                    ? "rotate-180 text-[#6ea1ff]"
-                    : ""
+                  desktopDropdown === "hire" ? "rotate-180 text-[#6ea1ff]" : ""
                 }`}
               />
             </button>
@@ -990,7 +995,7 @@ const Navbar = () => {
               </div>
             </div>
           </div>
-           {/* Career */}
+          {/* Career */}
           <NavLink to="/careers" onClick={closeMenus}>
             Careers
           </NavLink>
@@ -1092,10 +1097,7 @@ const Navbar = () => {
             : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
         }`}
       >
-        <nav
-          aria-label="Mobile navigation"
-          className="flex flex-col gap-1"
-        >
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
           {/* HOME */}
 
           <Link
@@ -1121,18 +1123,14 @@ const Navbar = () => {
               type="button"
               aria-label="Open Services submenu"
               aria-expanded={mobileServicesOpen}
-              onClick={() =>
-                setMobileServicesOpen((current) => !current)
-              }
+              onClick={() => setMobileServicesOpen((current) => !current)}
               className="flex cursor-pointer items-center justify-center rounded-r-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
             >
               <ChevronDown
                 size={15}
                 strokeWidth={2}
                 className={`shrink-0 transition-transform duration-200 ${
-                  mobileServicesOpen
-                    ? "rotate-180 text-[#6ea1ff]"
-                    : ""
+                  mobileServicesOpen ? "rotate-180 text-[#6ea1ff]" : ""
                 }`}
               />
             </button>
@@ -1186,18 +1184,14 @@ const Navbar = () => {
                 type="button"
                 aria-label="Open Hire Developers submenu"
                 aria-expanded={mobileHireOpen}
-                onClick={() =>
-                  setMobileHireOpen((current) => !current)
-                }
+                onClick={() => setMobileHireOpen((current) => !current)}
                 className="flex cursor-pointer items-center justify-center rounded-r-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
               >
                 <ChevronDown
                   size={15}
                   strokeWidth={2}
                   className={`shrink-0 transition-transform duration-200 ${
-                    mobileHireOpen
-                      ? "rotate-180 text-[#6ea1ff]"
-                      : ""
+                    mobileHireOpen ? "rotate-180 text-[#6ea1ff]" : ""
                   }`}
                 />
               </button>
@@ -1239,9 +1233,7 @@ const Navbar = () => {
           <button
             type="button"
             aria-expanded={mobileTechOpen}
-            onClick={() =>
-              setMobileTechOpen((current) => !current)
-            }
+            onClick={() => setMobileTechOpen((current) => !current)}
             className="flex cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
           >
             <span>Technologies</span>
@@ -1250,9 +1242,7 @@ const Navbar = () => {
               size={15}
               strokeWidth={2}
               className={`shrink-0 transition-transform duration-200 ${
-                mobileTechOpen
-                  ? "rotate-180 text-[#6ea1ff]"
-                  : ""
+                mobileTechOpen ? "rotate-180 text-[#6ea1ff]" : ""
               }`}
             />
           </button>
@@ -1263,10 +1253,7 @@ const Navbar = () => {
                 const Icon = group.icon;
 
                 return (
-                  <div
-                    key={group.category}
-                    className="flex flex-col gap-1"
-                  >
+                  <div key={group.category} className="flex flex-col gap-1">
                     <div className="flex items-center gap-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-[#6ea1ff]">
                       <Icon size={12} className="shrink-0" />
                       <span>{group.category}</span>
