@@ -154,10 +154,10 @@ const AboutUs = () => {
       const now = new Date();
       const istOffset = 5.5 * 60 * 60 * 1000; // IST is UTC+5:30
       const istTime = new Date(now.getTime() + istOffset);
-      
+
       const day = istTime.getDay(); // 0 = Sunday, 6 = Saturday
       const hours = istTime.getHours();
-      
+
       // Check if it's a weekday (Monday = 1 to Friday = 5)
       if (day >= 1 && day <= 5) {
         // Check if it's between 9 AM and 7 PM
@@ -173,10 +173,10 @@ const AboutUs = () => {
     };
 
     checkAvailability();
-    
+
     // Update every minute
     const interval = setInterval(checkAvailability, 60000);
-    
+
     return () => clearInterval(interval);
   }, []);
 
@@ -185,7 +185,7 @@ const AboutUs = () => {
       <SEO
         title="Shilsha Technologies | Our Story & Expertise"
         description="Discover Shilsha Technologies, a technology partner delivering web development, mobile apps, AI solutions, and custom software for business growth."
-        keywords=""
+        keywords="Shilsha Technologies, Shilsha Tech, technology company, IT services company, software development company, web development services, mobile app development, custom software development, AI solutions, artificial intelligence services, digital transformation, IT consulting, business automation, enterprise software solutions, innovative technology solutions, digital product development, technology partner, software solutions for businesses"
         canonical="https://www.shilshatech.com/about-us"
       />
       <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#050b14] dark:text-white font-sans overflow-hidden">
@@ -654,12 +654,15 @@ const AboutUs = () => {
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-row gap-3 rounded-xl bg-gradient-to-br from-blue-50 to-white border border-slate-200 p-4 shadow-sm dark:from-slate-800/50 dark:to-slate-900/50 dark:border-slate-700">
+                <div className="mt-5 flex flex-row gap-3 rounded-xl bg-linear-to-br from-blue-50 to-white border border-slate-200 p-4 shadow-sm dark:from-slate-800/50 dark:to-slate-900/50 dark:border-slate-700">
                   <a
                     href="mailto:info@shilshatech.com"
                     className="inline-flex items-start gap-2 rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-[#276ea5]/50 hover:shadow-md hover:text-[#276ea5] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:border-[#38bdf8]/50 dark:hover:text-[#38bdf8] dark:hover:shadow-lg transition-all"
                   >
-                    <Mail size={14} className="text-[#276ea5] dark:text-[#38bdf8] mt-0.5" />
+                    <Mail
+                      size={14}
+                      className="text-[#276ea5] dark:text-[#38bdf8] mt-0.5"
+                    />
                     info@shilshatech.com
                   </a>
 
@@ -667,18 +670,30 @@ const AboutUs = () => {
                     href="tel:+919266300671"
                     className="inline-flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-[#276ea5]/50 hover:shadow-md hover:text-[#276ea5] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300 dark:hover:border-[#38bdf8]/50 dark:hover:text-[#38bdf8] dark:hover:shadow-lg transition-all"
                   >
-                    <Phone size={14} className="text-[#276ea5] dark:text-[#38bdf8]" />
+                    <Phone
+                      size={14}
+                      className="text-[#276ea5] dark:text-[#38bdf8]"
+                    />
                     +91-926-630-0671
                   </a>
                 </div>
 
                 <div className="mt-4 flex items-center gap-2">
-                  <Clock3 size={14} className={isAvailable ? "text-emerald-600" : "text-slate-400"} />
+                  <Clock3
+                    size={14}
+                    className={
+                      isAvailable ? "text-emerald-600" : "text-slate-400"
+                    }
+                  />
                   <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                     Mon - Fri · 9:00 AM - 7:00 PM IST
                   </span>
-                  <span className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <span
+                    className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`}
+                    />
                     {isAvailable ? "Available" : "Closed"}
                   </span>
                 </div>
