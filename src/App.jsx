@@ -4,7 +4,7 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import PageLoader from "./lib/PageLoader";
-const Home = lazy(() => import("./pages/Home"));
+import Home from "./pages/Home";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(

@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from "lucide-react";
-import askingImg from "../assets/images/flat-people-asking-questions_23-2148919346.jpg";
+import askingImg from "../assets/images/flat-people-asking-questions_23-2148919346.webp";
 
 const ABOVE_FOLD = false;
 

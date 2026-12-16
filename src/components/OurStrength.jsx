@@ -8,7 +8,7 @@ import {
   Rocket,
   ArrowUpRight,
 } from "lucide-react";
-import strengthImg from "../assets/images/Group 38.png";
+import strengthImg from "../assets/images/Group 38.webp";
 
 const theme = {
   primary: "#286b94",

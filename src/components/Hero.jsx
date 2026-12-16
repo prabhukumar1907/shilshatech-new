@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroVideo from "../assets/videos/hero_video.mp4";
-const heroImage = "/images/hero-background.webp";
+const heroImage = "/images/hero-background-19306d0087.webp";
 
 import {
   ArrowUpRight,
@@ -364,7 +364,7 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
   const isLeft = side === "left";
 
   return (
-    <AnimatePresence mode="popLayout">
+    <AnimatePresence mode="sync">
       {tags.map(({ label, offset }) => (
         <motion.div
           key={label}
