@@ -1,7 +1,8 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import heroImage from "../assets/images/Hero-image1.png";
 import heroVideo from "../assets/videos/hero_video.mp4";
+const heroImage = "/images/hero-background.webp";
+
 import {
   ArrowUpRight,
   Sparkles,
@@ -903,7 +904,7 @@ const Hero = () => {
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           poster={heroImage}
           className="hero-background-video absolute inset-0 h-full w-full object-cover object-[72%_center] lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-[43%] lg:object-[90%_center]"
         >
