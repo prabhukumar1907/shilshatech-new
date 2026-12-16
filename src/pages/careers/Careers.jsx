@@ -741,7 +741,7 @@ ${formData.name}
                         </div>
 
                         <div className="hidden rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[9px] text-slate-400 dark:border-white/10 dark:bg-white/3 sm:block">
-                          shilshatech.com/careers
+                          https://www.shilshatech.com/careers
                         </div>
                       </div>
 
@@ -1787,6 +1787,7 @@ ${formData.name}
                       shadow-lg
                       transition
                       duration-300
+                      cursor-pointer
                       hover:-translate-y-0.5
                     "
                     style={{

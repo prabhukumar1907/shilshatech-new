@@ -680,9 +680,9 @@ const ModelTrainingPage = () => {
                 className="
                   absolute
                   z-20
-                  -bottom-2
-                  right-1
-                  sm:right-0
+                  bottom-3
+                  right-2
+                  sm:right-1
                   px-3
                   py-2
                   rounded-xl
@@ -724,23 +724,15 @@ const ModelTrainingPage = () => {
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-          <div
-            className="
-              grid
-              grid-cols-1
-              md:grid-cols-3
-              overflow-hidden
-              rounded-[1.75rem]
-              border
-              border-slate-200
-              dark:border-white/10
-              bg-white
-              dark:bg-[#08111f]
-              shadow-lg
-              shadow-slate-900/4
-            "
-          >
+        <section className="relative z-10 mx-auto mt-2 max-w-7xl px-4 sm:px-6 lg:-translate-x-2 lg:px-8">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#276ea5] dark:text-blue-300">Explore AI model training</p>
+              <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">From data to production</h2>
+            </div>
+            <span className="hidden text-sm text-slate-500 dark:text-slate-400 sm:block">The building blocks of reliable machine learning</span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {features.map((feature, index) => {
               const Icon = feature.icon;
 
@@ -754,17 +746,7 @@ const ModelTrainingPage = () => {
                   whileHover={{
                     backgroundColor: "rgba(39,110,165,0.035)",
                   }}
-                  className={`
-                    relative
-                    p-5
-                    sm:p-6
-                    group
-                    ${
-                      index !== features.length - 1
-                        ? "border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/10"
-                        : ""
-                    }
-                  `}
+                  className="group h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg dark:border-white/10 dark:bg-[#08111f] dark:hover:border-blue-400/30 sm:p-6"
                 >
                   <div className="flex items-start justify-between">
                     <div
@@ -818,7 +800,7 @@ const ModelTrainingPage = () => {
                       dark:text-blue-300
                     "
                   >
-                    Explore capability
+                    Explore {feature.title.toLowerCase()}
                     <ArrowRight
                       size={12}
                       className="group-hover:translate-x-1 transition-transform"
