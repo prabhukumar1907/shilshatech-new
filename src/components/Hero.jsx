@@ -1259,16 +1259,16 @@ const Hero = () => {
               inline-flex
               whitespace-nowrap
               items-center
-              gap-2
+              gap-2.5
               overflow-hidden
               rounded-full
               bg-linear-to-r
               from-[#286b94]
               via-[#6ea1ff]
               to-[#38bdf8]
-              px-3
-              py-2.5
-              text-[11px]
+              px-4
+              py-3
+              text-xs
               font-bold
               text-white
               shadow-[0_0_0_0_rgba(40,107,148,0.7),0_16px_40px_rgba(30,58,138,0.25)]
@@ -1329,9 +1329,9 @@ const Hero = () => {
               border
               border-slate-300
               bg-white/70
-              px-1.5
-              py-2
-              text-[10px]
+              px-2
+              py-2.5
+              text-[11px]
               font-bold
               text-slate-800
               shadow-md
@@ -1358,8 +1358,8 @@ const Hero = () => {
               <span
                 className="
                 flex
-                h-6
-                w-6
+                h-7
+                w-7
                 items-center
                 justify-center
                 rounded-full
@@ -1378,7 +1378,7 @@ const Hero = () => {
                 sm:w-8
               "
               >
-                <Globe size={12} className="sm:h-3.5 sm:w-3.5" />
+                <Globe size={13} className="sm:h-3.5 sm:w-3.5" />
               </span>
 
               <span>Explore Our Services</span>
