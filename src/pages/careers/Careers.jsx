@@ -1709,9 +1709,7 @@ ${formData.name}
                           </option>
                         ))}
 
-                        <option value="General Application">
-                          General Application
-                        </option>
+                        <option value="Other">Other</option>
                       </select>
                     </div>
 
