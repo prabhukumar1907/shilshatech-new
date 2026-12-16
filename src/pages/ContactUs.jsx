@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
+import { isBusinessAvailable } from "../utils/businessAvailability";
 
 const COUNTRY_API = "https://countriesnow.space/api/v0.1/countries/codes";
 const MAP_URL =
@@ -211,29 +212,11 @@ const CountrySelector = memo(function CountrySelector({
 });
 
 const ContactInformation = memo(function ContactInformation() {
-  const [isAvailable, setIsAvailable] = useState(false);
+  const [isAvailable, setIsAvailable] = useState(isBusinessAvailable);
 
   useEffect(() => {
     const checkAvailability = () => {
-      const now = new Date();
-      const istOffset = 5.5 * 60 * 60 * 1000; // IST is UTC+5:30
-      const istTime = new Date(now.getTime() + istOffset);
-
-      const day = istTime.getDay(); // 0 = Sunday, 6 = Saturday
-      const hours = istTime.getHours();
-
-      // Check if it's a weekday (Monday = 1 to Friday = 5)
-      if (day >= 1 && day <= 5) {
-        // Check if it's between 9 AM and 7 PM
-        if (hours >= 9 && hours < 19) {
-          setIsAvailable(true);
-        } else {
-          setIsAvailable(false);
-        }
-      } else {
-        // Weekend (Saturday or Sunday)
-        setIsAvailable(false);
-      }
+      setIsAvailable(isBusinessAvailable());
     };
 
     checkAvailability();
