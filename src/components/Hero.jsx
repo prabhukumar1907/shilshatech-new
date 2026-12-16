@@ -1178,11 +1178,12 @@ const Hero = () => {
           className="
             mt-4
             max-w-2xl
-            text-lg
-            font-bold
+            text-xl
+            font-extrabold
             leading-snug
-            text-slate-100
-            sm:text-xl
+            text-white
+            drop-shadow-[0_2px_12px_rgba(2,8,23,0.65)]
+            sm:text-2xl
           "
         >
           Software and AI solutions designed for business growth
@@ -1203,14 +1204,15 @@ const Hero = () => {
             delay: 0.12,
           }}
           className="
-            mt-7
+            mt-6
             max-w-2xl
-            text-sm
+            text-base
             font-medium
             leading-7
-            text-slate-200
-            sm:text-base
-            lg:text-lg
+            text-white/90
+            drop-shadow-[0_1px_8px_rgba(2,8,23,0.6)]
+            sm:text-lg
+            lg:text-xl
           "
         >
           We engineer high-performance web platforms, intelligent mobile
