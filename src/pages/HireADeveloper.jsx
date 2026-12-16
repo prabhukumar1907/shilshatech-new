@@ -59,6 +59,7 @@ import {
 import { FaAndroid, FaFlutter, FaGolang } from "react-icons/fa6";
 import ClientSlider from "../components/ClientSlider";
 import Footer from "../components/Footer";
+import RequestForm from "../components/RequestForm";
 import { Link } from "react-router-dom";
 
 const brandTheme = {
@@ -172,7 +173,7 @@ const TECH = [
   { name: "React", icon: <FaReact />, color: "#61DAFB" },
   { name: "VUE", icon: <FaVuejs />, color: "#4FC08D" },
   { name: "DevOps", icon: <InfinityIcon size={18} />, color: "#007ACC" },
-  { name: "Mean", icon: <SiMongodb />, color: "#47A248" },
+  { name: "Mean", icon: <FaAngular />, color: "#DD0031" },
   { name: "Mern", icon: <SiMongodb />, color: "#47A248" },
 
   { name: "Java", icon: <FaJava />, color: "#5382A1" },
@@ -347,18 +348,14 @@ const TerminalUI = () => (
     <div className="space-y-1">
       <div className="flex items-center">
         <span className="text-blue-400 font-semibold mr-2">
-          $ shilsha :: hire --init
+          $ shilsha_technologies :: hire --init
         </span>
-        <span className="text-slate-600">
-          # connecting global talent
-        </span>
+        <span className="text-slate-600"># connecting global talent</span>
       </div>
 
       <div className="flex gap-2">
         <span className="text-slate-500">→ requirements:</span>
-        <span className="text-[#a5b4fc]">
-          "[tech_requirements.json]"
-        </span>
+        <span className="text-[#a5b4fc]">"[tech_requirements.json]"</span>
       </div>
 
       <div className="flex gap-2 items-center">
@@ -381,9 +378,46 @@ const TerminalUI = () => (
 
       <div className="flex gap-2">
         <span className="text-slate-500">→ matching_status:</span>
-        <span className="text-emerald-400 font-semibold">
-          "READY"
-        </span>
+        <span className="text-emerald-400 font-semibold">"READY"</span>
+      </div>
+
+      <div className="mt-4 rounded-xl border border-white/10 bg-white/3 p-3">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <span className="text-slate-400">$ cat supported_stacks</span>
+          <span className="text-[9px] uppercase tracking-wider text-slate-600">
+            Sample technologies
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10px] sm:grid-cols-3">
+          {[
+            ["frontend", "React / Angular"],
+            ["backend", "Node.js / Python"],
+            ["mobile", "Flutter / React Native"],
+            ["cloud", "AWS / Google Cloud"],
+            ["data", "PostgreSQL / MongoDB"],
+            ["AI / ML", "PyTorch / TensorFlow"],
+          ].map(([category, stack]) => (
+            <div key={category} className="min-w-0 py-1">
+              <span className="block text-slate-600">{category}</span>
+              <span className="block truncate text-[#a5b4fc]">{stack}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 text-[10px]">
+        <div>
+          <span className="block font-bold text-blue-400">01 / MATCH</span>
+          <span className="text-slate-500">Define skills</span>
+        </div>
+        <div>
+          <span className="block font-bold text-blue-400">02 / REVIEW</span>
+          <span className="text-slate-500">Meet candidates</span>
+        </div>
+        <div>
+          <span className="block font-bold text-blue-400">03 / START</span>
+          <span className="text-slate-500">Build together</span>
+        </div>
       </div>
 
       <div className="flex items-center gap-1 text-slate-500 pt-2">
@@ -452,7 +486,7 @@ export default function HireADeveloper() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight"
               >
-                Hire a{" "}
+                Hire the right{" "}
                 <span
                   className="bg-clip-text text-transparent"
                   style={{
@@ -461,7 +495,7 @@ export default function HireADeveloper() {
                 >
                   Developer
                 </span>{" "}
-                for Your Next Digital Project
+                to bring your next digital idea to life.
               </motion.h1>
 
               <motion.p
@@ -470,10 +504,28 @@ export default function HireADeveloper() {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="mt-5 text-base sm:text-lg leading-relaxed max-w-xl text-slate-600 dark:text-slate-400"
               >
-                Hire skilled web and mobile app developers from Shilsha
-                Technologies to bring your digital ideas to life with precision
-                and creativity.
+                Build your team with experienced developers across web, mobile,
+                cloud, and emerging technologies. Choose dedicated talent, staff
+                augmentation, or project-based delivery to match your goals and
+                timeline.
               </motion.p>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {["Web & mobile", "Flexible engagement", "Dedicated teams"].map(
+                  (highlight) => (
+                    <span
+                      key={highlight}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-white/75 px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/4 dark:text-slate-300"
+                    >
+                      <CheckCircle2
+                        size={13}
+                        className="text-[#276ea5] dark:text-blue-400"
+                      />
+                      {highlight}
+                    </span>
+                  ),
+                )}
+              </div>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -483,13 +535,15 @@ export default function HireADeveloper() {
               >
                 <Link
                   to="/contact-us"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-linear-to-r from-[#276ea5] to-indigo-600 hover:from-blue-600 hover:to-indigo-500 text-white font-semibold text-sm rounded-xl transition-all shadow-lg shadow-blue-500/20 active:scale-95 group"
+                  className="group inline-flex items-center gap-2.5 rounded-lg border border-white/20 bg-linear-to-r from-[#276ea5] via-[#276ea5] to-[#1f5d8d] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#276ea5]/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#1f5d8d] hover:via-[#1f5d8d] hover:to-[#173f67] hover:shadow-xl hover:shadow-[#276ea5]/35 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#276ea5]/30 active:translate-y-0"
                 >
-                  Hire a Developer
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  Hire Developer
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 transition-colors group-hover:bg-white/25">
+                    <ArrowUpRight
+                      size={15}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
                 </Link>
 
                 <Link
@@ -518,11 +572,67 @@ export default function HireADeveloper() {
           </div>
         </section>
 
-        {/* Engagement Models */}
         <section
-          id="engagement"
-          className="relative py-4 px-4 sm:px-6 lg:px-8"
+          id="hire-request-form"
+          className="relative scroll-mt-24 overflow-hidden border-y border-slate-200/70 bg-white/70 px-4 py-16 backdrop-blur-xl dark:border-white/10 dark:bg-white/2 sm:px-6 lg:px-8 lg:py-20"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-blue-400/10 blur-[100px]"
+          />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div className="lg:-translate-y-4">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-[#276ea5] dark:border-blue-400/20 dark:bg-blue-950/40 dark:text-blue-300">
+                <Sparkles size={14} />
+                <span className="text-xs font-bold uppercase tracking-widest">
+                  Start a conversation
+                </span>
+              </div>
+              <h2 className="max-w-xl text-3xl font-black tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
+                Tell us about the team you need.
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
+                Share your goals, timeline, and preferred technologies. We’ll
+                help you explore the right developers and engagement model for
+                your project.
+              </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Web and mobile expertise",
+                  "Flexible engagement models",
+                  "Dedicated developer options",
+                  "Clear next steps by email",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3 text-sm font-medium text-slate-700 dark:border-white/10 dark:bg-white/3 dark:text-slate-300"
+                  >
+                    <CheckCircle2
+                      size={16}
+                      className="shrink-0 text-[#276ea5] dark:text-blue-400"
+                    />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <RequestForm
+              title="Request a developer"
+              subtitle="Share a few details and we’ll prepare an email with your hiring request."
+              badgeText="Project inquiry"
+              buttonText="Prepare inquiry email"
+              textareaPlaceholder="What are you building? Include the skills, team size, and timeline you have in mind."
+              theme={{
+                primary: brandTheme.primaryBlue,
+                secondary: brandTheme.secondaryIndigo,
+              }}
+            />
+          </div>
+        </section>
+
+        {/* Engagement Models */}
+        <section id="engagement" className="relative py-4 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto relative z-10">
             <SectionHead
               eyebrow="Flexible Hiring"
@@ -811,9 +921,7 @@ export default function HireADeveloper() {
                   key={item.q}
                   item={item}
                   isOpen={openFaq === i}
-                  onToggle={() =>
-                    setOpenFaq(openFaq === i ? null : i)
-                  }
+                  onToggle={() => setOpenFaq(openFaq === i ? null : i)}
                 />
               ))}
             </div>
