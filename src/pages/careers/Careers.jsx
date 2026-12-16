@@ -18,8 +18,21 @@ const Careers = () => {
       experience: "3+ Years",
       department: "Engineering",
       description:
-        "Build scalable, high-performance web applications using React, TypeScript, and modern frontend technologies.",
-      tags: ["React", "TypeScript", "Next.js"],
+        "Build responsive product experiences with React, TypeScript, and modern frontend tools. Translate product requirements and design files into clean, reusable components. Improve application performance, accessibility, and browser compatibility. Work closely with designers, backend engineers, and product teammates from planning through release. Review code, share technical ideas, and help maintain a consistent frontend architecture. We’re looking for someone with 3+ years of hands-on experience shipping production web applications.",
+      tags: [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "REST APIs",
+        "Git",
+        "Jest",
+        "Responsive Design",
+        "Web Accessibility",
+      ],
     },
     {
       title: "Backend Developer",
@@ -28,8 +41,21 @@ const Careers = () => {
       experience: "2+ Years",
       department: "Engineering",
       description:
-        "Design robust APIs and backend systems that power our next generation of digital products.",
-      tags: ["Node.js", "MongoDB", "REST API"],
+        "Design and maintain reliable APIs and backend services for customer-facing products. Turn business requirements into secure, well-documented, and scalable solutions. Work with databases, integrations, and background processes to keep systems dependable. Monitor performance, troubleshoot issues, and improve services as usage grows. Partner with frontend engineers and product teammates throughout delivery. We’re looking for someone with 2+ years of backend development experience and a strong foundation in Node.js.",
+      tags: [
+        "Node.js",
+        "Express.js",
+        "JavaScript",
+        "MongoDB",
+        "PostgreSQL",
+        "REST APIs",
+        "GraphQL",
+        "Redis",
+        "Docker",
+        "JWT / OAuth",
+        "Git",
+        "Jest",
+      ],
     },
     {
       title: "UI/UX Designer",
@@ -38,8 +64,21 @@ const Careers = () => {
       experience: "2+ Years",
       department: "Design",
       description:
-        "Create intuitive, beautiful, and user-focused experiences for web and mobile products.",
-      tags: ["Figma", "UI/UX", "Design Systems"],
+        "Shape clear and useful experiences for web and mobile products, from early ideas to polished interfaces. Conduct user research and translate findings into journeys, wireframes, and prototypes. Create accessible visual designs and maintain reusable patterns in our design system. Collaborate with product and engineering to test ideas and prepare thoughtful handoffs. Use feedback and product data to refine experiences after launch. We’re looking for someone with 2+ years of product design experience and a strong Figma portfolio.",
+      tags: [
+        "Figma",
+        "User Research",
+        "Wireframing",
+        "Prototyping",
+        "Interaction Design",
+        "Visual Design",
+        "Design Systems",
+        "Usability Testing",
+        "Accessibility",
+        "Responsive UI",
+        "Information Architecture",
+        "Developer Handoff",
+      ],
     },
     {
       title: "Full Stack Developer",
@@ -48,8 +87,113 @@ const Careers = () => {
       experience: "3+ Years",
       department: "Engineering",
       description:
-        "Work across the frontend and backend to build reliable, scalable, and user-friendly digital products.",
-      tags: ["React", "Node.js", "PostgreSQL"],
+        "Build complete product features across React interfaces, APIs, and data layers. Help shape technical approaches that are maintainable, secure, and ready to scale. Collaborate with design and product to break down requirements and deliver useful improvements. Write readable code, review pull requests, and contribute to a healthy development workflow. Investigate issues across the stack and support smooth releases. We’re looking for someone with 3+ years of full stack experience across modern JavaScript technologies.",
+      tags: [
+        "React",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "PostgreSQL",
+        "MongoDB",
+        "REST APIs",
+        "HTML5",
+        "CSS3",
+        "Git",
+        "Docker",
+        "Automated Testing",
+      ],
+    },
+    {
+      title: "QA Automation Engineer",
+      type: "Full Time",
+      location: "Gurugram / Hybrid",
+      experience: "2+ Years",
+      department: "Engineering",
+      description:
+        "Help ensure every release is reliable by building thoughtful test coverage across our web products. Create and maintain automated end-to-end, integration, and regression tests. Work with developers to reproduce issues, identify risk, and prevent defects earlier in delivery. Test APIs, browser behavior, and responsive layouts across supported devices. Improve test reporting and keep quality checks practical and dependable. We’re looking for someone with 2+ years of QA experience and hands-on automation skills.",
+      tags: [
+        "Playwright",
+        "Cypress",
+        "Selenium",
+        "JavaScript",
+        "TypeScript",
+        "API Testing",
+        "Postman",
+        "Jest",
+        "Regression Testing",
+        "CI/CD",
+        "Git",
+        "Bug Tracking",
+      ],
+    },
+    {
+      title: "DevOps / Cloud Engineer",
+      type: "Full Time",
+      location: "Gurugram / Remote",
+      experience: "3+ Years",
+      department: "Engineering",
+      description:
+        "Build and operate the cloud infrastructure that supports our applications and engineering teams. Improve deployment pipelines, observability, and infrastructure automation. Help teams ship safely with repeatable environments and clear release practices. Monitor availability, investigate incidents, and strengthen security and backup processes. Work with developers to improve performance, reliability, and cloud cost efficiency. We’re looking for someone with 3+ years of cloud or platform engineering experience.",
+      tags: [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "GitHub Actions",
+        "CI/CD",
+        "Networking",
+        "Prometheus",
+        "Grafana",
+        "Security",
+        "Bash / Python",
+      ],
+    },
+    {
+      title: "Product Manager",
+      type: "Full Time",
+      location: "Gurugram / Hybrid",
+      experience: "3+ Years",
+      department: "Product",
+      description:
+        "Guide product work from discovery through delivery, keeping customer needs and business goals in view. Gather insights from users, stakeholders, and product data to identify valuable opportunities. Shape roadmaps, write clear requirements, and help teams make focused trade-offs. Coordinate design, engineering, and delivery around measurable outcomes. Review launches and use feedback to inform what comes next. We’re looking for a product manager with 3+ years of experience delivering digital products.",
+      tags: [
+        "Product Strategy",
+        "Roadmapping",
+        "User Research",
+        "Requirements",
+        "Agile",
+        "Jira",
+        "Analytics",
+        "Prioritization",
+        "Stakeholder Management",
+        "Experimentation",
+        "User Stories",
+        "Product Launches",
+      ],
+    },
+    {
+      title: "Data Analyst",
+      type: "Full Time",
+      location: "Gurugram / Hybrid",
+      experience: "2+ Years",
+      department: "Product",
+      description:
+        "Turn product and business data into clear insights that help teams make better decisions. Define useful metrics and build dashboards for ongoing product performance. Query, clean, and validate data from multiple sources. Partner with product and engineering to investigate questions and communicate findings. Help improve event tracking and data quality over time. We’re looking for an analyst with 2+ years of experience and strong SQL and visualization skills.",
+      tags: [
+        "SQL",
+        "Python",
+        "Excel",
+        "Power BI",
+        "Tableau",
+        "Data Visualization",
+        "Statistics",
+        "ETL",
+        "Product Analytics",
+        "Data Quality",
+        "A/B Testing",
+        "Communication",
+      ],
     },
   ];
 
@@ -1120,6 +1264,7 @@ ${formData.name}
                       rounded-full
                       border
                       px-4 py-2
+                      cursor-pointer
                       text-xs font-bold
                       transition duration-200
                       ${
@@ -1154,45 +1299,37 @@ ${formData.name}
                   transitionDelay: `${index * 30}ms`,
                 }}
               >
-                {/* Hover accent */}
-                <div
-                  className="
-                    absolute left-0 top-0
-                    h-full w-1
-                    origin-top
-                    scale-y-0
-                    transition-transform
-                    duration-300
-                    group-hover:scale-y-100
-                  "
-                  style={{
-                    background: `linear-gradient(
-                      180deg,
-                      ${theme.primary},
-                      ${theme.accent}
-                    )`,
-                  }}
-                />
+                <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+                  <div className="min-w-0">
+                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:text-[#286b94] dark:group-hover:text-[#69a8ff]">
+                          {job.title}
+                        </h3>
 
-                <div className="flex flex-col gap-6 p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:text-[#286b94] dark:group-hover:text-[#69a8ff]">
-                        {job.title}
-                      </h3>
-
-                      <span
-                        className="rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide"
-                        style={{
-                          background: `${theme.primary}10`,
-                          color: theme.primary,
-                        }}
-                      >
-                        {job.type}
-                      </span>
+                        <span
+                          className="rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide"
+                          style={{
+                            background: `${theme.primary}10`,
+                            color: theme.primary,
+                          }}
+                        >
+                          {job.type}
+                        </span>
+                        <span
+                          className="inline-flex w-fit items-center rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wide"
+                          style={{
+                            borderColor: `${theme.primary}25`,
+                            background: `${theme.primary}08`,
+                            color: theme.primary,
+                          }}
+                        >
+                          {job.department}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                         <Icon name="map" size={14} />
                         {job.location}
@@ -1202,18 +1339,21 @@ ${formData.name}
                         <Icon name="clock" size={14} />
                         {job.experience}
                       </div>
-
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Icon name="briefcase" size={14} />
-                        {job.department}
-                      </div>
                     </div>
 
-                    <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-500 dark:text-slate-400">
-                      {job.description}
-                    </p>
+                    <div className="mt-6 border-t border-slate-100 pt-5 dark:border-white/10">
+                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+                        About the role
+                      </p>
+                      <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+                        {job.description}
+                      </p>
+                    </div>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Skills
+                      </span>
                       {job.tags.map((tag) => (
                         <span
                           key={tag}
@@ -1245,14 +1385,16 @@ ${formData.name}
                       shrink-0
                       items-center
                       justify-center
+                      cursor-pointer
                       gap-2
                       rounded-xl
                       border
-                      px-5 py-3
-                      text-sm font-bold
+                      text-xs font-bold
                       transition
                       duration-300
                       hover:-translate-y-0.5
+                      h-fit self-start justify-self-start px-4 py-2.5
+                      lg:justify-self-end
                     "
                     style={{
                       borderColor: `${theme.primary}35`,
