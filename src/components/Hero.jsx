@@ -431,9 +431,10 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             className={`
               h-px
               w-10
-              ${isLeft
-                ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
-                : "bg-linear-to-l from-[#286b94]/60 to-transparent"
+              ${
+                isLeft
+                  ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
+                  : "bg-linear-to-l from-[#286b94]/60 to-transparent"
               }
             `}
           />
@@ -586,8 +587,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       border
                       transition-all
                       duration-500
-                      ${isActive
-                        ? `
+                      ${
+                        isActive
+                          ? `
                             border-[#286b94]
                             bg-linear-to-br
                             from-[#286b94]
@@ -598,13 +600,13 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                             dark:from-[#6ea1ff]
                             dark:to-[#286b94]
                           `
-                        : isComplete
-                          ? `
+                          : isComplete
+                            ? `
                               border-[#6ea1ff]/50
                               bg-[#6ea1ff]/15
                               text-[#6ea1ff]
                             `
-                          : `
+                            : `
                               border-slate-300
                               bg-white/80
                               text-slate-500
@@ -654,10 +656,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     uppercase
                     tracking-[0.12em]
                     sm:text-[11px]
-                    ${isActive
-                      ? "text-[#6ea1ff]"
-                      : "text-slate-200"
-                    }
+                    ${isActive ? "text-[#6ea1ff]" : "text-slate-200"}
                   `}
                 >
                   {stage.label}
@@ -903,6 +902,19 @@ const Hero = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden bg-[#050b14]"
       >
+        <style>{`
+          .hero-background-video {
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+
+          @media (min-width: 1024px) {
+            .hero-background-video {
+              -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 100%);
+              mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 100%);
+            }
+          }
+        `}</style>
         <img
           src={heroImage}
           alt=""
@@ -916,13 +928,7 @@ const Hero = () => {
           playsInline
           preload="metadata"
           poster={heroImage}
-          className="absolute right-0 top-0 h-full w-full object-cover object-[30%_center] lg:w-[43%] lg:object-[90%_center]"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, #000 15%, #000 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, #000 15%, #000 100%)",
-          }}
+          className="hero-background-video absolute inset-0 h-full w-full object-cover object-[72%_center] lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-[43%] lg:object-[90%_center]"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
@@ -1064,20 +1070,20 @@ const Hero = () => {
         "
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        {/* Eyebrow */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.4,
-          }}
-          className="
+          {/* Eyebrow */}
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 15,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.4,
+            }}
+            className="
             flex
             items-center
             gap-3
@@ -1087,9 +1093,9 @@ const Hero = () => {
             tracking-[0.22em]
             text-[#6ea1ff]
           "
-        >
-          <span
-            className="
+          >
+            <span
+              className="
               h-1.5
               w-1.5
               animate-pulse
@@ -1097,43 +1103,43 @@ const Hero = () => {
               bg-[#6ea1ff]
               shadow-[0_0_12px_rgba(110,161,255,0.8)]
             "
-          />
+            />
 
-          <Sparkles
-            size={14}
-            className="
+            <Sparkles
+              size={14}
+              className="
               text-[#6ea1ff]
             "
-          />
+            />
 
-          <span>Next-Gen Software Development</span>
+            <span>Next-Gen Software Development</span>
 
-          <span
-            className="
+            <span
+              className="
               h-px
               w-8
               bg-[#6ea1ff]/50
               sm:w-14
             "
-          />
-        </motion.div>
+            />
+          </motion.div>
 
-        {/* Heading */}
-        <motion.h1
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.35,
-            delay: 0.06,
-            ease: "easeOut",
-          }}
-          className="
+          {/* Heading */}
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: 30,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.35,
+              delay: 0.06,
+              ease: "easeOut",
+            }}
+            className="
             mt-7
             w-full
             max-w-5xl
@@ -1146,36 +1152,36 @@ const Hero = () => {
             lg:text-5xl
             xl:text-6xl
           "
-        >
-          Engineering Excellence
-          <br />
-          <span className="relative">
-            <span
-              className="
+          >
+            Engineering Excellence
+            <br />
+            <span className="relative">
+              <span
+                className="
                 text-white
               "
-            >
-              for{" "}
+              >
+                for{" "}
+              </span>
+
+              <TypingHeadline />
             </span>
+          </motion.h1>
 
-            <TypingHeadline />
-          </span>
-        </motion.h1>
-
-        <motion.h2
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.08,
-          }}
-          className="
+          <motion.h2
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.3,
+              delay: 0.08,
+            }}
+            className="
             mt-4
             max-w-2xl
             text-xl
@@ -1185,25 +1191,25 @@ const Hero = () => {
             drop-shadow-[0_2px_12px_rgba(2,8,23,0.65)]
             sm:text-2xl
           "
-        >
-          Software and AI solutions designed for business growth
-        </motion.h2>
+          >
+            Software and AI solutions designed for business growth
+          </motion.h2>
 
-        {/* Description */}
-        <motion.p
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.12,
-          }}
-          className="
+          {/* Description */}
+          <motion.p
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.3,
+              delay: 0.12,
+            }}
+            className="
             mt-6
             max-w-2xl
             text-base
@@ -1214,27 +1220,27 @@ const Hero = () => {
             sm:text-lg
             lg:text-xl
           "
-        >
-          We engineer high-performance web platforms, intelligent mobile
-          applications, and scalable cloud infrastructure designed to accelerate
-          enterprise growth.
-        </motion.p>
+          >
+            We engineer high-performance web platforms, intelligent mobile
+            applications, and scalable cloud infrastructure designed to
+            accelerate enterprise growth.
+          </motion.p>
 
-        {/* CTA */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.15,
-          }}
-          className="
+          {/* CTA */}
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.3,
+              delay: 0.15,
+            }}
+            className="
             mt-9
             flex
             flex-wrap
@@ -1243,11 +1249,11 @@ const Hero = () => {
             gap-4
             sm:gap-6
           "
-        >
-          {/* Primary CTA */}
-          <Link
-            to="/contact-us"
-            className="
+          >
+            {/* Primary CTA */}
+            <Link
+              to="/contact-us"
+              className="
               group
               relative
               inline-flex
@@ -1277,9 +1283,9 @@ const Hero = () => {
               sm:px-8
               sm:py-3.5
             "
-          >
-            <span
-              className="
+            >
+              <span
+                className="
                 absolute
                 inset-0
                 -translate-x-full
@@ -1291,26 +1297,26 @@ const Hero = () => {
                 duration-700
                 group-hover:translate-x-full
               "
-            />
+              />
 
-            <span className="relative">Get Started</span>
+              <span className="relative">Get Started</span>
 
-            <ArrowUpRight
-              size={17}
-              className="
+              <ArrowUpRight
+                size={17}
+                className="
                 relative
                 transition-transform
                 duration-300
                 group-hover:-translate-y-1
                 group-hover:translate-x-1
               "
-            />
-          </Link>
+              />
+            </Link>
 
-          {/* Secondary CTA */}
-          <Link
-            to="/services"
-            className="
+            {/* Secondary CTA */}
+            <Link
+              to="/services"
+              className="
               group
               inline-flex
               items-center
@@ -1341,9 +1347,9 @@ const Hero = () => {
               dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
               sm:py-3
             "
-          >
-            <span
-              className="
+            >
+              <span
+                className="
                 flex
                 h-8
                 w-8
@@ -1362,23 +1368,22 @@ const Hero = () => {
                 dark:text-[#6ea1ff]
                 dark:group-hover:border-[#6ea1ff]
               "
-            >
-              <Globe size={14} />
-            </span>
+              >
+                <Globe size={14} />
+              </span>
 
-            <span>Explore Our Services</span>
+              <span>Explore Our Services</span>
 
-            <ChevronRight
-              size={15}
-              className="
+              <ChevronRight
+                size={15}
+                className="
                 transition-transform
                 duration-300
                 group-hover:translate-x-1
               "
-            />
-          </Link>
-        </motion.div>
-
+              />
+            </Link>
+          </motion.div>
         </div>
 
         <div className="w-full">
@@ -1545,7 +1550,8 @@ const Hero = () => {
           {
             icon: Code,
             title: "Custom Development",
-            description: "Tailored software solutions built with modern technologies",
+            description:
+              "Tailored software solutions built with modern technologies",
           },
           {
             icon: Cloud,
@@ -1555,7 +1561,8 @@ const Hero = () => {
           {
             icon: Cpu,
             title: "AI Integration",
-            description: "Machine learning and AI-powered business intelligence",
+            description:
+              "Machine learning and AI-powered business intelligence",
           },
         ].map((feature, index) => {
           const Icon = feature.icon;
@@ -1656,10 +1663,8 @@ const Hero = () => {
         })}
       </motion.div>
 
-
       {/* Technology marquee */}
       <div className="relative z-20 mt-12 w-full max-w-6xl overflow-hidden bg-transparent px-5 py-6 shadow-none border-0 rounded-none backdrop-blur-none sm:mt-16 sm:px-8 sm:py-7">
-
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="mb-3 inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#286b94] dark:text-[#9fc4ff]">
             <Sparkles size={14} />
@@ -1674,7 +1679,8 @@ const Hero = () => {
           </h3>
 
           <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
-            Modern technologies selected to build secure, reliable and future-ready digital products.
+            Modern technologies selected to build secure, reliable and
+            future-ready digital products.
           </p>
         </div>
 
@@ -1716,8 +1722,10 @@ const Hero = () => {
         <div
           className="relative space-y-3 overflow-hidden"
           style={{
-            maskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
-            WebkitMaskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
+            maskImage:
+              "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
           }}
         >
           {[false, true].map((reverse) => (
@@ -1740,7 +1748,6 @@ const Hero = () => {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 border-0 pt-4 sm:mt-6 sm:grid-cols-[1.15fr_1fr_1fr_1fr] sm:items-stretch sm:gap-3 sm:pt-6">
-
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#286b94] to-[#38bdf8] text-white dark:from-[#6ea1ff] dark:to-[#286b94]">
               <Zap size={20} />
@@ -1779,7 +1786,6 @@ const Hero = () => {
           ))}
         </div>
       </div>
-
     </section>
   );
 };
