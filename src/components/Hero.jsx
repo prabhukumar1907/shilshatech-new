@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroVideo from "../assets/videos/hero_video.mp4";
 const heroImage = "/images/hero-background-19306d0087.webp";
@@ -846,8 +846,6 @@ const Hero = () => {
     };
   }, []);
 
-  const marqueeItems = useMemo(() => [...techMarquee, ...techMarquee], []);
-
   return (
     <section
       ref={sectionRef}
@@ -1686,38 +1684,39 @@ const Hero = () => {
         </div>
 
         <style>{`
-    @keyframes heroMarquee {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(-50%, 0, 0); }
+    @keyframes heroMarqueeForward {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
     }
 
     @keyframes heroMarqueeReverse {
-      from { transform: translate3d(-50%, 0, 0); }
-      to { transform: translate3d(0, 0, 0); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
     }
 
     .hero-marquee-track {
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: heroMarquee 130s linear infinite;
+    }
+
+    .hero-marquee-track.forward {
+      animation: heroMarqueeForward 80s linear infinite;
+    }
+
+    .hero-marquee-group {
+      display: flex;
+      width: max-content;
+      flex: none;
+      gap: 1rem;
+      padding-right: 1rem;
     }
 
     .hero-marquee-track.reverse {
       animation-name: heroMarqueeReverse;
-      animation-duration: 160s;
+      animation-duration: 100s;
     }
 
-    .hero-marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-marquee-track {
-        animation: none;
-        transform: none;
-      }
-    }
   `}</style>
 
         <div
@@ -1732,16 +1731,23 @@ const Hero = () => {
           {[false, true].map((reverse) => (
             <div
               key={reverse ? "reverse" : "forward"}
-              className={`hero-marquee-track gap-4 ${reverse ? "reverse" : ""}`}
-              style={{ animationPlayState: inView ? "running" : "paused" }}
+              className={`hero-marquee-track ${reverse ? "reverse" : "forward"}`}
             >
-              {[...marqueeItems, ...marqueeItems].map((tech, index) => (
+              {[0, 1].map((copy) => (
                 <div
-                  key={`${reverse ? "reverse" : "forward"}-${tech}-${index}`}
-                  className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
+                  key={`${reverse ? "reverse" : "forward"}-group-${copy}`}
+                  className="hero-marquee-group"
+                  aria-hidden={copy === 1 ? "true" : undefined}
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
-                  {tech}
+                  {techMarquee.map((tech, index) => (
+                    <div
+                      key={`${reverse ? "reverse" : "forward"}-${copy}-${tech}-${index}`}
+                      className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
+                    >
+                      <span className="h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
+                      {tech}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
