@@ -1701,7 +1701,7 @@ const Hero = () => {
     }
 
     .hero-marquee-track.forward {
-      animation: heroMarqueeForward 80s linear infinite;
+      animation: heroMarqueeForward 95s linear infinite;
     }
 
     .hero-marquee-group {
@@ -1714,7 +1714,7 @@ const Hero = () => {
 
     .hero-marquee-track.reverse {
       animation-name: heroMarqueeReverse;
-      animation-duration: 100s;
+      animation-duration: 95s;
     }
 
   `}</style>
