@@ -24,6 +24,7 @@ const theme = {
 const services = [
   {
     number: "01",
+    href: "/services/web-application-development",
     icon: Globe,
     color: "#4285F4",
     title: "Web Development & Portals",
@@ -33,6 +34,7 @@ const services = [
   },
   {
     number: "02",
+    href: "/services/mobile-app-development",
     icon: Smartphone,
     color: "#34A853",
     title: "Mobile App Development",
@@ -42,6 +44,7 @@ const services = [
   },
   {
     number: "03",
+    href: "/technologies/ui-ux-design",
     icon: Palette,
     color: "#A855F7",
     title: "UI / UX Designing",
@@ -51,6 +54,7 @@ const services = [
   },
   {
     number: "04",
+    href: "/services/qa-automation",
     icon: ShieldCheck,
     color: "#10B981",
     title: "QA & Testing Services",
@@ -60,6 +64,7 @@ const services = [
   },
   {
     number: "05",
+    href: "/services/custom-software-development",
     icon: Code2,
     color: "#F89820",
     title: "Custom Software Development",
@@ -69,6 +74,7 @@ const services = [
   },
   {
     number: "09",
+    href: "/technologies/aws-services",
     icon: CloudCog,
     color: "#8B5CF6",
     title: "Cloud & DevOps Services",
@@ -79,6 +85,7 @@ const services = [
 
   {
     number: "06",
+    href: "/hire-developers",
     icon: Building2,
     color: "#06B6D4",
     title: "Offshore Development Center",
@@ -88,6 +95,7 @@ const services = [
   },
   {
     number: "07",
+    href: "/ai-development",
     icon: Cpu,
     color: "#EC4899",
     title: "AI Development Services",
@@ -97,6 +105,7 @@ const services = [
   },
   {
     number: "08",
+    href: "/technologies/best-seo-services",
     icon: Megaphone,
     color: "#EF4444",
     title: "Digital Marketing Services",
@@ -395,8 +404,15 @@ const ServicesSection = () => {
               const isActive = activeService === index;
 
               return (
-                <motion.div
+                <Link
                   key={service.title}
+                  to={service.href}
+                  aria-label={`Learn more about ${service.title}`}
+                  onFocus={() => setActiveService(index)}
+                  onBlur={() => setActiveService(null)}
+                  className="block h-full focus-visible:relative focus-visible:z-30 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#276ea5] dark:focus-visible:outline-[#60a5fa]"
+                >
+                <motion.div
                   initial={{
                     opacity: 0,
                     y: 25,
@@ -726,6 +742,7 @@ const ServicesSection = () => {
                     "
                   />
                 </motion.div>
+                </Link>
               );
             })}
           </div>
