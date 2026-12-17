@@ -760,6 +760,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
 const Hero = () => {
   const [inView, setInView] = useState(true);
   const [particles, setParticles] = useState([]);
+  const [showHeroVideo, setShowHeroVideo] = useState(false);
 
   const sectionRef = useRef(null);
   const glowRef = useRef(null);
@@ -800,6 +801,17 @@ const Hero = () => {
     observer.observe(sectionRef.current);
 
     return () => observer.disconnect();
+  }, []);
+
+  // Keep the large hero video off mobile entirely. The optimized poster image
+  // is enough on small screens and paints immediately on slower connections.
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const updateVideoVisibility = () => setShowHeroVideo(desktopQuery.matches);
+
+    updateVideoVisibility();
+    desktopQuery.addEventListener("change", updateVideoVisibility);
+    return () => desktopQuery.removeEventListener("change", updateVideoVisibility);
   }, []);
 
   useEffect(() => {
@@ -895,19 +907,22 @@ const Hero = () => {
           src={heroImage}
           alt=""
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[30%_center] lg:left-0 lg:right-auto lg:w-[65%] lg:object-right lg:transform-[scaleX(-1)]"
+          className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-[75%_center] brightness-[0.72] sm:brightness-[0.82] lg:left-0 lg:right-auto lg:w-[65%] lg:object-right lg:brightness-100 lg:-scale-x-100"
         />
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster={heroImage}
-          className="hero-background-video absolute inset-0 h-full w-full object-cover object-[72%_center] lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-[43%] lg:object-[90%_center]"
-        >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
+        {showHeroVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            poster={heroImage}
+            className="hero-background-video absolute inset-0 h-full w-full object-cover object-[72%_center] lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-[43%] lg:object-[90%_center]"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-linear-to-b from-[#061326]/25 via-[#061326]/40 to-[#061326]/95 lg:bg-linear-to-r lg:from-[#061326]/5 lg:via-[#061326]/25 lg:to-[#061326]/55" />
       </div>
 
       <div
