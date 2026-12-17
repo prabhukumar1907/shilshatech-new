@@ -1,129 +1,18 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
+import React from "react";
 
 import Hero from "../components/Hero";
 import OurStrength from "../components/OurStrength";
 import CountsSection from "../components/CountsSection";
 import ServicesSection from "../components/ServiceSection";
+import TechSection from "../components/TechSection";
+import Footer from "../components/Footer";
+import ReasonsWhySection from "../components/ReasonsWhySection";
+import IndustriesSection from "../components/IndustriesSection";
+import AwardsSection from "../components/AwardsSection";
+import ClientSlider from "../components/ClientSlider";
+import FAQSection from "../components/FAQ";
 import SEO from "../components/SEO";
 import { faqContent } from "../data/faqContent";
-const TechSection = lazy(() => import("../components/TechSection"));
-const Footer = lazy(() => import("../components/Footer"));
-const ReasonsWhySection = lazy(() => import("../components/ReasonsWhySection"));
-const IndustriesSection = lazy(() => import("../components/IndustriesSection"));
-const AwardsSection = lazy(() => import("../components/AwardsSection"));
-const ClientSlider = lazy(() => import("../components/ClientSlider"));
-const FAQSection = lazy(() => import("../components/FAQ"));
-
-const SectionLoader = () => {
-  return (
-    <div
-      className="
-        flex
-        min-h-30
-        w-full
-        items-center
-        justify-center
-        bg-slate-50
-        dark:bg-[#050b14]
-      "
-      aria-hidden="true"
-    >
-      <div className="flex items-center gap-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#276ea5] animate-bounce dark:bg-[#60a5fa]" />
-
-        <span
-          className="
-            h-1.5
-            w-1.5
-            rounded-full
-            bg-[#276ea5]
-            animate-bounce
-            [animation-delay:150ms]
-            dark:bg-[#60a5fa]
-          "
-        />
-
-        <span
-          className="
-            h-1.5
-            w-1.5
-            rounded-full
-            bg-[#276ea5]
-            animate-bounce
-            [animation-delay:300ms]
-            dark:bg-[#60a5fa]
-          "
-        />
-      </div>
-    </div>
-  );
-};
-
-const DeferredSection = ({ children }) => {
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "700px 0px" },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={sectionRef}>
-      {shouldLoad && <Suspense fallback={null}>{children}</Suspense>}
-    </div>
-  );
-};
-
-const LazySections = () => {
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "900px 0px" },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={sectionRef}>
-      {shouldLoad && (
-        <Suspense fallback={<SectionLoader />}>
-          <ReasonsWhySection />
-          <IndustriesSection />
-          <AwardsSection />
-          <ClientSlider />
-          <FAQSection />
-        </Suspense>
-      )}
-    </div>
-  );
-};
 
 const Home = () => {
   return (
@@ -152,13 +41,13 @@ const Home = () => {
         <OurStrength />
         <CountsSection />
         <ServicesSection />
-        <DeferredSection>
-          <TechSection />
-        </DeferredSection>
-        <LazySections />
-        <DeferredSection>
-          <Footer />
-        </DeferredSection>
+        <TechSection />
+        <ReasonsWhySection />
+        <IndustriesSection />
+        <AwardsSection />
+        <ClientSlider />
+        <FAQSection />
+        <Footer />
       </main>
     </>
   );
