@@ -172,186 +172,86 @@ const AboutUs = () => {
         canonical="https://www.shilshatech.com/about-us"
       />
       <main className="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#050b14] dark:text-white font-sans overflow-hidden">
-        <section className="relative px-6 lg:px-10 pt-24 pb-10 lg:pt-28 lg:pb-12 overflow-hidden">
-          {/* Background */}
-          <div className="absolute inset-0 pointer-events-none">
-            <div
-              className="absolute -top-40 -right-40 w-125 h-125 rounded-full blur-[120px] opacity-20"
-              style={{
-                background: isDarkMode ? "#0ea5e9" : "#93c5fd",
-              }}
-            />
-
-            <div
-              className="absolute -bottom-40 -left-32 w-100 h-100 rounded-full blur-[120px] opacity-10"
-              style={{
-                background: "#276ea5",
-              }}
-            />
-
-            <div
-              className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(#276ea5 1px, transparent 1px), linear-gradient(90deg, #276ea5 1px, transparent 1px)",
-                backgroundSize: "60px 60px",
-              }}
-            />
+        <section className="relative isolate overflow-hidden px-6 pb-12 pt-24 lg:px-10 lg:pb-16 lg:pt-28">
+          {/* Keep the original light/dark visual language, with more depth */}
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="absolute -right-36 -top-44 h-[34rem] w-[34rem] rounded-full bg-sky-300/30 blur-[120px] dark:bg-sky-500/15" />
+            <div className="absolute -bottom-48 left-[18%] h-[28rem] w-[28rem] rounded-full bg-blue-300/20 blur-[120px] dark:bg-blue-700/15" />
+            <div className="absolute inset-0 opacity-[0.035] dark:opacity-[0.045]" style={{ backgroundImage: "linear-gradient(#276ea5 1px, transparent 1px), linear-gradient(90deg, #276ea5 1px, transparent 1px)", backgroundSize: "58px 58px", maskImage: "linear-gradient(to bottom, black, transparent 92%)" }} />
           </div>
 
-          <div className="max-w-7xl mx-auto relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* LEFT */}
-              <motion.div
-                className="lg:col-span-8"
-                initial="hidden"
-                animate="visible"
-                variants={stagger}
-              >
-                <motion.div
-                  variants={fadeUp}
-                  transition={{ duration: 0.3 }}
-                  className="flex items-center gap-3 mb-5"
-                >
-                  <span className="w-8 h-px bg-[#276ea5]" />
-
-                  <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#276ea5] dark:text-[#38bdf8]">
-                    About Shilsha Technologies
-                  </span>
+          <div className="relative z-10 mx-auto max-w-7xl">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
+              <motion.div initial="hidden" animate="visible" variants={stagger} className="relative z-10">
+                <motion.div variants={fadeUp} transition={{ duration: 0.4 }} className="mb-5 flex items-center gap-3">
+                  <span className="h-px w-9 bg-[#276ea5] dark:bg-[#38bdf8]" />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#276ea5] dark:text-[#38bdf8]">About Shilsha Technologies</span>
                 </motion.div>
 
-                <motion.h1
-                  variants={fadeUp}
-                  transition={{ duration: 0.35 }}
-                  className="text-5xl sm:text-6xl lg:text-[76px] font-black tracking-[-0.045em] leading-[0.98]"
-                >
+                <motion.h1 variants={fadeUp} transition={{ duration: 0.45 }} className="max-w-3xl text-5xl font-black pb-2 leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-[clamp(4.2rem,6.2vw,5.8rem)]">
                   Engineering
-                  <br />
-                  <span className="bg-linear-to-r from-[#276ea5] via-blue-500 to-[#38bdf8] bg-clip-text text-transparent">
-                    Digital Futures.
-                  </span>
+                  <span className="mt-1 block bg-gradient-to-r from-[#276ea5] via-blue-500 to-[#38bdf8] bg-clip-text pb-4 text-transparent">Digital Futures.</span>
                 </motion.h1>
 
-                <motion.p
-                  variants={fadeUp}
-                  transition={{ duration: 0.35 }}
-                  className="mt-6 max-w-2xl text-sm sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed"
-                >
-                  Shilsha Technologies builds high-performance web, mobile,
-                  cloud and enterprise solutions that help ambitious businesses
-                  turn complex ideas into scalable digital products.
+                <motion.p variants={fadeUp} transition={{ duration: 0.45 }} className="mt-6 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-8">
+                  Shilsha Technologies builds high-performance web, mobile, cloud and enterprise solutions that help ambitious businesses turn complex ideas into scalable digital products.
                 </motion.p>
 
-                <motion.div
-                  variants={fadeUp}
-                  transition={{ duration: 0.35 }}
-                  className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5"
-                >
-                  {[
-                    "Web Development",
-                    "Mobile Engineering",
-                    "Cloud Solutions",
-                    "Digital Transformation",
-                  ].map((item) => (
-                    <span
-                      key={item}
-                      className="flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#276ea5] dark:bg-[#38bdf8]" />
-                      {item}
+                <motion.div variants={fadeUp} transition={{ duration: 0.45 }} className="mt-7 flex flex-wrap gap-x-5 gap-y-3">
+                  {["Web Development", "Mobile Engineering", "Cloud Solutions", "Digital Transformation"].map((item) => (
+                    <span key={item} className="flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300 sm:text-xs">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#276ea5] shadow-[0_0_10px_rgba(39,110,165,0.5)] dark:bg-[#38bdf8]" />{item}
                     </span>
                   ))}
                 </motion.div>
+
+                <motion.div variants={fadeUp} transition={{ duration: 0.45 }} className="mt-9 flex items-center gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="h-px w-8 bg-[#276ea5] dark:bg-[#38bdf8]" />Thoughtful engineering. Meaningful outcomes.
+                </motion.div>
               </motion.div>
 
-              {/* RIGHT VISUAL */}
-              <motion.div
-                className="lg:col-span-4 relative"
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, delay: 0.15 }}
-              >
-                <div className="relative aspect-square max-w-80 mx-auto">
-                  {/* Rings */}
-                  <div className="absolute inset-8 rounded-full border border-[#276ea5]/20 dark:border-[#38bdf8]/20" />
-                  <div className="absolute inset-16 rounded-full border border-[#276ea5]/20 dark:border-[#38bdf8]/20" />
-                  <div className="absolute inset-24 rounded-full border border-[#276ea5]/30 dark:border-[#38bdf8]/30" />
+              {/* More dimensional technology visual, using the existing blue/cyan palette */}
+              <motion.div initial={{ opacity: 0, scale: 0.92, x: 18 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 0.75, delay: 0.12, ease: "easeOut" }} className="relative mx-auto w-full max-w-[470px]">
+                <div className="absolute inset-[13%] rounded-full bg-sky-400/20 blur-[75px] dark:bg-cyan-400/15" />
+                <div className="relative aspect-square">
+                  <motion.div animate={{ rotate: 360 }} transition={{ duration: 48, repeat: Infinity, ease: "linear" }} className="absolute inset-[7%] rounded-full border border-dashed border-[#276ea5]/30 dark:border-[#38bdf8]/30" />
+                  <motion.div animate={{ rotate: -360 }} transition={{ duration: 62, repeat: Infinity, ease: "linear" }} className="absolute inset-[18%] rounded-full border border-[#276ea5]/20 dark:border-[#38bdf8]/25" />
+                  <div className="absolute inset-[29%] rounded-full border border-[#276ea5]/20 bg-white/50 shadow-[0_20px_70px_rgba(39,110,165,0.12)] backdrop-blur-xl dark:border-[#38bdf8]/20 dark:bg-[#0b1626]/50" />
 
-                  {/* Glow */}
-                  <div className="absolute inset-20 rounded-full bg-[#276ea5]/10 dark:bg-[#38bdf8]/10 blur-2xl" />
-
-                  {/* Center */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative w-28 h-28 rounded-full bg-white dark:bg-[#0b1626] border border-slate-200 dark:border-blue-400/20 shadow-xl flex items-center justify-center">
-                      <Code2
-                        size={46}
-                        className="text-[#276ea5] dark:text-[#38bdf8]"
-                      />
-
-                      <motion.div
-                        className="absolute -inset-3.5 rounded-full border border-[#38bdf8]/30"
-                        animate={{
-                          scale: [1, 1.12, 1],
-                          opacity: [0.4, 0.1, 0.4],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      />
+                  {/* orbiting nodes */}
+                  <motion.div animate={{ rotate: 360 }} transition={{ duration: 22, repeat: Infinity, ease: "linear" }} className="absolute inset-[7%]">
+                    <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                      <Smartphone size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
                     </div>
+                    <div className="absolute bottom-[8%] left-[5%] rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                      <CloudCog size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
+                    </div>
+                    <div className="absolute bottom-[10%] right-[3%] rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                      <Layers3 size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
+                    </div>
+                  </motion.div>
+
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white bg-gradient-to-br from-white via-sky-50 to-blue-100 shadow-[0_25px_70px_rgba(39,110,165,0.25)] dark:border-sky-300/20 dark:from-[#142b43] dark:via-[#0d2035] dark:to-[#081524] sm:h-36 sm:w-36">
+                      <div className="absolute inset-2 rounded-[1.5rem] border border-[#38bdf8]/30" />
+                      <Code2 size={48} strokeWidth={1.5} className="relative text-[#276ea5] dark:text-[#38bdf8] sm:h-14 sm:w-14" />
+                      <motion.span animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.08, 0.35] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="absolute -inset-4 rounded-[2.5rem] border border-[#38bdf8]/40" />
+                    </motion.div>
                   </div>
 
-                  {/* Floating labels */}
-                  <div className="absolute top-2 right-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <Smartphone
-                      size={13}
-                      className="text-[#276ea5] dark:text-[#38bdf8]"
-                    />
-                    Mobile
-                  </div>
-
-                  <div className="absolute bottom-8 left-0 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <CloudCog
-                      size={13}
-                      className="text-[#276ea5] dark:text-[#38bdf8]"
-                    />
-                    Cloud
-                  </div>
-
-                  <div className="absolute top-1/2 -right-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <Layers3
-                      size={13}
-                      className="text-[#276ea5] dark:text-[#38bdf8]"
-                    />
-                    Scale
-                  </div>
+                  {/* restrained floating labels */}
+                  <motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="absolute right-0 top-[24%] rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-600 shadow-lg shadow-slate-900/5 backdrop-blur dark:border-white/10 dark:bg-[#0d1b2b]/90 dark:text-slate-300">Smart solutions</motion.div>
+                  <motion.div animate={{ y: [0, 7, 0] }} transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-[19%] left-0 rounded-full border border-slate-200 bg-white/90 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-600 shadow-lg shadow-slate-900/5 backdrop-blur dark:border-white/10 dark:bg-[#0d1b2b]/90 dark:text-slate-300">Built to scale</motion.div>
                 </div>
               </motion.div>
             </div>
 
-            {/* STATS */}
-            <motion.div
-              className="mt-10 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-6"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.25 }}
-            >
-              {[
-                ["01", "Product Engineering"],
-                ["02", "Cross-Industry Expertise"],
-                ["03", "Scalable Architecture"],
-                ["04", "Long-Term Partnerships"],
-              ].map(([number, title]) => (
-                <div key={number} className="flex gap-3">
-                  <span className="text-[11px] font-black text-[#276ea5] dark:text-[#38bdf8]">
-                    {number}
-                  </span>
-
-                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                    {title}
-                  </span>
+            {/* Compact proof-point strip */}
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.35 }} className="mt-8 grid grid-cols-2 gap-y-4 border-t border-slate-200/80 pt-6 dark:border-slate-800 sm:grid-cols-4 sm:gap-5">
+              {[["01", "Product Engineering"], ["02", "Cross-Industry Expertise"], ["03", "Scalable Architecture"], ["04", "Long-Term Partnerships"]].map(([number, label]) => (
+                <div key={number} className="flex items-center gap-3">
+                  <span className="text-[11px] font-black text-[#276ea5] dark:text-[#38bdf8]">{number}</span>
+                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">{label}</span>
                 </div>
               ))}
             </motion.div>
