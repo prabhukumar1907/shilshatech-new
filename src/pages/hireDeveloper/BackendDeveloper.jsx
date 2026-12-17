@@ -40,25 +40,25 @@ export default function BackendDeveloper() {
           icon: Server,
           title: "Server-side development",
           description:
-            "Build scalable backend applications using Node.js, Python, Django, FastAPI, Java Spring Boot, Go, and PHP.",
+            "Build scalable backends with Node.js, Python, Django, FastAPI, Java, Go, and PHP.",
         },
         {
           icon: Terminal,
           title: "API design and architecture",
           description:
-            "Develop RESTful APIs, GraphQL services, gRPC communication, WebSockets, and microservices architectures.",
+            "Create REST APIs, GraphQL, gRPC, WebSockets, and microservices.",
         },
         {
           icon: Database,
           title: "Database engineering",
           description:
-            "Design, manage, and optimize PostgreSQL, MySQL, MongoDB, Redis, Cassandra, and ORM-based data solutions.",
+            "Optimize PostgreSQL, MySQL, MongoDB, Redis, Cassandra, and ORM solutions.",
         },
         {
           icon: ShieldCheck,
           title: "Security and infrastructure",
           description:
-            "Implement OAuth, JWT authentication, cloud infrastructure, Docker, Kubernetes, CI/CD, and load balancing.",
+            "Secure applications with OAuth, JWT, Docker, Kubernetes, CI/CD, and cloud infrastructure.",
         },
       ]}
       expertise={[
@@ -140,7 +140,7 @@ export default function BackendDeveloper() {
       requestTitle="Request Backend Experts"
       requestSubtitle="Share your backend requirements and connect with suitable backend developers."
       textareaPlaceholder="Tell us about your backend project, preferred programming languages, frameworks, APIs, database architecture, cloud infrastructure, and timeline..."
-      icon={Server}
+      icon={Cpu}
       anchorId="request-backend-developers"
     />
   );

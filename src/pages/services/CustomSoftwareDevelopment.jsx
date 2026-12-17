@@ -115,8 +115,7 @@ const CustomSoftwareDevelopment = () => {
 
       <main className="min-h-screen overflow-hidden bg-white text-slate-900 dark:bg-[#050b16] dark:text-white">
 
-        {/* ================= HERO SECTION ================= */}
-        <section className="relative isolate px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-40 lg:pb-32">
+        <section className="relative isolate px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-32 lg:pb-32">
           {/* Background effects */}
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <div className="absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-sky-400/10 blur-[130px] dark:bg-sky-500/10" />
@@ -194,82 +193,117 @@ const CustomSoftwareDevelopment = () => {
                 </div>
               </div>
 
-              {/* Right visual - transparent image */}
-              <div className="relative mx-auto w-full max-w-[580px] lg:ml-auto">
 
-                {/* Ambient glow - no solid image background */}
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[65%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-sky-400/20 via-indigo-400/20 to-purple-400/20 blur-[90px]" />
+              {/* ================= HERO RIGHT VISUAL ================= */}
+              <div className="relative mx-auto w-full max-w-[620px] px-2 sm:px-7 lg:px-5">
 
-                {/* Decorative orbital rings */}
-                <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/15 dark:border-sky-400/10" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-indigo-400/20 dark:border-indigo-400/15" />
+                {/* Soft ambient glow - no solid background */}
+                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400/15 blur-[110px] dark:bg-sky-500/15 sm:h-[480px] sm:w-[480px]" />
+                <div className="pointer-events-none absolute right-[5%] top-[15%] h-48 w-48 rounded-full bg-indigo-400/10 blur-[90px]" />
 
-                {/* Main image - keeps transparent background */}
-                <div className="relative z-10">
-                  <img
-                    src={rightImage}
-                    alt="Custom software development, connected workflows and digital solutions"
-                    className="relative z-10 mx-auto block h-auto w-full object-contain drop-shadow-[0_25px_45px_rgba(37,99,235,0.12)] transition-transform duration-700 hover:scale-[1.035]"
-                    loading="eager"
-                    fetchPriority="high"
-                  />
-                </div>
+                {/* Visual stage */}
+                <div className="relative min-h-[450px] sm:min-h-[530px]">
 
-                {/* Floating technology card */}
-                <div className="absolute -left-1 top-[15%] z-20 hidden animate-[float_5s_ease-in-out_infinite] rounded-2xl border border-white/70 bg-white/85 p-3.5 shadow-[0_15px_40px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111d30]/85 sm:block lg:-left-6">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-100 text-sky-600 dark:bg-sky-400/15 dark:text-sky-300">
-                      <Code2 size={22} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800 dark:text-white">
-                        Smart Development
-                      </p>
-                      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                        Built for your needs
-                      </p>
-                    </div>
+                  {/* Subtle orbital rings */}
+                  <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/15 dark:border-sky-300/10" />
+                  <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[76%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-indigo-400/20 dark:border-indigo-300/10" />
+
+                  {/* Decorative glowing particles */}
+                  <span className="absolute left-[13%] top-[22%] h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_18px_5px_rgba(56,189,248,0.45)]" />
+                  <span className="absolute right-[13%] top-[28%] h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_18px_5px_rgba(129,140,248,0.45)]" />
+                  <span className="absolute bottom-[20%] left-[22%] h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_18px_5px_rgba(34,211,238,0.4)]" />
+
+                  {/* Main illustration - completely transparent container */}
+                  <div className="absolute inset-x-[3%] top-[5%] bottom-[5%] flex items-center justify-center">
+                    <img
+                      src={rightImage}
+                      alt="Custom software development, connected workflows and digital solutions"
+                      className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_40px_rgba(37,99,235,0.16)] transition-transform duration-700 hover:scale-[1.04]"
+                      loading="eager"
+                      fetchPriority="high"
+                    />
                   </div>
-                </div>
 
-                {/* Floating database card */}
-                <div className="absolute -right-1 top-[38%] z-20 hidden animate-[float_6s_ease-in-out_infinite] rounded-2xl border border-white/70 bg-white/85 p-3.5 shadow-[0_15px_40px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111d30]/85 sm:block lg:-right-7">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300">
-                      <Database size={22} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800 dark:text-white">
-                        Connected Systems
-                      </p>
-                      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                        Seamless integration
-                      </p>
+                  {/* Top floating label */}
+                  <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2">
+                    <div className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-sky-200/70 bg-white/90 px-4 py-2 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-sky-300/15 dark:bg-[#13243a]/85">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                      </span>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-slate-700 dark:text-slate-200">
+                        Engineering what's next
+                      </span>
                     </div>
                   </div>
-                </div>
 
-                {/* Bottom floating badge */}
-                <div className="absolute -bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl border border-white/80 bg-white/90 px-5 py-3 shadow-[0_15px_45px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111d30]/90 sm:bottom-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-blue-500/20">
-                    <Zap size={20} />
+                  {/* Floating development badge */}
+                  <div className="absolute -left-4 top-[12%] z-30 animate-[float_6s_ease-in-out_infinite] sm:-left-8 lg:-left-12">
+                    <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-[0_15px_40px_rgba(15,23,42,0.10)] backdrop-blur-xl dark:border-white/10 dark:bg-[#14243a]/90 sm:gap-3.5 sm:p-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/20 sm:h-12 sm:w-12">
+                        <Code2 size={21} />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-extrabold text-slate-900 dark:text-white sm:text-xs">
+                          Custom Built
+                        </p>
+                        <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                          Made for your business
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-extrabold text-slate-900 dark:text-white">
-                      Ideas into Innovation
-                    </p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                      Technology that moves you forward
-                    </p>
-                  </div>
-                </div>
 
+                  {/* Floating integration badge */}
+                  <div className="absolute -right-8 top-[70%] z-30 animate-[float_7s_ease-in-out_infinite] sm:-right-12 lg:-right-16">
+                    <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-[0_15px_40px_rgba(15,23,42,0.10)] backdrop-blur-xl dark:border-white/10 dark:bg-[#14243a]/90 sm:gap-3.5 sm:p-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/20 sm:h-12 sm:w-12">
+                        <Workflow size={21} />
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-extrabold text-slate-900 dark:text-white sm:text-xs">
+                          Connected Systems
+                        </p>
+                        <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                          Everything in sync
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom technology badge */}
+                  <div className="absolute -bottom-7 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/90 px-3 py-2.5 shadow-[0_15px_40px_rgba(15,23,42,0.10)] backdrop-blur-xl dark:border-white/10 dark:bg-[#14243a]/90 sm:gap-3 sm:px-5 sm:py-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-sky-600 text-white">
+                      <Zap size={16} />
+                    </div>
+                    <div className="whitespace-nowrap">
+                      <p className="text-[10px] font-extrabold text-slate-900 dark:text-white sm:text-xs">
+                        Built to scale
+                      </p>
+                      <p className="text-[9px] text-slate-500 dark:text-slate-400 sm:text-[10px]">
+                        Ready for what's next
+                      </p>
+                    </div>
+                    <div className="ml-1 hidden h-7 w-px bg-slate-200 dark:bg-white/10 sm:block" />
+                    <div className="hidden items-center gap-1.5 sm:flex">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                        Secure
+                      </span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                        Scalable
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
               </div>
+
             </div>
           </div>
         </section>
 
-        {/* ================= TECHNOLOGY STRIP ================= */}
         <section className="relative border-y border-slate-200/80 bg-slate-50/80 px-5 py-9 dark:border-white/[0.07] dark:bg-white/[0.02] sm:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4">
@@ -290,8 +324,7 @@ const CustomSoftwareDevelopment = () => {
           </div>
         </section>
 
-        {/* ================= CAPABILITIES ================= */}
-        <section className="relative px-5 py-24 sm:px-8 sm:py-28">
+        <section className="relative px-5 py-16 sm:px-8 sm:py-16">
           <div className="pointer-events-none absolute right-0 top-20 h-80 w-80 rounded-full bg-indigo-400/[0.06] blur-[100px]" />
 
           <div className="relative mx-auto max-w-7xl">
@@ -364,8 +397,7 @@ const CustomSoftwareDevelopment = () => {
           </div>
         </section>
 
-        {/* ================= WHY CUSTOM SOFTWARE ================= */}
-        <section className="relative overflow-hidden border-y border-slate-200/70 bg-slate-50/80 px-5 py-24 dark:border-white/[0.07] dark:bg-white/[0.02] sm:px-8">
+        <section className="relative overflow-hidden border-y border-slate-200/70 bg-slate-50/80 px-5 py-16 dark:border-white/[0.07] dark:bg-white/[0.02] sm:px-8">
           <div className="pointer-events-none absolute -left-40 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-sky-400/[0.08] blur-[110px]" />
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
@@ -509,7 +541,6 @@ const CustomSoftwareDevelopment = () => {
           </div>
         </section>
 
-        {/* ================= DELIVERY PROCESS ================= */}
         <section className="relative px-5 py-24 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-7xl">
 
@@ -570,7 +601,6 @@ const CustomSoftwareDevelopment = () => {
           </div>
         </section>
 
-        {/* ================= FINAL CTA ================= */}
         <section className="px-5 pb-24 sm:px-8 sm:pb-28">
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-gradient-to-br from-[#123c63] via-[#155b91] to-[#263b85] px-7 py-16 text-white shadow-[0_30px_80px_rgba(30,64,175,0.2)] sm:px-12 sm:py-20 lg:px-16">
 
