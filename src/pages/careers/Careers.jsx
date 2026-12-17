@@ -351,7 +351,7 @@ ${formData.name}
     }
 
     document.getElementById("resume")?.scrollIntoView({
-      behavior: "auto",
+     behavior: "smooth",
       block: "start",
     });
   };
