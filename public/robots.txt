@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.shilshatech.com/sitemap.xml
-Agentmap: https://www.shilshatech.com/.well-known/ard.json
