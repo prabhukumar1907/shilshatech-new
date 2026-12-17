@@ -10,6 +10,10 @@ export default defineConfig({
     // big vendor libs into their own chunks the remaining app chunks are
     // expected to stay well under this, so warnings should be gone.
     chunkSizeWarningLimit: 1500,
+    // Optimize CSS
+    cssCodeSplit: true,
+    // Minify CSS
+    cssMinify: true,
     rolldownOptions: {
       output: {
         // Manual code splitting complements the automatic splitting already

@@ -338,8 +338,13 @@ const CategoryButton = ({ category, active, onClick }) => {
     >
       {active && (
         <motion.span
-          layoutId="technology-active-pill"
           className="absolute inset-0 rounded-full"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{
+            duration: 0.2,
+          }}
           style={{
             background: `linear-gradient(
               135deg,
@@ -347,11 +352,6 @@ const CategoryButton = ({ category, active, onClick }) => {
               ${brandTheme.secondaryIndigo}
             )`,
             boxShadow: "0 8px 24px rgba(39,110,165,.20)",
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 400,
-            damping: 30,
           }}
         />
       )}
