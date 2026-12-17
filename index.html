@@ -131,17 +131,32 @@
   <meta name="apple-mobile-web-app-title" content="Shilsha Technologies" />
 
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PN5PP2FF"></script>
   <script>
+    // Defer analytics until the page has loaded and the browser is idle so it
+    // does not compete with the hero image and initial React render.
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ929S4V"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+    const loadAnalytics = () => {
+      ["GTM-PN5PP2FF", "GTM-NJ929S4V"].forEach((id) => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+        document.head.appendChild(script);
+      });
+    };
+    const scheduleAnalytics = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
+      } else {
+        window.setTimeout(loadAnalytics, 2000);
+      }
+    };
+    if (document.readyState === "complete") {
+      scheduleAnalytics();
+    } else {
+      window.addEventListener("load", scheduleAnalytics, { once: true });
+    }
   </script>
   <!-- Organization Structured Data -->
   <script type="application/ld+json">

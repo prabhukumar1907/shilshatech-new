@@ -807,11 +807,37 @@ const Hero = () => {
   // is enough on small screens and paints immediately on slower connections.
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
-    const updateVideoVisibility = () => setShowHeroVideo(desktopQuery.matches);
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateVideoVisibility = () => {
+      // The video is decorative and over 1 MB. Let the hero image paint first,
+      // and avoid downloading it for users who prefer less motion or data.
+      if (!desktopQuery.matches || reducedMotionQuery.matches || navigator.connection?.saveData) {
+        setShowHeroVideo(false);
+        return undefined;
+      }
 
-    updateVideoVisibility();
-    desktopQuery.addEventListener("change", updateVideoVisibility);
-    return () => desktopQuery.removeEventListener("change", updateVideoVisibility);
+      const startVideo = () => setShowHeroVideo(true);
+      if ("requestIdleCallback" in window) {
+        const idleId = window.requestIdleCallback(startVideo, { timeout: 3000 });
+        return () => window.cancelIdleCallback(idleId);
+      }
+      const timeoutId = window.setTimeout(startVideo, 1800);
+      return () => window.clearTimeout(timeoutId);
+    };
+
+    let cancelPendingVideo = updateVideoVisibility();
+    const handlePreferenceChange = () => {
+      cancelPendingVideo?.();
+      cancelPendingVideo = updateVideoVisibility();
+    };
+
+    desktopQuery.addEventListener("change", handlePreferenceChange);
+    reducedMotionQuery.addEventListener("change", handlePreferenceChange);
+    return () => {
+      cancelPendingVideo?.();
+      desktopQuery.removeEventListener("change", handlePreferenceChange);
+      reducedMotionQuery.removeEventListener("change", handlePreferenceChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -907,6 +933,7 @@ const Hero = () => {
           src={heroImage}
           alt=""
           fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-[75%_center] brightness-[0.72] sm:brightness-[0.82] lg:left-0 lg:right-auto lg:w-[65%] lg:object-right lg:brightness-100 lg:-scale-x-100"
         />
         {showHeroVideo && (
