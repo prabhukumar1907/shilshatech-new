@@ -421,7 +421,7 @@ const ClientSlider = () => {
                 education, media, enterprise and emerging technology.
               </p>
 
-              <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-400">
+              <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.8)]" />
 
                 <span>
@@ -520,7 +520,7 @@ const ClientSlider = () => {
         <div className="mt-5 flex items-center justify-center gap-3 px-5 text-center">
           <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,.8)]" />
 
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600 dark:text-slate-300">
             Scroll through our ecosystem
           </span>
 

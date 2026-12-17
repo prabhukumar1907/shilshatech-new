@@ -324,6 +324,7 @@ export default function FAQSectionShilsha() {
                   text-sm
                   font-semibold
                   transition-all
+                  cursor-pointer
                   duration-300
                   ${
                     isActive
