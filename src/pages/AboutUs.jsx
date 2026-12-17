@@ -233,7 +233,7 @@ const AboutUs = () => {
 
                   <div className="absolute inset-0 flex items-center justify-center">
                     <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} className="relative flex h-28 w-28 items-center justify-center rounded-full border border-white bg-gradient-to-br from-white via-sky-50 to-blue-100 shadow-[0_25px_70px_rgba(39,110,165,0.25)] dark:border-sky-300/20 dark:from-[#142b43] dark:via-[#0d2035] dark:to-[#081524] sm:h-36 sm:w-36">
-                      <div className="absolute inset-2 rounded-[1.5rem] border border-[#38bdf8]/30" />
+                      <div className="absolute inset-2 rounded-full border border-[#38bdf8]/30" />
                       <Code2 size={48} strokeWidth={1.5} className="relative text-[#276ea5] dark:text-[#38bdf8] sm:h-14 sm:w-14" />
                       <motion.span animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.08, 0.35] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="absolute -inset-4 rounded-full border border-[#38bdf8]/40" />
                     </motion.div>
