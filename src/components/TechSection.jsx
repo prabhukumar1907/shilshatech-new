@@ -300,7 +300,7 @@ const TechnologyItem = ({ item, index }) => {
           color: item.color,
         }}
       >
-        <Icon size={23} />
+        <Icon size={23} aria-hidden="true" focusable="false" />
 
         <span
           className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-10"
@@ -357,7 +357,7 @@ const CategoryButton = ({ category, active, onClick }) => {
       )}
 
       <span className="relative z-10 flex items-center gap-2">
-        <Icon size={16} />
+        <Icon size={16} aria-hidden="true" focusable="false" />
         {category.label || category.title}
       </span>
     </button>
@@ -387,7 +387,7 @@ const CategoryHeader = ({ category }) => {
           )`,
         }}
       >
-        <Icon size={18} />
+        <Icon size={18} aria-hidden="true" focusable="false" />
       </motion.div>
 
       <div>
