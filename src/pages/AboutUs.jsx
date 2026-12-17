@@ -220,22 +220,22 @@ const AboutUs = () => {
 
                   {/* orbiting nodes */}
                   <motion.div animate={{ rotate: 360 }} transition={{ duration: 22, repeat: Infinity, ease: "linear" }} className="absolute inset-[7%]">
-                    <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                    <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
                       <Smartphone size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
                     </div>
-                    <div className="absolute bottom-[8%] left-[5%] rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                    <div className="absolute bottom-[8%] left-[5%] rounded-full border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
                       <CloudCog size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
                     </div>
-                    <div className="absolute bottom-[10%] right-[3%] rounded-xl border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
+                    <div className="absolute bottom-[10%] right-[3%] rounded-full border border-sky-200 bg-white/90 p-3 shadow-lg shadow-sky-900/10 dark:border-sky-300/20 dark:bg-[#102238]">
                       <Layers3 size={19} className="text-[#276ea5] dark:text-[#38bdf8]" />
                     </div>
                   </motion.div>
 
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white bg-gradient-to-br from-white via-sky-50 to-blue-100 shadow-[0_25px_70px_rgba(39,110,165,0.25)] dark:border-sky-300/20 dark:from-[#142b43] dark:via-[#0d2035] dark:to-[#081524] sm:h-36 sm:w-36">
+                    <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} className="relative flex h-28 w-28 items-center justify-center rounded-full border border-white bg-gradient-to-br from-white via-sky-50 to-blue-100 shadow-[0_25px_70px_rgba(39,110,165,0.25)] dark:border-sky-300/20 dark:from-[#142b43] dark:via-[#0d2035] dark:to-[#081524] sm:h-36 sm:w-36">
                       <div className="absolute inset-2 rounded-[1.5rem] border border-[#38bdf8]/30" />
                       <Code2 size={48} strokeWidth={1.5} className="relative text-[#276ea5] dark:text-[#38bdf8] sm:h-14 sm:w-14" />
-                      <motion.span animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.08, 0.35] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="absolute -inset-4 rounded-[2.5rem] border border-[#38bdf8]/40" />
+                      <motion.span animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.08, 0.35] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="absolute -inset-4 rounded-full border border-[#38bdf8]/40" />
                     </motion.div>
                   </div>
 
