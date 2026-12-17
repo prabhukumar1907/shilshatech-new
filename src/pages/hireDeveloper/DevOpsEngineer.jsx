@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import HireDeveloperTemplate from "../../components/HireDeveloperTemplate";
+import { FaAws } from "react-icons/fa6";
 
 export default function DevOpsEngineer() {
   return (
@@ -141,7 +142,7 @@ export default function DevOpsEngineer() {
       requestTitle="Request DevOps Experts"
       requestSubtitle="Share your cloud infrastructure requirements and connect with suitable DevOps engineers."
       textareaPlaceholder="Tell us about your cloud infrastructure, AWS or Azure environment, Kubernetes setup, CI/CD pipelines, automation requirements, security needs, and project timeline..."
-      icon={Server}
+      icon={FaAws}
       anchorId="request-devops-engineers"
     />
   );

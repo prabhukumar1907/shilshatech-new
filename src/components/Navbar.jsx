@@ -299,7 +299,7 @@ const hireDevelopers = [
     label: "DevOps Engineer",
     href: "/hire-developers/devops-engineer",
     desc: "CI/CD pipelines, cloud infrastructure & automation",
-    icon: <Server className="shrink-0 text-amber-500" size={16} />,
+    icon: <FaAws className="shrink-0 text-amber-500" size={16} />,
   },
   {
     label: "MERN Stack Developer",
@@ -329,7 +329,7 @@ const hireDevelopers = [
     label: "Backend Developer",
     href: "/hire-developers/backend-developer",
     desc: "Secure databases, APIs, and server architecture",
-    icon: <Database className="shrink-0 text-blue-500" size={16} />,
+    icon: <Server className="shrink-0 text-blue-500" size={16} />,
   },
 ];
 
@@ -337,6 +337,7 @@ const technologies = [
   {
     category: "Frontend",
     icon: Globe,
+    iconColor: "text-cyan-500",
     items: [
       {
         label: "ReactJS",
@@ -369,6 +370,7 @@ const technologies = [
   {
     category: "Backend",
     icon: Code2,
+    iconColor: "text-blue-600",
     items: [
       {
         label: "Java",
@@ -401,6 +403,7 @@ const technologies = [
   {
     category: "Mobile",
     icon: Smartphone,
+    iconColor: "text-indigo-500",
     items: [
       {
         label: "React Native",
@@ -440,6 +443,7 @@ const technologies = [
   {
     category: "Cloud",
     icon: Cpu,
+    iconColor: "text-purple-500",
     items: [
       {
         label: "AWS Services",
@@ -477,6 +481,7 @@ const technologies = [
   {
     category: "Database",
     icon: Database,
+    iconColor: "text-emerald-600",
     items: [
       {
         label: "MySQL",
@@ -499,6 +504,7 @@ const technologies = [
   {
     category: "QA & Testing",
     icon: ShieldCheck,
+    iconColor: "text-emerald-500",
     items: [
       {
         label: "QA & Automation",
@@ -526,6 +532,7 @@ const technologies = [
   {
     category: "Design",
     icon: Palette,
+    iconColor: "text-pink-500",
     items: [
       {
         label: "UI/UX Design",
@@ -560,6 +567,7 @@ const technologies = [
   {
     category: "Digital Marketing",
     icon: Megaphone,
+    iconColor: "text-orange-500",
     items: [
       {
         label: "SEO Services",
@@ -978,7 +986,7 @@ const Navbar = () => {
                     >
                       <div className="mb-2 px-1">
                         <div className="flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-[#286b94]/30 bg-blue-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#286b94] dark:border-[#286b94]/40 dark:bg-[#286b94]/20 dark:text-[#6ea1ff]">
-                          <Icon size={13} className="shrink-0" />
+                          <Icon size={13} className={`shrink-0 ${group.iconColor || ''}`} />
                           <span>{group.category}</span>
                         </div>
                       </div>

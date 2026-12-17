@@ -1,4 +1,4 @@
-import { Layout, Code, Palette, Cpu, Accessibility, Workflow, Users, Zap } from "lucide-react";
+import { Layout, Code, Palette, Cpu, Accessibility, Workflow, Users, Zap, Globe } from "lucide-react";
 import HireDeveloperTemplate from "../../components/HireDeveloperTemplate";
 
 export default function FrontendDeveloper() {
@@ -39,7 +39,7 @@ export default function FrontendDeveloper() {
       requestTitle="Request Frontend Developers"
       requestSubtitle="Share your framework, design workflow, and frontend goals."
       textareaPlaceholder="Tell us about your UI, design system, framework, API integrations, and timeline..."
-      icon={Layout}
+      icon={Globe}
       anchorId="request-frontend-developers"
     />
   );
