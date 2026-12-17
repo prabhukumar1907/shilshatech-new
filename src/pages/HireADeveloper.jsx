@@ -537,7 +537,7 @@ export default function HireADeveloper() {
                   to="/contact-us"
                   className="group inline-flex items-center gap-2.5 rounded-lg border border-white/20 bg-linear-to-r from-[#276ea5] via-[#276ea5] to-[#1f5d8d] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#276ea5]/25 transition-all duration-300 hover:-translate-y-0.5 hover:from-[#1f5d8d] hover:via-[#1f5d8d] hover:to-[#173f67] hover:shadow-xl hover:shadow-[#276ea5]/35 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#276ea5]/30 active:translate-y-0"
                 >
-                  Hire Developer
+                  Hire Developers
                   <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white/15 transition-colors group-hover:bg-white/25">
                     <ArrowUpRight
                       size={15}

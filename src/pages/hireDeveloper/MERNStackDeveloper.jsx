@@ -1,387 +1,46 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  Layers,
-  Database,
-  Cpu,
-  ShieldCheck,
-  CheckCircle2,
-  Workflow,
-  Zap,
-  Users,
-  Clock,
-  Award,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
-import Footer from "../../components/Footer";
-import DeveloperFAQSection from "../../components/DeveloperFAQSection";
-import RequestForm from "../../components/RequestForm";
-import SEO from "../../components/SEO";
+import { Layers, Terminal, Database, Cloud, Users, Workflow, Zap } from "lucide-react";
+import HireDeveloperTemplate from "../../components/HireDeveloperTemplate";
 
-const theme = {
-  primary: "#286b94", // Core Shilsha Brand Blue
-  secondary: "#1e3a8a", // Deep Indigo Accent
-  glow: "#6ea1ff", // Cyan-Blue Electric Glow
-};
-
-const engagementModels = [
-  {
-    title: "Dedicated MERN Squad",
-    desc: "Scale your full-stack development capacity instantly with senior MongoDB, Express, React, and Node.js experts dedicated exclusively to your product roadmap.",
-    icon: Users,
-    badge: "Most Popular",
-  },
-  {
-    title: "Project-Based Delivery",
-    desc: "End-to-end full-stack execution from architecture design to dynamic React UIs and robust Node backend APIs, managed by our technical leads.",
-    icon: Workflow,
-    badge: "Turnkey Solution",
-  },
-  {
-    title: "Hourly / Staff Augmentation",
-    desc: "Flexible engagement model ideal for full-stack optimization, React migration, database tuning, or filling specific MERN skill gaps.",
-    icon: Clock,
-    badge: "Flexible",
-  },
-];
-
-const coreExpertise = [
-  {
-    label: "Frontend & UI",
-    desc: "React.js, Next.js, Redux Toolkit, Tailwind CSS, TypeScript",
-    icon: Terminal,
-  },
-  {
-    label: "Backend & Runtime",
-    desc: "Node.js, Express.js, RESTful APIs, GraphQL, WebSockets",
-    icon: Layers,
-  },
-  {
-    label: "Database & ODM",
-    desc: "MongoDB, Mongoose, Database Indexing, Aggregation Pipelines, Redis",
-    icon: Database,
-  },
-  {
-    label: "Deployment & DevOps",
-    desc: "Docker, AWS, CI/CD Pipelines, JWT Security, Performance Tuning",
-    icon: Cpu,
-  },
-];
-
-const comparisonData = [
-  {
-    feature: "Vetting & Tech Assessment",
-    shilsha: "Top 1% rigorously tested MERN stack engineers",
-    freelance: "Variable skill levels, time-consuming screening",
-    agency: "Inconsistent developer talent assignment",
-  },
-  {
-    feature: "Onboarding Speed",
-    shilsha: "Ready to deploy within 24 to 48 hours",
-    freelance: "1 to 3 weeks of sourcing and interviews",
-    agency: "2 to 4 weeks of formal contract and setup",
-  },
-  {
-    feature: "Replacement Guarantee",
-    shilsha: "Instant, seamless developer replacement at zero cost",
-    freelance: "None — back to square one if they disappear",
-    agency: "Lengthy bureaucratic approval delays",
-  },
-  {
-    feature: "Management & Oversight",
-    shilsha: "Dedicated technical leads & agile PMs included",
-    freelance: "You handle all management yourself",
-    agency: "Over-billed, non-technical account managers",
-  },
-];
-
-const faqs = [
-  {
-    q: "How fast can I hire a MERN Stack Developer from Shilsha Technologies?",
-    a: "We can onboard vetted senior MERN stack developers within 24 to 48 hours of initial " +
-      "requirement alignment. To get started, we’ll confirm the project scope, seniority, required " +
-      "skills, and preferred engagement model. We then coordinate profile review and interviews, " +
-      "and agree on a start date once the fit and availability are confirmed.",
-  },
-  {
-    q: "Do your MERN stack developers have strong experience with React and Next.js?",
-    a: "Yes! All our MERN stack engineers are fully proficient in modern React, Next.js, Redux, " +
-      "Node.js, Express, and MongoDB. Tell us about your current architecture, preferred " +
-      "frameworks, integrations, and delivery practices. We’ll use those details to discuss a " +
-      "suitable skill match and identify the areas the developer will support.",
-  },
-  {
-    q: "Can I interview the MERN Stack developers before hiring?",
-    a: "Yes, absolutely. We encourage direct technical interviews so you can assess their full-stack " +
-      "capabilities, coding standards, and problem-solving skills. You can focus the conversation " +
-      "on practical tasks, architecture decisions, communication, and day-to-day collaboration. " +
-      "After you choose a candidate, we’ll align on onboarding details, access, and the initial " +
-      "project priorities.",
-  },
-  {
-    q: "What if I am not satisfied with the developer's output?",
-    a: "We provide a risk-free 2-week trial period with an immediate, hassle-free replacement " +
-      "guarantee if expectations are not met. Share specific feedback with us so we can understand " +
-      "what is missing and agree on next steps. If a transition is needed, we’ll coordinate a " +
-      "handover and help match the replacement to your project context.",
-  },
-];
-
-const MERNStackDeveloper = () => {
-
+export default function MERNStackDeveloper() {
   return (
-    <>
-      <SEO
-        title="Hire MERN Stack Developers | Shilsha Technologies"
-        description="Build dynamic web applications with MERN stack developers from Shilsha Technologies, using MongoDB, Express.js, React, and Node.js."
-        keywords="hire MERN stack developer, MERN developers for hire, dedicated MERN stack developer, MERN stack development services, remote MERN developer"
-        canonical="https://www.shilshatech.com/hire-developers/mern-stack-developer"
-      />
-      <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
-        <div
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 rounded-full blur-[160px] pointer-events-none opacity-20 dark:opacity-30"
-          style={{
-            background: `radial-gradient(circle, ${theme.primary} 0%, ${theme.secondary} 70%, transparent 100%)`,
-          }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-6xl w-full flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-bold tracking-wide border-blue-200 bg-blue-50/90 text-blue-900 dark:border-blue-400/30 dark:bg-blue-950/70 dark:text-blue-300 shadow-xl shadow-blue-500/10 backdrop-blur-xl mb-6"
-          >
-            <Layers size={14} className="text-blue-500" />
-            <span>Hire Developers &gt; MERN Stack Developer</span>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full items-start">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 flex flex-col justify-center"
-            >
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
-                Hire Elite{" "}
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage: `linear-gradient(135deg, ${theme.primary} 0%, #1d4ed8 50%, ${theme.secondary} 100%)`,
-                  }}
-                >
-                  MERN Stack Developers
-                </span>{" "}
-                from Shilsha Technologies
-              </h1>
-
-              <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                Build end-to-end JavaScript/TypeScript applications using
-                MongoDB, Express.js, React.js, and Node.js with world-class
-                talent from Shilsha Technologies. We deliver robust,
-                enterprise-grade full-stack solutions.
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-center gap-3 p-4 rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl shadow-lg">
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                    <ShieldCheck size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm">
-                      Top 1% Full-Stack Talent
-                    </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Rigorously screened devs
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-4 rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl shadow-lg">
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
-                    <Zap size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm">48-Hour Onboarding</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Fast team integration
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <RequestForm
-              className="lg:col-span-5"
-              title="Request MERN Expert"
-              subtitle="Fill out the form below and connect with matched MERN stack developers in less than 24 hours."
-              textareaPlaceholder="Tell us about your MERN stack project requirements..."
-              theme={theme}
-            />
-          </div>
-
-          {/* Core Expertise Grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 w-full"
-          >
-            {coreExpertise.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.label}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  className="rounded-3xl border p-6 transition-all border-slate-200/80 bg-white/80 shadow-xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                        <Icon size={22} />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500">
-                        0{index + 1}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                      {item.label}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-
-          {/* Engagement Models Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full rounded-3xl border p-8 sm:p-12 border-slate-200/80 bg-white/90 shadow-2xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/85 backdrop-blur-2xl"
-          >
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 mb-3">
-                <Award size={14} /> Flexible Hiring
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Choose Your Engagement Model
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
-                Whether you need specialized individual contributors or an
-                entire agile MERN unit, we adapt to your goals.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {engagementModels.map((model) => {
-                const Icon = model.icon;
-                return (
-                  <div
-                    key={model.title}
-                    className="rounded-2xl border p-6 transition-all border-slate-200 dark:border-blue-500/15 bg-slate-50 dark:bg-[#060c17] flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                          <Icon size={20} />
-                        </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
-                          {model.badge}
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-lg mb-2">{model.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                        {model.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-blue-500/10 flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                      <CheckCircle2 size={15} /> Ready to onboard in 48 hours
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Comparison Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full rounded-3xl border p-8 sm:p-12 border-slate-200/80 bg-white/90 shadow-2xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/85 backdrop-blur-2xl"
-          >
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 mb-3">
-                <Sparkles size={14} /> Why Choose Us
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                How Shilsha Technologies Compares
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
-                See why leading enterprises choose Shilsha Technologies over
-                standard freelancers or legacy agencies.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-blue-500/20 text-xs sm:text-sm">
-                    <th className="py-4 px-4 font-bold text-slate-900 dark:text-white">
-                      Feature
-                    </th>
-                    <th className="py-4 px-4 font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/40 rounded-t-xl">
-                      Shilsha Technologies
-                    </th>
-                    <th className="py-4 px-4 font-bold text-slate-500 dark:text-slate-400">
-                      Standard Freelancers
-                    </th>
-                    <th className="py-4 px-4 font-bold text-slate-500 dark:text-slate-400">
-                      Traditional Agencies
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-blue-500/10 text-xs sm:text-sm">
-                  {comparisonData.map((row, i) => (
-                    <tr
-                      key={i}
-                      className="hover:bg-slate-50/50 dark:hover:bg-blue-950/20 transition-colors"
-                    >
-                      <td className="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">
-                        {row.feature}
-                      </td>
-                      <td className="py-4 px-4 font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-950/40">
-                        {row.shilsha}
-                      </td>
-                      <td className="py-4 px-4 text-slate-500 dark:text-slate-400">
-                        {row.freelance}
-                      </td>
-                      <td className="py-4 px-4 text-slate-500 dark:text-slate-400">
-                        {row.agency}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-
-          <DeveloperFAQSection faqs={faqs} subtitle="Got questions about hiring MERN stack developers? We have answers." className="mt-16 w-full max-w-4xl" />
-        </div>
-      </section>
-      <Footer />
-    </>
+    <HireDeveloperTemplate
+      seo={{ title: "Hire MERN Stack Developers | Shilsha Technologies", description: "Hire MERN stack developers to build applications with MongoDB, Express.js, React, and Node.js.", keywords: "hire MERN stack developer, MERN developers for hire, dedicated MERN developer", canonical: "https://www.shilshatech.com/hire-developers/mern-stack-developer" }}
+      role="MERN Stack Developer"
+      heading="Hire"
+      highlightedHeading="MERN Stack Developers"
+      headingSuffix="in India"
+      introduction="Build scalable web applications with developers who connect React interfaces, Node.js APIs, Express services, and MongoDB data."
+      highlights={["MongoDB", "Express.js", "React", "Node.js"]}
+      deliveryFocus={[
+        { icon: Terminal, title: "Frontend product UI", description: "Create responsive React interfaces and reusable components." },
+        { icon: Layers, title: "Backend services", description: "Build Node.js APIs and Express application layers." },
+        { icon: Database, title: "MongoDB models", description: "Design schemas, queries, indexing, and aggregation." },
+        { icon: Cloud, title: "Deployment", description: "Package and operate applications across modern cloud platforms." },
+      ]}
+      expertise={[
+        { icon: Terminal, title: "React and Next.js", description: "Build fast, accessible interfaces with modern React patterns." },
+        { icon: Layers, title: "Node.js and Express", description: "Create APIs, authentication, middleware, and real-time features." },
+        { icon: Database, title: "MongoDB", description: "Model application data and optimize queries and aggregation pipelines." },
+        { icon: Cloud, title: "Cloud delivery", description: "Use Docker, CI/CD, monitoring, and managed infrastructure." },
+        { icon: Workflow, title: "Full-stack architecture", description: "Maintain clear boundaries across UI, services, data, and integrations." },
+        { icon: Zap, title: "Quality and performance", description: "Add testing, observability, caching, and performance improvements." },
+      ]}
+      hiringModels={[
+        { icon: Users, title: "Dedicated MERN developer", description: "Add full-stack delivery capacity to your product team." },
+        { icon: Workflow, title: "Project delivery", description: "Build an application or feature set within an agreed scope." },
+        { icon: Zap, title: "Modernization", description: "Extend or improve a React, Node.js, and MongoDB codebase." },
+      ]}
+      faqs={[
+        { q: "How quickly can I hire a MERN developer?", a: "We confirm your stack, architecture, experience level, and timeline, then arrange suitable profile interviews." },
+        { q: "Can the developer work across the full stack?", a: "Yes. MERN developers can support React UI, Express and Node.js APIs, MongoDB, integrations, and deployment." },
+        { q: "Can I hire for an existing MERN project?", a: "Yes. We can match developers to your codebase, conventions, and backlog." },
+        { q: "Can I interview candidates?", a: "Yes. Interviews can cover technical depth, delivery experience, communication, and team fit." },
+      ]}
+      requestTitle="Request MERN Stack Developers"
+      requestSubtitle="Tell us about your application and preferred MERN stack."
+      textareaPlaceholder="Describe your React frontend, Node.js APIs, MongoDB, integrations, and timeline..."
+      icon={Layers}
+      anchorId="request-mern-developers"
+    />
   );
-};
-
-export default MERNStackDeveloper;
+}
