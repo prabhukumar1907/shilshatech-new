@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from "react";
+import { Suspense, lazy } from "react";
 import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
@@ -57,6 +57,12 @@ const MobileAppDeveloper = lazy(
 const PythonDeveloper = lazy(
   () => import("./pages/hireDeveloper/PythonDeveloper"),
 );
+const FlutterDeveloper = lazy(
+  () => import("./pages/hireDeveloper/FlutterDeveloper"),
+);
+const LaravelDeveloper = lazy(
+  () => import("./pages/hireDeveloper/LaravelDeveloper"),
+);
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
@@ -65,13 +71,13 @@ const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ServicesPage = lazy(() => import("./pages/Services"));
 const ReactServicesPage = lazy(() => import("./pages/technologies/ReactJs"));
 const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
+const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
 const PythonServicesPage = lazy(() => import("./pages/technologies/Python"));
-const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const ReactNativeServicesPage = lazy(
   () => import("./pages/technologies/ReactNative"),
 );
@@ -209,6 +215,22 @@ const App = () => {
           />
           <Route path="/llm-development" element={<LlmDevelopmentPage />} />
           <Route path="/hire-developers" element={<HireADeveloper />} />
+          <Route
+            path="/flutter-development-company-in-india"
+            element={<FlutterDeveloper />}
+          />
+          <Route
+            path="/laravel-development-company"
+            element={<LaravelDeveloper />}
+          />
+          <Route
+            path="/hire-developers/flutter-developer"
+            element={<Navigate to="/flutter-development-company-in-india" replace />}
+          />
+          <Route
+            path="/hire-developers/laravel-developer"
+            element={<Navigate to="/laravel-development-company" replace />}
+          />
 
           <Route
             path="/hire-developers/full-stack-developer"

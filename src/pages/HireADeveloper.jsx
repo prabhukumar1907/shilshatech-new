@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ClipboardList,
@@ -871,10 +871,27 @@ export default function HireADeveloper() {
             />
 
             <div className="flex flex-wrap items-center justify-center gap-3 mt-12">
-              {TECH.map((item) => (
-                <div
+              {TECH.map((item) => {
+                const developerUrl = {
+                  Flutter: "/flutter-development-company-in-india",
+                  Laravel: "/laravel-development-company",
+                }[item.name];
+                const TechnologyItem = developerUrl ? Link : "div";
+
+                return (
+                <TechnologyItem
                   key={item.name}
-                  className="group relative inline-flex items-center gap-2.5 px-4 py-2.5 border rounded-xl transition-all duration-300 shadow-sm bg-white dark:bg-slate-900/90 border-slate-200/80 dark:border-white/10 hover:scale-105 hover:shadow-md cursor-pointer overflow-hidden"
+                  {...(developerUrl
+                    ? {
+                        to: developerUrl,
+                        "aria-label": `Hire a ${item.name} Developer`,
+                      }
+                    : {})}
+                  className={`group relative inline-flex items-center gap-2.5 px-4 py-2.5 border rounded-xl transition-all duration-300 shadow-sm bg-white dark:bg-slate-900/90 border-slate-200/80 dark:border-white/10 overflow-hidden ${
+                    developerUrl
+                      ? "cursor-pointer hover:scale-105 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                      : ""
+                  }`}
                 >
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none"
@@ -897,8 +914,9 @@ export default function HireADeveloper() {
                     style={{ color: brandTheme.electricCyan }}
                     className="opacity-50 group-hover:opacity-100 transition-opacity shrink-0 ml-0.5"
                   />
-                </div>
-              ))}
+                </TechnologyItem>
+                );
+              })}
             </div>
           </div>
         </section>

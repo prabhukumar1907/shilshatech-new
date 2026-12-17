@@ -278,6 +278,18 @@ const hireDevelopers = [
     icon: <Smartphone className="shrink-0 text-indigo-500" size={16} />,
   },
   {
+    label: "Flutter Developer",
+    href: "/flutter-development-company-in-india",
+    desc: "Cross-platform apps built with Flutter and Dart",
+    icon: <SiFlutter className="shrink-0 text-blue-400" size={16} />,
+  },
+  {
+    label: "Laravel Developer",
+    href: "/laravel-development-company",
+    desc: "PHP web apps and APIs built with Laravel",
+    icon: <SiLaravel className="shrink-0 text-red-500" size={16} />,
+  },
+  {
     label: "Python Developer",
     href: "/hire-developers/python-developer",
     desc: "Robust scripting, data analytics & APIs",
