@@ -114,3 +114,50 @@ body {
     transform: translateY(-10px);
   }
 }
+/* ---- CSS replacements for framer-motion on the home page tree ---- */
+
+.fm-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+
+.fm-collapse-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fm-collapse-inner {
+  overflow: hidden;
+}
+
+@keyframes fm-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fm-pop-in {
+  animation: fm-pop-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-collapse {
+    transition: none;
+    opacity: 1;
+    grid-template-rows: 1fr;
+  }
+
+  .fm-pop-in {
+    animation: none;
+  }
+}

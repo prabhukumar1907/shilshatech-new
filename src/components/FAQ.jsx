@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "../utils/motion";
 import {
   Search,
   ChevronDown,
@@ -261,37 +261,33 @@ export default function FAQSectionShilsha() {
               "
             />
 
-            <AnimatePresence>
-              {searchQuery && (
-                <motion.button
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="
-                    absolute
-                    right-3.5
-                    top-1/2
-                    flex
-                    -translate-y-1/2
-                    items-center
-                    justify-center
-                    rounded-lg
-                    p-1
-                    text-slate-400
-                    transition-colors
-                    hover:bg-slate-100
-                    hover:text-slate-700
-                    dark:hover:bg-slate-800
-                    dark:hover:text-slate-200
-                  "
-                  aria-label="Clear search"
-                >
-                  <X size={18} />
-                </motion.button>
-              )}
-            </AnimatePresence>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="fm-pop-in
+                  absolute
+                  right-3.5
+                  top-1/2
+                  flex
+                  -translate-y-1/2
+                  items-center
+                  justify-center
+                  rounded-lg
+                  p-1
+                  text-slate-400
+                  transition-all
+                  hover:bg-slate-100
+                  hover:text-slate-700
+                  active:scale-95
+                  dark:hover:bg-slate-800
+                  dark:hover:text-slate-200
+                "
+                aria-label="Clear search"
+              >
+                <X size={18} />
+              </button>
+            )}
           </motion.div>
         </div>
 
@@ -605,52 +601,30 @@ export default function FAQSectionShilsha() {
                   </button>
 
                   {/* Answer */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        transition={{
-                          height: {
-                            duration: 0.3,
-                            ease: [0.4, 0, 0.2, 1],
-                          },
-                          opacity: {
-                            duration: 0.2,
-                          },
-                        }}
+                  <div
+                    className={`fm-collapse ${isOpen ? "fm-collapse-open" : ""}`}
+                  >
+                    <div className="fm-collapse-inner">
+                      <div
+                        className="
+                          border-t
+                          border-slate-100
+                          px-5
+                          pb-6
+                          pt-4
+                          text-sm
+                          leading-relaxed
+                          text-slate-600
+                          dark:border-slate-800/60
+                          dark:text-slate-300
+                          sm:px-6
+                          sm:text-base
+                        "
                       >
-                        <div
-                          className="
-                            border-t
-                            border-slate-100
-                            px-5
-                            pb-6
-                            pt-4
-                            text-sm
-                            leading-relaxed
-                            text-slate-600
-                            dark:border-slate-800/60
-                            dark:text-slate-300
-                            sm:px-6
-                            sm:text-base
-                          "
-                        >
-                          <div className="pl-0 sm:pl-15">{item.answer}</div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        <div className="pl-0 sm:pl-15">{item.answer}</div>
+                      </div>
+                    </div>
+                  </div>
                 </motion.div>
               );
             })

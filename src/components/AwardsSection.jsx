@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "../utils/motion";
 import { Award, ShieldCheck, Star } from "lucide-react";
 
 import award1 from "../assets/images/truspilot_award.png";

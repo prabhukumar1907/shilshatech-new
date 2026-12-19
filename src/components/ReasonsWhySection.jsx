@@ -1,5 +1,4 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "../utils/motion";
 import {
   Award,
   Code2,
@@ -15,12 +14,6 @@ import {
 import askingImg from "../assets/images/flat-people-asking-questions_23-2148919346.webp";
 
 const ABOVE_FOLD = false;
-
-const brandTheme = {
-  primaryBlue: "#276ea5",
-  secondaryIndigo: "#1d4ed8",
-  electricCyan: "#60a5fa",
-};
 
 const reasons = [
   {

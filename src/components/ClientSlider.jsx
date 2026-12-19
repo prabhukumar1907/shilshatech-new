@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "../utils/motion";
 import { ArrowUpRight, Globe2 } from "lucide-react";
 
 import biz2credit from "../assets/images/icon/clientslogo/biz2credit.png";

@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "../utils/motion";
 import heroVideo from "../assets/videos/hero_video.mp4";
 const heroImage = "/images/hero-background-19306d0087.webp";
 
@@ -308,7 +308,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
             opacity: [0, 0.6, 0],
             scale: [0, 1, 0],
             y: [0, -100, -200],
-            x: [0, (Math.random() - 0.5) * 50],
+            x: [0, particle.driftX],
           }}
           transition={{
             duration: 5 + particle.speed * 3,
@@ -780,8 +780,14 @@ const Hero = () => {
       size: Math.random() * 3 + 1,
       speed: Math.random() * 0.5 + 0.2,
       delay: Math.random() * 2,
+      driftX: (Math.random() - 0.5) * 50,
     }));
-    setParticles(newParticles);
+
+    const frame = window.requestAnimationFrame(() => {
+      setParticles(newParticles);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -1605,7 +1611,7 @@ const Hero = () => {
             description:
               "Machine learning and AI-powered business intelligence",
           },
-        ].map((feature, index) => {
+        ].map((feature) => {
           const Icon = feature.icon;
           return (
             <motion.div

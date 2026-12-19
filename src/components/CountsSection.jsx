@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "../utils/motion";
 import {
   Users,
   CheckCircle2,
@@ -10,12 +10,6 @@ import {
   Sparkles,
   MoveUpRight,
 } from "lucide-react";
-
-const theme = {
-  primary: "#276ea5",
-  secondary: "#1d4ed8",
-  glow: "#60a5fa",
-};
 
 const stats = [
   {
