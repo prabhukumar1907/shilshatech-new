@@ -79,6 +79,7 @@ export default function FAQSectionShilsha() {
     >
       {/* Background Accent */}
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -95,6 +96,7 @@ export default function FAQSectionShilsha() {
       />
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -110,6 +112,7 @@ export default function FAQSectionShilsha() {
       />
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -135,13 +138,13 @@ export default function FAQSectionShilsha() {
                 gap-1.5
                 rounded-full
                 border
-                border-[#276ea5]/20
+                border-[#276ea5]/30
                 bg-[#276ea5]/10
                 px-3.5
                 py-1
                 text-xs
                 font-semibold
-                text-[#276ea5]
+                text-[#1d5a8a]
                 dark:text-[#60a5fa]
               "
             >
@@ -247,7 +250,7 @@ export default function FAQSectionShilsha() {
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="fm-pop-in
+                className="
                   absolute
                   right-3.5
                   top-1/2
@@ -319,8 +322,6 @@ export default function FAQSectionShilsha() {
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
             <div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
               className="
                 rounded-2xl
                 border
@@ -384,13 +385,6 @@ export default function FAQSectionShilsha() {
               return (
                 <div
                   key={item.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.3,
-                    delay: index * 0.03,
-                  }}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   className={`
@@ -410,13 +404,7 @@ export default function FAQSectionShilsha() {
                 >
                   {/* Active top accent */}
                   <div
-                    initial={false}
-                    animate={{
-                      scaleX: isOpen ? 1 : 0,
-                      opacity: isOpen ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.25 }}
-                    className="
+                    className={`
                       absolute
                       inset-x-0
                       top-0
@@ -426,7 +414,10 @@ export default function FAQSectionShilsha() {
                       from-[#276ea5]
                       via-[#60a5fa]
                       to-transparent
-                    "
+                      transition-transform
+                      duration-[250ms]
+                      ${isOpen ? "scale-x-100" : "scale-x-0"}
+                    `}
                   />
 
                   <button
@@ -449,14 +440,6 @@ export default function FAQSectionShilsha() {
                     <div className="flex min-w-0 items-center gap-4">
                       {/* Icon */}
                       <div
-                        animate={{
-                          scale: isHovered || isOpen ? 1.05 : 1,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 350,
-                          damping: 20,
-                        }}
                         className="
                           relative
                           flex
@@ -524,8 +507,8 @@ export default function FAQSectionShilsha() {
                             font-bold
                             uppercase
                             tracking-wider
-                            text-slate-400
-                            dark:text-slate-500
+                            text-slate-500
+                            dark:text-slate-400
                           "
                         >
                           {item.badge}
@@ -553,14 +536,6 @@ export default function FAQSectionShilsha() {
 
                     {/* Chevron */}
                     <div
-                      animate={{
-                        rotate: isOpen ? 180 : 0,
-                        backgroundColor: isOpen
-                          ? `${item.color}12`
-                          : "transparent",
-                        color: isOpen ? item.color : undefined,
-                      }}
-                      transition={{ duration: 0.2 }}
                       className={`
                         flex
                         h-8
@@ -569,43 +544,40 @@ export default function FAQSectionShilsha() {
                         items-center
                         justify-center
                         rounded-full
-                        transition-colors
-                        ${
-                          !isOpen
-                            ? "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                            : ""
-                        }
+                        transition-all
+                        duration-200
+                        ${isOpen ? "rotate-180" : "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"}
                       `}
+                      style={{
+                        backgroundColor: isOpen ? `${item.color}12` : undefined,
+                        color: isOpen ? item.color : undefined,
+                      }}
                     >
                       <ChevronDown size={18} />
                     </div>
                   </button>
 
                   {/* Answer */}
-                  <div
-                    className={`fm-collapse ${isOpen ? "fm-collapse-open" : ""}`}
-                  >
-                    <div className="fm-collapse-inner">
-                      <div
-                        className="
-                          border-t
-                          border-slate-100
-                          px-5
-                          pb-6
-                          pt-4
-                          text-sm
-                          leading-relaxed
-                          text-slate-600
-                          dark:border-slate-800/60
-                          dark:text-slate-300
-                          sm:px-6
-                          sm:text-base
-                        "
-                      >
-                        <div className="pl-0 sm:pl-15">{item.answer}</div>
-                      </div>
+                  {isOpen && (
+                    <div
+                      className="
+                        border-t
+                        border-slate-100
+                        px-5
+                        pb-6
+                        pt-4
+                        text-sm
+                        leading-relaxed
+                        text-slate-600
+                        dark:border-slate-800/60
+                        dark:text-slate-300
+                        sm:px-6
+                        sm:text-base
+                      "
+                    >
+                      <div className="pl-0 sm:pl-15">{item.answer}</div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             })
@@ -613,19 +585,6 @@ export default function FAQSectionShilsha() {
         </div>
 
         <div
-          initial={{
-            opacity: 0,
-            y: 25,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.65,
-            delay: 0.1,
-          }}
           className="
             relative
             mt-14
