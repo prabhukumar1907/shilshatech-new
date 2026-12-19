@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "../utils/motion";
 import { ArrowUpRight, Globe2 } from "lucide-react";
 
 import biz2credit from "../assets/images/icon/clientslogo/biz2credit.png";
@@ -312,21 +311,7 @@ const ClientSlider = () => {
           <div className="grid items-end gap-5 lg:grid-cols-[1fr_430px]">
             {/* Heading */}
             <div>
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 15,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.5,
-                }}
+              <div
                 className="mb-3 flex items-center gap-3"
               >
                 <span
@@ -355,23 +340,9 @@ const ClientSlider = () => {
                   <Globe2 size={13} />
                   Global Client Network
                 </span>
-              </motion.div>
+              </div>
 
-              <motion.h2
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.55,
-                }}
+              <h2
                 className="
                   max-w-3xl
                   text-4xl
@@ -395,27 +366,11 @@ const ClientSlider = () => {
                 >
                   building what's next.
                 </span>
-              </motion.h2>
+              </h2>
             </div>
 
             {/* Description */}
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 15,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: 0.5,
-                delay: 0.1,
-              }}
-            >
+            <div>
               <p className="max-w-md text-sm leading-7 text-slate-500 dark:text-slate-400">
                 We partner with ambitious companies across finance, commerce,
                 education, media, enterprise and emerging technology.
@@ -430,7 +385,7 @@ const ClientSlider = () => {
 
                 <ArrowUpRight size={13} className="text-sky-400" />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 

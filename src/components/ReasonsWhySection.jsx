@@ -1,4 +1,3 @@
-import { motion } from "../utils/motion";
 import {
   Award,
   Code2,
@@ -67,30 +66,6 @@ const reasons = [
   },
 ];
 
-const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 25,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-const stagger = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.05,
-    },
-  },
-};
-
 const ReasonsWhySection = () => {
   const featuredReason = reasons[0];
   const otherReasons = reasons.slice(1);
@@ -116,17 +91,7 @@ const ReasonsWhySection = () => {
         lg:py-12
       "
     >
-      <motion.div
-        animate={{
-          x: [0, 35, 0],
-          y: [0, -25, 0],
-          scale: [1, 1.08, 1],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -141,17 +106,7 @@ const ReasonsWhySection = () => {
         "
       />
 
-      <motion.div
-        animate={{
-          x: [0, -30, 0],
-          y: [0, 25, 0],
-          scale: [1, 1.06, 1],
-        }}
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -193,24 +148,12 @@ const ReasonsWhySection = () => {
         >
           {/* LEFT HEADER */}
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="lg:col-span-8"
-          >
+          <div className="lg:col-span-8">
             <div className="mb-5 flex items-center gap-3">
-              <motion.span
-                initial={{ width: 0 }}
-                whileInView={{ width: 40 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.45,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+              <span
                 className="
                   h-0.5
+                  w-10
                   bg-[#276ea5]
                   dark:bg-sky-400
                 "
@@ -256,17 +199,11 @@ const ReasonsWhySection = () => {
                 Technology Partner
               </span>
             </h2>
-          </motion.div>
+          </div>
 
           {/* RIGHT DESCRIPTION */}
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="lg:col-span-4"
-          >
+          <div className="lg:col-span-4">
             <p
               className="
                 text-base
@@ -280,7 +217,7 @@ const ReasonsWhySection = () => {
               engineering firm. We build high-performing Web Apps, iOS/Android
               solutions, and enterprise software designed to scale.
             </p>
-          </motion.div>
+          </div>
         </div>
 
         <div
@@ -292,13 +229,7 @@ const ReasonsWhySection = () => {
             lg:gap-8
           "
         >
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="group relative lg:col-span-5"
-          >
+          <div className="group relative lg:col-span-5">
             <div
               className="
                 relative
@@ -317,7 +248,7 @@ const ReasonsWhySection = () => {
             >
               {/* IMAGE */}
 
-              <motion.img
+              <img
                 src={askingImg}
                 alt="Engineering team collaboration"
                 width={480}
@@ -366,22 +297,7 @@ const ReasonsWhySection = () => {
 
               {/* TOP BADGE */}
 
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: -10,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  delay: 0.15,
-                  duration: 0.35,
-                }}
+              <div
                 className="
                   absolute
                   right-6
@@ -403,7 +319,7 @@ const ReasonsWhySection = () => {
                 <span className="text-xs font-semibold text-white">
                   Our Difference
                 </span>
-              </motion.div>
+              </div>
 
               {/* FEATURED CONTENT */}
 
@@ -417,27 +333,7 @@ const ReasonsWhySection = () => {
                   sm:p-9
                 "
               >
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                    scale: 0.8,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    delay: 0.12,
-                    type: "spring",
-                    stiffness: 180,
-                  }}
-                  whileHover={{
-                    scale: 1.06,
-                    rotate: -4,
-                  }}
+                <div
                   className="
                     mb-6
                     flex
@@ -450,10 +346,14 @@ const ReasonsWhySection = () => {
                     border-white/20
                     bg-white/10
                     backdrop-blur-md
+                    transition-transform
+                    duration-300
+                    hover:scale-[1.06]
+                    hover:-rotate-[4deg]
                   "
                 >
                   <featuredReason.icon size={26} className="text-sky-300" />
-                </motion.div>
+                </div>
 
                 <h3
                   className="
@@ -495,16 +395,9 @@ const ReasonsWhySection = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{
-              once: true,
-              margin: "-50px",
-            }}
+          <div
             className="
               lg:col-span-7
               grid
@@ -517,46 +410,35 @@ const ReasonsWhySection = () => {
               const IconComponent = item.icon;
 
               return (
-                <motion.div
+                <div
                   key={item.id}
-                  variants={fadeUp}
-                  whileHover={{
-                    y: -3,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 280,
-                    damping: 22,
-                  }}
                   className="
                     group
                     relative
                     border-b
                     border-slate-200
+                    transition-transform
+                    duration-300
+                    hover:-translate-y-[3px]
                     py-6
                     dark:border-white/10
                   "
                 >
                   {/* HOVER BACKGROUND */}
 
-                  <motion.div
-                    initial={{
-                      opacity: 0,
-                      scaleX: 0.8,
-                    }}
-                    whileHover={{
-                      opacity: 1,
-                      scaleX: 1,
-                    }}
-                    transition={{
-                      duration: 0.2,
-                    }}
+                  <div
                     className="
                       pointer-events-none
                       absolute
                       inset-0
                       origin-left
+                      scale-x-[0.8]
                       rounded-2xl
+                      opacity-0
+                      transition-all
+                      duration-200
+                      group-hover:scale-x-100
+                      group-hover:opacity-100
                       bg-[#276ea5]/[0.035]
                       dark:bg-sky-400/[0.035]
                     "
@@ -587,16 +469,7 @@ const ReasonsWhySection = () => {
                       >
                         {/* ICON */}
 
-                        <motion.div
-                          whileHover={{
-                            scale: 1.08,
-                            rotate: -5,
-                          }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 350,
-                            damping: 18,
-                          }}
+                        <div
                           className="
                             relative
                             flex
@@ -613,6 +486,8 @@ const ReasonsWhySection = () => {
                             shadow-sm
                             transition-all
                             duration-300
+                            group-hover:scale-[1.08]
+                            group-hover:-rotate-[5deg]
                             group-hover:border-[#276ea5]/30
                             group-hover:bg-[#276ea5]/5
                             group-hover:shadow-md
@@ -644,57 +519,49 @@ const ReasonsWhySection = () => {
                             strokeWidth={1.8}
                             className="relative z-10"
                           />
-                        </motion.div>
+                        </div>
 
                         {/* TITLE */}
 
-                        <motion.h3
-                          whileHover={{
-                            x: 2,
-                          }}
+                        <h3
                           className="
                             min-w-0
                             text-base
                             font-bold
                             tracking-tight
-                            text-slate-900
-                            transition-colors
+                            transition-all
                             duration-300
+                            group-hover:translate-x-0.5
                             group-hover:text-[#276ea5]
+                            text-slate-900
                             dark:text-white
                             dark:group-hover:text-sky-400
                             sm:text-lg
                           "
                         >
                           {item.title}
-                        </motion.h3>
+                        </h3>
                       </div>
 
                       {/* ARROW */}
 
-                      <motion.div
-                        animate={{
-                          x: 0,
-                          y: 0,
-                          opacity: 0.3,
-                        }}
-                        whileHover={{
-                          x: 4,
-                          y: -4,
-                          opacity: 1,
-                        }}
+                      <div
                         className="
                           shrink-0
+                          opacity-30
                           text-slate-300
-                          transition-colors
+                          transition-all
                           duration-300
+                          group-hover:translate-x-1
+                          group-hover:-translate-y-1
+                          group-hover:opacity-100
                           group-hover:text-[#276ea5]
                           dark:text-slate-700
                           dark:group-hover:text-sky-400
                         "
                       >
                         <ArrowUpRight size={18} strokeWidth={1.8} />
-                      </motion.div>
+                      </div>
                     </div>
 
                     {/* DESCRIPTION */}
@@ -714,51 +581,30 @@ const ReasonsWhySection = () => {
 
                     {/* ACCENT LINE */}
 
-                    <motion.div
-                      initial={{
-                        width: 0,
-                        opacity: 0,
-                      }}
-                      whileHover={{
-                        width: 42,
-                        opacity: 1,
-                      }}
-                      transition={{
-                        duration: 0.3,
-                      }}
+                    <div
                       className="
                         absolute
                         bottom-0
                         left-0
                         h-0.5
+                        w-0
                         rounded-full
+                        transition-[width]
+                        duration-300
+                        group-hover:w-[42px]
                         bg-linear-to-r
                         from-[#276ea5]
                         to-[#60a5fa]
                       "
                     />
                   </div>
-                </motion.div>
+                </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.6,
-          }}
+        <div
           className="
             mt-14
             grid
@@ -775,31 +621,16 @@ const ReasonsWhySection = () => {
             "Global Coding Standards",
             "Scalable Digital Solutions",
             "Long-Term Technology Partnership",
-          ].map((text, index) => (
-            <motion.div
+          ].map((text) => (
+            <div
               key={text}
-              initial={{
-                opacity: 0,
-                x: -10,
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                delay: index * 0.1,
-                duration: 0.45,
-              }}
-              whileHover={{
-                x: 4,
-              }}
               className="
                 flex
                 items-center
                 gap-3
+                transition-transform
+                duration-300
+                hover:translate-x-1
               "
             >
               <CheckCircle2
@@ -821,9 +652,9 @@ const ReasonsWhySection = () => {
               >
                 {text}
               </span>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

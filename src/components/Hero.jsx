@@ -1,5 +1,4 @@
 import React, { memo, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "../utils/motion";
 import heroVideo from "../assets/videos/hero_video.mp4";
 const heroImage = "/images/hero-background-19306d0087.webp";
 
@@ -298,24 +297,8 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {particles.map((particle) => (
-        <motion.div
+        <div
           key={particle.id}
-          initial={{
-            opacity: 0,
-            scale: 0,
-          }}
-          animate={{
-            opacity: [0, 0.6, 0],
-            scale: [0, 1, 0],
-            y: [0, -100, -200],
-            x: [0, particle.driftX],
-          }}
-          transition={{
-            duration: 5 + particle.speed * 3,
-            repeat: Infinity,
-            delay: particle.delay,
-            ease: "easeInOut",
-          }}
           className="absolute"
           style={{
             left: `${particle.x}%`,
@@ -329,7 +312,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
               height: particle.size,
             }}
           />
-        </motion.div>
+        </div>
       ))}
     </div>
   );
@@ -364,26 +347,10 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
   const isLeft = side === "left";
 
   return (
-    <AnimatePresence mode="sync">
+    <>
       {tags.map(({ label, offset }) => (
-        <motion.div
+        <div
           key={label}
-          initial={{
-            opacity: 0,
-            x: isLeft ? -20 : 20,
-          }}
-          animate={{
-            opacity: 0.9,
-            x: 0,
-          }}
-          exit={{
-            opacity: 0,
-            x: isLeft ? -20 : 20,
-          }}
-          transition={{
-            duration: 0.4,
-            ease: "easeOut",
-          }}
           className={`
             absolute
             z-30
@@ -439,9 +406,9 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
               }
             `}
           />
-        </motion.div>
+        </div>
       ))}
-    </AnimatePresence>
+    </>
   );
 });
 
@@ -495,35 +462,19 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
 
       {/* Active status */}
       <div className="order-3 mb-0 mt-3 flex items-center justify-center gap-2 py-2 sm:order-2 sm:mb-6 sm:mt-0 sm:py-0">
-        <motion.span
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.35, 1, 0.35],
-          }}
-          transition={{
-            duration: 1.0,
-            repeat: Infinity,
-          }}
-          className="h-1.5 w-1.5 rounded-full bg-[#6ea1ff]"
-        />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#6ea1ff]" />
 
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={pipelineStages[active].label}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-            role="status"
-            aria-live="polite"
-            className="text-[10px] font-medium text-white"
-          >
+        <span
+          key={pipelineStages[active].label}
+          role="status"
+          aria-live="polite"
+          className="text-[10px] font-medium text-white"
+        >
             Currently focused on{" "}
             <span className="font-bold text-[#6ea1ff]">
               {pipelineStages[active].label}
             </span>
-          </motion.span>
-        </AnimatePresence>
+        </span>
       </div>
 
       {/* Pipeline */}
@@ -537,42 +488,24 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
           return (
             <React.Fragment key={stage.label}>
               {/* Stage */}
-              <motion.div
-                animate={{
-                  opacity: isActive ? 1 : 0.92,
-                  y: isActive ? -4 : 0,
-                }}
-                transition={{
-                  duration: 0.3,
-                  ease: "easeOut",
-                }}
-                className="
+              <div
+                className={`
                   flex
                   min-w-0
                   flex-1
                   flex-col
                   items-center
                   text-center
-                "
+                  transition-all
+                  duration-300
+                  ${isActive ? "-translate-y-1 opacity-100" : "opacity-[0.92]"}
+                `}
               >
                 {/* Icon */}
                 <div className="relative">
                   {isActive && (
                     <>
-                      <motion.span
-                        initial={{
-                          opacity: 0,
-                          scale: 0.7,
-                        }}
-                        animate={{
-                          opacity: [0.2, 0.4, 0.2],
-                          scale: [0.9, 1.4, 0.9],
-                        }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
+                      <span
                         className="
                           absolute
                           -inset-3
@@ -582,15 +515,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                         "
                       />
 
-                      <motion.span
-                        animate={{
-                          scale: [1, 1.5, 1],
-                          opacity: [0.5, 0, 0.5],
-                        }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                        }}
+                      <span
                         className="
                           absolute
                           -inset-1.5
@@ -603,14 +528,10 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                   )}
 
                   {/* Icon circle */}
-                  <motion.div
-                    animate={{
-                      scale: isActive ? 1.12 : 1,
-                    }}
-                    transition={{
-                      duration: 0.25,
-                    }}
+                  <div
                     className={`
+                      transition-transform
+                      duration-[250ms]
                       relative
                       flex
                       h-11
@@ -651,18 +572,13 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                               dark:text-slate-300
                             `
                       }
+                      ${isActive ? "scale-[1.12]" : ""}
                     `}
                   >
                     <Icon size={17} strokeWidth={2} />
 
                     {isComplete && (
-                      <motion.span
-                        initial={{
-                          scale: 0,
-                        }}
-                        animate={{
-                          scale: 1,
-                        }}
+                      <span
                         className="
                           absolute
                           -right-0.5
@@ -675,26 +591,26 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                         "
                       />
                     )}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Label */}
-                <motion.span
-                  animate={{
-                    opacity: isActive ? 1 : isComplete ? 0.9 : 0.8,
-                  }}
+                <span
                   className={`
                     mt-3
+                    transition-opacity
+                    duration-300
                     text-[10px]
                     font-bold
                     uppercase
                     tracking-[0.12em]
                     sm:text-[11px]
                     ${isActive ? "text-[#6ea1ff]" : "text-white"}
+                    ${isActive ? "opacity-100" : isComplete ? "opacity-90" : "opacity-80"}
                   `}
                 >
                   {stage.label}
-                </motion.span>
+                </span>
 
                 {/* Description */}
                 <span
@@ -710,7 +626,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                 >
                   {stage.description}
                 </span>
-              </motion.div>
+              </div>
 
               {/* Connector */}
               {index < pipelineStages.length - 1 && (
@@ -723,17 +639,8 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     sm:pt-3
                   "
                 >
-                  <motion.div
-                    animate={{
-                      x: index === active ? [0, 3, 0] : 0,
-                      opacity: index < active ? 0.9 : 0.35,
-                    }}
-                    transition={{
-                      duration: 0.8,
-                      repeat: index === active ? Infinity : 0,
-                      ease: "easeInOut",
-                    }}
-                    className="
+                  <div
+                    className={`
                       flex
                       h-6
                       w-9
@@ -743,10 +650,11 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       text-[#6ea1ff]
                       sm:h-7
                       sm:w-7
-                    "
+                      ${index < active ? "opacity-90" : "opacity-35"}
+                    `}
                   >
                     <ChevronRight size={16} strokeWidth={1.8} />
-                  </motion.div>
+                  </div>
                 </div>
               )}
             </React.Fragment>
@@ -1045,19 +953,7 @@ const Hero = () => {
         }}
       />
 
-      <motion.div
-        initial={{
-          scaleX: 0,
-          opacity: 0,
-        }}
-        animate={{
-          scaleX: 1,
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.6,
-          ease: "easeOut",
-        }}
+      <div
         className="
           absolute
           left-1/2
@@ -1095,18 +991,7 @@ const Hero = () => {
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
           {/* Eyebrow */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 15,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.4,
-            }}
+          <div
             className="
             flex
             items-center
@@ -1146,23 +1031,10 @@ const Hero = () => {
               sm:w-14
             "
             />
-          </motion.div>
+          </div>
 
           {/* Heading */}
-          <motion.h1
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.35,
-              delay: 0.06,
-              ease: "easeOut",
-            }}
+          <h1
             className="
             mt-7
             w-full
@@ -1190,21 +1062,9 @@ const Hero = () => {
 
               <TypingHeadline />
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.h2
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.3,
-              delay: 0.08,
-            }}
+          <h2
             className="
             mt-4
             max-w-2xl
@@ -1217,22 +1077,10 @@ const Hero = () => {
           "
           >
             Software and AI solutions designed for business growth
-          </motion.h2>
+          </h2>
 
           {/* Description */}
-          <motion.p
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.3,
-              delay: 0.12,
-            }}
+          <p
             className="
             mt-6
             max-w-2xl
@@ -1248,22 +1096,10 @@ const Hero = () => {
             We engineer high-performance web platforms, intelligent mobile
             applications, and scalable cloud infrastructure designed to
             accelerate enterprise growth.
-          </motion.p>
+          </p>
 
           {/* CTA */}
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.3,
-              delay: 0.15,
-            }}
+          <div
             className="
             mt-9
             flex
@@ -1416,7 +1252,7 @@ const Hero = () => {
               "
               />
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         <div className="w-full">
@@ -1425,19 +1261,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.3,
-          delay: 0.2,
-        }}
+      <div
         className="
           relative
           z-20
@@ -1470,12 +1294,8 @@ const Hero = () => {
         "
       >
         {stats.map(({ value, label, icon: Icon }) => (
-          <motion.div
+          <div
             key={label}
-            whileHover={{
-              y: -4,
-              scale: 1.03,
-            }}
             className="
               group
               relative
@@ -1487,7 +1307,10 @@ const Hero = () => {
               px-2
               py-6
               text-center
-              transition-colors
+              transition-all
+              duration-300
+              hover:-translate-y-1
+              hover:scale-[1.03]
               sm:px-4
               sm:py-7
             "
@@ -1559,24 +1382,12 @@ const Hero = () => {
             >
               {label}
             </span>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Feature Cards */}
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 20,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.3,
-          delay: 0.25,
-        }}
+      <div
         className="
           relative
           z-20
@@ -1614,12 +1425,8 @@ const Hero = () => {
         ].map((feature) => {
           const Icon = feature.icon;
           return (
-            <motion.div
+            <div
               key={feature.title}
-              whileHover={{
-                y: -5,
-                scale: 1.02,
-              }}
               className="
                 group
                 relative
@@ -1633,6 +1440,8 @@ const Hero = () => {
                 backdrop-blur-md
                 transition-all
                 duration-300
+                hover:-translate-y-[5px]
+                hover:scale-[1.02]
                 hover:border-[#286b94]/30
                 hover:shadow-xl
                 dark:border-[#6ea1ff]/20
@@ -1705,10 +1514,10 @@ const Hero = () => {
                   dark:to-[#60a5fa]
                 "
               />
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Technology marquee */}
       <div className="relative z-20 mt-12 w-full max-w-6xl overflow-hidden bg-transparent px-5 py-6 shadow-none border-0 rounded-none backdrop-blur-none sm:mt-16 sm:px-8 sm:py-7">

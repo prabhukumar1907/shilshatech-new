@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "../utils/motion";
 import { Award, ShieldCheck, Star } from "lucide-react";
 
 import award1 from "../assets/images/truspilot_award.png";
@@ -182,11 +181,7 @@ const AwardsSection = () => {
         {/* HEADER */}
         <div className="mb-9 grid gap-5 lg:grid-cols-[1fr_400px] lg:items-end">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
+            <div
               className="mb-4 flex items-center gap-3"
             >
               <span
@@ -209,13 +204,9 @@ const AwardsSection = () => {
                 <Award size={13} />
                 Validated Excellence
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+            <h2
               className="max-w-3xl text-3xl font-black leading-none tracking-[-0.04em] sm:text-4xl lg:text-5xl"
             >
               Recognition that{" "}
@@ -232,20 +223,16 @@ const AwardsSection = () => {
               >
                 speaks for itself.
               </span>
-            </motion.h2>
+            </h2>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.1 }}
+          <p
             className="max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400"
           >
             Recognized by leading technology and business platforms for
             delivering high-quality digital products and exceptional client
             experiences.
-          </motion.p>
+          </p>
         </div>
 
         {/* AWARDS SLIDER */}
@@ -390,11 +377,7 @@ const AwardsSection = () => {
           <div className="border-b border-slate-200 dark:border-white/10" />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.15 }}
+        <div
           className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-3">
@@ -414,7 +397,7 @@ const AwardsSection = () => {
           <span className="text-[11px] text-slate-400">
             Built on quality. Recognized by results.
           </span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "../utils/motion";
 import {
   Search,
   ChevronDown,
@@ -127,12 +126,7 @@ export default function FAQSectionShilsha() {
 
       <div className="relative z-10 mx-auto max-w-4xl">
         <div className="mb-12 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35 }}
-          >
+          <div>
             <span
               className="
                 mb-4
@@ -154,13 +148,9 @@ export default function FAQSectionShilsha() {
               <HelpCircle size={14} />
               Help & Knowledge Base
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.04 }}
+          <h2
             className="
               text-3xl
               font-extrabold
@@ -183,13 +173,9 @@ export default function FAQSectionShilsha() {
             >
               Questions
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.08 }}
+          <p
             className="
               mx-auto
               mt-4
@@ -203,13 +189,9 @@ export default function FAQSectionShilsha() {
           >
             Everything you need to know about partnering with Shilsha
             Technologies for your custom development projects.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.1 }}
+          <div
             className="relative mx-auto mt-8 max-w-xl"
           >
             <Search
@@ -288,7 +270,7 @@ export default function FAQSectionShilsha() {
                 <X size={18} />
               </button>
             )}
-          </motion.div>
+          </div>
         </div>
 
         <div
@@ -307,9 +289,8 @@ export default function FAQSectionShilsha() {
             const isActive = activeCategory === cat.id;
 
             return (
-              <motion.button
+              <button
                 key={cat.id}
-                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`
                   whitespace-nowrap
@@ -330,14 +311,14 @@ export default function FAQSectionShilsha() {
                 `}
               >
                 {cat.label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
-            <motion.div
+            <div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="
@@ -393,7 +374,7 @@ export default function FAQSectionShilsha() {
               >
                 Clear search filters
               </button>
-            </motion.div>
+            </div>
           ) : (
             filteredFaqs.map((item, index) => {
               const isOpen = openIds.includes(item.id);
@@ -401,7 +382,7 @@ export default function FAQSectionShilsha() {
               const IconComponent = item.icon;
 
               return (
-                <motion.div
+                <div
                   key={item.id}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -428,7 +409,7 @@ export default function FAQSectionShilsha() {
                   `}
                 >
                   {/* Active top accent */}
-                  <motion.div
+                  <div
                     initial={false}
                     animate={{
                       scaleX: isOpen ? 1 : 0,
@@ -467,7 +448,7 @@ export default function FAQSectionShilsha() {
                   >
                     <div className="flex min-w-0 items-center gap-4">
                       {/* Icon */}
-                      <motion.div
+                      <div
                         animate={{
                           scale: isHovered || isOpen ? 1.05 : 1,
                         }}
@@ -532,7 +513,7 @@ export default function FAQSectionShilsha() {
                         >
                           <IconComponent size={20} strokeWidth={2} />
                         </div>
-                      </motion.div>
+                      </div>
 
                       <div className="min-w-0">
                         <span
@@ -571,7 +552,7 @@ export default function FAQSectionShilsha() {
                     </div>
 
                     {/* Chevron */}
-                    <motion.div
+                    <div
                       animate={{
                         rotate: isOpen ? 180 : 0,
                         backgroundColor: isOpen
@@ -597,7 +578,7 @@ export default function FAQSectionShilsha() {
                       `}
                     >
                       <ChevronDown size={18} />
-                    </motion.div>
+                    </div>
                   </button>
 
                   {/* Answer */}
@@ -625,13 +606,13 @@ export default function FAQSectionShilsha() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })
           )}
         </div>
 
-        <motion.div
+        <div
           initial={{
             opacity: 0,
             y: 25,
@@ -763,7 +744,7 @@ export default function FAQSectionShilsha() {
               Email Us
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
