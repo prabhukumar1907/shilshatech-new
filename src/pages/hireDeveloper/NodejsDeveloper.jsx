@@ -1,5 +1,6 @@
 import { Server, Terminal, Database, ShieldCheck, Workflow, Users, Zap } from "lucide-react";
 import HireDeveloperTemplate from "../../components/HireDeveloperTemplate";
+import { FaNodeJs } from "react-icons/fa6";
 
 export default function NodejsDeveloper() {
   return (
@@ -39,7 +40,7 @@ export default function NodejsDeveloper() {
       requestTitle="Request Node.js Developers"
       requestSubtitle="Share your backend stack, integrations, and scalability needs."
       textareaPlaceholder="Tell us about your Node.js services, APIs, database, cloud stack, and timeline..."
-      icon={Server}
+      icon={FaNodeJs}
       anchorId="request-nodejs-developers"
     />
   );
