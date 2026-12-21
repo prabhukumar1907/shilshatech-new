@@ -1,5 +1,29 @@
 RewriteEngine On
 
+# Redirect /index.html to / (301 for SEO)
+RewriteCond %{THE_REQUEST} /index\.html [NC]
+RewriteRule ^index\.html$ / [L,R=301]
+
+# Redirect /service.html to /services (301 for SEO)
+RewriteCond %{THE_REQUEST} /service\.html [NC]
+RewriteRule ^service\.html$ /services [L,R=301]
+
+# Redirect /about-shilshatech.html to /about-us (301 for SEO)
+RewriteCond %{THE_REQUEST} /about-shilshatech\.html [NC]
+RewriteRule ^about-shilshatech\.html$ /about-us [L,R=301]
+
+# Redirect /contact.html to /contact-us (301 for SEO)
+RewriteCond %{THE_REQUEST} /contact\.html [NC]
+RewriteRule ^contact\.html$ /contact-us [L,R=301]
+
+# Redirect /contact-us.html to /contact-us (301 for SEO)
+RewriteCond %{THE_REQUEST} /contact-us\.html [NC]
+RewriteRule ^contact-us\.html$ /contact-us [L,R=301]
+
+# Redirect /careers.html to /careers (301 for SEO)
+RewriteCond %{THE_REQUEST} /careers\.html [NC]
+RewriteRule ^careers\.html$ /careers [L,R=301]
+
 # Keep fingerprinted Vite assets cached for repeat visits. Public assets use a
 # shorter lifetime because their URLs are not fingerprinted.
 <IfModule mod_headers.c>

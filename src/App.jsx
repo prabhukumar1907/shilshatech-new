@@ -286,10 +286,6 @@ const App = () => {
           />
 
           <Route path="/about-us" element={<AboutUs />} />
-          <Route
-            path="/contact"
-            element={<Navigate to="/contact-us" replace />}
-          />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route
