@@ -37,7 +37,7 @@ const ProductDesignServicesPage = () => {
         title="Digital Product Design Services | Shilsha Tech"
         description="Turn your ideas into user-focused digital products with Shilsha Technologies' product design services, balancing usability, creativity, and function."
         keywords="product design services, digital product design company, product UX design, product UI design, UX research services, product prototyping services, design system development, product strategy consulting, user-centered design services, product design and development company"
-        canonical="https://shilshatech.com/technologies/product-design"
+        canonical="https://www.shilshatech.com/technologies/product-design"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden">
         {/* HERO */}

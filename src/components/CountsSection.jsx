@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import {
   Users,
   CheckCircle2,
@@ -10,12 +9,6 @@ import {
   Sparkles,
   MoveUpRight,
 } from "lucide-react";
-
-const theme = {
-  primary: "#276ea5",
-  secondary: "#1d4ed8",
-  glow: "#60a5fa",
-};
 
 const stats = [
   {
@@ -64,16 +57,9 @@ const countries = [
 const AnimatedCounter = ({ end, duration = 1800, suffix = "" }) => {
   const ref = useRef(null);
 
-  const isInView = useInView(ref, {
-    once: true,
-    amount: 0.5,
-  });
-
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
-
     let startTime = null;
     let frame;
 
@@ -96,7 +82,7 @@ const AnimatedCounter = ({ end, duration = 1800, suffix = "" }) => {
     return () => {
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [isInView, end, duration]);
+  }, [end, duration]);
 
   return (
     <span ref={ref} className="p-3">
@@ -147,17 +133,7 @@ const CountsSection = () => {
         }}
       />
 
-      <motion.div
-        animate={{
-          x: [0, 60, 0],
-          y: [0, -30, 0],
-          scale: [1, 1.12, 1],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -172,17 +148,7 @@ const CountsSection = () => {
         "
       />
 
-      <motion.div
-        animate={{
-          x: [0, -50, 0],
-          y: [0, 40, 0],
-          scale: [1, 1.08, 1],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
+      <div
         className="
           pointer-events-none
           absolute
@@ -210,15 +176,7 @@ const CountsSection = () => {
         "
       >
         {/* Outer ring */}
-        <motion.div
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+        <div
           className="
             absolute
             inset-0
@@ -230,15 +188,7 @@ const CountsSection = () => {
         />
 
         {/* Middle ring */}
-        <motion.div
-          animate={{
-            rotate: -360,
-          }}
-          transition={{
-            duration: 22,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+        <div
           className="
             absolute
             inset-10
@@ -252,15 +202,7 @@ const CountsSection = () => {
 
         {/* Globe */}
 
-        <motion.div
-          animate={{
-            scale: [1, 1.04, 1],
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+        <div
           className="
             absolute
             inset-25
@@ -281,21 +223,11 @@ const CountsSection = () => {
             strokeWidth={0.6}
             className="text-[#276ea5]/30 dark:text-[#60a5fa]/30"
           />
-        </motion.div>
+        </div>
 
         {/* Orbiting point */}
 
-        <motion.div
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute inset-0"
-        >
+        <div className="absolute inset-0">
           <span
             className="
               absolute
@@ -309,7 +241,7 @@ const CountsSection = () => {
               shadow-[0_0_20px_#60a5fa]
             "
           />
-        </motion.div>
+        </div>
       </div>
 
       <div
@@ -337,24 +269,7 @@ const CountsSection = () => {
         >
           {/* LEFT */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -30,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-3"
-          >
+          <div className="lg:col-span-3">
             <div
               className="
                 flex
@@ -368,21 +283,7 @@ const CountsSection = () => {
                 dark:text-[#60a5fa]
               "
             >
-              <motion.span
-                initial={{
-                  width: 0,
-                }}
-                whileInView={{
-                  width: 40,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.7,
-                }}
-                className="h-px bg-current"
-              />
+              <span className="h-px w-10 bg-current" />
 
               <TrendingIcon />
 
@@ -424,26 +325,9 @@ const CountsSection = () => {
               </div>
 
               <div className="flex max-w-xs flex-wrap gap-2">
-                {countries.map((country, index) => (
-                  <motion.span
+                {countries.map((country) => (
+                  <span
                     key={country}
-                    initial={{
-                      opacity: 0,
-                      y: 8,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                    }}
-                    transition={{
-                      delay: 0.3 + index * 0.06,
-                    }}
-                    whileHover={{
-                      y: -2,
-                    }}
                     className="
                       rounded-full
                       border
@@ -465,31 +349,15 @@ const CountsSection = () => {
                     "
                   >
                     {country}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.8,
-            }}
-            className="relative lg:col-span-9"
-          >
+          <div className="relative lg:col-span-9">
             <div className="relative">
               <h2
                 className="
@@ -519,22 +387,10 @@ const CountsSection = () => {
               </h2>
 
               {/* Decorative line */}
-              <motion.div
-                initial={{
-                  width: 0,
-                }}
-                whileInView={{
-                  width: 110,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.3,
-                }}
+              <div
                 className="
                   mt-6
+                  w-[110px]
                   h-1
                   rounded-full
                   bg-linear-to-r
@@ -543,22 +399,10 @@ const CountsSection = () => {
                 "
               />
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={{
-            scaleX: 0,
-          }}
-          whileInView={{
-            scaleX: 1,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 1,
-          }}
+        <div
           className="
             mt-10
             h-px
@@ -581,25 +425,8 @@ const CountsSection = () => {
             const Icon = stat.icon;
 
             return (
-              <motion.div
+              <div
                 key={stat.label}
-                initial={{
-                  opacity: 0,
-                  y: 40,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.2,
-                }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
                 className={`
                   group
                   relative
@@ -619,18 +446,7 @@ const CountsSection = () => {
                 `}
               >
                 {/* Hover glow */}
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                    scale: 0.5,
-                  }}
-                  whileHover={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  transition={{
-                    duration: 0.5,
-                  }}
+                <div
                   className="
                     pointer-events-none
                     absolute
@@ -639,7 +455,11 @@ const CountsSection = () => {
                     h-56
                     w-56
                     rounded-full
+                    opacity-0
                     blur-[70px]
+                    transition-opacity
+                    duration-500
+                    group-hover:opacity-100
                   "
                   style={{
                     background: `${stat.color}22`,
@@ -669,12 +489,7 @@ const CountsSection = () => {
                     {stat.label === "Office Locations" ? "03" : `0${index + 1}`}
                   </span>
 
-                  <motion.div
-                    whileHover={{
-                      rotate: 8,
-                      x: 3,
-                      y: -3,
-                    }}
+                  <div
                     className="
                       flex
                       h-8
@@ -686,6 +501,10 @@ const CountsSection = () => {
                       border-slate-200
                       text-slate-300
                       transition-all
+                      duration-300
+                      group-hover:translate-x-[3px]
+                      group-hover:-translate-y-[3px]
+                      group-hover:rotate-[8deg]
                       group-hover:border-[#276ea5]/30
                       group-hover:text-[#276ea5]
                       dark:border-white/10
@@ -695,20 +514,11 @@ const CountsSection = () => {
                     "
                   >
                     <ArrowUpRight size={15} />
-                  </motion.div>
+                  </div>
                 </div>
 
                 <div className="relative z-10 mt-8 flex items-center gap-4">
-                  <motion.div
-                    whileHover={{
-                      scale: 1.08,
-                      rotate: -5,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 18,
-                    }}
+                  <div
                     className="
                       flex
                       h-12
@@ -720,6 +530,10 @@ const CountsSection = () => {
                       border
                       bg-white/70
                       shadow-sm
+                      transition-transform
+                      duration-300
+                      group-hover:scale-[1.08]
+                      group-hover:-rotate-[5deg]
                       dark:bg-white/3"
                     style={{
                       color: stat.color,
@@ -727,7 +541,7 @@ const CountsSection = () => {
                     }}
                   >
                     <Icon size={21} strokeWidth={1.6} />
-                  </motion.div>
+                  </div>
 
                   <div>
                     <p
@@ -767,15 +581,7 @@ const CountsSection = () => {
                     whitespace-nowrap
                   "
                 >
-                  <motion.div
-                    whileHover={{
-                      x: 4,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 250,
-                      damping: 20,
-                    }}
+                  <div
                     className="
                       inline-flex
                       items-baseline
@@ -783,6 +589,9 @@ const CountsSection = () => {
                       font-black
                       leading-[0.9]
                       tracking-[-0.065em]
+                      transition-transform
+                      duration-300
+                      group-hover:translate-x-1
                       sm:text-[64px]
                       lg:text-[68px]
                     "
@@ -805,7 +614,7 @@ const CountsSection = () => {
                         suffix={stat.suffix}
                       />
                     </span>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* DESCRIPTION LINE */}
@@ -838,25 +647,13 @@ const CountsSection = () => {
 
                 {/* ACTIVE BOTTOM LINE */}
 
-                <motion.div
-                  initial={{
-                    width: 0,
-                  }}
-                  whileInView={{
-                    width: "35px",
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    delay: 0.6 + index * 0.1,
-                    duration: 0.5,
-                  }}
+                <div
                   className="
                     absolute
                     bottom-0
                     left-0
                     h-0.5
+                    w-9
                     rounded-full
                     bg-linear-to-r
                     from-[#276ea5]
@@ -866,27 +663,12 @@ const CountsSection = () => {
                     group-hover:w-20
                   "
                 />
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 15,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.7,
-            delay: 0.2,
-          }}
+        <div
           className="
             mt-8
             flex
@@ -903,15 +685,7 @@ const CountsSection = () => {
         >
           <div className="flex items-center gap-3">
             <span className="relative flex h-2 w-2">
-              <motion.span
-                animate={{
-                  scale: [1, 2.5, 1],
-                  opacity: [0.7, 0, 0.7],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                }}
+              <span
                 className="
                   absolute
                   inset-0
@@ -955,7 +729,7 @@ const CountsSection = () => {
               className="text-[#276ea5] dark:text-[#60a5fa]"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

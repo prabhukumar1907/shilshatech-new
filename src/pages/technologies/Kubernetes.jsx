@@ -39,7 +39,7 @@ const KubernetesServicesPage = () => {
         title="Kubernetes Services | Shilsha Technologies"
         description="Manage containerized applications efficiently with Shilsha Technologies' Kubernetes services, designed for orchestration, scalability, and reliability."
         keywords="Kubernetes consulting services, Kubernetes development, Kubernetes deployment, Kubernetes management services, container orchestration"
-        canonical="https://shilshatech.com/technologies/kubernetes"
+        canonical="https://www.shilshatech.com/technologies/kubernetes"
       />
       <div className="min-h-screen pt-24 pb-10 bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 overflow-hidden selection:bg-blue-500 selection:text-white">
         <section className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-14">

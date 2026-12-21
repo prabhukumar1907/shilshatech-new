@@ -40,7 +40,7 @@ const OrmServicesPage = () => {
         title="ORM Services | Shilsha Technologies"
         description="Build customer trust with Shilsha Technologies' ORM services, helping monitor online feedback, manage brand reputation, and strengthen credibility."
         keywords="online reputation management services, ORM services, reputation management company, brand reputation management, online reputation monitoring"
-        canonical="https://shilshatech.com/technologies/best-orm-services"
+        canonical="https://www.shilshatech.com/technologies/best-orm-services"
       />
       <div className="min-h-screen pt-24 pb-10 bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 transition-colors duration-200 font-sans overflow-hidden">
         <section className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-14">

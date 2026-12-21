@@ -36,6 +36,7 @@ const AiConsultingPage = () => {
   const services = [
     {
       number: "01",
+      slug: "ai-readiness",
       icon: BrainCircuit,
       title: "AI Readiness",
       description:
@@ -43,6 +44,7 @@ const AiConsultingPage = () => {
     },
     {
       number: "02",
+      slug: "ai-strategy",
       icon: Workflow,
       title: "AI Strategy",
       description:
@@ -50,6 +52,7 @@ const AiConsultingPage = () => {
     },
     {
       number: "03",
+      slug: "ai-governance",
       icon: Database,
       title: "AI Governance",
       description:
@@ -102,7 +105,7 @@ const AiConsultingPage = () => {
         title="AI Consulting Services | Shilsha Technologies"
         description="Transform your business with Shilsha Technologies' AI consulting services. Discover smart AI strategies, automation, and intelligent business solutions."
         keywords="AI consulting company, AI consultant company, AI consulting services company, Gen AI consulting company, AI agent consulting company, AI consultancy company, AI technology consulting company"
-        canonical="https://shilshatech.com/ai-consulting-company"
+        canonical="https://www.shilshatech.com/ai-consulting-company"
       />
       <div className="min-h-screen mt-22 bg-[#f7faff] dark:bg-[#050a12] text-slate-900 dark:text-white overflow-hidden font-sans">
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -575,14 +578,14 @@ const AiConsultingPage = () => {
                     {service.description}
                   </p>
 
-                  <div className="mt-4 flex items-center gap-1.5 text-[11px] font-bold text-[#276ea5] dark:text-blue-300">
+                  <Link to={`/ai-consulting-company/${service.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#276ea5] dark:text-blue-300">
                     Explore capability
 
                     <ArrowRight
                       size={12}
                       className="group-hover:translate-x-1 transition-transform"
                     />
-                  </div>
+                  </Link>
                 </motion.div>
               );
             })}

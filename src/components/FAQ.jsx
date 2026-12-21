@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
   ChevronDown,
@@ -80,6 +79,7 @@ export default function FAQSectionShilsha() {
     >
       {/* Background Accent */}
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -96,6 +96,7 @@ export default function FAQSectionShilsha() {
       />
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -111,6 +112,7 @@ export default function FAQSectionShilsha() {
       />
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
@@ -127,12 +129,7 @@ export default function FAQSectionShilsha() {
 
       <div className="relative z-10 mx-auto max-w-4xl">
         <div className="mb-12 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35 }}
-          >
+          <div>
             <span
               className="
                 mb-4
@@ -141,26 +138,22 @@ export default function FAQSectionShilsha() {
                 gap-1.5
                 rounded-full
                 border
-                border-[#276ea5]/20
+                border-[#276ea5]/30
                 bg-[#276ea5]/10
                 px-3.5
                 py-1
                 text-xs
                 font-semibold
-                text-[#276ea5]
+                text-[#1d5a8a]
                 dark:text-[#60a5fa]
               "
             >
               <HelpCircle size={14} />
               Help & Knowledge Base
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.04 }}
+          <h2
             className="
               text-3xl
               font-extrabold
@@ -183,13 +176,9 @@ export default function FAQSectionShilsha() {
             >
               Questions
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.08 }}
+          <p
             className="
               mx-auto
               mt-4
@@ -203,13 +192,9 @@ export default function FAQSectionShilsha() {
           >
             Everything you need to know about partnering with Shilsha
             Technologies for your custom development projects.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.1 }}
+          <div
             className="relative mx-auto mt-8 max-w-xl"
           >
             <Search
@@ -261,38 +246,34 @@ export default function FAQSectionShilsha() {
               "
             />
 
-            <AnimatePresence>
-              {searchQuery && (
-                <motion.button
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="
-                    absolute
-                    right-3.5
-                    top-1/2
-                    flex
-                    -translate-y-1/2
-                    items-center
-                    justify-center
-                    rounded-lg
-                    p-1
-                    text-slate-400
-                    transition-colors
-                    hover:bg-slate-100
-                    hover:text-slate-700
-                    dark:hover:bg-slate-800
-                    dark:hover:text-slate-200
-                  "
-                  aria-label="Clear search"
-                >
-                  <X size={18} />
-                </motion.button>
-              )}
-            </AnimatePresence>
-          </motion.div>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="
+                  absolute
+                  right-3.5
+                  top-1/2
+                  flex
+                  -translate-y-1/2
+                  items-center
+                  justify-center
+                  rounded-lg
+                  p-1
+                  text-slate-400
+                  transition-all
+                  hover:bg-slate-100
+                  hover:text-slate-700
+                  active:scale-95
+                  dark:hover:bg-slate-800
+                  dark:hover:text-slate-200
+                "
+                aria-label="Clear search"
+              >
+                <X size={18} />
+              </button>
+            )}
+          </div>
         </div>
 
         <div
@@ -311,9 +292,8 @@ export default function FAQSectionShilsha() {
             const isActive = activeCategory === cat.id;
 
             return (
-              <motion.button
+              <button
                 key={cat.id}
-                whileTap={{ scale: 0.97 }}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`
                   whitespace-nowrap
@@ -324,6 +304,7 @@ export default function FAQSectionShilsha() {
                   text-sm
                   font-semibold
                   transition-all
+                  cursor-pointer
                   duration-300
                   ${
                     isActive
@@ -333,16 +314,14 @@ export default function FAQSectionShilsha() {
                 `}
               >
                 {cat.label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+            <div
               className="
                 rounded-2xl
                 border
@@ -396,7 +375,7 @@ export default function FAQSectionShilsha() {
               >
                 Clear search filters
               </button>
-            </motion.div>
+            </div>
           ) : (
             filteredFaqs.map((item, index) => {
               const isOpen = openIds.includes(item.id);
@@ -404,15 +383,8 @@ export default function FAQSectionShilsha() {
               const IconComponent = item.icon;
 
               return (
-                <motion.div
+                <div
                   key={item.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.3,
-                    delay: index * 0.03,
-                  }}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   className={`
@@ -431,14 +403,8 @@ export default function FAQSectionShilsha() {
                   `}
                 >
                   {/* Active top accent */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      scaleX: isOpen ? 1 : 0,
-                      opacity: isOpen ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.25 }}
-                    className="
+                  <div
+                    className={`
                       absolute
                       inset-x-0
                       top-0
@@ -448,7 +414,10 @@ export default function FAQSectionShilsha() {
                       from-[#276ea5]
                       via-[#60a5fa]
                       to-transparent
-                    "
+                      transition-transform
+                      duration-[250ms]
+                      ${isOpen ? "scale-x-100" : "scale-x-0"}
+                    `}
                   />
 
                   <button
@@ -470,15 +439,7 @@ export default function FAQSectionShilsha() {
                   >
                     <div className="flex min-w-0 items-center gap-4">
                       {/* Icon */}
-                      <motion.div
-                        animate={{
-                          scale: isHovered || isOpen ? 1.05 : 1,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 350,
-                          damping: 20,
-                        }}
+                      <div
                         className="
                           relative
                           flex
@@ -535,7 +496,7 @@ export default function FAQSectionShilsha() {
                         >
                           <IconComponent size={20} strokeWidth={2} />
                         </div>
-                      </motion.div>
+                      </div>
 
                       <div className="min-w-0">
                         <span
@@ -546,8 +507,8 @@ export default function FAQSectionShilsha() {
                             font-bold
                             uppercase
                             tracking-wider
-                            text-slate-400
-                            dark:text-slate-500
+                            text-slate-500
+                            dark:text-slate-400
                           "
                         >
                           {item.badge}
@@ -574,15 +535,7 @@ export default function FAQSectionShilsha() {
                     </div>
 
                     {/* Chevron */}
-                    <motion.div
-                      animate={{
-                        rotate: isOpen ? 180 : 0,
-                        backgroundColor: isOpen
-                          ? `${item.color}12`
-                          : "transparent",
-                        color: isOpen ? item.color : undefined,
-                      }}
-                      transition={{ duration: 0.2 }}
+                    <div
                       className={`
                         flex
                         h-8
@@ -591,85 +544,47 @@ export default function FAQSectionShilsha() {
                         items-center
                         justify-center
                         rounded-full
-                        transition-colors
-                        ${
-                          !isOpen
-                            ? "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-                            : ""
-                        }
+                        transition-all
+                        duration-200
+                        ${isOpen ? "rotate-180" : "text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"}
                       `}
+                      style={{
+                        backgroundColor: isOpen ? `${item.color}12` : undefined,
+                        color: isOpen ? item.color : undefined,
+                      }}
                     >
                       <ChevronDown size={18} />
-                    </motion.div>
+                    </div>
                   </button>
 
                   {/* Answer */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        transition={{
-                          height: {
-                            duration: 0.3,
-                            ease: [0.4, 0, 0.2, 1],
-                          },
-                          opacity: {
-                            duration: 0.2,
-                          },
-                        }}
-                      >
-                        <div
-                          className="
-                            border-t
-                            border-slate-100
-                            px-5
-                            pb-6
-                            pt-4
-                            text-sm
-                            leading-relaxed
-                            text-slate-600
-                            dark:border-slate-800/60
-                            dark:text-slate-300
-                            sm:px-6
-                            sm:text-base
-                          "
-                        >
-                          <div className="pl-0 sm:pl-15">{item.answer}</div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  {isOpen && (
+                    <div
+                      className="
+                        border-t
+                        border-slate-100
+                        px-5
+                        pb-6
+                        pt-4
+                        text-sm
+                        leading-relaxed
+                        text-slate-600
+                        dark:border-slate-800/60
+                        dark:text-slate-300
+                        sm:px-6
+                        sm:text-base
+                      "
+                    >
+                      <div className="pl-0 sm:pl-15">{item.answer}</div>
+                    </div>
+                  )}
+                </div>
               );
             })
           )}
         </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 25,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 0.65,
-            delay: 0.1,
-          }}
+        <div
           className="
             relative
             mt-14
@@ -788,7 +703,7 @@ export default function FAQSectionShilsha() {
               Email Us
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

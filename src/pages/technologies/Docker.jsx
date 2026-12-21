@@ -40,7 +40,7 @@ const DockerServicesPage = () => {
         title="Docker Development Services | Shilsha Technologies"
         description="Simplify application deployment with Shilsha Technologies' Docker services, enabling containerization, portability, and efficient development workflows."
         keywords="Docker consulting services, Docker implementation, Docker containerization services, Docker development, Docker deployment solutions"
-        canonical="https://shilshatech.com/technologies/docker"
+        canonical="https://www.shilshatech.com/technologies/docker"
       />
       <div
         className="

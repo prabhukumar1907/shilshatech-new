@@ -49,7 +49,7 @@ const SeleniumServicesPage = () => {
         title="Selenium Testing Services | Shilsha Technologies"
         description="Automate web application testing with Shilsha Technologies' Selenium services, helping identify defects and deliver consistent software quality."
         keywords="Selenium testing services, Selenium automation testing, Selenium testing company, Selenium test automation, automated browser testing"
-        canonical="https://shilshatech.com/technologies/selenium"
+        canonical="https://www.shilshatech.com/technologies/selenium"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden selection:bg-lime-300 selection:text-slate-900">
         <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">

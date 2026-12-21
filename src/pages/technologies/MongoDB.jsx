@@ -71,7 +71,7 @@ const MongodbServicesPage = () => {
         title="MongoDB Development Services | Shilsha Technologies"
         description="Create flexible and scalable database solutions with Shilsha Technologies' MongoDB services for efficient data storage and application performance."
         keywords="MongoDB development services, MongoDB development company, MongoDB consulting, MongoDB database design, NoSQL database solutions, MongoDB database management, scalable database solutions, data modeling, query optimization"
-        canonical="https://shilshatech.com/technologies/mongodb-development-services-company"
+        canonical="https://www.shilshatech.com/technologies/mongodb-development-services-company"
       />
       <main className="min-h-screen overflow-hidden bg-white text-slate-900 dark:bg-[#050b12] dark:text-white">
         <section className="relative min-h-180 flex items-center pt-28">

@@ -80,7 +80,7 @@ const MysqlServicesPage = () => {
         title="MySQL Development Services | Shilsha Technologies"
         description="Build reliable database solutions with Shilsha Technologies' MySQL development services, offering efficient data management, security, and performance."
         keywords="MySQL database development services, MySQL development company, MySQL database design, MySQL consulting, MySQL database management"
-        canonical="https://shilshatech.com/technologies/mysql-database-development-services-company"
+        canonical="https://www.shilshatech.com/technologies/mysql-database-development-services-company"
       />
       <main className="min-h-screen bg-slate-50 dark:bg-[#050a12] text-slate-900 dark:text-white overflow-hidden">
 

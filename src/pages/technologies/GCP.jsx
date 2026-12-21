@@ -60,7 +60,7 @@ const GcpServicesPage = () => {
         title="GCP Cloud Services | Shilsha Technologies"
         description="Leverage Google Cloud with Shilsha Technologies' GCP services for cloud deployment, data management, and secure, scalable business infrastructure."
         keywords="Google Cloud services, Google Cloud Platform consulting, GCP services, Google Cloud development, GCP migration services, GCP development, GCP deployment solutions"
-        canonical="https://shilshatech.com/technologies/gcp-services"
+        canonical="https://www.shilshatech.com/technologies/gcp-services"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#050b14] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-blue-500 selection:text-white">
         <section className="relative pt-28 sm:pt-32 pb-20 sm:pb-28">

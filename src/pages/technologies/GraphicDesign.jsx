@@ -58,7 +58,7 @@ const GraphicDesignServicesPage = () => {
         title="Creative Graphic Design Services | Shilsha Tech"
         description="Strengthen your brand identity with Shilsha Technologies' graphic design services, delivering creative visuals for impactful business communication."
         keywords="graphic design services, creative design company, brand identity, logo design, visual design, marketing design"
-        canonical="https://shilshatech.com/technologies/graphic-design"
+        canonical="https://www.shilshatech.com/technologies/graphic-design"
       />
       <div className="min-h-screen bg-[#fafafa] dark:bg-[#060912] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-purple-200 selection:text-purple-950">
         <div className="fixed inset-0 pointer-events-none overflow-hidden">

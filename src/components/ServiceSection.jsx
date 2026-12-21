@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import {
   Globe,
   Palette,
@@ -24,6 +23,7 @@ const theme = {
 const services = [
   {
     number: "01",
+    href: "/services/web-application-development",
     icon: Globe,
     color: "#4285F4",
     title: "Web Development & Portals",
@@ -33,6 +33,7 @@ const services = [
   },
   {
     number: "02",
+    href: "/services/mobile-app-development",
     icon: Smartphone,
     color: "#34A853",
     title: "Mobile App Development",
@@ -42,6 +43,7 @@ const services = [
   },
   {
     number: "03",
+    href: "/technologies/ui-ux-design",
     icon: Palette,
     color: "#A855F7",
     title: "UI / UX Designing",
@@ -51,6 +53,7 @@ const services = [
   },
   {
     number: "04",
+    href: "/services/qa-automation",
     icon: ShieldCheck,
     color: "#10B981",
     title: "QA & Testing Services",
@@ -60,6 +63,7 @@ const services = [
   },
   {
     number: "05",
+    href: "/services/custom-software-development",
     icon: Code2,
     color: "#F89820",
     title: "Custom Software Development",
@@ -69,6 +73,7 @@ const services = [
   },
   {
     number: "09",
+    href: "/technologies/aws-services",
     icon: CloudCog,
     color: "#8B5CF6",
     title: "Cloud & DevOps Services",
@@ -79,6 +84,7 @@ const services = [
 
   {
     number: "06",
+    href: "/hire-developers",
     icon: Building2,
     color: "#06B6D4",
     title: "Offshore Development Center",
@@ -88,6 +94,7 @@ const services = [
   },
   {
     number: "07",
+    href: "/ai-development",
     icon: Cpu,
     color: "#EC4899",
     title: "AI Development Services",
@@ -97,6 +104,7 @@ const services = [
   },
   {
     number: "08",
+    href: "/technologies/best-seo-services",
     icon: Megaphone,
     color: "#EF4444",
     title: "Digital Marketing Services",
@@ -229,21 +237,7 @@ const ServicesSection = () => {
           {/* RIGHT */}
 
           <div className="lg:col-span-9">
-            <motion.h2
-              initial={{
-                opacity: 0,
-                y: 30,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: 0.7,
-              }}
+            <h2
               className="
                 max-w-5xl
                 text-4xl
@@ -271,16 +265,7 @@ const ServicesSection = () => {
                   experiences
                 </span>
 
-                <motion.span
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.7, 1, 0.7],
-                  }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
+                <span
                   className="
                     absolute
                     -right-5
@@ -308,24 +293,9 @@ const ServicesSection = () => {
               >
                 engineered to perform.
               </span>
-            </motion.h2>
+            </h2>
 
-            <motion.p
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: 0.7,
-                delay: 0.15,
-              }}
+            <p
               className="
                 mt-5
                 max-w-2xl
@@ -339,7 +309,7 @@ const ServicesSection = () => {
               We design and build high-impact enterprise applications, web
               portals, and AI solutions. We empower industries worldwide
               including Healthcare, Retail, Finance, and Manufacturing.
-            </motion.p>
+            </p>
 
             <div className="mt-7 flex items-center gap-4">
               <div
@@ -395,30 +365,17 @@ const ServicesSection = () => {
               const isActive = activeService === index;
 
               return (
-                <motion.div
+                <Link
                   key={service.title}
-                  initial={{
-                    opacity: 0,
-                    y: 25,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    margin: "-60px",
-                  }}
-                  transition={{
-                    duration: 0.55,
-                    delay: index * 0.035,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                  to={service.href}
+                  aria-label={`Learn more about ${service.title}`}
+                  onFocus={() => setActiveService(index)}
+                  onBlur={() => setActiveService(null)}
+                  className="block h-full focus-visible:relative focus-visible:z-30 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#276ea5] dark:focus-visible:outline-[#60a5fa]"
+                >
+                <div
                   onMouseEnter={() => setActiveService(index)}
                   onMouseLeave={() => setActiveService(null)}
-                  whileHover={{
-                    backgroundColor: "rgba(39,110,165,0.025)",
-                  }}
                   className="
                     group
                     relative
@@ -428,22 +385,14 @@ const ServicesSection = () => {
                     border-slate-200
                     transition-colors
                     duration-300
+                    hover:bg-[#276ea5]/[0.03]
                     dark:border-white/10
                     dark:hover:bg-white/[0.018]
                   "
                 >
                   {/* Vertical active line */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                      scaleY: isActive ? 1 : 0,
-                    }}
-                    transition={{
-                      duration: 0.4,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="
+                  <div
+                    className={`
                       pointer-events-none
                       absolute
                       inset-y-0
@@ -453,8 +402,11 @@ const ServicesSection = () => {
                       origin-top
                       rounded-full
                       bg-[#276ea5]
+                      transition-transform
+                      duration-[400ms]
                       dark:bg-[#60a5fa]
-                    "
+                      ${isActive ? "scale-y-100" : "scale-y-0"}
+                    `}
                   />
 
                   <div
@@ -471,62 +423,44 @@ const ServicesSection = () => {
                     "
                   >
                     <div className="flex items-center justify-between">
-                      <motion.span
-                        animate={{
-                          x: isActive ? 3 : 0,
-                        }}
-                        transition={{
-                          duration: 0.25,
-                        }}
+                      <span
                         className={`
                           text-[11px]
                           font-bold
                           tracking-[0.15em]
-                          transition-colors
+                          transition-all
                           duration-300
                           ${
                             isActive
-                              ? "text-[#276ea5] dark:text-[#60a5fa]"
+                              ? "translate-x-[3px] text-[#276ea5] dark:text-[#60a5fa]"
                               : "text-slate-400 dark:text-slate-600"
                           }
                         `}
                       >
                         {service.number}
-                      </motion.span>
+                      </span>
 
-                      <motion.div
-                        animate={{
-                          x: isActive ? 0 : -5,
-                          y: isActive ? -1 : 0,
-                          opacity: isActive ? 1 : 0.25,
-                          rotate: isActive ? 0 : -8,
-                        }}
-                        transition={{
-                          duration: 0.3,
-                        }}
-                        className="
+                      <div
+                        className={`
                           text-[#276ea5]
+                          transition-all
+                          duration-300
                           dark:text-[#60a5fa]
-                        "
+                          ${
+                            isActive
+                              ? "translate-x-0 -translate-y-px opacity-100 rotate-0"
+                              : "-translate-x-[5px] opacity-25 -rotate-[8deg]"
+                          }
+                        `}
                       >
                         <ArrowUpRight size={18} />
-                      </motion.div>
+                      </div>
                     </div>
 
                     <div className="mt-6 flex items-center gap-3.5">
                       {/* ICON */}
-                      <motion.div
-                        animate={{
-                          scale: isActive ? 1.08 : 1,
-                          rotate: isActive ? -5 : 0,
-                          y: isActive ? -1 : 0,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 320,
-                          damping: 18,
-                        }}
-                        className="
+                      <div
+                        className={`
                           relative
                           flex
                           h-11
@@ -541,7 +475,12 @@ const ServicesSection = () => {
                           transition-all
                           duration-300
                           dark:bg-white/[0.035]
-                        "
+                          ${
+                            isActive
+                              ? "-translate-y-px scale-[1.08] -rotate-[5deg]"
+                              : ""
+                          }
+                        `}
                         style={{
                           color: service.color,
                           borderColor: `${service.color}35`,
@@ -550,21 +489,21 @@ const ServicesSection = () => {
                             : undefined,
                         }}
                       >
-                        <motion.span
-                          animate={{
-                            scale: isActive ? 1.2 : 0.8,
-                            opacity: isActive ? 0.18 : 0,
-                          }}
-                          transition={{
-                            duration: 0.4,
-                          }}
-                          className="
+                        <span
+                          className={`
                             pointer-events-none
                             absolute
                             inset-1
                             rounded-lg
                             blur-lg
-                          "
+                            transition-all
+                            duration-[400ms]
+                            ${
+                              isActive
+                                ? "scale-[1.2] opacity-[0.18]"
+                                : "scale-[0.8] opacity-0"
+                            }
+                          `}
                           style={{
                             background: service.color,
                           }}
@@ -575,19 +514,11 @@ const ServicesSection = () => {
                           strokeWidth={1.7}
                           className="relative z-10"
                         />
-                      </motion.div>
+                      </div>
 
                       {/* TITLE */}
 
-                      <motion.h3
-                        animate={{
-                          x: isActive ? 3 : 0,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 25,
-                        }}
+                      <h3
                         className={`
                           min-w-0
                           flex-1
@@ -595,40 +526,40 @@ const ServicesSection = () => {
                           font-bold
                           leading-tight
                           tracking-tight
-                          transition-colors
+                          transition-all
                           duration-300
                           sm:text-xl
                           lg:text-[21px]
                           ${
                             isActive
-                              ? "text-[#276ea5] dark:text-white"
+                              ? "translate-x-[3px] text-[#276ea5] dark:text-white"
                               : "text-slate-900 dark:text-white"
                           }
                         `}
                       >
                         {service.title}
-                      </motion.h3>
+                      </h3>
                     </div>
 
-                    <motion.p
-                      animate={{
-                        opacity: isActive ? 1 : 0.82,
-                        x: isActive ? 3 : 0,
-                      }}
-                      transition={{
-                        duration: 0.3,
-                      }}
-                      className="
+                    <p
+                      className={`
                         mt-4
                         max-w-xl
                         text-[13px]
                         leading-6
                         text-slate-500
+                        transition-all
+                        duration-300
                         dark:text-slate-400
-                      "
+                        ${
+                          isActive
+                            ? "translate-x-[3px] opacity-100"
+                            : "opacity-80"
+                        }
+                      `}
                     >
                       {service.description}
-                    </motion.p>
+                    </p>
 
                     <div
                       className="
@@ -639,19 +570,10 @@ const ServicesSection = () => {
                         gap-y-1.5
                       "
                     >
-                      {service.tags.map((tag, tagIndex) => (
-                        <motion.span
+                      {service.tags.map((tag) => (
+                        <span
                           key={tag}
-                          initial={false}
-                          animate={{
-                            opacity: isActive ? 1 : 0.65,
-                            x: isActive ? 2 : 0,
-                          }}
-                          transition={{
-                            duration: 0.25,
-                            delay: tagIndex * 0.02,
-                          }}
-                          className="
+                          className={`
                             flex
                             items-center
                             gap-1.5
@@ -659,9 +581,16 @@ const ServicesSection = () => {
                             font-semibold
                             uppercase
                             tracking-[0.06em]
+                            transition-all
+                            duration-[250ms]
                             text-slate-400
                             dark:text-slate-500
-                          "
+                            ${
+                              isActive
+                                ? "translate-x-[2px] opacity-100"
+                                : "opacity-[0.65]"
+                            }
+                          `}
                         >
                           <span
                             className="
@@ -680,40 +609,28 @@ const ServicesSection = () => {
                           />
 
                           {tag}
-                        </motion.span>
+                        </span>
                       ))}
                     </div>
 
-                    <motion.div
-                      initial={false}
-                      animate={{
-                        width: isActive ? "58px" : "0px",
-                        opacity: isActive ? 1 : 0,
-                      }}
-                      transition={{
-                        duration: 0.4,
-                      }}
-                      className="
+                    <div
+                      className={`
                         absolute
                         bottom-0
                         left-0
                         h-0.5
                         rounded-full
                         bg-[#276ea5]
+                        transition-[width]
+                        duration-[400ms]
                         dark:bg-[#60a5fa]
-                      "
+                        ${isActive ? "w-[58px]" : "w-0"}
+                      `}
                     />
                   </div>
 
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                    }}
-                    transition={{
-                      duration: 0.4,
-                    }}
-                    className="
+                  <div
+                    className={`
                       pointer-events-none
                       absolute
                       bottom-0
@@ -721,31 +638,21 @@ const ServicesSection = () => {
                       top-0
                       z-0
                       w-1/2
+                      transition-opacity
+                      duration-[400ms]
                       bg-[radial-gradient(circle_at_bottom_right,rgba(39,110,165,0.08),transparent_65%)]
                       dark:bg-[radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.07),transparent_65%)]
-                    "
+                      ${isActive ? "opacity-100" : "opacity-0"}
+                    `}
                   />
-                </motion.div>
+                </div>
+                </Link>
               );
             })}
           </div>
         </div>
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.6,
-          }}
+        <div
           className="
             mt-11
             flex
@@ -819,7 +726,7 @@ const ServicesSection = () => {
               "
             />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

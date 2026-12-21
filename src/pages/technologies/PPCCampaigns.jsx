@@ -56,7 +56,7 @@ const PpcCampaignsPage = () => {
         title="PPC Advertising Services | Shilsha Technologies"
         description="Generate quality leads with Shilsha Technologies' PPC services, creating targeted ad campaigns to improve conversions and maximize ad performance."
         keywords="PPC services, PPC management services, PPC advertising company, pay per click advertising, Google Ads management"
-        canonical="https://shilshatech.com/technologies/ppc-services"
+        canonical="https://www.shilshatech.com/technologies/ppc-services"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden selection:bg-emerald-200 selection:text-slate-900">
         <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">

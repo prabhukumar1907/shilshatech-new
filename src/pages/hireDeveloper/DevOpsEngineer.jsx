@@ -1,429 +1,149 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
 import {
   Server,
   Cloud,
   Cpu,
   ShieldCheck,
-  CheckCircle2,
   Workflow,
   Zap,
   Users,
   Clock,
-  Award,
-  ChevronDown,
-  Sparkles,
   Terminal,
 } from "lucide-react";
-import Footer from "../../components/Footer";
-import RequestForm from "../../components/RequestForm";
-import SEO from "../../components/SEO";
 
-const theme = {
-  primary: "#286b94", // Core Shilsha Brand Blue
-  secondary: "#1e3a8a", // Deep Indigo Accent
-  glow: "#6ea1ff", // Cyan-Blue Electric Glow
-};
+import HireDeveloperTemplate from "../../components/HireDeveloperTemplate";
+import { FaAws } from "react-icons/fa6";
 
-const engagementModels = [
-  {
-    title: "Dedicated DevOps Squad",
-    desc: "Scale your cloud architecture, CI/CD automation, and infrastructure reliability instantly with senior DevOps and SRE engineers dedicated to your roadmap.",
-    icon: Users,
-    badge: "Most Popular",
-  },
-  {
-    title: "Project-Based Delivery",
-    desc: "End-to-end cloud migration, automated pipeline setup, Kubernetes orchestration, and security compliance implementation, managed by our technical leads.",
-    icon: Workflow,
-    badge: "Turnkey Solution",
-  },
-  {
-    title: "Hourly / Staff Augmentation",
-    desc: "Flexible engagement model ideal for infrastructure audits, Kubernetes scaling, cost optimization, or filling specific DevOps skill gaps.",
-    icon: Clock,
-    badge: "Flexible",
-  },
-];
-
-const coreExpertise = [
-  {
-    label: "Cloud Platforms",
-    desc: "AWS, Google Cloud Platform (GCP), Microsoft Azure, Multi-Cloud",
-    icon: Cloud,
-  },
-  {
-    label: "Containers & Orchestration",
-    desc: "Docker, Kubernetes, Helm, ECS, EKS, GKE",
-    icon: Server,
-  },
-  {
-    label: "CI/CD & Automation",
-    desc: "GitHub Actions, GitLab CI, Jenkins, ArgoCD, CircleCI",
-    icon: Terminal,
-  },
-  {
-    label: "Infrastructure as Code",
-    desc: "Terraform, Ansible, CloudFormation, Pulumi, GitOps",
-    icon: Cpu,
-  },
-];
-
-const comparisonData = [
-  {
-    feature: "Vetting & Tech Assessment",
-    shilsha: "Top 1% rigorously tested DevOps and Cloud engineers",
-    freelance: "Variable skill levels, time-consuming screening",
-    agency: "Inconsistent engineer talent assignment",
-  },
-  {
-    feature: "Onboarding Speed",
-    shilsha: "Ready to deploy within 24 to 48 hours",
-    freelance: "1 to 3 weeks of sourcing and interviews",
-    agency: "2 to 4 weeks of formal contract and setup",
-  },
-  {
-    feature: "Replacement Guarantee",
-    shilsha: "Instant, seamless engineer replacement at zero cost",
-    freelance: "None — back to square one if they disappear",
-    agency: "Lengthy bureaucratic approval delays",
-  },
-  {
-    feature: "Management & Oversight",
-    shilsha: "Dedicated technical leads & agile PMs included",
-    freelance: "You handle all management yourself",
-    agency: "Over-billed, non-technical account managers",
-  },
-];
-
-const faqs = [
-  {
-    q: "How fast can I hire a DevOps Engineer from Shilsha Technologies?",
-    a: "We can onboard vetted senior DevOps and cloud infrastructure engineers within 24 to 48 hours of initial requirement alignment.",
-  },
-  {
-    q: "What cloud platforms and tools do your DevOps engineers specialize in?",
-    a: "Our engineers are experts across major cloud providers (AWS, GCP, Azure) and use industry-standard tooling including Kubernetes, Docker, Terraform, Ansible, GitHub Actions, and ArgoCD.",
-  },
-  {
-    q: "Can I interview the DevOps engineers before hiring?",
-    a: "Yes, absolutely. We encourage direct technical interviews so you can assess their architecture design, security practices, and troubleshooting expertise.",
-  },
-  {
-    q: "What if I am not satisfied with the engineer's output?",
-    a: "We provide a risk-free 2-week trial period with an immediate, hassle-free replacement guarantee if expectations are not met.",
-  },
-];
-
-const DevOpsEngineer = () => {
-  const [openFaq, setOpenFaq] = useState(null);
-
+export default function DevOpsEngineer() {
   return (
-    <>
-      <SEO
-        title="Hire DevOps Engineers | Shilsha Technologies"
-        description="Hire DevOps engineers from Shilsha Technologies to streamline CI/CD, automate deployments, and manage secure, scalable cloud infrastructure."
-        keywords="hire DevOps engineer, DevOps engineer for hire, dedicated DevOps engineer, remote DevOps engineer, DevOps consulting services"
-        canonical="https://shilshatech.com/hire-developers/devops-engineer"
-      />
-      <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden px-6 pt-32 pb-24 transition-colors duration-500 bg-slate-50 text-slate-900 dark:bg-[#070d18] dark:text-slate-100 selection:bg-blue-500 selection:text-white">
-        <div
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 rounded-full blur-[160px] pointer-events-none opacity-20 dark:opacity-30"
-          style={{
-            background: `radial-gradient(circle, ${theme.primary} 0%, ${theme.secondary} 70%, transparent 100%)`,
-          }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-6xl w-full flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-bold tracking-wide border-blue-200 bg-blue-50/90 text-blue-900 dark:border-blue-400/30 dark:bg-blue-950/70 dark:text-blue-300 shadow-xl shadow-blue-500/10 backdrop-blur-xl mb-6"
-          >
-            <Server size={14} className="text-blue-500" />
-            <span>Hire Developers &gt; DevOps Engineer</span>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full items-start">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 flex flex-col justify-center"
-            >
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
-                Hire Elite{" "}
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage: `linear-gradient(135deg, ${theme.primary} 0%, #1d4ed8 50%, ${theme.secondary} 100%)`,
-                  }}
-                >
-                  DevOps Engineers
-                </span>{" "}
-                from Shilsha Technologies
-              </h1>
-
-              <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                Scale your infrastructure, automate deployment pipelines, and
-                maximize uptime with world-class DevOps and SRE talent from
-                Shilsha Technologies. We build robust, secure, and
-                cost-effective cloud architectures.
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-center gap-3 p-4 rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl shadow-lg">
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                    <ShieldCheck size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm">Top 1% DevOps Talent</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Rigorously screened engineers
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-4 rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl shadow-lg">
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
-                    <Zap size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-sm">48-Hour Onboarding</h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Fast team integration
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <RequestForm
-              className="lg:col-span-5"
-              title="Request DevOps Expert"
-              subtitle="Fill out the form below and connect with matched DevOps engineers in less than 24 hours."
-              textareaPlaceholder="Tell us about your cloud infrastructure and DevOps requirements..."
-              theme={theme}
-            />
-          </div>
-
-          {/* Core Expertise Grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 w-full"
-          >
-            {coreExpertise.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.label}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  className="rounded-3xl border p-6 transition-all border-slate-200/80 bg-white/80 shadow-xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
-                        <Icon size={22} />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500">
-                        0{index + 1}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                      {item.label}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-
-          {/* Engagement Models Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full rounded-3xl border p-8 sm:p-12 border-slate-200/80 bg-white/90 shadow-2xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/85 backdrop-blur-2xl"
-          >
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 mb-3">
-                <Award size={14} /> Flexible Hiring
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Choose Your Engagement Model
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
-                Whether you need specialized individual contributors or an
-                entire agile cloud unit, we adapt to your goals.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {engagementModels.map((model) => {
-                const Icon = model.icon;
-                return (
-                  <div
-                    key={model.title}
-                    className="rounded-2xl border p-6 transition-all border-slate-200 dark:border-blue-500/15 bg-slate-50 dark:bg-[#060c17] flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                          <Icon size={20} />
-                        </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
-                          {model.badge}
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-lg mb-2">{model.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                        {model.desc}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-blue-500/10 flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                      <CheckCircle2 size={15} /> Ready to onboard in 48 hours
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Comparison Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full rounded-3xl border p-8 sm:p-12 border-slate-200/80 bg-white/90 shadow-2xl shadow-slate-200/50 dark:border-blue-500/20 dark:bg-[#0a1325]/85 backdrop-blur-2xl"
-          >
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 mb-3">
-                <Sparkles size={14} /> Why Choose Us
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                How Shilsha Technologies Compares
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2">
-                See why leading enterprises choose Shilsha Technologies over
-                standard freelancers or legacy agencies.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-blue-500/20 text-xs sm:text-sm">
-                    <th className="py-4 px-4 font-bold text-slate-900 dark:text-white">
-                      Feature
-                    </th>
-                    <th className="py-4 px-4 font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/40 rounded-t-xl">
-                      Shilsha Technologies
-                    </th>
-                    <th className="py-4 px-4 font-bold text-slate-500 dark:text-slate-400">
-                      Standard Freelancers
-                    </th>
-                    <th className="py-4 px-4 font-bold text-slate-500 dark:text-slate-400">
-                      Traditional Agencies
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-blue-500/10 text-xs sm:text-sm">
-                  {comparisonData.map((row, i) => (
-                    <tr
-                      key={i}
-                      className="hover:bg-slate-50/50 dark:hover:bg-blue-950/20 transition-colors"
-                    >
-                      <td className="py-4 px-4 font-semibold text-slate-800 dark:text-slate-200">
-                        {row.feature}
-                      </td>
-                      <td className="py-4 px-4 font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-950/40">
-                        {row.shilsha}
-                      </td>
-                      <td className="py-4 px-4 text-slate-500 dark:text-slate-400">
-                        {row.freelance}
-                      </td>
-                      <td className="py-4 px-4 text-slate-500 dark:text-slate-400">
-                        {row.agency}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-
-          {/* FAQ Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 w-full max-w-4xl"
-          >
-            <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
-                Got questions about hiring DevOps engineers? We have answers.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <div
-                    key={index}
-                    className="rounded-2xl border border-slate-200/80 bg-white/80 dark:border-blue-500/20 dark:bg-[#0a1325]/80 backdrop-blur-xl overflow-hidden shadow-lg transition-all"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full flex items-center justify-between p-5 text-left font-bold text-sm sm:text-base focus:outline-none"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`transition-transform duration-300 text-blue-500 shrink-0 ml-4 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-blue-500/10 pt-3">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-      <Footer />
-    </>
+    <HireDeveloperTemplate
+      seo={{
+        title: "Hire DevOps Engineers | Shilsha Technologies",
+        description:
+          "Hire DevOps engineers from Shilsha Technologies to streamline CI/CD, automate deployments, and manage secure, scalable cloud infrastructure.",
+        keywords:
+          "hire DevOps engineer, DevOps engineer for hire, dedicated DevOps engineer, remote DevOps engineer, DevOps consulting services",
+        canonical:
+          "https://www.shilshatech.com/hire-developers/devops-engineer",
+      }}
+      role="DevOps Engineer"
+      heading="Hire"
+      highlightedHeading="DevOps Engineers"
+      headingSuffix="in India"
+      introduction="Scale your infrastructure, automate deployment pipelines, and maximize uptime with experienced DevOps and SRE engineers from Shilsha Technologies. Build robust, secure, and cost-effective cloud architectures with engineers specializing in infrastructure automation, CI/CD, Kubernetes, and cloud operations."
+      highlights={[
+        "AWS, Google Cloud Platform and Azure",
+        "Docker and Kubernetes orchestration",
+        "CI/CD pipelines and automation",
+        "Infrastructure as Code and GitOps",
+      ]}
+      deliveryFocus={[
+        {
+          icon: Cloud,
+          title: "Cloud infrastructure management",
+          description:
+            "Design, deploy, and manage scalable cloud infrastructure across AWS, Google Cloud Platform (GCP), Microsoft Azure, and multi-cloud environments.",
+        },
+        {
+          icon: Server,
+          title: "Containerization and orchestration",
+          description:
+            "Build and manage containerized applications using Docker, Kubernetes, Helm, AWS ECS, EKS, and Google Kubernetes Engine (GKE).",
+        },
+        {
+          icon: Terminal,
+          title: "CI/CD and deployment automation",
+          description:
+            "Automate software delivery pipelines using GitHub Actions, GitLab CI, Jenkins, ArgoCD, CircleCI, and modern DevOps workflows.",
+        },
+        {
+          icon: ShieldCheck,
+          title: "Infrastructure security and reliability",
+          description:
+            "Strengthen infrastructure security, monitoring, access management, system reliability, and compliance across cloud environments.",
+        },
+      ]}
+      expertise={[
+        {
+          icon: Cloud,
+          title: "Cloud platforms",
+          description:
+            "Manage cloud environments using AWS, Google Cloud Platform (GCP), Microsoft Azure, and multi-cloud infrastructure solutions.",
+        },
+        {
+          icon: Server,
+          title: "Containers and orchestration",
+          description:
+            "Work with Docker, Kubernetes, Helm, AWS ECS, EKS, and GKE to deploy, scale, and manage containerized applications.",
+        },
+        {
+          icon: Terminal,
+          title: "CI/CD and automation",
+          description:
+            "Build automated deployment pipelines using GitHub Actions, GitLab CI, Jenkins, ArgoCD, CircleCI, and continuous delivery practices.",
+        },
+        {
+          icon: Cpu,
+          title: "Infrastructure as Code",
+          description:
+            "Automate infrastructure provisioning and configuration management using Terraform, Ansible, CloudFormation, Pulumi, and GitOps.",
+        },
+        {
+          icon: ShieldCheck,
+          title: "DevOps security and monitoring",
+          description:
+            "Implement infrastructure security, access controls, vulnerability management, monitoring, logging, and compliance practices.",
+        },
+        {
+          icon: Zap,
+          title: "Performance and reliability engineering",
+          description:
+            "Improve application availability, infrastructure performance, cloud resource utilization, cost optimization, and system scalability.",
+        },
+      ]}
+      hiringModels={[
+        {
+          icon: Users,
+          title: "Dedicated DevOps squad",
+          description:
+            "Scale your cloud architecture, CI/CD automation, and infrastructure reliability with experienced DevOps and SRE engineers dedicated to your roadmap.",
+        },
+        {
+          icon: Workflow,
+          title: "Project-based DevOps delivery",
+          description:
+            "Get end-to-end cloud migration, automated pipeline setup, Kubernetes orchestration, infrastructure automation, and security implementation managed by technical leads.",
+        },
+        {
+          icon: Clock,
+          title: "Hourly and staff augmentation",
+          description:
+            "Flexible engagement for infrastructure audits, Kubernetes scaling, cloud cost optimization, performance improvements, and specialized DevOps requirements.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "How fast can I hire a DevOps Engineer from Shilsha Technologies?",
+          a: "We aim to onboard suitable senior DevOps and cloud infrastructure engineers within 24 to 48 hours of initial requirement alignment, subject to availability. We first confirm your project scope, seniority, required skills, and preferred engagement model before coordinating candidate reviews and interviews.",
+        },
+        {
+          q: "What cloud platforms and tools do your DevOps engineers specialize in?",
+          a: "Our engineers work across major cloud providers, including AWS, GCP, and Azure, and use industry-standard technologies such as Kubernetes, Docker, Terraform, Ansible, GitHub Actions, Jenkins, and ArgoCD. We match the required technical skills to your existing architecture, integrations, and delivery practices.",
+        },
+        {
+          q: "Can I interview DevOps engineers before hiring?",
+          a: "Yes. We encourage direct technical interviews so you can evaluate architecture design, cloud infrastructure experience, security practices, CI/CD expertise, troubleshooting abilities, and communication skills before selecting an engineer.",
+        },
+        {
+          q: "What if I am not satisfied with the engineer's output?",
+          a: "We offer a two-week trial period and a replacement commitment as agreed in the engagement terms. Share your feedback with our team so we can understand the concerns, coordinate a suitable transition, and identify a better match for your infrastructure and project requirements.",
+        },
+      ]}
+      requestTitle="Request DevOps Experts"
+      requestSubtitle="Share your cloud infrastructure requirements and connect with suitable DevOps engineers."
+      textareaPlaceholder="Tell us about your cloud infrastructure, AWS or Azure environment, Kubernetes setup, CI/CD pipelines, automation requirements, security needs, and project timeline..."
+      icon={FaAws}
+      anchorId="request-devops-engineers"
+    />
   );
-};
-
-export default DevOpsEngineer;
+}

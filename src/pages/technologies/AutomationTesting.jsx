@@ -48,7 +48,7 @@ const AutomationTestingServicesPage = () => {
         title="Automation Testing Services | Shilsha Technologies"
         description="Accelerate software delivery with Shilsha Technologies' automation testing services, improving test coverage, accuracy, and application performance."
         keywords="automation testing services, software test automation, automation testing company, automated software testing, test automation solutions, automation testing services, test automation, continuous integration, software quality assurance"
-        canonical="https://shilshatech.com/technologies/automation-testing"
+        canonical="https://www.shilshatech.com/technologies/automation-testing"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden">
         <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">

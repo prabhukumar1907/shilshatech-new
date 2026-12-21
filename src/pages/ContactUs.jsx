@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import Footer from "../components/Footer";
 import SEO from "../components/SEO";
+import { isBusinessAvailable } from "../utils/businessAvailability";
 
 const COUNTRY_API = "https://countriesnow.space/api/v0.1/countries/codes";
 const MAP_URL =
@@ -211,36 +212,18 @@ const CountrySelector = memo(function CountrySelector({
 });
 
 const ContactInformation = memo(function ContactInformation() {
-  const [isAvailable, setIsAvailable] = useState(false);
+  const [isAvailable, setIsAvailable] = useState(isBusinessAvailable);
 
   useEffect(() => {
     const checkAvailability = () => {
-      const now = new Date();
-      const istOffset = 5.5 * 60 * 60 * 1000; // IST is UTC+5:30
-      const istTime = new Date(now.getTime() + istOffset);
-      
-      const day = istTime.getDay(); // 0 = Sunday, 6 = Saturday
-      const hours = istTime.getHours();
-      
-      // Check if it's a weekday (Monday = 1 to Friday = 5)
-      if (day >= 1 && day <= 5) {
-        // Check if it's between 9 AM and 7 PM
-        if (hours >= 9 && hours < 19) {
-          setIsAvailable(true);
-        } else {
-          setIsAvailable(false);
-        }
-      } else {
-        // Weekend (Saturday or Sunday)
-        setIsAvailable(false);
-      }
+      setIsAvailable(isBusinessAvailable());
     };
 
     checkAvailability();
-    
+
     // Update every minute
     const interval = setInterval(checkAvailability, 60000);
-    
+
     return () => clearInterval(interval);
   }, []);
 
@@ -338,15 +321,22 @@ const ContactInformation = memo(function ContactInformation() {
 
         <div className="mt-5 flex items-center justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Clock3 size={14} className={isAvailable ? "text-emerald-600" : "text-slate-400"} />
+            <Clock3
+              size={14}
+              className={isAvailable ? "text-emerald-600" : "text-slate-400"}
+            />
 
             <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Mon - Fri · 9:00 AM - 7:00 PM IST
             </span>
           </div>
 
-          <span className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`} />
+          <span
+            className={`flex items-center gap-1.5 text-[10px] font-bold ${isAvailable ? "text-emerald-600" : "text-slate-400"}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${isAvailable ? "bg-emerald-500" : "bg-slate-400"}`}
+            />
             {isAvailable ? "Available" : "Closed"}
           </span>
         </div>
@@ -656,8 +646,8 @@ const ContactUs = () => {
       <SEO
         title="Shilsha Technologies | Let's Connect"
         description="Connect with Shilsha Technologies to discuss your project needs, explore innovative IT solutions, and get expert support for your business goals."
-        keywords=""
-        canonical="https://shilshatech.com/contact-us"
+        keywords="Shilsha Technologies, contact Shilsha Technologies, get in touch with Shilsha Technologies, IT company contact, software development consultation, web development services, mobile app development consultation, custom software solutions, AI development services, IT consulting services, digital transformation solutions, technology solutions provider, business technology partner, software development experts, IT support services, project consultation, business automation solutions"
+        canonical="https://www.shilshatech.com/contact-us"
       />
       <main className="relative min-h-screen overflow-hidden bg-[#f7faff] font-sans text-slate-900 dark:bg-[#050a12] dark:text-white">
         {/* Background */}

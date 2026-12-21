@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import {
   Smartphone,
   Layout,
@@ -264,22 +263,23 @@ const techCategories = [
   },
 ];
 
-const TechnologyItem = ({ item, index }) => {
+const TechnologyItem = ({ item }) => {
   const Icon = item.icon;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.35,
-        delay: index * 0.035,
-      }}
-      whileHover={{
-        y: -4,
-        x: 2,
-      }}
-      className="group relative flex cursor-default items-center gap-3"
+    <div
+      className="
+        group
+        relative
+        flex
+        cursor-default
+        items-center
+        gap-3
+        transition-transform
+        duration-300
+        hover:-translate-y-1
+        hover:translate-x-0.5
+      "
     >
       {/* Icon glow */}
       <span
@@ -290,17 +290,33 @@ const TechnologyItem = ({ item, index }) => {
       />
 
       {/* Icon */}
-      <motion.span
-        whileHover={{
-          scale: 1.1,
-          rotate: 4,
-        }}
-        className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200/70 transition-all duration-300 group-hover:shadow-md dark:bg-white/4.5 dark:ring-white/8"
+      <span
+        className="
+          relative
+          flex
+          h-11
+          w-11
+          shrink-0
+          items-center
+          justify-center
+          rounded-xl
+          bg-white
+          shadow-sm
+          ring-1
+          ring-slate-200/70
+          transition-all
+          duration-300
+          group-hover:shadow-md
+          hover:scale-110
+          hover:rotate-[4deg]
+          dark:bg-white/4.5
+          dark:ring-white/8
+        "
         style={{
           color: item.color,
         }}
       >
-        <Icon size={23} />
+        <Icon size={23} aria-hidden="true" focusable="false" />
 
         <span
           className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-10"
@@ -308,7 +324,7 @@ const TechnologyItem = ({ item, index }) => {
             backgroundColor: item.color,
           }}
         />
-      </motion.span>
+      </span>
 
       {/* Text */}
       <div className="relative min-w-0">
@@ -320,7 +336,7 @@ const TechnologyItem = ({ item, index }) => {
           {item.tag}
         </p>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -337,8 +353,7 @@ const CategoryButton = ({ category, active, onClick }) => {
       }`}
     >
       {active && (
-        <motion.span
-          layoutId="technology-active-pill"
+        <span
           className="absolute inset-0 rounded-full"
           style={{
             background: `linear-gradient(
@@ -348,16 +363,11 @@ const CategoryButton = ({ category, active, onClick }) => {
             )`,
             boxShadow: "0 8px 24px rgba(39,110,165,.20)",
           }}
-          transition={{
-            type: "spring",
-            stiffness: 400,
-            damping: 30,
-          }}
         />
       )}
 
       <span className="relative z-10 flex items-center gap-2">
-        <Icon size={16} />
+        <Icon size={16} aria-hidden="true" focusable="false" />
         {category.label || category.title}
       </span>
     </button>
@@ -373,12 +383,22 @@ const CategoryHeader = ({ category }) => {
 
   return (
     <div className="mb-5 flex items-center gap-3">
-      <motion.div
-        whileHover={{
-          scale: 1.08,
-          rotate: -4,
-        }}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
+      <div
+        className="
+          flex
+          h-10
+          w-10
+          shrink-0
+          items-center
+          justify-center
+          rounded-xl
+          text-white
+          shadow-md
+          transition-transform
+          duration-300
+          hover:scale-[1.08]
+          hover:-rotate-[4deg]
+        "
         style={{
           background: `linear-gradient(
             135deg,
@@ -387,8 +407,8 @@ const CategoryHeader = ({ category }) => {
           )`,
         }}
       >
-        <Icon size={18} />
-      </motion.div>
+        <Icon size={18} aria-hidden="true" focusable="false" />
+      </div>
 
       <div>
         <h3 className="text-base font-black tracking-tight text-slate-900 dark:text-white">
@@ -448,23 +468,15 @@ const TechSection = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
         <div className="mx-auto mb-7 max-w-3xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+          <div
             className="mb-2.5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#276ea5] dark:text-sky-400"
           >
             <Sparkles size={14} />
 
             <span>Technology Stack</span>
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
+          <h2
             className="text-4xl font-black leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[54px]"
           >
             Technology that{" "}
@@ -481,26 +493,17 @@ const TechSection = () => {
             >
               moves ideas forward.
             </span>
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <p
             className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400 sm:text-[15px]"
           >
             A modern engineering stack covering mobile, web, backend, cloud, AI
             and enterprise technologies.
-          </motion.p>
+          </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-7 flex flex-wrap justify-center gap-1.5"
-        >
+        <div className="mb-7 flex flex-wrap justify-center gap-1.5">
           {techCategories.map((category) => (
             <CategoryButton
               key={category.id}
@@ -509,16 +512,9 @@ const TechSection = () => {
               onClick={() => setActiveTab(category.id)}
             />
           ))}
-        </motion.div>
+        </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-          >
+        <div key={activeTab}>
             {/* ALL TECHNOLOGY */}
             {activeTab === "all" ? (
               <div className="relative overflow-hidden rounded-3xl bg-white/55 px-5 py-6 ring-1 ring-slate-200/60 backdrop-blur-sm dark:bg-white/[0.018] dark:ring-white/6 sm:px-7">
@@ -531,13 +527,8 @@ const TechSection = () => {
 
                 <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                   {categories.map((category, categoryIndex) => (
-                    <motion.div
+                    <div
                       key={category.id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: categoryIndex * 0.05,
-                      }}
                       className="relative"
                     >
                       <CategoryHeader category={category} />
@@ -551,7 +542,7 @@ const TechSection = () => {
                           />
                         ))}
                       </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -576,14 +567,9 @@ const TechSection = () => {
                 </div>
               ))
             )}
-          </motion.div>
-        </AnimatePresence>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.25 }}
+        <div
           className="mt-6 flex items-center justify-center gap-3"
         >
           <span className="h-px w-10 bg-linear-to-r from-transparent to-[#276ea5]" />
@@ -608,7 +594,7 @@ const TechSection = () => {
           />
 
           <span className="h-px w-10 bg-linear-to-l from-transparent to-[#276ea5]" />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -60,7 +60,7 @@ const AzureServicesPage = () => {
         title="Microsoft Azure Services | Shilsha Technologies"
         description="Transform your IT infrastructure with Shilsha Technologies' Azure services, delivering secure cloud solutions, migration, and resource management."
         keywords="Microsoft Azure consulting services, Azure implementation, Azure cloud services, Azure development, Azure deployment solutions"
-        canonical="https://shilshatech.com/technologies/azure-services"
+        canonical="https://www.shilshatech.com/technologies/azure-services"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#050b14] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-sky-500 selection:text-white">
         <section className="relative pt-28 sm:pt-32 pb-20 sm:pb-28">

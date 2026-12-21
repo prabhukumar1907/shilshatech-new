@@ -61,7 +61,7 @@ const ReactNativeServicesPage = () => {
         title="React Native App Development | Shilsha Technologies"
         description="Build high-quality cross-platform mobile apps with Shilsha Technologies' React Native development services, offering smooth performance and user-friendly designs."
         keywords="React Native app development, React Native development company, React Native developers, cross platform app development"
-        canonical="https://shilshatech.com/technologies/react-native-app-development"
+        canonical="https://www.shilshatech.com/technologies/react-native-app-development"
       />
 
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans selection:bg-[#61DAFB] selection:text-slate-900 overflow-hidden">

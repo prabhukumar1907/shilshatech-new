@@ -17,6 +17,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "../../assets/shilshalogofinal.webp";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -166,6 +167,12 @@ const SupportItem = ({ item }) => {
 const AppSupport = () => {
   return (
     <>
+      <SEO
+        title="Application Support Services | Shilsha Technologies"
+        description="Keep your applications running smoothly with reliable application support, monitoring, and maintenance services."
+        keywords="application support, app maintenance, technical support, application monitoring, software support services"
+        canonical="https://www.shilshatech.com/services/application-support"
+      />
       <main className="relative py-8 overflow-hidden bg-slate-50 font-sans text-slate-900 dark:bg-[#060b13] dark:text-white">
         {/* Background */}
 

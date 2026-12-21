@@ -96,7 +96,7 @@ const SmoServicesPage = () => {
         title="SMO Services Company | Shilsha Technologies"
         description="Grow your social media presence with Shilsha Technologies' SMO services, designed to boost engagement, brand awareness, and audience reach."
         keywords="SMO services, social media optimization company, social media marketing services, social media management, social media strategy, social media optimization, social media marketing, Instagram marketing, Facebook marketing, LinkedIn branding, social media content strategy, creative social media posts, social media analytics, brand reputation management"
-        canonical="https://shilshatech.com/technologies/smo-services-company"
+        canonical="https://www.shilshatech.com/technologies/smo-services-company"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
         <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24">

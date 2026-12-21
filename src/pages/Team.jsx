@@ -16,6 +16,7 @@ import {
 
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
 import logo from "../assets/shilshalogofinal.webp";
 
 const brandTheme = {
@@ -406,6 +407,12 @@ const OrbitVisual = () => {
 const Team = () => {
   return (
     <>
+      <SEO
+        title="Our Team | Shilsha Technologies"
+        description="Meet the talented team behind Shilsha Technologies - engineers, strategists, and innovators driving digital transformation and software excellence."
+        keywords="Shilsha Technologies team, software development team, our team, engineering team, technology experts"
+        canonical="https://www.shilshatech.com/team"
+      />
       <main className="relative overflow-hidden bg-slate-50 font-sans text-slate-900 dark:bg-[#060b13] dark:text-white">
         {/* Background */}
 

@@ -74,7 +74,7 @@ const IOSServicesPage = () => {
         title="iOS App Development | Shilsha Technologies"
         description="Build stunning, high-performance iOS applications with Shilsha Technologies. Our expert team delivers custom solutions using Swift and SwiftUI."
         keywords="iOS app development, Swift development, SwiftUI development, native iOS apps, iOS consulting"
-        canonical="https://shilshatech.com/technologies/ios-app-development-company"
+        canonical="https://www.shilshatech.com/technologies/ios-app-development-company"
       />
       <div
         className="

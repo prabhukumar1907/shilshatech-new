@@ -32,16 +32,19 @@ const NaturalLanguageProcessingPage = () => {
   const features = [
     {
       icon: FileText,
+      slug: "document-intelligence",
       title: "Document Intelligence",
       desc: "Extract structured data, clauses, entities, and insights from contracts, invoices, reports, and other unstructured documents.",
     },
     {
       icon: MessageSquareCode,
+      slug: "sentiment-intent-analysis",
       title: "Sentiment & Intent",
       desc: "Understand customer conversations, feedback, and support interactions to identify sentiment, intent, topics, and emerging needs.",
     },
     {
       icon: Languages,
+      slug: "multilingual-nlp",
       title: "Multilingual NLP",
       desc: "Build language-aware systems for classification, translation, semantic search, and intelligent processing across multiple languages.",
     },
@@ -109,7 +112,7 @@ const NaturalLanguageProcessingPage = () => {
         title="Natural Language Processing Services | Shilsha Tech"
         description="Enhance business communication with Shilsha Technologies' NLP solutions for text analysis, language understanding, chatbots, and intelligent automation."
         keywords="NLP development services, hire NLP developers, NLP development company, NLP development, NLP developer, NLP developers, hire NLP developer, NLP business development services, NLP chatbot development"
-        canonical="https://shilshatech.com/natural-language-processing"
+        canonical="https://www.shilshatech.com/natural-language-processing"
       />
       <div
       className="
@@ -783,7 +786,8 @@ const NaturalLanguageProcessingPage = () => {
                     {feature.desc}
                   </p>
 
-                  <div
+                  <Link
+                    to={`/natural-language-processing/${feature.slug}`}
                     className="
                       mt-4
                       flex
@@ -801,7 +805,7 @@ const NaturalLanguageProcessingPage = () => {
                       size={12}
                       className="group-hover:translate-x-1 transition-transform"
                     />
-                  </div>
+                  </Link>
                 </motion.div>
               );
             })}

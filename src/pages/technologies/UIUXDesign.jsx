@@ -89,7 +89,7 @@ const UiUxDesignServicesPage = () => {
         title="UI/UX Design Services | Shilsha Technologies"
         description="Create intuitive digital experiences with Shilsha Technologies' UI/UX design services, combining user-friendly interfaces with engaging designs."
         keywords="UI UX design services, UI UX design company, user interface design, user experience design, website UI UX design, ui ux design, user experience design, interface design, web design, mobile design"
-        canonical="https://shilshatech.com/technologies/ui-ux-design"
+        canonical="https://www.shilshatech.com/technologies/ui-ux-design"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-900 dark:text-white font-sans overflow-hidden">
         <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24">

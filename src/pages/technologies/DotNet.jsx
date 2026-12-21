@@ -98,7 +98,7 @@ const DotNetServicesPage = () => {
         title=".NET Development Company | Shilsha Technologies"
         description="Partner with Shilsha Technologies for .NET development services to build secure, high-performance applications that support business growth."
         keywords=".NET development company, .NET development services, dot net developers, custom .NET application development, ASP.NET development"
-        canonical="https://shilshatech.com/technologies/dot-net-development-company"
+        canonical="https://www.shilshatech.com/technologies/dot-net-development-company"
       />
       <div className="min-h-screen bg-[#fafafa] dark:bg-[#050914] text-slate-900 dark:text-white overflow-hidden font-sans selection:bg-indigo-500 selection:text-white">
         <div className="fixed inset-0 pointer-events-none overflow-hidden">

@@ -59,7 +59,7 @@ const PythonServicesPage = () => {
         title="Python Development Company | Shilsha Technologies"
         description="Turn your ideas into powerful applications with Shilsha Technologies' Python development services, offering scalable and reliable software solutions."
         keywords="Python development company, Python development services, Python software development, custom Python development, Python web development"
-        canonical="https://shilshatech.com/technologies/python-development-company"
+        canonical="https://www.shilshatech.com/technologies/python-development-company"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans selection:bg-[#3776AB] selection:text-white overflow-hidden">
         <div className="fixed inset-0 pointer-events-none overflow-hidden">

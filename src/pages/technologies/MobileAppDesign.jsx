@@ -60,7 +60,7 @@ const MobileAppDesignServicesPage = () => {
         title="Mobile App Design Services | Shilsha Technologies"
         description="Design engaging mobile experiences with Shilsha Technologies' app design services, creating intuitive interfaces for Android and iOS users."
         keywords="mobile app design services, mobile app design company, mobile UI UX design, iOS app design, Android app design"
-        canonical="https://shilshatech.com/technologies/mobile-app-design"
+        canonical="https://www.shilshatech.com/technologies/mobile-app-design"
       />
       <div className="min-h-screen bg-[#f8fafc] dark:bg-[#070d18] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-emerald-200 selection:text-emerald-950">
         <section className="relative pt-24 sm:pt-28">

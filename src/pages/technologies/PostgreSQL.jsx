@@ -55,7 +55,7 @@ const PostgresqlServicesPage = () => {
         title="PostgreSQL Development Services | Shilsha Technologies"
         description="Power your applications with Shilsha Technologies' PostgreSQL development services, delivering secure, reliable, and high-performance database solutions."
         keywords="PostgreSQL development services, PostgreSQL development company, PostgreSQL database development, PostgreSQL consulting, PostgreSQL management"
-        canonical="https://shilshatech.com/technologies/postgresql-development-services"
+        canonical="https://www.shilshatech.com/technologies/postgresql-development-services"
       />
       <main
         className="

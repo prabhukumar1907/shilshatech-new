@@ -60,7 +60,7 @@ const LaravelServicesPage = () => {
         title="Laravel Development Company | Shilsha Technologies"
         description="Develop secure, feature-rich web applications with Shilsha Technologies' Laravel development services, built for flexibility and performance."
         keywords="Laravel development company, Laravel development services, Laravel developers, custom Laravel development, PHP Laravel development"
-        canonical="https://shilshatech.com/technologies/laravel-development-company"
+        canonical="https://www.shilshatech.com/technologies/laravel-development-company"
       />
 
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans selection:bg-[#FF2D20] selection:text-white overflow-hidden">

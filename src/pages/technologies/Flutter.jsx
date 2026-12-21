@@ -143,7 +143,7 @@ const FlutterServicesPage = () => {
         title="Flutter App Development | Shilsha Technologies"
         description="Create beautiful and fast cross-platform mobile applications with Shilsha Technologies' Flutter development services tailored to your business needs."
         keywords="Flutter development company, Flutter app development services, Flutter developers, cross platform app development, custom Flutter application development"
-        canonical="https://shilshatech.com/technologies/flutter-development-company"
+        canonical="https://www.shilshatech.com/technologies/flutter-development-company"
       />
       <div
         className="

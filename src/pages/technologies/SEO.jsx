@@ -83,7 +83,7 @@ const SeoServicesPage = () => {
         title="Professional SEO Services | Shilsha Technologies"
         description="Improve search rankings and attract organic traffic with Shilsha Technologies' SEO services, focused on keyword strategy, visibility, and growth."
         keywords="SEO services, search engine optimization company, search marketing services, technical SEO, content SEO, link building, keyword research, organic traffic growth"
-        canonical="https://shilshatech.com/technologies/best-seo-services"
+        canonical="https://www.shilshatech.com/technologies/best-seo-services"
       />
       <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden">
         <section className="relative pt-28 sm:pt-32 pb-14 sm:pb-16">

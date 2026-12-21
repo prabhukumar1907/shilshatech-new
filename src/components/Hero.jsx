@@ -1,5 +1,7 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { memo, useEffect, useRef, useState } from "react";
+import heroVideo from "../assets/videos/hero_video.mp4";
+const heroImage = "/images/hero-background-19306d0087.webp";
+
 import {
   ArrowUpRight,
   Sparkles,
@@ -142,54 +144,54 @@ const pipelineStages = [
 const leftTagsPool = [
   {
     label: "LLM Integrations",
-    offset: "top-[24%]",
+    offset: "top-[28%]",
   },
   {
     label: "Cloud Architecture",
-    offset: "top-[50%]",
+    offset: "top-[44%]",
   },
   {
     label: "Automated CI/CD",
-    offset: "top-[76%]",
+    offset: "top-[60%]",
   },
   {
     label: "Neural Search",
-    offset: "top-[24%]",
+    offset: "top-[28%]",
   },
   {
     label: "Microservices",
-    offset: "top-[50%]",
+    offset: "top-[44%]",
   },
   {
     label: "Enterprise Security",
-    offset: "top-[76%]",
+    offset: "top-[60%]",
   },
 ];
 
 const rightTagsPool = [
   {
-    label: "Fullstack Apps",
-    offset: "top-[24%]",
+    label: "AI Solutions",
+    offset: "top-[28%]",
   },
   {
-    label: "Kubernetes",
-    offset: "top-[50%]",
+    label: "Cloud Platforms",
+    offset: "top-[44%]",
   },
   {
-    label: "Enterprise MLOps",
-    offset: "top-[76%]",
+    label: "Web Applications",
+    offset: "top-[60%]",
   },
   {
-    label: "Real-time Analytics",
-    offset: "top-[24%]",
+    label: "Mobile Development",
+    offset: "top-[28%]",
   },
   {
-    label: "Cross-Platform",
-    offset: "top-[50%]",
+    label: "Quality Engineering",
+    offset: "top-[44%]",
   },
   {
-    label: "Automated Testing",
-    offset: "top-[76%]",
+    label: "Data Analytics",
+    offset: "top-[60%]",
   },
 ];
 
@@ -247,35 +249,45 @@ const TypingHeadline = memo(function TypingHeadline() {
   }, [currentText, isDeleting, phraseIndex]);
 
   return (
-    <span className="relative inline-block">
+    <span className="relative ml-[-0.04em] inline-grid min-h-[1.1em] align-baseline whitespace-nowrap text-[0.86em] leading-[1.1] sm:text-[clamp(0.72em,4vw,0.78em)]">
       <span
-        className="
-          bg-linear-to-r
-          from-[#286b94]
-          via-[#6ea1ff]
-          to-[#38bdf8]
-          bg-clip-text
-          text-transparent
-          dark:from-[#6ea1ff]
-          dark:via-[#60a5fa]
-          dark:to-[#a5b4fc]
-        "
-      >
-        {currentText}
-      </span>
-
-      <span
-        className="
-          ml-1
-          inline-block
-          animate-pulse
-          font-light
-          text-[#286b94]
-          dark:text-[#6ea1ff]
-        "
         aria-hidden="true"
+        className="invisible col-start-1 row-start-1 whitespace-nowrap"
       >
-        |
+        Digital Transformation
+      </span>
+      <span className="col-start-1 row-start-1 whitespace-nowrap text-left">
+        <span
+          className="
+            bg-linear-to-r
+            from-[#a5c8ff]
+            via-[#dbeafe]
+            to-[#7dd3fc]
+            bg-clip-text
+            text-transparent
+            drop-shadow-[0_1px_6px_rgba(2,8,23,0.8)]
+            dark:from-[#a5c8ff]
+            dark:via-[#dbeafe]
+            dark:to-[#7dd3fc]
+          "
+        >
+          {currentText}
+        </span>
+
+        <span
+          className="
+            ml-1
+            inline-block
+            w-[0.5ch]
+            animate-pulse
+            font-light
+            text-[#6ea1ff]
+            dark:text-[#6ea1ff]
+          "
+          aria-hidden="true"
+        >
+          |
+        </span>
       </span>
     </span>
   );
@@ -285,24 +297,8 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {particles.map((particle) => (
-        <motion.div
+        <div
           key={particle.id}
-          initial={{
-            opacity: 0,
-            scale: 0,
-          }}
-          animate={{
-            opacity: [0, 0.6, 0],
-            scale: [0, 1, 0],
-            y: [0, -100, -200],
-            x: [0, (Math.random() - 0.5) * 50],
-          }}
-          transition={{
-            duration: 5 + particle.speed * 3,
-            repeat: Infinity,
-            delay: particle.delay,
-            ease: "easeInOut",
-          }}
           className="absolute"
           style={{
             left: `${particle.x}%`,
@@ -316,7 +312,7 @@ const FloatingParticles = memo(function FloatingParticles({ particles }) {
               height: particle.size,
             }}
           />
-        </motion.div>
+        </div>
       ))}
     </div>
   );
@@ -351,28 +347,13 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
   const isLeft = side === "left";
 
   return (
-    <AnimatePresence mode="popLayout">
+    <>
       {tags.map(({ label, offset }) => (
-        <motion.div
+        <div
           key={label}
-          initial={{
-            opacity: 0,
-            x: isLeft ? -20 : 20,
-          }}
-          animate={{
-            opacity: 0.9,
-            x: 0,
-          }}
-          exit={{
-            opacity: 0,
-            x: isLeft ? -20 : 20,
-          }}
-          transition={{
-            duration: 0.4,
-            ease: "easeOut",
-          }}
           className={`
             absolute
+            z-30
             ${offset}
             ${isLeft ? "left-4 2xl:left-12" : "right-4 2xl:right-12"}
             hidden
@@ -391,10 +372,10 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             text-[10px]
             font-semibold
             tracking-wide
-            text-slate-600
+            text-slate-950
             dark:border-[#6ea1ff]/25
             dark:bg-[#0a1929]/70
-            dark:text-slate-300
+            dark:text-white
           `}
         >
           <span
@@ -418,15 +399,16 @@ const TagCloud = memo(function TagCloud({ pool, side, inView }) {
             className={`
               h-px
               w-10
-              ${isLeft
-                ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
-                : "bg-linear-to-l from-[#286b94]/60 to-transparent"
+              ${
+                isLeft
+                  ? "bg-linear-to-r from-[#286b94]/60 to-transparent"
+                  : "bg-linear-to-l from-[#286b94]/60 to-transparent"
               }
             `}
           />
-        </motion.div>
+        </div>
       ))}
-    </AnimatePresence>
+    </>
   );
 });
 
@@ -444,16 +426,15 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
   }, [inView]);
 
   return (
-    <div className="mt-14 w-full max-w-4xl px-2 sm:px-4">
+    <div className="mx-auto mt-3 flex w-full max-w-4xl flex-col px-2 pt-4 pb-12 sm:mt-5 sm:px-4 sm:pt-0 sm:pb-10 lg:mt-6">
       {/* Heading */}
-      <div className="mb-8 flex items-center justify-center gap-3">
+      <div className="order-1 mb-6 flex items-center justify-center gap-3 sm:mb-3">
         <span
           className="
             h-px
             w-8
-            bg-[#286b94]/30
+            bg-[#6ea1ff]/30
             sm:w-12
-            dark:bg-[#6ea1ff]/30
           "
         />
 
@@ -463,8 +444,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
             font-bold
             uppercase
             tracking-[0.25em]
-            text-slate-600
-            dark:text-slate-300
+            text-white
           "
         >
           How We Deliver
@@ -474,15 +454,31 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
           className="
             h-px
             w-8
-            bg-[#286b94]/30
+            bg-[#6ea1ff]/30
             sm:w-12
-            dark:bg-[#6ea1ff]/30
           "
         />
       </div>
 
+      {/* Active status */}
+      <div className="order-3 mb-0 mt-3 flex items-center justify-center gap-2 py-2 sm:order-2 sm:mb-6 sm:mt-0 sm:py-0">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#6ea1ff]" />
+
+        <span
+          key={pipelineStages[active].label}
+          role="status"
+          aria-live="polite"
+          className="text-[10px] font-medium text-white"
+        >
+            Currently focused on{" "}
+            <span className="font-bold text-[#6ea1ff]">
+              {pipelineStages[active].label}
+            </span>
+        </span>
+      </div>
+
       {/* Pipeline */}
-      <div className="flex w-full items-start justify-center">
+      <div className="order-2 flex w-full items-start justify-center sm:order-3">
         {pipelineStages.map((stage, index) => {
           const Icon = stage.Icon;
 
@@ -492,42 +488,24 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
           return (
             <React.Fragment key={stage.label}>
               {/* Stage */}
-              <motion.div
-                animate={{
-                  opacity: isActive ? 1 : 0.78,
-                  y: isActive ? -4 : 0,
-                }}
-                transition={{
-                  duration: 0.3,
-                  ease: "easeOut",
-                }}
-                className="
+              <div
+                className={`
                   flex
                   min-w-0
                   flex-1
                   flex-col
                   items-center
                   text-center
-                "
+                  transition-all
+                  duration-300
+                  ${isActive ? "-translate-y-1 opacity-100" : "opacity-[0.92]"}
+                `}
               >
                 {/* Icon */}
                 <div className="relative">
                   {isActive && (
                     <>
-                      <motion.span
-                        initial={{
-                          opacity: 0,
-                          scale: 0.7,
-                        }}
-                        animate={{
-                          opacity: [0.2, 0.4, 0.2],
-                          scale: [0.9, 1.4, 0.9],
-                        }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
+                      <span
                         className="
                           absolute
                           -inset-3
@@ -537,15 +515,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                         "
                       />
 
-                      <motion.span
-                        animate={{
-                          scale: [1, 1.5, 1],
-                          opacity: [0.5, 0, 0.5],
-                        }}
-                        transition={{
-                          duration: 1.2,
-                          repeat: Infinity,
-                        }}
+                      <span
                         className="
                           absolute
                           -inset-1.5
@@ -558,14 +528,10 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                   )}
 
                   {/* Icon circle */}
-                  <motion.div
-                    animate={{
-                      scale: isActive ? 1.12 : 1,
-                    }}
-                    transition={{
-                      duration: 0.25,
-                    }}
+                  <div
                     className={`
+                      transition-transform
+                      duration-[250ms]
                       relative
                       flex
                       h-11
@@ -576,8 +542,9 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                       border
                       transition-all
                       duration-500
-                      ${isActive
-                        ? `
+                      ${
+                        isActive
+                          ? `
                             border-[#286b94]
                             bg-linear-to-br
                             from-[#286b94]
@@ -588,16 +555,13 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                             dark:from-[#6ea1ff]
                             dark:to-[#286b94]
                           `
-                        : isComplete
-                          ? `
-                              border-[#286b94]/50
-                              bg-[#286b94]/15
-                              text-[#286b94]
-                              dark:border-[#6ea1ff]/50
-                              dark:bg-[#6ea1ff]/15
-                              dark:text-[#6ea1ff]
+                          : isComplete
+                            ? `
+                              border-[#6ea1ff]/50
+                              bg-[#6ea1ff]/15
+                              text-[#6ea1ff]
                             `
-                          : `
+                            : `
                               border-slate-300
                               bg-white/80
                               text-slate-500
@@ -608,18 +572,13 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                               dark:text-slate-300
                             `
                       }
+                      ${isActive ? "scale-[1.12]" : ""}
                     `}
                   >
                     <Icon size={17} strokeWidth={2} />
 
                     {isComplete && (
-                      <motion.span
-                        initial={{
-                          scale: 0,
-                        }}
-                        animate={{
-                          scale: 1,
-                        }}
+                      <span
                         className="
                           absolute
                           -right-0.5
@@ -627,35 +586,31 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                           h-2
                           w-2
                           rounded-full
-                          bg-[#286b94]
+                          bg-[#6ea1ff]
                           shadow-[0_0_12px_rgba(110,161,255,0.9)]
-                          dark:bg-[#6ea1ff]
                         "
                       />
                     )}
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Label */}
-                <motion.span
-                  animate={{
-                    opacity: isActive ? 1 : isComplete ? 0.9 : 0.8,
-                  }}
+                <span
                   className={`
                     mt-3
+                    transition-opacity
+                    duration-300
                     text-[10px]
                     font-bold
                     uppercase
                     tracking-[0.12em]
                     sm:text-[11px]
-                    ${isActive
-                      ? "text-[#286b94] dark:text-[#6ea1ff]"
-                      : "text-slate-600 dark:text-slate-300"
-                    }
+                    ${isActive ? "text-[#6ea1ff]" : "text-white"}
+                    ${isActive ? "opacity-100" : isComplete ? "opacity-90" : "opacity-80"}
                   `}
                 >
                   {stage.label}
-                </motion.span>
+                </span>
 
                 {/* Description */}
                 <span
@@ -665,14 +620,13 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     text-[9px]
                     font-medium
                     leading-4
-                    text-slate-500
-                    dark:text-slate-400
+                    text-slate-100
                     sm:block
                   "
                 >
                   {stage.description}
                 </span>
-              </motion.div>
+              </div>
 
               {/* Connector */}
               {index < pipelineStages.length - 1 && (
@@ -685,95 +639,27 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     sm:pt-3
                   "
                 >
-                  <motion.div
-                    animate={{
-                      x: index === active ? [0, 3, 0] : 0,
-                      opacity: index < active ? 0.9 : 0.35,
-                    }}
-                    transition={{
-                      duration: 0.8,
-                      repeat: index === active ? Infinity : 0,
-                      ease: "easeInOut",
-                    }}
-                    className="
+                  <div
+                    className={`
                       flex
                       h-6
-                      w-6
+                      w-9
                       items-center
                       justify-center
                       rounded-full
-                      text-[#286b94]
-                      dark:text-[#6ea1ff]
+                      text-[#6ea1ff]
                       sm:h-7
                       sm:w-7
-                    "
+                      ${index < active ? "opacity-90" : "opacity-35"}
+                    `}
                   >
                     <ChevronRight size={16} strokeWidth={1.8} />
-                  </motion.div>
+                  </div>
                 </div>
               )}
             </React.Fragment>
           );
         })}
-      </div>
-
-      {/* Active status */}
-      <div className="mt-7 flex items-center justify-center gap-2">
-        <motion.span
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.35, 1, 0.35],
-          }}
-          transition={{
-            duration: 1.0,
-            repeat: Infinity,
-          }}
-          className="
-            h-1.5
-            w-1.5
-            rounded-full
-            bg-[#286b94]
-            dark:bg-[#6ea1ff]
-          "
-        />
-
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={pipelineStages[active].label}
-            initial={{
-              opacity: 0,
-              y: 4,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: -4,
-            }}
-            transition={{
-              duration: 0.2,
-            }}
-            className="
-              text-[10px]
-              font-medium
-              text-slate-600
-              dark:text-slate-400
-            "
-          >
-            Currently focused on{" "}
-            <span
-              className="
-                font-bold
-                text-[#286b94]
-                dark:text-[#6ea1ff]
-              "
-            >
-              {pipelineStages[active].label}
-            </span>
-          </motion.span>
-        </AnimatePresence>
       </div>
     </div>
   );
@@ -782,6 +668,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
 const Hero = () => {
   const [inView, setInView] = useState(true);
   const [particles, setParticles] = useState([]);
+  const [showHeroVideo, setShowHeroVideo] = useState(false);
 
   const sectionRef = useRef(null);
   const glowRef = useRef(null);
@@ -801,8 +688,14 @@ const Hero = () => {
       size: Math.random() * 3 + 1,
       speed: Math.random() * 0.5 + 0.2,
       delay: Math.random() * 2,
+      driftX: (Math.random() - 0.5) * 50,
     }));
-    setParticles(newParticles);
+
+    const frame = window.requestAnimationFrame(() => {
+      setParticles(newParticles);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -822,6 +715,43 @@ const Hero = () => {
     observer.observe(sectionRef.current);
 
     return () => observer.disconnect();
+  }, []);
+
+  // Keep the large hero video off mobile entirely. The optimized poster image
+  // is enough on small screens and paints immediately on slower connections.
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateVideoVisibility = () => {
+      // The video is decorative and over 1 MB. Let the hero image paint first,
+      // and avoid downloading it for users who prefer less motion or data.
+      if (!desktopQuery.matches || reducedMotionQuery.matches || navigator.connection?.saveData) {
+        setShowHeroVideo(false);
+        return undefined;
+      }
+
+      const startVideo = () => setShowHeroVideo(true);
+      if ("requestIdleCallback" in window) {
+        const idleId = window.requestIdleCallback(startVideo, { timeout: 3000 });
+        return () => window.cancelIdleCallback(idleId);
+      }
+      const timeoutId = window.setTimeout(startVideo, 1800);
+      return () => window.clearTimeout(timeoutId);
+    };
+
+    let cancelPendingVideo = updateVideoVisibility();
+    const handlePreferenceChange = () => {
+      cancelPendingVideo?.();
+      cancelPendingVideo = updateVideoVisibility();
+    };
+
+    desktopQuery.addEventListener("change", handlePreferenceChange);
+    reducedMotionQuery.addEventListener("change", handlePreferenceChange);
+    return () => {
+      cancelPendingVideo?.();
+      desktopQuery.removeEventListener("change", handlePreferenceChange);
+      reducedMotionQuery.removeEventListener("change", handlePreferenceChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -868,8 +798,6 @@ const Hero = () => {
     };
   }, []);
 
-  const marqueeItems = useMemo(() => [...techMarquee, ...techMarquee], []);
-
   return (
     <section
       ref={sectionRef}
@@ -898,6 +826,46 @@ const Hero = () => {
         lg:pb-6
       "
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-212.5 overflow-hidden bg-[#050b14]"
+      >
+        <style>{`
+          .hero-background-video {
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+
+          @media (min-width: 1024px) {
+            .hero-background-video {
+              -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 100%);
+              mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 100%);
+            }
+          }
+        `}</style>
+        <img
+          src={heroImage}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-[75%_center] brightness-[0.72] sm:brightness-[0.82] lg:left-0 lg:right-auto lg:w-[65%] lg:object-right lg:brightness-100 lg:-scale-x-100"
+        />
+        {showHeroVideo && (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="none"
+            poster={heroImage}
+            className="hero-background-video absolute inset-0 h-full w-full object-cover object-[72%_center] lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-[43%] lg:object-[90%_center]"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+        )}
+        <div className="absolute inset-0 bg-linear-to-b from-[#061326]/25 via-[#061326]/40 to-[#061326]/95 lg:bg-linear-to-r lg:from-[#061326]/5 lg:via-[#061326]/25 lg:to-[#061326]/55" />
+      </div>
+
       <div
         ref={glowRef}
         className="
@@ -985,19 +953,7 @@ const Hero = () => {
         }}
       />
 
-      <motion.div
-        initial={{
-          scaleX: 0,
-          opacity: 0,
-        }}
-        animate={{
-          scaleX: 1,
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.6,
-          ease: "easeOut",
-        }}
+      <div
         className="
           absolute
           left-1/2
@@ -1015,36 +971,28 @@ const Hero = () => {
         "
       />
 
-      <TagCloud pool={leftTagsPool} side="left" inView={inView} />
-      <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-190">
+        <TagCloud pool={leftTagsPool} side="left" inView={inView} />
+        <TagCloud pool={rightTagsPool} side="right" inView={inView} />
+      </div>
 
       <div
         className="
           relative
           z-20
           mx-auto
-          flex
           w-full
-          max-w-6xl
-          flex-col
+          max-w-7xl
+          grid
+          grid-cols-1
           items-center
-          text-center
+          gap-10
         "
       >
-        {/* Eyebrow */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.4,
-          }}
-          className="
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+          {/* Eyebrow */}
+          <div
+            className="
             flex
             items-center
             gap-3
@@ -1052,188 +1000,135 @@ const Hero = () => {
             font-bold
             uppercase
             tracking-[0.22em]
-            text-[#286b94]
-            dark:text-[#6ea1ff]
+            text-[#6ea1ff]
           "
-        >
-          <span
-            className="
+          >
+            <span
+              className="
               h-1.5
               w-1.5
               animate-pulse
               rounded-full
-              bg-[#286b94]
+              bg-[#6ea1ff]
               shadow-[0_0_12px_rgba(110,161,255,0.8)]
-              dark:bg-[#6ea1ff]
             "
-          />
+            />
 
-          <Sparkles
-            size={14}
-            className="
-              text-[#286b94]
-              dark:text-[#6ea1ff]
+            <Sparkles
+              size={14}
+              className="
+              text-[#6ea1ff]
             "
-          />
+            />
 
-          <span>Next-Gen Software Development</span>
+            <span>Next-Gen Software Development</span>
 
-          <span
-            className="
+            <span
+              className="
               h-px
               w-8
-              bg-[#286b94]/50
+              bg-[#6ea1ff]/50
               sm:w-14
-              dark:bg-[#6ea1ff]/50
             "
-          />
-        </motion.div>
+            />
+          </div>
 
-        {/* Heading */}
-        <motion.h1
-          initial={{
-            opacity: 0,
-            y: 30,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.35,
-            delay: 0.06,
-            ease: "easeOut",
-          }}
-          className="
+          {/* Heading */}
+          <h1
+            className="
             mt-7
+            w-full
             max-w-5xl
             text-3xl
             font-black
             leading-[1.1]
             tracking-[-0.04em]
-            text-slate-950
-            dark:text-white
+            text-white
             sm:text-5xl
-            lg:text-6xl
-            xl:text-[68px]
+            lg:text-5xl
+            xl:text-6xl
           "
-        >
-          Engineering Excellence
-          <br />
-          <span className="relative">
-            <span
-              className="
-                text-slate-950
-                dark:text-white
+          >
+            Engineering Excellence
+            <br />
+            <span className="relative">
+              <span
+                className="
+                text-white
               "
-            >
-              for{" "}
+              >
+                for{" "}
+              </span>
+
+              <TypingHeadline />
             </span>
+          </h1>
 
-            <TypingHeadline />
-          </span>
-        </motion.h1>
-
-        <motion.h2
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.08,
-          }}
-          className="
+          <h2
+            className="
             mt-4
             max-w-2xl
-            text-lg
-            font-bold
+            text-xl
+            font-extrabold
             leading-snug
-            text-slate-700
-            dark:text-slate-300
-            sm:text-xl
+            text-white
+            drop-shadow-[0_2px_12px_rgba(2,8,23,0.65)]
+            sm:text-2xl
           "
-        >
-          Software and AI solutions designed for business growth
-        </motion.h2>
+          >
+            Software and AI solutions designed for business growth
+          </h2>
 
-        {/* Description */}
-        <motion.p
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.12,
-          }}
-          className="
-            mt-7
+          {/* Description */}
+          <p
+            className="
+            mt-6
             max-w-2xl
-            text-sm
+            text-base
             font-medium
             leading-7
-            text-slate-700
-            dark:text-slate-200
-            sm:text-base
-            lg:text-lg
+            text-white/90
+            drop-shadow-[0_1px_8px_rgba(2,8,23,0.6)]
+            sm:text-lg
+            lg:text-xl
           "
-        >
-          We engineer high-performance web platforms, intelligent mobile
-          applications, and scalable cloud infrastructure designed to accelerate
-          enterprise growth.
-        </motion.p>
+          >
+            We engineer high-performance web platforms, intelligent mobile
+            applications, and scalable cloud infrastructure designed to
+            accelerate enterprise growth.
+          </p>
 
-        {/* CTA */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.3,
-            delay: 0.15,
-          }}
-          className="
+          {/* CTA */}
+          <div
+            className="
             mt-9
             flex
-            flex-wrap
+            flex-nowrap
             items-center
             justify-center
-            gap-4
+            gap-2
             sm:gap-6
           "
-        >
-          {/* Primary CTA */}
-          <Link
-            to="/contact-us"
-            className="
+          >
+            {/* Primary CTA */}
+            <Link
+              to="/contact-us"
+              className="
               group
               relative
               inline-flex
+              whitespace-nowrap
               items-center
-              gap-3
+              gap-2.5
               overflow-hidden
               rounded-full
               bg-linear-to-r
               from-[#286b94]
               via-[#6ea1ff]
               to-[#38bdf8]
-              px-6
+              px-4
               py-3
-              text-sm
+              text-xs
               font-bold
               text-white
               shadow-[0_0_0_0_rgba(40,107,148,0.7),0_16px_40px_rgba(30,58,138,0.25)]
@@ -1246,12 +1141,14 @@ const Hero = () => {
               hover:shadow-[0_0_35px_rgba(40,107,148,0.5),0_22px_50px_rgba(30,58,138,0.35)]
               hover:ring-white/40
               active:translate-y-0
+              sm:gap-3
               sm:px-8
               sm:py-3.5
+              sm:text-sm
             "
-          >
-            <span
-              className="
+            >
+              <span
+                className="
                 absolute
                 inset-0
                 -translate-x-full
@@ -1263,37 +1160,38 @@ const Hero = () => {
                 duration-700
                 group-hover:translate-x-full
               "
-            />
+              />
 
-            <span className="relative">Get Started</span>
+              <span className="relative">Get Started</span>
 
-            <ArrowUpRight
-              size={17}
-              className="
+              <ArrowUpRight
+                size={17}
+                className="
                 relative
                 transition-transform
                 duration-300
                 group-hover:-translate-y-1
                 group-hover:translate-x-1
               "
-            />
-          </Link>
+              />
+            </Link>
 
-          {/* Secondary CTA */}
-          <Link
-            to="/services"
-            className="
+            {/* Secondary CTA */}
+            <Link
+              to="/services"
+              className="
               group
               inline-flex
+              whitespace-nowrap
               items-center
-              gap-2
+              gap-1
               rounded-full
               border
               border-slate-300
               bg-white/70
               px-2
               py-2.5
-              text-sm
+              text-[11px]
               font-bold
               text-slate-800
               shadow-md
@@ -1311,14 +1209,17 @@ const Hero = () => {
               dark:hover:bg-[#0a1929]/90
               dark:hover:text-[#6ea1ff]
               dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]
+              sm:gap-2
+              sm:px-2
               sm:py-3
+              sm:text-sm
             "
-          >
-            <span
-              className="
+            >
+              <span
+                className="
                 flex
-                h-8
-                w-8
+                h-7
+                w-7
                 items-center
                 justify-center
                 rounded-full
@@ -1333,45 +1234,43 @@ const Hero = () => {
                 dark:border-[#6ea1ff]/40
                 dark:text-[#6ea1ff]
                 dark:group-hover:border-[#6ea1ff]
+                sm:h-8
+                sm:w-8
               "
-            >
-              <Globe size={14} />
-            </span>
+              >
+                <Globe size={13} className="sm:h-3.5 sm:w-3.5" />
+              </span>
 
-            <span>Explore Our Services</span>
+              <span>Explore Our Services</span>
 
-            <ChevronRight
-              size={15}
-              className="
+              <ChevronRight
+                size={15}
+                className="
                 transition-transform
                 duration-300
                 group-hover:translate-x-1
               "
-            />
-          </Link>
-        </motion.div>
+              />
+            </Link>
+          </div>
+        </div>
 
-        {/* Delivery Pipeline */}
-        <DeliveryPipeline inView={inView} />
+        <div className="w-full">
+          {/* Delivery Pipeline */}
+          <DeliveryPipeline inView={inView} />
+        </div>
       </div>
 
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.3,
-          delay: 0.2,
-        }}
+      <div
         className="
           relative
           z-20
-          mt-12
+          mt-28
+          sm:mt-36
+          lg:mt-14
+          mb-8
+          sm:mb-0
+          pt-4
           grid
           w-full
           max-w-5xl
@@ -1389,18 +1288,14 @@ const Hero = () => {
           dark:border-[#6ea1ff]/30
           dark:bg-[#0a1929]/50
           dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]
-          sm:mt-16
-          sm:grid-cols-4
-          sm:divide-y-0
+          sm:pt-6
+          md:grid-cols-4
+          md:divide-y-0
         "
       >
         {stats.map(({ value, label, icon: Icon }) => (
-          <motion.div
+          <div
             key={label}
-            whileHover={{
-              y: -4,
-              scale: 1.03,
-            }}
             className="
               group
               relative
@@ -1408,10 +1303,15 @@ const Hero = () => {
               flex-col
               items-center
               justify-center
-              px-4
+              min-w-0
+              px-2
               py-6
               text-center
-              transition-colors
+              transition-all
+              duration-300
+              hover:-translate-y-1
+              hover:scale-[1.03]
+              sm:px-4
               sm:py-7
             "
           >
@@ -1433,7 +1333,7 @@ const Hero = () => {
             />
 
             <Icon
-              size={20}
+              size={18}
               className="
                 mb-2
                 text-[#286b94]
@@ -1441,6 +1341,8 @@ const Hero = () => {
                 duration-300
                 group-hover:scale-110
                 dark:text-[#6ea1ff]
+                sm:h-5
+                sm:w-5
               "
             />
 
@@ -1451,7 +1353,7 @@ const Hero = () => {
                 via-[#6ea1ff]
                 to-[#38bdf8]
                 bg-clip-text
-                text-3xl
+                text-2xl
                 font-black
                 tracking-[-0.04em]
                 text-transparent
@@ -1467,53 +1369,47 @@ const Hero = () => {
             <span
               className="
                 mt-1
-                text-[10px]
+                text-[9px]
                 font-bold
                 uppercase
-                tracking-[0.12em]
+                leading-tight
+                tracking-widest
                 text-slate-600
                 dark:text-slate-300
+                sm:text-[10px]
+                sm:tracking-[0.12em]
               "
             >
               {label}
             </span>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Feature Cards */}
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 20,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: 0.3,
-          delay: 0.25,
-        }}
+      <div
         className="
           relative
           z-20
-          mt-10
+          mt-8
           grid
           w-full
           max-w-5xl
           grid-cols-1
           gap-3
           sm:mt-12
-          sm:gap-4
+          sm:gap-2
           sm:grid-cols-3
+          lg:mt-14
+          lg:gap-4
         "
       >
         {[
           {
             icon: Code,
             title: "Custom Development",
-            description: "Tailored software solutions built with modern technologies",
+            description:
+              "Tailored software solutions built with modern technologies",
           },
           {
             icon: Cloud,
@@ -1523,17 +1419,14 @@ const Hero = () => {
           {
             icon: Cpu,
             title: "AI Integration",
-            description: "Machine learning and AI-powered business intelligence",
+            description:
+              "Machine learning and AI-powered business intelligence",
           },
-        ].map((feature, index) => {
+        ].map((feature) => {
           const Icon = feature.icon;
           return (
-            <motion.div
+            <div
               key={feature.title}
-              whileHover={{
-                y: -5,
-                scale: 1.02,
-              }}
               className="
                 group
                 relative
@@ -1547,6 +1440,8 @@ const Hero = () => {
                 backdrop-blur-md
                 transition-all
                 duration-300
+                hover:-translate-y-[5px]
+                hover:scale-[1.02]
                 hover:border-[#286b94]/30
                 hover:shadow-xl
                 dark:border-[#6ea1ff]/20
@@ -1619,15 +1514,13 @@ const Hero = () => {
                   dark:to-[#60a5fa]
                 "
               />
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
-
+      </div>
 
       {/* Technology marquee */}
       <div className="relative z-20 mt-12 w-full max-w-6xl overflow-hidden bg-transparent px-5 py-6 shadow-none border-0 rounded-none backdrop-blur-none sm:mt-16 sm:px-8 sm:py-7">
-
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="mb-3 inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#286b94] dark:text-[#9fc4ff]">
             <Sparkles size={14} />
@@ -1642,65 +1535,76 @@ const Hero = () => {
           </h3>
 
           <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
-            Modern technologies selected to build secure, reliable and future-ready digital products.
+            Modern technologies selected to build secure, reliable and
+            future-ready digital products.
           </p>
         </div>
 
         <style>{`
-    @keyframes heroMarquee {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(-50%, 0, 0); }
+    @keyframes heroMarqueeForward {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
     }
 
     @keyframes heroMarqueeReverse {
-      from { transform: translate3d(-50%, 0, 0); }
-      to { transform: translate3d(0, 0, 0); }
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
     }
 
     .hero-marquee-track {
       display: flex;
       width: max-content;
       will-change: transform;
-      animation: heroMarquee 130s linear infinite;
+    }
+
+    .hero-marquee-track.forward {
+      animation: heroMarqueeForward 95s linear infinite;
+    }
+
+    .hero-marquee-group {
+      display: flex;
+      width: max-content;
+      flex: none;
+      gap: 1rem;
+      padding-right: 1rem;
     }
 
     .hero-marquee-track.reverse {
       animation-name: heroMarqueeReverse;
-      animation-duration: 160s;
+      animation-duration: 95s;
     }
 
-    .hero-marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-marquee-track {
-        animation: none;
-        transform: none;
-      }
-    }
   `}</style>
 
         <div
           className="relative space-y-3 overflow-hidden"
           style={{
-            maskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
-            WebkitMaskImage: "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
+            maskImage:
+              "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent, black 7%, black 93%, transparent)",
           }}
         >
           {[false, true].map((reverse) => (
             <div
               key={reverse ? "reverse" : "forward"}
-              className={`hero-marquee-track gap-4 ${reverse ? "reverse" : ""}`}
-              style={{ animationPlayState: inView ? "running" : "paused" }}
+              className={`hero-marquee-track ${reverse ? "reverse" : "forward"}`}
             >
-              {[...marqueeItems, ...marqueeItems].map((tech, index) => (
+              {[0, 1].map((copy) => (
                 <div
-                  key={`${reverse ? "reverse" : "forward"}-${tech}-${index}`}
-                  className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
+                  key={`${reverse ? "reverse" : "forward"}-group-${copy}`}
+                  className="hero-marquee-group"
+                  aria-hidden={copy === 1 ? "true" : undefined}
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
-                  {tech}
+                  {techMarquee.map((tech, index) => (
+                    <div
+                      key={`${reverse ? "reverse" : "forward"}-${copy}-${tech}-${index}`}
+                      className="group inline-flex shrink-0 items-center gap-3 rounded-full border-0 bg-transparent px-4 py-3 text-sm font-semibold text-slate-700 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:text-[#286b94] dark:bg-transparent dark:text-slate-300 dark:hover:text-[#a8caff] sm:text-base"
+                    >
+                      <span className="h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#286b94] to-[#38bdf8] dark:from-[#6ea1ff] dark:to-[#38bdf8]" />
+                      {tech}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
@@ -1708,7 +1612,6 @@ const Hero = () => {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 border-0 pt-4 sm:mt-6 sm:grid-cols-[1.15fr_1fr_1fr_1fr] sm:items-stretch sm:gap-3 sm:pt-6">
-
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#286b94] to-[#38bdf8] text-white dark:from-[#6ea1ff] dark:to-[#286b94]">
               <Zap size={20} />
@@ -1747,7 +1650,6 @@ const Hero = () => {
           ))}
         </div>
       </div>
-
     </section>
   );
 };

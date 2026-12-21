@@ -60,7 +60,7 @@ const AwsServicesPage = () => {
         title="AWS Cloud Services | Shilsha Technologies"
         description="Optimize your business with Shilsha Technologies' AWS services, offering cloud migration, infrastructure management, and scalable cloud solutions."
         keywords="AWS Cloud services, AWS Cloud Platform consulting, AWS services, AWS Cloud development, AWS migration services, AWS development, AWS deployment solutions"
-        canonical="https://shilshatech.com/technologies/aws-services"
+        canonical="https://www.shilshatech.com/technologies/aws-services"
       />
       <div className="min-h-screen overflow-hidden bg-slate-50 text-slate-800 dark:bg-[#070d18] dark:text-slate-100 font-sans selection:bg-orange-500 selection:text-white">
         <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">
