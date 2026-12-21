@@ -17,6 +17,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "../../assets/shilshalogofinal.webp";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -166,6 +167,12 @@ const DevelopmentItem = ({ item }) => {
 const WebAppDevelopment = () => {
   return (
     <>
+      <SEO
+        title="Web Application Development Services | Shilsha Technologies"
+        description="Build custom web applications with modern technologies and scalable architecture for your business needs."
+        keywords="web application development, custom web apps, web development services, web app development company"
+        canonical="https://www.shilshatech.com/services/web-application-development"
+      />
       <main className="relative py-8 overflow-hidden bg-slate-50 font-sans text-slate-900 dark:bg-[#060b13] dark:text-white">
         {/* Background */}
 

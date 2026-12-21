@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -41,6 +42,12 @@ const PrivacyPolicy = () => {
 
   return (
     <>
+      <SEO
+        title="Privacy Policy | Shilsha Technologies"
+        description="Learn how Shilsha Technologies collects, uses, and protects your information. Our privacy policy is transparent and user-focused."
+        keywords="privacy policy, data protection, Shilsha Technologies privacy, information security, data collection policy"
+        canonical="https://www.shilshatech.com/privacy-policy"
+      />
       <main
         className="
         min-h-screen overflow-hidden

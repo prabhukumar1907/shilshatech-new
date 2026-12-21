@@ -14,6 +14,7 @@ import {
   Menu,
 } from "lucide-react";
 import Footer from "../components/Footer";
+import SEO from "../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -78,14 +79,21 @@ const TermsAndConditions = () => {
   };
 
   return (
-    <div
-      className="min-h-screen bg-[#f4f6f8] text-slate-800 transition-colors duration-300 dark:bg-[#060b13] dark:text-slate-200"
-      style={{
-        "--primary": brandTheme.primaryBlue,
-        "--indigo": brandTheme.secondaryIndigo,
-        "--cyan": brandTheme.electricCyan,
-      }}
-    >
+    <>
+      <SEO
+        title="Terms & Conditions | Shilsha Technologies"
+        description="Read the terms and conditions governing the use of Shilsha Technologies website and services. Know your rights and responsibilities."
+        keywords="terms and conditions, legal terms, website terms, service agreement, Shilsha Technologies terms"
+        canonical="https://www.shilshatech.com/terms-and-conditions"
+      />
+      <div
+        className="min-h-screen bg-[#f4f6f8] text-slate-800 transition-colors duration-300 dark:bg-[#060b13] dark:text-slate-200"
+        style={{
+          "--primary": brandTheme.primaryBlue,
+          "--indigo": brandTheme.secondaryIndigo,
+          "--cyan": brandTheme.electricCyan,
+        }}
+      >
 
       <header className="relative overflow-hidden border-b border-slate-200 bg-[#f4f6f8] dark:border-white/6 dark:bg-[#060b13]">
         {/* Very subtle background decoration */}
@@ -667,6 +675,7 @@ const TermsAndConditions = () => {
 
       <Footer />
     </div>
+    </>
   );
 };
 

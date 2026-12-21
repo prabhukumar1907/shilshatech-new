@@ -16,6 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "../../assets/shilshalogofinal.webp";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -157,6 +158,12 @@ const SolutionItem = ({ item }) => {
 const AIRPASolutions = () => {
   return (
     <>
+      <SEO
+        title="AI & RPA Solutions | Shilsha Technologies"
+        description="Leverage artificial intelligence and robotic process automation to streamline operations and drive business growth."
+        keywords="AI solutions, RPA automation, artificial intelligence, robotic process automation, AI development services"
+        canonical="https://www.shilshatech.com/services/ai-rpa-solutions"
+      />
       <main className="relative py-8 overflow-hidden bg-slate-50 font-sans text-slate-900 dark:bg-[#060b13] dark:text-white">
         {/* Background */}
         <div

@@ -18,6 +18,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "../../assets/shilshalogofinal.webp";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const brandTheme = {
   primaryBlue: "#276ea5",
@@ -167,6 +168,12 @@ const MobileServiceItem = ({ item }) => {
 const MobileAppDevelopment = () => {
   return (
     <>
+      <SEO
+        title="Mobile App Development Services | Shilsha Technologies"
+        description="Build native and cross-platform mobile applications for iOS and Android with Shilsha Technologies."
+        keywords="mobile app development, iOS development, Android development, React Native, Flutter, cross-platform apps"
+        canonical="https://www.shilshatech.com/services/mobile-app-development"
+      />
       <main className="relative py-8 overflow-hidden bg-slate-50 font-sans text-slate-900 dark:bg-[#060b13] dark:text-white">
         {/* Background */}
         <div
