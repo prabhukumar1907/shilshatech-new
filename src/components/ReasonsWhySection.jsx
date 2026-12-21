@@ -417,32 +417,17 @@ const ReasonsWhySection = () => {
                     relative
                     border-b
                     border-slate-200
-                    transition-transform
+                    px-4
+                    py-4
+                    transition-all
                     duration-300
-                    hover:-translate-y-[3px]
-                    py-6
+                    hover:-translate-y-1
+                    hover:bg-[#276ea5]/[0.03]
+                    hover:rounded-lg
                     dark:border-white/10
+                    dark:hover:bg-sky-400/[0.03]
                   "
                 >
-                  {/* HOVER BACKGROUND */}
-
-                  <div
-                    className="
-                      pointer-events-none
-                      absolute
-                      inset-0
-                      origin-left
-                      scale-x-[0.8]
-                      rounded-2xl
-                      opacity-0
-                      transition-all
-                      duration-200
-                      group-hover:scale-x-100
-                      group-hover:opacity-100
-                      bg-[#276ea5]/[0.035]
-                      dark:bg-sky-400/[0.035]
-                    "
-                  />
 
                   {/* CONTENT */}
 
@@ -486,38 +471,25 @@ const ReasonsWhySection = () => {
                             shadow-sm
                             transition-all
                             duration-300
-                            group-hover:scale-[1.08]
-                            group-hover:-rotate-[5deg]
-                            group-hover:border-[#276ea5]/30
-                            group-hover:bg-[#276ea5]/5
-                            group-hover:shadow-md
+                            ease-out
+                            group-hover:scale-110
+                            group-hover:border-[#276ea5]
+                            group-hover:bg-[#276ea5]
+                            group-hover:text-white
+                            group-hover:shadow-lg
+                            group-hover:shadow-[#276ea5]/25
                             dark:border-white/10
                             dark:bg-[#0b1528]
                             dark:text-sky-400
-                            dark:group-hover:border-sky-400/30
-                            dark:group-hover:bg-sky-400/5
+                            dark:group-hover:border-sky-400
+                            dark:group-hover:bg-sky-400
+                            dark:group-hover:text-white
+                            dark:group-hover:shadow-sky-400/25
                           "
                         >
-                          <span
-                            className="
-                              pointer-events-none
-                              absolute
-                              inset-0
-                              rounded-xl
-                              bg-[#276ea5]/20
-                              opacity-0
-                              blur-lg
-                              transition-opacity
-                              duration-300
-                              group-hover:opacity-70
-                              dark:bg-sky-400/20
-                            "
-                          />
-
                           <IconComponent
                             size={20}
                             strokeWidth={1.8}
-                            className="relative z-10"
                           />
                         </div>
 
@@ -531,7 +503,7 @@ const ReasonsWhySection = () => {
                             tracking-tight
                             transition-all
                             duration-300
-                            group-hover:translate-x-0.5
+                            ease-out
                             group-hover:text-[#276ea5]
                             text-slate-900
                             dark:text-white
@@ -548,12 +520,12 @@ const ReasonsWhySection = () => {
                       <div
                         className="
                           shrink-0
-                          opacity-30
+                          opacity-0
                           text-slate-300
                           transition-all
                           duration-300
+                          ease-out
                           group-hover:translate-x-1
-                          group-hover:-translate-y-1
                           group-hover:opacity-100
                           group-hover:text-[#276ea5]
                           dark:text-slate-700
