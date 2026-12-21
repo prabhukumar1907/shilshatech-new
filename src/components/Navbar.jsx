@@ -25,6 +25,7 @@ import {
   Users,
   Server,
   Layers,
+  ArrowRight,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -702,11 +703,10 @@ const Navbar = () => {
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4"
     >
       <div
-        className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-4 shadow-lg backdrop-blur-xl transition-all duration-300 sm:px-6 ${
-          scrolled
-            ? "border-slate-200/90 bg-white/95 shadow-xl dark:border-[#286b94]/30 dark:bg-[#070d18]/95 dark:shadow-[0_8px_32px_rgba(40,107,148,0.15)]"
-            : "border-slate-200/60 bg-white/90 shadow-md dark:border-[#286b94]/20 dark:bg-[#070d18]/90 dark:shadow-[0_4px_20px_rgba(40,107,148,0.1)]"
-        }`}
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-4 shadow-lg backdrop-blur-xl transition-all duration-300 sm:px-6 ${scrolled
+          ? "border-slate-200/90 bg-white/95 shadow-xl dark:border-[#286b94]/30 dark:bg-[#070d18]/95 dark:shadow-[0_8px_32px_rgba(40,107,148,0.15)]"
+          : "border-slate-200/60 bg-white/90 shadow-md dark:border-[#286b94]/20 dark:bg-[#070d18]/90 dark:shadow-[0_4px_20px_rgba(40,107,148,0.1)]"
+          }`}
       >
         {/* Logo */}
         <Link
@@ -737,42 +737,28 @@ const Navbar = () => {
           </NavLink>
 
           {/* Services */}
-          <div className="relative flex items-center">
-            <Link
-              to="/services"
-              onClick={closeMenus}
-              onMouseEnter={() => setDesktopDropdown("services")}
-              className={`flex cursor-pointer items-center rounded-l-xl px-3.5 py-2 text-sm font-medium transition-colors ${
-                desktopDropdown === "services"
-                  ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
-                  : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
-              }`}
-            >
-              Services
-            </Link>
-
+          <div className="relative">
             <button
               type="button"
-              aria-label="Open Services menu"
               aria-haspopup="true"
               aria-expanded={desktopDropdown === "services"}
               onClick={() => toggleDesktopDropdown("services")}
               onMouseEnter={() => setDesktopDropdown("services")}
-              className={`flex cursor-pointer items-center justify-center rounded-r-xl px-1.5 py-2 text-sm font-medium transition-colors ${
-                desktopDropdown === "services"
-                  ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
-                  : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${desktopDropdown === "services"
+                ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
+                : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
+                }`}
             >
+              <span>Services</span>
+
               <ChevronDown
                 size={14}
                 strokeWidth={2}
                 aria-hidden="true"
-                className={`shrink-0 transition-transform duration-200 ${
-                  desktopDropdown === "services"
-                    ? "rotate-180 text-[#6ea1ff]"
-                    : ""
-                }`}
+                className={`shrink-0 transition-transform duration-200 ${desktopDropdown === "services"
+                  ? "rotate-180 text-[#6ea1ff]"
+                  : ""
+                  }`}
               />
             </button>
 
@@ -780,11 +766,10 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("services")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
-                desktopDropdown === "services"
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible pointer-events-none translate-y-2 opacity-0"
-              }`}
+              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${desktopDropdown === "services"
+                ? "visible translate-y-0 opacity-100"
+                : "invisible pointer-events-none translate-y-2 opacity-0"
+                }`}
             >
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div className="mb-3 flex items-center justify-between gap-3 border-b border-slate-200 px-3 py-2 dark:border-[#286b94]/30">
@@ -834,40 +819,28 @@ const Navbar = () => {
           </div>
 
           {/* Hire Developers */}
-          <div className="relative flex items-center">
-            <Link
-              to="/hire-developers"
-              onClick={closeMenus}
-              onMouseEnter={() => setDesktopDropdown("hire")}
-              className={`flex cursor-pointer items-center rounded-l-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                desktopDropdown === "hire"
-                  ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
-                  : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
-              }`}
-            >
-              Hire Developers
-            </Link>
-
+          <div className="relative">
             <button
               type="button"
-              aria-label="Open Hire Developers menu"
               aria-haspopup="true"
               aria-expanded={desktopDropdown === "hire"}
               onClick={() => toggleDesktopDropdown("hire")}
               onMouseEnter={() => setDesktopDropdown("hire")}
-              className={`flex cursor-pointer items-center justify-center rounded-r-xl px-1.5 py-2 text-sm font-medium transition-colors duration-200 ${
-                desktopDropdown === "hire"
-                  ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
-                  : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${desktopDropdown === "hire"
+                ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
+                : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
+                }`}
             >
+              <span>Hire Developers</span>
+
               <ChevronDown
                 size={14}
                 strokeWidth={2}
                 aria-hidden="true"
-                className={`shrink-0 transition-transform duration-200 ${
-                  desktopDropdown === "hire" ? "rotate-180 text-[#6ea1ff]" : ""
-                }`}
+                className={`shrink-0 transition-transform duration-200 ${desktopDropdown === "hire"
+                  ? "rotate-180 text-[#6ea1ff]"
+                  : ""
+                  }`}
               />
             </button>
 
@@ -875,11 +848,10 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("hire")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
-                desktopDropdown === "hire"
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible pointer-events-none translate-y-2 opacity-0"
-              }`}
+              className={`navbar-dropdown-scrollbar absolute left-0 top-full max-h-[calc(100vh-6rem)] w-180 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${desktopDropdown === "hire"
+                ? "visible translate-y-0 opacity-100"
+                : "invisible pointer-events-none translate-y-2 opacity-0"
+                }`}
             >
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-4 text-slate-900 shadow-2xl backdrop-blur-xl dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:text-white dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div className="mb-3 flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-[#286b94]/30">
@@ -894,9 +866,10 @@ const Navbar = () => {
                   <Link
                     to="/hire-developers"
                     onClick={closeMenus}
-                    className="cursor-pointer rounded-lg px-2.5 py-1 text-[10px] font-bold text-[#286b94] transition-colors hover:bg-blue-50 dark:text-[#6ea1ff] dark:hover:bg-[#286b94]/20"
+                    className="ml-auto inline-flex items-center gap-2 cursor-pointer rounded-lg px-3 py-2 text-xs font-bold text-[#286b94] hover:bg-blue-100 dark:bg-[#286b94]/20 dark:text-[#6ea1ff] dark:hover:bg-[#286b94]/30"
                   >
                     View All
+                    <ArrowUpRight size={14} />
                   </Link>
                 </div>
 
@@ -938,11 +911,10 @@ const Navbar = () => {
               aria-expanded={desktopDropdown === "technologies"}
               onClick={() => toggleDesktopDropdown("technologies")}
               onMouseEnter={() => setDesktopDropdown("technologies")}
-              className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
-                desktopDropdown === "technologies"
-                  ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
-                  : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
-              }`}
+              className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${desktopDropdown === "technologies"
+                ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
+                : "text-slate-700 hover:text-[#1e3a8a] dark:text-slate-200 dark:hover:text-white"
+                }`}
             >
               <span>Technologies</span>
 
@@ -950,11 +922,10 @@ const Navbar = () => {
                 size={14}
                 strokeWidth={2}
                 aria-hidden="true"
-                className={`shrink-0 transition-transform duration-200 ${
-                  desktopDropdown === "technologies"
-                    ? "rotate-180 text-[#6ea1ff]"
-                    : ""
-                }`}
+                className={`shrink-0 transition-transform duration-200 ${desktopDropdown === "technologies"
+                  ? "rotate-180 text-[#6ea1ff]"
+                  : ""
+                  }`}
               />
             </button>
 
@@ -962,11 +933,10 @@ const Navbar = () => {
             <div
               onMouseEnter={() => setDesktopDropdown("technologies")}
               onMouseLeave={() => setDesktopDropdown(null)}
-              className={`navbar-dropdown-scrollbar absolute left-1/2 top-full max-h-[calc(100vh-6rem)] w-280 max-w-[calc(100vw-24px)] -translate-x-1/2 overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${
-                desktopDropdown === "technologies"
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible pointer-events-none translate-y-2 opacity-0"
-              }`}
+              className={`navbar-dropdown-scrollbar absolute left-1/2 top-full max-h-[calc(100vh-6rem)] w-280 max-w-[calc(100vw-24px)] -translate-x-1/2 overflow-y-auto overscroll-contain pt-3 transition-all duration-200 ${desktopDropdown === "technologies"
+                ? "visible translate-y-0 opacity-100"
+                : "invisible pointer-events-none translate-y-2 opacity-0"
+                }`}
             >
               <div className="relative grid grid-cols-1 gap-x-6 gap-y-7 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
                 <div
@@ -1111,11 +1081,10 @@ const Navbar = () => {
       {/* MOBILE NAVIGATION */}
 
       <div
-        className={`mx-1 mt-2 overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-xl transition-all duration-300 sm:mx-4 lg:hidden ${
-          isOpen
-            ? "max-h-[calc(100vh-90px)] overflow-y-auto border-slate-200/90 bg-white/95 p-3 opacity-100 dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-            : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
-        }`}
+        className={`mx-1 mt-2 overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-xl transition-all duration-300 sm:mx-4 lg:hidden ${isOpen
+          ? "max-h-[calc(100vh-90px)] overflow-y-auto border-slate-200/90 bg-white/95 p-3 opacity-100 dark:border-[#286b94]/30 dark:bg-[#0b1528]/95 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+          : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
+          }`}
       >
         <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
           {/* HOME */}
@@ -1149,9 +1118,8 @@ const Navbar = () => {
               <ChevronDown
                 size={15}
                 strokeWidth={2}
-                className={`shrink-0 transition-transform duration-200 ${
-                  mobileServicesOpen ? "rotate-180 text-[#6ea1ff]" : ""
-                }`}
+                className={`shrink-0 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180 text-[#6ea1ff]" : ""
+                  }`}
               />
             </button>
           </div>
@@ -1189,7 +1157,6 @@ const Navbar = () => {
           )}
 
           {/* MOBILE HIRE DEVELOPERS */}
-
           <div>
             <div className="flex items-center">
               <Link
@@ -1210,21 +1177,22 @@ const Navbar = () => {
                 <ChevronDown
                   size={15}
                   strokeWidth={2}
-                  className={`shrink-0 transition-transform duration-200 ${
-                    mobileHireOpen ? "rotate-180 text-[#6ea1ff]" : ""
-                  }`}
+                  className={`shrink-0 transition-transform duration-200 ${mobileHireOpen ? "rotate-180 text-[#6ea1ff]" : ""
+                    }`}
                 />
               </button>
             </div>
 
             {mobileHireOpen && (
               <div className="ml-3 flex flex-col gap-1.5 border-l border-blue-500/20 pl-3">
+
                 <Link
                   to="/hire-developers"
                   onClick={closeMenus}
-                  className="cursor-pointer rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-[#286b94] hover:bg-blue-100 dark:bg-[#286b94]/20 dark:text-[#6ea1ff] dark:hover:bg-[#286b94]/30"
+                  className="ml-auto inline-flex items-center gap-2 cursor-pointer rounded-lg  px-3 py-2 text-xs font-bold text-[#286b94] hover:bg-blue-100 dark:bg-[#286b94]/20 dark:text-[#6ea1ff] dark:hover:bg-[#286b94]/30"
                 >
-                  View All Developers
+                  View All
+                  <ArrowUpRight size={14} />
                 </Link>
 
                 <div className="grid grid-cols-2 gap-1.5">
@@ -1261,9 +1229,8 @@ const Navbar = () => {
             <ChevronDown
               size={15}
               strokeWidth={2}
-              className={`shrink-0 transition-transform duration-200 ${
-                mobileTechOpen ? "rotate-180 text-[#6ea1ff]" : ""
-              }`}
+              className={`shrink-0 transition-transform duration-200 ${mobileTechOpen ? "rotate-180 text-[#6ea1ff]" : ""
+                }`}
             />
           </button>
 
