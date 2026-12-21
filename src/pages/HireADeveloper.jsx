@@ -251,7 +251,7 @@ const FaqItem = ({ item, isOpen, onToggle }) => {
     <div className="border-b border-slate-200 dark:border-white/10">
       <button
         onClick={onToggle}
-        className="w-full flex justify-between items-center py-5 text-left group focus:outline-none"
+        className="w-full flex justify-between items-center py-5 text-left group focus:outline-none cursor-pointer"
       >
         <span
           className={`font-semibold text-base transition-colors ${
@@ -925,7 +925,7 @@ export default function HireADeveloper() {
         <ClientSlider />
 
         {/* FAQ */}
-        <section className="relative py-12 px-4 sm:px-6 lg:px-8">
+        <section className="relative py-6 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto relative z-10">
             <SectionHead
               eyebrow="Help Center"
