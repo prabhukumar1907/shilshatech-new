@@ -28,7 +28,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import logo from "../assets/shilshalogofinal.webp";
 import { useTheme } from "../context/ThemeContext";
@@ -615,6 +615,7 @@ const NavLink = ({ to, children, onClick }) => {
 };
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState(null);
 
@@ -742,7 +743,7 @@ const Navbar = () => {
               type="button"
               aria-haspopup="true"
               aria-expanded={desktopDropdown === "services"}
-              onClick={() => toggleDesktopDropdown("services")}
+              onClick={() => navigate("/services")}
               onMouseEnter={() => setDesktopDropdown("services")}
               className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${desktopDropdown === "services"
                 ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
@@ -824,7 +825,7 @@ const Navbar = () => {
               type="button"
               aria-haspopup="true"
               aria-expanded={desktopDropdown === "hire"}
-              onClick={() => toggleDesktopDropdown("hire")}
+              onClick={() => navigate("/hire-developers")}
               onMouseEnter={() => setDesktopDropdown("hire")}
               className={`flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${desktopDropdown === "hire"
                 ? "bg-blue-50 text-[#1e3a8a] dark:bg-[#286b94]/25 dark:text-white"
