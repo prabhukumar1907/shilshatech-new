@@ -81,6 +81,7 @@ const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
 const PythonServicesPage = lazy(() => import("./pages/technologies/Python"));
+const SpringBootServicesPage = lazy(() => import("./pages/technologies/SpringBoot"));
 const ReactNativeServicesPage = lazy(
   () => import("./pages/technologies/ReactNative"),
 );
@@ -326,6 +327,10 @@ const App = () => {
             <Route
               path="laravel-development-company"
               element={<LaravelServicesPage />}
+            />
+            <Route
+              path="spring-boot"
+              element={<SpringBootServicesPage />}
             />
             <Route
               path="react-native-app-development"

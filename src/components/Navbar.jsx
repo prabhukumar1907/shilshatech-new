@@ -66,6 +66,9 @@ const SiPython = createLazyIcon(() =>
 const SiLaravel = createLazyIcon(() =>
   import("react-icons/si").then(({ SiLaravel }) => ({ default: SiLaravel })),
 );
+const SiSpringboot = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiSpringboot }) => ({ default: SiSpringboot })),
+);
 const SiFlutter = createLazyIcon(() =>
   import("react-icons/si").then(({ SiFlutter }) => ({ default: SiFlutter })),
 );
@@ -397,6 +400,11 @@ const technologies = [
         label: "Laravel",
         to: "/technologies/laravel-development-company",
         icon: <SiLaravel className="shrink-0 text-red-500" size={15} />,
+      },
+      {
+        label: "Spring Boot",
+        to: "/technologies/spring-boot",
+        icon: <SiSpringboot className="shrink-0 text-green-600" size={15} />,
       },
     ],
   },
