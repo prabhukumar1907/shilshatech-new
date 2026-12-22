@@ -441,14 +441,6 @@ const JavaServicesPage = () => {
                         <p className="mt-2.5 text-sm leading-6 text-slate-500 dark:text-slate-400">
                           {service.description}
                         </p>
-
-                        <div className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-orange-500 transition-colors">
-                          Explore capability
-                          <ArrowRight
-                            size={12}
-                            className="transition-transform group-hover:translate-x-1"
-                          />
-                        </div>
                       </div>
                     </div>
                   </motion.div>

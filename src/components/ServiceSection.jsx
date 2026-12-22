@@ -72,17 +72,6 @@ const services = [
     tags: ["SaaS", "Microservices", "API Integration", "Cloud"],
   },
   {
-    number: "09",
-    href: "/technologies/aws-services",
-    icon: CloudCog,
-    color: "#8B5CF6",
-    title: "Cloud & DevOps Services",
-    description:
-      "Modern cloud infrastructure, CI/CD automation, containerization, monitoring and scalable deployment solutions built for reliability and performance.",
-    tags: ["AWS", "Azure", "Docker", "CI/CD"],
-  },
-
-  {
     number: "06",
     href: "/hire-developers",
     icon: Building2,
@@ -111,6 +100,16 @@ const services = [
     description:
       "Encompassing SEO, PPC advertising, social media management, content marketing, and conversion analytics. Drive qualified traffic and maximize your online revenue.",
     tags: ["SEO", "PPC", "SMO", "Growth Hacking"],
+  },
+  {
+    number: "09",
+    href: "/technologies/aws-services",
+    icon: CloudCog,
+    color: "#8B5CF6",
+    title: "Cloud & DevOps Services",
+    description:
+      "Modern cloud infrastructure, CI/CD automation, containerization, monitoring and scalable deployment solutions built for reliability and performance.",
+    tags: ["AWS", "Azure", "Docker", "CI/CD"],
   },
 ];
 

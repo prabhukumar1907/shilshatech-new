@@ -409,6 +409,14 @@ const ContactForm = memo(function ContactForm({
       <form
         action="https://formsubmit.co/info@shilshatech.com"
         method="POST"
+        onSubmit={(e) => {
+          if (!validatePhone(formData.phone)) {
+            e.preventDefault();
+            alert(selectedCountry?.code === "IN" || selectedCountry?.name === "India"
+              ? "Please enter a valid 10-digit mobile number for India"
+              : "Please enter a valid phone number (7-15 digits)");
+          }
+        }}
         className="space-y-5"
       >
         <input
@@ -471,6 +479,7 @@ const ContactForm = memo(function ContactForm({
                 placeholder="98765 43210"
                 required
                 autoComplete="tel"
+                maxLength={selectedCountry?.code === "IN" || selectedCountry?.name === "India" ? 10 : 15}
                 value={formData.phone}
                 onChange={onChange}
                 className="w-full bg-transparent px-3.5 py-3 text-sm outline-none dark:text-white"
@@ -614,11 +623,23 @@ const ContactUs = () => {
   const handleChange = useCallback((event) => {
     const { name, value } = event.target;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }, []);
+    // Validate phone number for India (10 digits required)
+    if (name === "phone") {
+      const digits = value.replace(/\D/g, "");
+      const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+      const maxDigits = isIndia ? 10 : 15;
+      const validValue = digits.slice(0, maxDigits);
+      setFormData((prev) => ({
+        ...prev,
+        [name]: validValue,
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  }, [selectedCountry]);
 
   const handleSelectCountry = useCallback((country) => {
     setSelectedCountry(country);
@@ -640,6 +661,15 @@ const ContactUs = () => {
   const handleSearchCountry = useCallback((event) => {
     setCountrySearch(event.target.value);
   }, []);
+
+  const validatePhone = useCallback((phone) => {
+    const digitCount = phone.replace(/\D/g, "").length;
+    const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+    if (isIndia) {
+      return digitCount === 10;
+    }
+    return digitCount >= 7 && digitCount <= 15;
+  }, [selectedCountry]);
 
   return (
     <>
