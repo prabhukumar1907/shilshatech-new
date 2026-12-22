@@ -773,6 +773,68 @@ const PrivacyPolicy = () => {
                   review this page periodically.
                 </p>
               </PolicySection>
+
+              <PolicySection
+                id="contact"
+                number="12"
+                icon={<Mail />}
+                title="Contact Us"
+              >
+                <p>
+                  If you have questions about this Privacy Policy, how we handle
+                  your personal information, or wish to exercise your privacy
+                  rights, please get in touch with our team.
+                </p>
+
+                <div
+                  className="
+                    flex flex-col gap-4 rounded-2xl
+                    border border-[#276ea5]/15
+                    bg-[#276ea5]/5 p-5
+                    dark:border-[#60a5fa]/15
+                    dark:bg-[#60a5fa]/5
+                    sm:flex-row sm:items-center sm:justify-between
+                  "
+                >
+                  <div className="flex items-start gap-3">
+                    <div
+                      className="
+                        flex h-10 w-10 shrink-0 items-center justify-center
+                        rounded-xl bg-[#276ea5]/10 text-[#276ea5]
+                        dark:bg-[#60a5fa]/10 dark:text-[#60a5fa]
+                      "
+                    >
+                      <Mail size={18} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-slate-900 dark:text-white">
+                        Get in touch with Shilsha Technologies
+                      </p>
+                      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                        Visit our contact page and send us your query.
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    to="/contact-us"
+                    className="
+                      inline-flex shrink-0 items-center justify-center gap-2
+                      rounded-xl bg-[#276ea5] px-5 py-3
+                      text-sm font-semibold text-white
+                      shadow-lg shadow-[#276ea5]/15
+                      transition-all duration-200
+                      hover:-translate-y-0.5 hover:bg-[#1d5d91]
+                      focus:outline-none focus:ring-2 focus:ring-[#60a5fa]
+                      focus:ring-offset-2 focus:ring-offset-white
+                      dark:focus:ring-offset-[#060b13]
+                    "
+                  >
+                    Contact our team
+                    <ArrowUpRight size={16} />
+                  </Link>
+                </div>
+              </PolicySection>
             </article>
           </div>
         </section>
