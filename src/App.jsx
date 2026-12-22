@@ -77,6 +77,7 @@ const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
 const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
+const SvelteServicesPage = lazy(() => import("./pages/technologies/Svelte"));
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
@@ -308,6 +309,7 @@ const App = () => {
             <Route path="angular" element={<AngularServicesPage />} />
             <Route path="vue-js" element={<VueJsServicePage />} />
             <Route path="next-js" element={<NextJsServicePage />} />
+            <Route path="svelte" element={<SvelteServicesPage />} />
             <Route
               path="java-development-services"
               element={<JavaServicesPage />}

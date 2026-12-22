@@ -69,6 +69,9 @@ const SiLaravel = createLazyIcon(() =>
 const SiSpringboot = createLazyIcon(() =>
   import("react-icons/si").then(({ SiSpringboot }) => ({ default: SiSpringboot })),
 );
+const SiSvelte = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiSvelte }) => ({ default: SiSvelte })),
+);
 const SiFlutter = createLazyIcon(() =>
   import("react-icons/si").then(({ SiFlutter }) => ({ default: SiFlutter })),
 );
@@ -367,6 +370,11 @@ const technologies = [
             size={15}
           />
         ),
+      },
+      {
+        label: "Svelte",
+        to: "/technologies/svelte",
+        icon: <SiSvelte className="shrink-0 text-orange-500" size={15} />,
       },
     ],
   },
