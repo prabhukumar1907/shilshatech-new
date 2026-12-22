@@ -330,7 +330,7 @@ const SmoServicesPage = () => {
                     </div>
                   </div>
 
-                  {/* Floating badge */}
+                  {/* Floating badge - Bottom Right */}
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
@@ -338,8 +338,7 @@ const SmoServicesPage = () => {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -right-4 sm:-right-8 top-16 px-4 py-3 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-xl"
-                  >
+                    className="absolute -right-4 sm:-right-8 -bottom-4 sm:-bottom-6 z-20 px-4 py-3 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-xl">
                     <div className="flex items-center gap-2">
                       <TrendingUp size={17} style={{ color: theme.primary }} />
 
@@ -374,11 +373,10 @@ const SmoServicesPage = () => {
                       duration: 0.4,
                       delay: index * 0.05,
                     }}
-                    className={`group py-8 md:px-7 ${
-                      index !== 0
+                    className={`group py-8 md:px-7 ${index !== 0
                         ? "border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10"
                         : ""
-                    }`}
+                      }`}
                   >
                     <div className="flex items-start gap-5">
                       <span className="text-xs font-bold text-pink-500/60 pt-1">
