@@ -11,8 +11,26 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SiSvelte } from "react-icons/si";
 import { motion } from "framer-motion";
+
+// Custom Svelte icon component since SiSvelte might not exist in react-icons/si
+const SvelteIcon = ({ size, className }) => (
+  <div
+    className={className}
+    style={{
+      width: size,
+      height: size,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: size * 0.6,
+      fontWeight: 'bold',
+      color: '#ff3e00',
+    }}
+  >
+    Svelte
+  </div>
+);
 
 import AwardsSection from "../../components/AwardsSection";
 import ReasonsWhySection from "../../components/ReasonsWhySection";
@@ -106,7 +124,7 @@ const SvelteServicesPage = () => {
         keywords="Svelte development services, Svelte development company, Svelte frontend development, SvelteKit development, Svelte consulting"
         canonical="https://www.shilshatech.com/technologies/svelte"
       />
-      <div className="min-h-screen bg-[#fafafa] dark:bg-[#050914] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-orange-500 selection:text-white">
+      <div className="min-h-screen bg-[#fafafa] sm:py-2 dark:bg-[#050914] text-slate-900 dark:text-white font-sans overflow-hidden selection:bg-orange-500 selection:text-white">
         {/* Background */}
         <div className="fixed inset-0 pointer-events-none overflow-hidden">
           <div
@@ -234,7 +252,7 @@ const SvelteServicesPage = () => {
                     />
 
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <SiSvelte
+                      <SvelteIcon
                         size={135}
                         className="text-orange-600 dark:text-orange-500 drop-shadow-[0_0_35px_rgba(255,62,0,0.25)]"
                       />

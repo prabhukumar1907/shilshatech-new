@@ -77,7 +77,7 @@ const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
 const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
-const SvelteServicesPage = lazy(() => import("./pages/technologies/Svelte"));
+import SvelteServicesPage from "./pages/technologies/Svelte";
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
@@ -107,6 +107,8 @@ const MongodbServicesPage = lazy(() => import("./pages/technologies/MongoDB"));
 const PostgresqlServicesPage = lazy(
   () => import("./pages/technologies/PostgreSQL"),
 );
+const RedisServicesPage = lazy(() => import("./pages/technologies/Redis"));
+const SQLServerServicesPage = lazy(() => import("./pages/technologies/SQLServer"));
 const QaAutomationServicesPage = lazy(
   () => import("./pages/technologies/QAAndAutomation"),
 );
@@ -376,6 +378,8 @@ const App = () => {
               path="postgresql-development-services"
               element={<PostgresqlServicesPage />}
             />
+            <Route path="redis" element={<RedisServicesPage />} />
+            <Route path="sql-server" element={<SQLServerServicesPage />} />
             <Route
               path="qa-automation"
               element={<QaAutomationServicesPage />}
