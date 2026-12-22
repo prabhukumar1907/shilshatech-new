@@ -88,6 +88,7 @@ const ServicesPage = () => {
           />
         </svg>
       ),
+      featured: true,
     },
     {
       title: "IT Consulting Services",
@@ -160,7 +161,7 @@ const ServicesPage = () => {
       desc: "Transforming complex product visions into reliable, enterprise-grade software products.",
       category: "Core Engineering",
       accentColor: "#4f46e5",
-      path: "/services/custom-software-development",
+      path: "/services/product-engineering",
       icon: (
         <svg
           className="w-5 h-5 text-indigo-600 dark:text-indigo-400"

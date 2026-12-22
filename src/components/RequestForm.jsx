@@ -133,6 +133,10 @@ const RequestForm = ({
 
   const validatePhone = (value) => {
     const digitCount = value.replace(/\D/g, "").length;
+    // India requires exactly 10 digits, other countries allow 7-15 digits
+    if (selectedCountry?.code === "IN" || selectedCountry?.name === "India") {
+      return digitCount === 10;
+    }
     return digitCount >= 7 && digitCount <= 15;
   };
 
@@ -317,8 +321,8 @@ ${formData.name}
                     {loadingCountries
                       ? "Loading countries..."
                       : selectedCountry
-                        ? selectedCountry.name
-                        : "Select country"}
+                        ? `${selectedCountry.name} (${selectedCountry.dial_code})`
+                        : "Select Country"}
                   </span>
                 </span>
                 <ChevronDown
@@ -404,7 +408,7 @@ ${formData.name}
                   phoneError ? "request-phone-error" : undefined
                 }
                 placeholder="9876543210"
-                maxLength={15}
+                maxLength={selectedCountry?.code === "IN" || selectedCountry?.name === "India" ? 10 : 15}
                 inputMode="numeric"
                 value={formData.phone}
                 onChange={handleChange}
@@ -422,7 +426,9 @@ ${formData.name}
                 className="mt-1.5 text-xs text-red-600 dark:text-red-400"
                 role="alert"
               >
-                Enter a mobile number with 7 to 15 digits.
+                {selectedCountry?.code === "IN" || selectedCountry?.name === "India"
+                  ? "Enter a valid 10-digit mobile number"
+                  : "Enter a mobile number with 7 to 15 digits"}
               </p>
             )}
           </div>
