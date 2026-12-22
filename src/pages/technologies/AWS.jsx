@@ -5,6 +5,12 @@ import {
   ShieldCheck,
   Workflow,
   CheckCircle2,
+  Server,
+  Database,
+  Lock,
+  Zap,
+  Globe,
+  Scale,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FaAws } from "react-icons/fa";
@@ -19,6 +25,7 @@ const theme = {
   primary: "#f97316",
   secondary: "#c2410c",
   glow: "#fb923c",
+  accent: "#ea580c",
 };
 
 const AwsServicesPage = () => {
@@ -43,6 +50,33 @@ const AwsServicesPage = () => {
     },
   ];
 
+  const benefits = [
+    {
+      icon: Scale,
+      value: "Scale",
+      title: "Global Reach",
+      desc: "Deploy applications across multiple regions with high availability and low latency.",
+    },
+    {
+      icon: Lock,
+      value: "Secure",
+      title: "Enterprise Security",
+      desc: "Build secure environments with IAM, encryption, and compliance controls.",
+    },
+    {
+      icon: Zap,
+      value: "Speed",
+      title: "Faster Development",
+      desc: "Accelerate releases with serverless, containers, and automated pipelines.",
+    },
+    {
+      icon: Database,
+      value: "Data",
+      title: "Managed Services",
+      desc: "Leverage AWS managed databases, storage, and analytics services.",
+    },
+  ];
+
   const services = [
     "AWS Cloud Migration & Strategy",
     "Serverless Application Development",
@@ -62,86 +96,239 @@ const AwsServicesPage = () => {
         keywords="AWS Cloud services, AWS Cloud Platform consulting, AWS services, AWS Cloud development, AWS migration services, AWS development, AWS deployment solutions"
         canonical="https://www.shilshatech.com/technologies/aws-services"
       />
-      <div className="min-h-screen overflow-hidden bg-slate-50 text-slate-800 dark:bg-[#070d18] dark:text-slate-100 font-sans selection:bg-orange-500 selection:text-white">
-        <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16">
-          {/* Background glow */}
-          <div className="absolute top-10 -right-30 w-87.5 h-87.5 rounded-full bg-orange-500/10 blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-0 -left-37.5 w-75 h-75 rounded-full bg-orange-400/5 blur-[100px] pointer-events-none" />
+      <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
+        <section className="relative pt-20 sm:pt-24 pb-12 sm:pb-16">
+          <div
+            className="absolute top-10 -right-40 w-125 h-125 rounded-full blur-[140px] opacity-20 pointer-events-none"
+            style={{ background: theme.glow }}
+          />
 
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            {/* Top line */}
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 0.4 }}
-              className="h-px bg-linear-to-r from-orange-500 via-orange-300 to-transparent mb-8"
-            />
+          <div
+            className="absolute bottom-0 -left-45 w-105 h-105 rounded-full blur-[130px] opacity-10 pointer-events-none"
+            style={{ background: theme.primary }}
+          />
 
-            <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-16 items-center">
+          <div className="max-w-7xl mx-auto px-5 py-12 sm:px-8 lg:px-10">
+            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20 items-center">
               {/* Hero Content */}
               <motion.div
-                initial={{ opacity: 0, x: -25 }}
+                initial={{ opacity: 0, x: -35 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="relative z-10"
               >
-                {/* Label */}
-                <div className="inline-flex items-center gap-2 mb-5 text-xs font-semibold tracking-wide uppercase text-orange-600 dark:text-orange-400">
-                  <FaAws size={19} />
-                  <span>AWS Cloud Services</span>
+                {/* Eyebrow */}
+                <div className="flex items-center gap-3 mb-6">
+                  <span
+                    className="h-px w-10"
+                    style={{ background: theme.primary }}
+                  />
+
+                  <span
+                    className="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase"
+                    style={{ color: theme.primary }}
+                  >
+                    Cloud Transformation Studio
+                  </span>
                 </div>
 
                 {/* Heading */}
-                <h1 className="max-w-4xl text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-slate-950 dark:text-white">
-                  Build, scale & modernize
-                  <span className="block text-orange-500">with AWS Cloud.</span>
+                <h1 className="text-[2.7rem] sm:text-5xl lg:text-[4.5rem] font-black tracking-[-0.055em] leading-[0.97]">
+                  Build, scale &{" "}
+                  <span
+                    className="relative inline-block"
+                    style={{ color: theme.primary }}
+                  >
+                    modernize.
+                  </span>
                 </h1>
 
                 {/* Description */}
-                <p className="max-w-2xl mt-5 text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-7 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-8">
                   Shilsha Technologies delivers end-to-end AWS consulting, cloud
                   migration, serverless development, DevOps automation,
                   security, and cost optimization for modern businesses.
                 </p>
 
                 {/* CTA */}
-                <div className="flex flex-wrap items-center gap-4 mt-7">
-                  <Link
-                    to="/contact-us"
-                    className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition-all duration-200 shadow-lg shadow-orange-500/20"
+                <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <motion.div
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    Hire AWS Experts
-                    <ArrowRight
-                      size={16}
-                      className="transition-transform duration-200 group-hover:translate-x-1"
-                    />
-                  </Link>
+                    <Link
+                      to="/contact-us"
+                      className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-orange-500/20"
+                      style={{
+                        background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
+                      }}
+                    >
+                      Hire AWS Experts
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </motion.div>
 
-                  <span className="text-xs text-slate-500 dark:text-slate-500">
+                  <span className="text-sm text-slate-500 dark:text-slate-400">
                     Cloud strategy • Migration • DevOps • Security
                   </span>
                 </div>
+
+                {/* Trust points */}
+                <div className="flex flex-wrap gap-x-6 gap-y-3 mt-8">
+                  {[
+                    "Cloud Migration",
+                    "Cost Optimization",
+                    "Enterprise Security",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400"
+                    >
+                      <CheckCircle2
+                        size={15}
+                        style={{ color: theme.primary }}
+                      />
+
+                      {item}
+                    </div>
+                  ))}
+                </div>
               </motion.div>
 
-              {/* AWS Visual */}
+              {/* Hero Visual */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.85 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
+                initial={{ opacity: 0, scale: 0.88, rotate: 3 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ duration: 0.4, delay: 0.15 }}
                 className="relative flex justify-center lg:justify-end"
               >
-                <div className="relative">
-                  {/* Glow */}
-                  <div className="absolute inset-0 bg-orange-500/20 blur-[70px] rounded-full" />
+                <div className="relative w-72.5 sm:w-92.5 h-87.5 sm:h-107.5">
+                  <div
+                    className="absolute inset-7 rounded-[42px] rotate-6 opacity-25"
+                    style={{
+                      background: `linear-gradient(
+                      135deg,
+                      ${theme.primary},
+                      ${theme.glow},
+                      ${theme.accent}
+                    )`,
+                    }}
+                  />
 
-                  {/* Icon */}
-                  <div className="relative flex items-center justify-center">
-                    <FaAws
-                      size={190}
-                      className="text-orange-500 drop-shadow-[0_0_35px_rgba(249,115,22,0.25)]"
+                  {/* Main card */}
+                  <div className="absolute inset-0 rounded-[42px] bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-orange-500/20 shadow-2xl overflow-hidden">
+                    {/* Top gradient */}
+                    <div
+                      className="absolute top-0 left-0 right-0 h-1"
+                      style={{
+                        background: `linear-gradient(
+                        90deg,
+                        ${theme.primary},
+                        ${theme.accent}
+                      )`,
+                      }}
                     />
+
+                    {/* Decorative blobs */}
+                    <div
+                      className="absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl opacity-25"
+                      style={{ background: theme.primary }}
+                    />
+
+                    <div
+                      className="absolute -bottom-24 -left-16 w-52 h-52 rounded-full blur-3xl opacity-20"
+                      style={{ background: theme.accent }}
+                    />
+
+                    {/* Header */}
+                    <div className="relative flex items-center justify-between px-7 pt-7">
+                      <div className="flex items-center gap-2">
+                        <div
+                          className="h-8 w-8 rounded-xl flex items-center justify-center text-white"
+                          style={{
+                            background: `linear-gradient(
+                            135deg,
+                            ${theme.primary},
+                            ${theme.secondary}
+                          )`,
+                          }}
+                        >
+                          <FaAws size={16} />
+                        </div>
+
+                        <span className="text-xs font-bold">AWS CLOUD</span>
+                      </div>
+
+                      <Cloud size={18} style={{ color: theme.primary }} />
+                    </div>
+
+                    {/* Central graphic */}
+                    <div className="relative flex items-center justify-center h-60">
+                      {/* Ring */}
+                      <div
+                        className="absolute w-44 h-44 rounded-full border opacity-20"
+                        style={{ borderColor: theme.primary }}
+                      />
+
+                      <div
+                        className="absolute w-32 h-32 rounded-full border opacity-30"
+                        style={{ borderColor: theme.primary }}
+                      />
+
+                      {/* Icon */}
+                      <div
+                        className="relative h-24 w-24 rounded-[30px] flex items-center justify-center text-white shadow-xl"
+                        style={{
+                          background: `linear-gradient(
+                          135deg,
+                          ${theme.primary},
+                          ${theme.secondary}
+                        )`,
+                        }}
+                      >
+                        <FaAws size={38} />
+                      </div>
+
+                      {/* Floating nodes */}
+                      <div className="absolute top-10 right-12 h-9 w-9 rounded-full flex items-center justify-center bg-white dark:bg-[#111c30] border border-orange-200 dark:border-orange-500/20 shadow-lg">
+                        <Server size={16} style={{ color: theme.primary }} />
+                      </div>
+
+                      <div className="absolute bottom-8 left-10 h-9 w-9 rounded-full flex items-center justify-center bg-white dark:bg-[#111c30] border border-orange-200 dark:border-orange-500/20 shadow-lg">
+                        <ShieldCheck size={16} style={{ color: theme.accent }} />
+                      </div>
+                    </div>
+
+                    {/* Bottom metrics */}
+                    <div className="relative grid grid-cols-3 border-t border-slate-200 dark:border-white/10">
+                      {[
+                        ["Scale", "+94%"],
+                        ["Deploy", "+82%"],
+                        ["Save", "+76%"],
+                      ].map(([label, value]) => (
+                        <div
+                          key={label}
+                          className="px-4 py-5 text-center border-r last:border-r-0 border-slate-200 dark:border-white/10"
+                        >
+                          <div
+                            className="text-lg font-black"
+                            style={{ color: theme.primary }}
+                          >
+                            {value}
+                          </div>
+
+                          <div className="text-[10px] uppercase tracking-wider text-slate-400 mt-1">
+                            {label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Floating label */}
+                  {/* Floating badge - Bottom Right */}
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
                     transition={{
@@ -149,14 +336,18 @@ const AwsServicesPage = () => {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -bottom-2 -left-4 sm:-left-10 px-3 py-2 bg-white/90 dark:bg-[#0b1528]/90 backdrop-blur-md border border-slate-200 dark:border-orange-500/20 rounded-lg shadow-lg"
-                  >
-                    <p className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      Cloud powered by
-                    </p>
-                    <p className="text-xs font-bold text-orange-500">
-                      Amazon Web Services
-                    </p>
+                    className="absolute -right-4 sm:-right-8 -bottom-16 sm:-bottom-6 z-20 px-4 py-3 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-xl">
+                    <div className="flex items-center gap-2">
+                      <Globe size={17} style={{ color: theme.primary }} />
+
+                      <div>
+                        <p className="text-[10px] text-slate-400">
+                          Cloud Status
+                        </p>
+
+                        <p className="text-sm font-bold">Running</p>
+                      </div>
+                    </div>
                   </motion.div>
                 </div>
               </motion.div>
@@ -164,41 +355,52 @@ const AwsServicesPage = () => {
           </div>
         </section>
 
-        <section className="border-y border-slate-200 dark:border-slate-800">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+        <section className="border-y border-slate-200 dark:border-white/10 py-10 sm:py-12">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="grid md:grid-cols-3">
               {features.map((feature, index) => {
                 const Icon = feature.icon;
 
                 return (
                   <motion.div
-                    key={feature.title}
-                    initial={{ opacity: 0, y: 15 }}
+                    key={feature.number}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.3,
+                      duration: 0.4,
                       delay: index * 0.05,
                     }}
-                    className="py-7 md:px-7 first:md:pl-0 last:md:pr-0 group"
+                    className={`group py-6 md:px-6 ${index !== 0
+                        ? "border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10"
+                        : ""
+                      }`}
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="shrink-0 text-orange-500 mt-1">
-                        <Icon size={21} strokeWidth={1.8} />
-                      </div>
+                    <div className="flex items-start gap-5">
+                      <span className="text-xs font-bold text-orange-500/60 pt-1">
+                        {feature.number}
+                      </span>
 
                       <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-bold tracking-widest text-orange-500">
-                            {feature.number}
-                          </span>
+                        <div className="flex items-center justify-between mb-4">
+                          <div
+                            className="h-10 w-10 rounded-xl flex items-center justify-center bg-orange-50 dark:bg-orange-500/10"
+                            style={{ color: theme.primary }}
+                          >
+                            <Icon size={20} />
+                          </div>
 
-                          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                            {feature.title}
-                          </h3>
+                          <ArrowRight
+                            size={16}
+                            className="text-slate-300 group-hover:text-orange-500 group-hover:translate-x-1 transition-all"
+                          />
                         </div>
 
-                        <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                        <h3 className="text-lg font-bold mb-2">
+                          {feature.title}
+                        </h3>
+
+                        <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 max-w-sm">
                           {feature.desc}
                         </p>
                       </div>
@@ -210,46 +412,65 @@ const AwsServicesPage = () => {
           </div>
         </section>
 
-        <section className="py-14 sm:py-16">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="max-w-4xl">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
+        <section className="py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
+              {/* Heading */}
+              <motion.div
+                initial={{ opacity: 0, x: -25 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <p
+                  className="text-xs font-bold tracking-[0.2em] uppercase mb-4"
+                  style={{ color: theme.primary }}
+                >
                   AWS Consulting & Development
-                </span>
+                </p>
 
-                <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-slate-950 dark:text-white">
-                  Scale your infrastructure with a smarter
-                  <span className="text-orange-500"> cloud strategy.</span>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em] leading-tight">
+                  Scale your infrastructure with a
+                  smarter cloud strategy.
                 </h2>
+              </motion.div>
 
-                <div className="w-20 h-1 bg-orange-500 mt-5 mb-6 rounded-full" />
+              {/* Content */}
+              <motion.div
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="space-y-7"
+              >
+                <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-8">
+                  Are you looking to migrate workloads, optimize cloud costs,
+                  or build secure cloud-native applications on Amazon Web
+                  Services? Shilsha Technologies helps businesses architect,
+                  deploy, and manage reliable AWS environments designed for
+                  long-term growth.
+                </p>
 
-                <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                  <p>
-                    Are you looking to migrate workloads, optimize cloud costs,
-                    or build secure cloud-native applications on Amazon Web
-                    Services? Shilsha Technologies helps businesses architect,
-                    deploy, and manage reliable AWS environments designed for
-                    long-term growth.
-                  </p>
+                <div
+                  className="h-px w-full"
+                  style={{
+                    background: `linear-gradient(
+                    90deg,
+                    ${theme.primary},
+                    transparent
+                  )`,
+                  }}
+                />
 
-                  <p>
-                    From cloud migration and serverless applications to DevOps,
-                    security, and infrastructure automation, our AWS specialists
-                    help you turn complex cloud infrastructure into a scalable
-                    technology advantage.
-                  </p>
-                </div>
+                <p className="text-base text-slate-500 dark:text-slate-400 leading-7">
+                  From cloud migration and serverless applications to DevOps,
+                  security, and infrastructure automation, our AWS specialists
+                  help you turn complex cloud infrastructure into a scalable
+                  technology advantage.
+                </p>
 
                 <Link
                   to="/contact-us"
-                  className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-orange-600 dark:text-orange-400 hover:text-orange-500 transition-colors group"
+                  className="group inline-flex items-center gap-2 text-sm font-bold"
+                  style={{ color: theme.primary }}
                 >
                   Discuss your cloud strategy
                   <ArrowRight
@@ -257,63 +478,191 @@ const AwsServicesPage = () => {
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </Link>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
-        <section className="py-14 sm:py-16 bg-slate-100/70 dark:bg-[#0b1528]/40 border-y border-slate-200 dark:border-slate-800">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-20">
-              {/* Heading */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+        <section className="py-12 sm:py-16 bg-slate-100/70 dark:bg-[#0b1528]/50 border-y border-slate-200 dark:border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="max-w-3xl mb-12">
+              <p
+                className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                style={{ color: theme.primary }}
               >
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
-                  What We Do
-                </span>
+                Why AWS
+              </p>
 
-                <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-                  Complete AWS
-                  <span className="block text-orange-500">cloud services.</span>
-                </h2>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em]">
+                Unlock scalable digital growth with AWS.
+              </h2>
+            </div>
 
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                  From your first cloud migration to global-scale
-                  infrastructure, our team provides the expertise required at
-                  every stage.
-                </p>
-              </motion.div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-3xl overflow-hidden">
+              {benefits.map((benefit, index) => {
+                const Icon = benefit.icon;
 
-              {/* Services List */}
-              <div>
-                {services.map((service, index) => (
+                return (
                   <motion.div
-                    key={service}
-                    initial={{ opacity: 0, x: 15 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    key={benefit.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.3,
-                      delay: index * 0.04,
+                      duration: 0.4,
+                      delay: index * 0.05,
                     }}
-                    className="group flex items-center gap-4 py-3.5 border-b border-slate-200 dark:border-slate-800 first:border-t"
+                    whileHover={{ y: -4 }}
+                    className="group bg-white dark:bg-[#0b1528] p-6 sm:p-7 transition-all"
                   >
-                    <CheckCircle2
-                      size={17}
-                      className="shrink-0 text-orange-500 transition-transform duration-200 group-hover:scale-110"
-                    />
+                    <div
+                      className="h-11 w-11 rounded-xl flex items-center justify-center mb-6 bg-orange-50 dark:bg-orange-500/10"
+                      style={{ color: theme.primary }}
+                    >
+                      <Icon size={21} />
+                    </div>
 
-                    <span className="flex-1 text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-orange-500 transition-colors">
-                      {service}
+                    <p
+                      className="text-xs font-bold uppercase tracking-widest mb-2"
+                      style={{ color: theme.primary }}
+                    >
+                      {benefit.value}
+                    </p>
+
+                    <h3 className="text-lg font-bold mb-3">{benefit.title}</h3>
+
+                    <p className="text-sm leading-6 text-slate-500 dark:text-slate-400">
+                      {benefit.desc}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+              <div>
+                <p
+                  className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                  style={{ color: theme.primary }}
+                >
+                  What We Do
+                </p>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em]">
+                  Complete AWS cloud services.
+                </h2>
+              </div>
+
+              <p className="max-w-md text-sm sm:text-base leading-6 text-slate-500 dark:text-slate-400">
+                From your first cloud migration to global-scale
+                infrastructure, our team provides the expertise required at
+                every stage.
+              </p>
+            </div>
+
+            <div className="border-t border-slate-200 dark:border-white/10">
+              {services.map((service, index) => (
+                <motion.div
+                  key={service}
+                  initial={{ opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.05,
+                  }}
+                  className="group flex items-center justify-between py-4 sm:py-5 border-b border-slate-200 dark:border-white/10"
+                >
+                  <div className="flex items-center gap-5">
+                    <span className="text-xs font-mono text-slate-400 w-6">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <ArrowRight
-                      size={15}
-                      className="text-slate-400 dark:text-slate-600 transition-all duration-200 group-hover:text-orange-500 group-hover:translate-x-1"
-                    />
+                    <h3 className="text-base sm:text-xl font-semibold transition-colors group-hover:text-orange-500">
+                      {service}
+                    </h3>
+                  </div>
+
+                  <ArrowRight
+                    size={18}
+                    className="text-slate-300 group-hover:text-orange-500 group-hover:translate-x-1 transition-all duration-200"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-12 sm:py-16 bg-slate-100/60 dark:bg-[#0b1528]/40 border-y border-slate-200 dark:border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+              <div>
+                <p
+                  className="text-xs font-bold tracking-[0.2em] uppercase mb-3"
+                  style={{ color: theme.primary }}
+                >
+                  Our Approach
+                </p>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.04em] leading-tight">
+                  Global scale. Enterprise security. Optimized costs.
+                </h2>
+
+                <p className="mt-6 text-base sm:text-lg text-slate-500 dark:text-slate-400 leading-7">
+                  AWS provides a broad ecosystem of compute, storage, databases,
+                  networking, analytics, and machine learning services that can
+                  evolve alongside your organization. Build secure cloud
+                  environments with granular IAM, encryption, network isolation,
+                  monitoring, automated backups, and proactive security controls.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    number: "01",
+                    title: "Built for global scale",
+                    desc: "Deploy across multiple regions with high availability and low latency.",
+                  },
+                  {
+                    number: "02",
+                    title: "Secure by architecture",
+                    desc: "Build secure environments with IAM, encryption, and compliance controls.",
+                  },
+                  {
+                    number: "03",
+                    title: "Optimized cloud spending",
+                    desc: "Right-size infrastructure and establish cloud cost visibility.",
+                  },
+                  {
+                    number: "04",
+                    title: "Faster engineering",
+                    desc: "Modern DevOps practices, serverless, and containers for faster releases.",
+                  },
+                ].map((step) => (
+                  <motion.div
+                    key={step.number}
+                    whileHover={{ x: 5 }}
+                    className="flex gap-4 p-4 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-sm"
+                  >
+                    <span
+                      className="text-sm font-black pt-1"
+                      style={{ color: theme.primary }}
+                    >
+                      {step.number}
+                    </span>
+
+                    <div>
+                      <h3 className="font-bold text-lg">{step.title}</h3>
+
+                      <p className="text-sm leading-6 text-slate-500 dark:text-slate-400 mt-1">
+                        {step.desc}
+                      </p>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -321,115 +670,36 @@ const AwsServicesPage = () => {
           </div>
         </section>
 
-        <section className="py-14 sm:py-16">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <section className="py-16 sm:py-20 md:py-24">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="max-w-5xl"
+              className={`relative overflow-hidden rounded-3xl p-6 sm:p-10 md:p-14 text-white dark:text-white/95 bg-[linear-gradient(135deg,${theme.primary},${theme.secondary})]`}
             >
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
-                Why AWS
-              </span>
-
-              <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-                Unlock scalable digital growth
-                <span className="text-orange-500"> with AWS.</span>
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-7 mt-8">
+              <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
                 <div>
-                  <div className="w-8 h-1 bg-orange-500 mb-4 rounded-full" />
-
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    Built for global scale
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    AWS provides a broad ecosystem of compute, storage,
-                    databases, networking, analytics, and machine learning
-                    services that can evolve alongside your organization.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="w-8 h-1 bg-orange-500 mb-4 rounded-full" />
-
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    Secure by architecture
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Build secure cloud environments with granular IAM,
-                    encryption, network isolation, monitoring, automated
-                    backups, and proactive security controls.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="w-8 h-1 bg-orange-500 mb-4 rounded-full" />
-
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    Optimized cloud spending
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Right-size infrastructure, automate scaling, identify unused
-                    resources, and establish cloud cost visibility without
-                    sacrificing application performance.
-                  </p>
-                </div>
-
-                <div>
-                  <div className="w-8 h-1 bg-orange-500 mb-4 rounded-full" />
-
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    Faster engineering
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Modern DevOps practices, serverless architectures,
-                    containers, and infrastructure automation allow teams to
-                    release software faster and more reliably.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        <section className="py-12 sm:py-14">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="relative overflow-hidden border-y border-orange-500/30 py-8 sm:py-10"
-            >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-48 h-48 bg-orange-500/10 blur-[70px] rounded-full pointer-events-none" />
-
-              <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-orange-500 mb-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] mb-3 opacity-90">
                     Ready to scale?
                   </p>
 
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
                     Let's build your AWS cloud strategy.
                   </h2>
+
+                  <p className="mt-4 text-sm sm:text-base opacity-90 max-w-xl">
+                    Get expert AWS consulting tailored to your business needs.
+                  </p>
                 </div>
 
                 <Link
                   to="/contact-us"
-                  className="group inline-flex items-center justify-center gap-2 shrink-0 px-5 py-3 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold shadow-lg shadow-orange-500/20 transition-all duration-200"
+                  className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white dark:bg-slate-900 text-orange-600 dark:text-orange-400 text-sm font-semibold shadow-xl hover:bg-opacity-90 dark:hover:bg-slate-800 transition-colors"
                 >
                   Start a Conversation
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
+                  <ArrowRight size={16} />
                 </Link>
               </div>
             </motion.div>
