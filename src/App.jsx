@@ -77,10 +77,12 @@ const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
 const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
+import SvelteServicesPage from "./pages/technologies/Svelte";
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
 const PythonServicesPage = lazy(() => import("./pages/technologies/Python"));
+const SpringBootServicesPage = lazy(() => import("./pages/technologies/SpringBoot"));
 const ReactNativeServicesPage = lazy(
   () => import("./pages/technologies/ReactNative"),
 );
@@ -105,6 +107,8 @@ const MongodbServicesPage = lazy(() => import("./pages/technologies/MongoDB"));
 const PostgresqlServicesPage = lazy(
   () => import("./pages/technologies/PostgreSQL"),
 );
+const RedisServicesPage = lazy(() => import("./pages/technologies/Redis"));
+const SQLServerServicesPage = lazy(() => import("./pages/technologies/SQLServer"));
 const QaAutomationServicesPage = lazy(
   () => import("./pages/technologies/QAAndAutomation"),
 );
@@ -307,6 +311,7 @@ const App = () => {
             <Route path="angular" element={<AngularServicesPage />} />
             <Route path="vue-js" element={<VueJsServicePage />} />
             <Route path="next-js" element={<NextJsServicePage />} />
+            <Route path="svelte" element={<SvelteServicesPage />} />
             <Route
               path="java-development-services"
               element={<JavaServicesPage />}
@@ -326,6 +331,10 @@ const App = () => {
             <Route
               path="laravel-development-company"
               element={<LaravelServicesPage />}
+            />
+            <Route
+              path="spring-boot"
+              element={<SpringBootServicesPage />}
             />
             <Route
               path="react-native-app-development"
@@ -369,6 +378,8 @@ const App = () => {
               path="postgresql-development-services"
               element={<PostgresqlServicesPage />}
             />
+            <Route path="redis" element={<RedisServicesPage />} />
+            <Route path="sql-server" element={<SQLServerServicesPage />} />
             <Route
               path="qa-automation"
               element={<QaAutomationServicesPage />}

@@ -26,6 +26,7 @@ import {
   Server,
   Layers,
   ArrowRight,
+  Zap,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
@@ -65,6 +66,9 @@ const SiPython = createLazyIcon(() =>
 );
 const SiLaravel = createLazyIcon(() =>
   import("react-icons/si").then(({ SiLaravel }) => ({ default: SiLaravel })),
+);
+const SiSpringboot = createLazyIcon(() =>
+  import("react-icons/si").then(({ SiSpringboot }) => ({ default: SiSpringboot })),
 );
 const SiFlutter = createLazyIcon(() =>
   import("react-icons/si").then(({ SiFlutter }) => ({ default: SiFlutter })),
@@ -365,6 +369,11 @@ const technologies = [
           />
         ),
       },
+      {
+        label: "Svelte",
+        to: "/technologies/svelte",
+        icon: <Zap className="shrink-0 text-orange-500" size={15} />,
+      },
     ],
   },
 
@@ -397,6 +406,11 @@ const technologies = [
         label: "Laravel",
         to: "/technologies/laravel-development-company",
         icon: <SiLaravel className="shrink-0 text-red-500" size={15} />,
+      },
+      {
+        label: "Spring Boot",
+        to: "/technologies/spring-boot",
+        icon: <SiSpringboot className="shrink-0 text-green-600" size={15} />,
       },
     ],
   },
@@ -498,6 +512,16 @@ const technologies = [
         label: "PostgresSQL",
         to: "/technologies/postgresql-development-services",
         icon: <SiPostgresql className="shrink-0 text-indigo-500" size={15} />,
+      },
+      {
+        label: "Redis",
+        to: "/technologies/redis",
+        icon: <Zap className="shrink-0 text-red-600" size={15} />,
+      },
+      {
+        label: "SQL Server",
+        to: "/technologies/sql-server",
+        icon: <Server className="shrink-0 text-blue-500" size={15} />,
       },
     ],
   },
