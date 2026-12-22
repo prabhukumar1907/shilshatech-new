@@ -441,7 +441,7 @@ const ProductEngineering = () => {
                       repeat: Infinity,
                       ease: "easeInOut",
                     }}
-                    className="absolute -right-4 sm:-right-8 -bottom-4 sm:-bottom-6 z-20 px-4 py-3 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-xl">
+                    className="absolute -right-4 sm:-right-8 -bottom-16 sm:-bottom-6 z-20 px-4 py-3 rounded-2xl bg-white dark:bg-[#0b1528] border border-slate-200 dark:border-white/10 shadow-xl">
                     <div className="flex items-center gap-2">
                       <Target size={17} style={{ color: theme.primary }} />
 
