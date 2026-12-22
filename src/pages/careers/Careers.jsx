@@ -619,6 +619,7 @@ ${formData.name}
       <main
         className="
           min-h-screen overflow-hidden
+          py-10
           bg-[#f8fafc] text-slate-900
           dark:bg-[#050b13] dark:text-white
         "
@@ -733,21 +734,23 @@ ${formData.name}
               </p>
 
               {/* CTA */}
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => scrollToResume()}
                   className="
                     career-shine
                     group
-                    inline-flex items-center gap-3
+                    inline-flex items-center justify-center gap-2
                     rounded-xl
-                    px-6 py-3.5
+                    px-5 py-3
                     text-sm font-bold text-white
                     shadow-lg
                     transition
                     duration-300
                     hover:-translate-y-1
+                    w-full
+                    sm:w-auto sm:gap-3 sm:px-6 sm:py-3.5
                   "
                   style={{
                     background: `linear-gradient(
@@ -760,19 +763,19 @@ ${formData.name}
                 >
                   Explore open roles
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    <Icon name="arrow" size={17} />
+                    <Icon name="arrow" size={15} />
                   </span>
                 </button>
 
                 <a
                   href="#culture"
                   className="
-                    inline-flex items-center gap-2
+                    inline-flex items-center justify-center gap-2
                     rounded-xl
                     border
                     border-slate-200
                     bg-white/80
-                    px-6 py-3.5
+                    px-5 py-3
                     text-sm font-bold
                     text-slate-700
                     shadow-sm
@@ -784,6 +787,8 @@ ${formData.name}
                     dark:border-white/10
                     dark:bg-white/4
                     dark:text-slate-200
+                    w-full
+                    sm:w-auto sm:px-6 sm:py-3.5
                   "
                 >
                   Discover our culture
@@ -1088,16 +1093,16 @@ ${formData.name}
                 <div
                   className="
                     absolute -right-3 -top-4 z-10
-                    hidden rounded-2xl
+                    rounded-2xl
                     border
                     border-slate-200/80
                     bg-white/95
-                    px-4 py-3
+                    px-3 py-2
                     shadow-xl
                     backdrop-blur-xl
                     dark:border-white/10
                     dark:bg-[#0b1420]/95
-                    sm:block
+                    sm:px-4 sm:py-3
                   "
                 >
                   <div className="flex items-center gap-2">
@@ -1106,7 +1111,7 @@ ${formData.name}
                       <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-500" />
                     </span>
 
-                    <span className="text-[10px] font-bold">
+                    <span className="text-[9px] font-bold sm:text-[10px]">
                       We&apos;re hiring
                     </span>
                   </div>
