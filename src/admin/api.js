@@ -62,7 +62,12 @@ export const submitHireRequest = (data) =>
     body: JSON.stringify(data),
   });
 
-// Blogs
+// Dashboard
+export const getDashboardOverview = () =>
+  request("/dashboard/overview", { headers: authHeaders() });
+
+export const getDashboardStats = (period = "weekly") =>
+  request(`/dashboard/stats?period=${period}`, { headers: authHeaders() });
 export const getBlogs = (page = 1, limit = 10) =>
   request(`/blogs?page=${page}&limit=${limit}`, { headers: authHeaders() });
 

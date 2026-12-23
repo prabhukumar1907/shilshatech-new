@@ -1,276 +1,164 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard,
-  MessageSquare,
-  FileText,
-  LogOut,
-  Menu,
-  X,
-  ChevronRight,
-  Shield,
-  UserCheck,
-} from "lucide-react";
+  LayoutDashboard, MessageSquare, FileText, LogOut,
+  X, ChevronRight, UserCheck,
+  Sparkles, Crown} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import logo from "../../assets/shilshalogofinal.webp";
+import AdminHeader from "./AdminHeader";
+
+const BRAND = "#447bbb";
+const BRAND2 = "#2d5a9e";
 
 const navItems = [
-  {
-    to: "/admin/dashboard",
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    description: "Overview & stats",
-  },
-  {
-    to: "/admin/contacts",
-    label: "Contacts",
-    icon: MessageSquare,
-    description: "Form submissions",
-  },
-  {
-    to: "/admin/hire-requests",
-    label: "Hire Requests",
-    icon: UserCheck,
-    description: "Developer enquiries",
-  },
-  {
-    to: "/admin/blogs",
-    label: "Blog Management",
-    icon: FileText,
-    description: "Posts & articles",
-  },
+  { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & stats", color: "from-blue-500 to-cyan-500" },
+  { to: "/admin/contacts", label: "Contacts", icon: MessageSquare, desc: "Form submissions", color: "from-purple-500 to-pink-500" },
+  { to: "/admin/hire-requests", label: "Hire Requests", icon: UserCheck, desc: "Developer enquiries", color: "from-green-500 to-emerald-500" },
+  { to: "/admin/blogs", label: "Blog Management", icon: FileText, desc: "Posts & articles", color: "from-orange-500 to-red-500" },
 ];
 
 const AdminLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  // const [dark, setDark] = useState(() => {
+  //   const s = localStorage.getItem("admin_theme");
+  //   return s ? s === "dark" : true;
+  // });
+
+  // Get current page title from navItems
+  const currentPage = navItems.find(item => item.to === location.pathname)?.label || "Dashboard";
+
+  // const toggleTheme = () => {
+  //   setDark((v) => {
+  //     const next = !v;
+  //     localStorage.setItem("admin_theme", next ? "dark" : "light");
+  //     if (next) document.documentElement.classList.add("dark");
+  //     else document.documentElement.classList.remove("dark");
+  //     return next;
+  //   });
+  // };
+
+  // useState(() => {
+  //   if (dark) document.documentElement.classList.add("dark");
+  //   else document.documentElement.classList.remove("dark");
+  // });
 
   const handleLogout = () => {
     logout();
     navigate("/admin/login", { replace: true });
   };
 
-  const initials = user?.name
-    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
-    : "AD";
-
   return (
-    <div className="min-h-screen flex" style={{ background: "#0f1117" }}>
+    <div className="min-h-screen flex bg-slate-100 dark:bg-[#0e1117] transition-colors">
       {/* Mobile overlay */}
       {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-20 lg:hidden"
-          style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 bg-black/40 dark:bg-black/60 z-20 lg:hidden backdrop-blur-sm"
+          onClick={() => setSidebarOpen(false)} />
       )}
 
       {/* ── Sidebar ── */}
-      <aside
-        className={`fixed top-0 left-0 h-full z-30 flex flex-col transition-transform duration-300 lg:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        style={{
-          width: "260px",
-          background: "linear-gradient(180deg, #13151f 0%, #0e1018 100%)",
-          borderRight: "1px solid rgba(255,255,255,0.06)",
-        }}
-      >
-        {/* ── Logo area ── */}
-        <div
-          className="flex items-center justify-between px-5 py-4"
-          style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
-        >
-          <div className="flex items-center gap-3">
-            <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto" />
+      <aside className={`fixed top-0 left-0 h-full w-64 z-30 flex flex-col
+        bg-white dark:bg-[#131720] border-r border-slate-200 dark:border-white/[0.06]
+        transition-transform duration-300 lg:translate-x-0
+        ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
+
+        {/* Logo */}
+        <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 dark:border-white/[0.06] shrink-0">
+          <div className="flex flex-col items-center gap-1 flex-1 min-w-0">
+            <div className="relative flex-shrink-0">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#447bbb]/20 to-[#2d5a9e]/20 rounded-lg blur-sm" />
+              <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto object-contain relative z-10" />
+            </div>
+            <span className="text-xs font-bold text-slate-800 dark:text-white truncate">
+              Shilsha Technologies
+            </span>
           </div>
-          <button
-            className="lg:hidden rounded-lg p-1.5 transition"
-            style={{ color: "#64748b" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#64748b")}
-            onClick={() => setSidebarOpen(false)}
-          >
+          <button onClick={() => setSidebarOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg cursor-pointer text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition flex-shrink-0">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* ── Admin badge ── */}
-        <div className="px-4 py-3">
-          <div
-            className="flex items-center gap-2 px-3 py-2 rounded-lg"
-            style={{ background: "rgba(99,102,241,0.08)", border: "1px solid rgba(99,102,241,0.15)" }}
-          >
-            <Shield className="w-3.5 h-3.5" style={{ color: "#818cf8" }} />
-            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: "#818cf8" }}>
+        {/* Brand badge */}
+        <div className="px-4 pt-4 pb-2">
+          <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border backdrop-blur-sm shadow-sm"
+            style={{ background: `linear-gradient(135deg, rgba(68,123,187,0.1), rgba(45,90,158,0.05))`, borderColor: "rgba(68,123,187,0.25)" }}>
+            <div className="relative">
+              <div className="absolute inset-0 bg-[#447bbb]/20 rounded-full blur-md" />
+              <Crown className="w-3.5 h-3.5 relative z-10" style={{ color: BRAND }} />
+            </div>
+            <span className="text-xs font-bold tracking-widest uppercase" style={{ color: BRAND }}>
               Admin Panel
             </span>
+            <Sparkles className="w-3 h-3 ml-auto text-[#447bbb]/60" />
           </div>
         </div>
 
-        {/* ── Nav label ── */}
-        <div className="px-5 pb-2">
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#334155" }}>
-            Navigation
-          </p>
-        </div>
+        {/* Nav label */}
+        <p className="px-5 pt-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">
+          Navigation
+        </p>
 
-        {/* ── Nav items ── */}
+        {/* Nav items */}
         <nav className="flex-1 px-3 space-y-1 overflow-y-auto pb-4">
-          {navItems.map(({ to, label, icon: Icon, description }) => (
-            <NavLink
-              key={to}
-              to={to}
-              onClick={() => setSidebarOpen(false)}
-              className="block rounded-xl transition-all duration-200 group"
-              style={({ isActive }) => ({
-                background: isActive
-                  ? "linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(139,92,246,0.12) 100%)"
-                  : "transparent",
-                border: isActive
-                  ? "1px solid rgba(99,102,241,0.25)"
-                  : "1px solid transparent",
-              })}
-            >
+          {navItems.map(({ to, label, icon: Icon, desc, color }) => (
+            <NavLink key={to} to={to} onClick={() => setSidebarOpen(false)}>
               {({ isActive }) => (
-                <div className="flex items-center gap-3 px-3 py-3">
-                  {/* Icon container */}
-                  <div
-                    className="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-all duration-200"
-                    style={{
-                      background: isActive
-                        ? "linear-gradient(135deg, #6366f1, #8b5cf6)"
-                        : "rgba(255,255,255,0.05)",
-                      boxShadow: isActive
-                        ? "0 4px 12px rgba(99,102,241,0.4)"
-                        : "none",
-                    }}
-                  >
-                    <Icon
-                      className="w-4 h-4"
-                      style={{ color: isActive ? "#fff" : "#64748b" }}
-                    />
+                <div
+                  className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer group
+                    ${isActive ? "text-white shadow-lg shadow-[#447bbb]/25" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white"}`}
+                  style={isActive ? { background: `linear-gradient(135deg, ${BRAND}, ${BRAND2})` } : {}}
+                >
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-200
+                    ${isActive ? "bg-white/20 shadow-inner" : `bg-gradient-to-br ${color} bg-opacity-10`}`}>
+                    <Icon className={`w-4 h-4 transition ${isActive ? "text-white" : "text-white"}`} />
                   </div>
-
-                  {/* Label + description */}
                   <div className="flex-1 min-w-0">
-                    <p
-                      className="text-sm font-semibold leading-tight truncate"
-                      style={{ color: isActive ? "#fff" : "#94a3b8" }}
-                    >
-                      {label}
-                    </p>
-                    <p
-                      className="text-xs leading-tight mt-0.5 truncate"
-                      style={{ color: isActive ? "rgba(199,210,254,0.7)" : "#334155" }}
-                    >
-                      {description}
-                    </p>
+                    <p className={`text-sm font-semibold truncate ${isActive ? "text-white" : ""}`}>{label}</p>
+                    <p className={`text-[10px] truncate ${isActive ? "text-white/70" : "text-slate-400 dark:text-slate-600"}`}>{desc}</p>
                   </div>
-
-                  {/* Active indicator */}
-                  {isActive && (
-                    <ChevronRight
-                      className="w-3.5 h-3.5 shrink-0"
-                      style={{ color: "#818cf8" }}
-                    />
-                  )}
+                  {isActive && <ChevronRight className="w-4 h-4 text-white/80 shrink-0" />}
                 </div>
               )}
             </NavLink>
           ))}
         </nav>
 
-        {/* ── Divider ── */}
-        <div className="mx-4" style={{ height: "1px", background: "rgba(255,255,255,0.06)" }} />
+        {/* Divider */}
+        <div className="mx-4 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-white/[0.06] to-transparent" />
 
-        {/* ── User profile + logout ── */}
+        {/* Bottom section */}
         <div className="p-4 space-y-2">
-          {/* User card */}
-          <div
-            className="flex items-center gap-3 px-3 py-3 rounded-xl"
-            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
-          >
-            {/* Avatar */}
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold"
-              style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                color: "#fff",
-                boxShadow: "0 4px 12px rgba(99,102,241,0.3)",
-              }}
-            >
-              {initials}
+          {/* Theme toggle */}
+          {/* <button onClick={toggleTheme}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white transition-all duration-200 hover:scale-[1.02]">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06] group-hover:bg-slate-200 dark:group-hover:bg-white/[0.1] transition">
+              {dark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-500" />}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate" style={{ color: "#e2e8f0" }}>
-                {user?.name || "Admin"}
-              </p>
-              <p className="text-xs truncate" style={{ color: "#475569" }}>
-                {user?.email || ""}
-              </p>
-            </div>
-          </div>
+            {dark ? "Light mode" : "Dark mode"}
+          </button> */}
 
-          {/* Logout button */}
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group"
-            style={{ color: "#64748b", background: "transparent", border: "1px solid transparent" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#f87171";
-              e.currentTarget.style.background = "rgba(239,68,68,0.08)";
-              e.currentTarget.style.borderColor = "rgba(239,68,68,0.15)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#64748b";
-              e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.borderColor = "transparent";
-            }}
-          >
-            <div
-              className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200"
-              style={{ background: "rgba(255,255,255,0.05)" }}
-            >
-              <LogOut className="w-3.5 h-3.5" />
+          {/* Logout */}
+          <button onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-all duration-200">
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06]">
+              <LogOut className="w-4 h-4" />
             </div>
             Sign out
           </button>
         </div>
-
-        {/* ── Bottom glow accent ── */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse at 50% 100%, rgba(99,102,241,0.08) 0%, transparent 70%)",
-          }}
-        />
       </aside>
 
-      {/* ── Main content area ── */}
-      <div className="flex-1 flex flex-col lg:ml-[260px]">
-        {/* Mobile top bar */}
-        <header
-          className="lg:hidden sticky top-0 z-10 flex items-center gap-3 px-4 py-3"
-          style={{
-            background: "rgba(13,15,23,0.9)",
-            backdropFilter: "blur(12px)",
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg transition"
-            style={{ color: "#64748b", background: "rgba(255,255,255,0.05)" }}
-          >
-            <Menu className="w-4 h-4" />
-          </button>
-          <img src={logo} alt="Shilsha" className="h-6 w-auto" />
-        </header>
+      {/* ── Main area ── */}
+      <div className="flex-1 flex flex-col lg:ml-64 min-w-0">
+        {/* Header */}
+        <AdminHeader currentPage={currentPage} onMenuClick={() => setSidebarOpen(true)} />
 
         {/* Page content */}
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 p-5 md:p-7 overflow-y-auto">
           <Outlet />
         </main>
       </div>
