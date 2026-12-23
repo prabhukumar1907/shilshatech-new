@@ -23,7 +23,7 @@ const RequestForm = ({
   title = "Request Expert",
   subtitle = "Tell us what you’re building and we’ll help match you with the right developers.",
   badgeText = "Quick Hire",
-  buttonText = "Prepare hiring request",
+  buttonText = "Submit Request",
   textareaPlaceholder = "Tell us about your tech stack and hiring needs...",
   theme = { primary: "#286b94", secondary: "#1e3a8a" },
   className = "",
@@ -32,6 +32,7 @@ const RequestForm = ({
   const [countryError, setCountryError] = useState(false);
   const [phoneError, setPhoneError] = useState(false);
   const [messageError, setMessageError] = useState(false);
+  const [apiError, setApiError] = useState("");
   const [countries, setCountries] = useState([]);
   const [loadingCountries, setLoadingCountries] = useState(true);
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -120,6 +121,7 @@ const RequestForm = ({
         : event.target.value;
     setFormData((current) => ({ ...current, [name]: value }));
     setFormSubmitted(false);
+    setApiError("");
     if (name === "phone") {
       const digitCount = value.replace(/\D/g, "").length;
       setPhoneError(
@@ -152,7 +154,7 @@ const RequestForm = ({
     setCountryError(false);
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!selectedCountry) {
@@ -171,34 +173,44 @@ const RequestForm = ({
       return;
     }
 
-    const subject = `Developer Hiring Request - ${title}`;
-    const body = `
-Hello Shilsha Technologies Team,
+    try {
+      const payload = {
+        fullName: formData.name,
+        businessEmail: formData.email,
+        country: formData.country,
+        countryCode: formData.countryCode,
+        mobileNumber: formData.phone,
+        message: formData.message,
+      };
 
-I would like to discuss hiring developers for my project.
+      const res = await fetch("/api/hire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-Request Details
--------------------------
-Request: ${title}
-Name: ${formData.name}
-Business email: ${formData.email}
-Country: ${formData.country || "Not provided"}
-Phone: ${formData.phone ? `${formData.countryCode} ${formData.phone}` : "Not provided"}
+      const data = await res.json().catch(() => ({}));
 
-Project requirements
--------------------------
-${formData.message}
+      if (!res.ok) {
+        throw new Error(data.message || "Something went wrong. Please try again.");
+      }
 
-Regards,
-${formData.name}
-`;
+      setFormSubmitted(true);
 
-    const mailto = `mailto:info@shilshatech.com?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-
-    setFormSubmitted(true);
-    window.location.href = mailto;
+      // Reset form
+      const india = countries.find((c) => c.code === "IN" || c.name === "India") || countries[0];
+      setFormData({ name: "", email: "", country: india?.name || "", countryCode: india?.dial_code || "+91", phone: "", message: "" });
+      setSelectedCountry(india || null);
+      setCountrySearch("");
+      setPhoneError(false);
+      setMessageError(false);
+      setCountryError(false);
+    } catch (err) {
+      // Show error in the form — reuse messageError state for a generic error message
+      setMessageError(false);
+      // Surface the API error via a dedicated state
+      setApiError(err.message || "Failed to submit request. Please try again.");
+    }
   };
 
   const inputClassName =
@@ -239,9 +251,19 @@ ${formData.name}
             className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
           />
           <p className="text-xs leading-5 text-emerald-800 dark:text-emerald-300">
-            Your email draft is being prepared. Review the details and send it
-            from your email app.
+            Your request has been submitted! Our team will review it and get back to you at <strong>{formData.email}</strong> shortly.
           </p>
+        </motion.div>
+      )}
+
+      {apiError && (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          role="alert"
+          className="mb-5 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-500/20 dark:bg-red-500/10"
+        >
+          <p className="text-xs leading-5 text-red-800 dark:text-red-300">{apiError}</p>
         </motion.div>
       )}
 
@@ -491,14 +513,7 @@ ${formData.name}
               className="mt-0.5 shrink-0 text-[#286b94] dark:text-blue-400"
             />
             <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-              Submitting prepares an email to{" "}
-              <a
-                href="mailto:info@shilshatech.com"
-                className="font-semibold text-[#286b94] hover:underline dark:text-blue-400"
-              >
-                info@shilshatech.com
-              </a>
-              . Review it in your email app and send when ready.
+              Your information is kept confidential and will only be used to respond to your request.
             </p>
           </div>
         </div>

@@ -13,6 +13,7 @@ import Dashboard from "./admin/pages/Dashboard";
 import Contacts from "./admin/pages/Contacts";
 import Blogs from "./admin/pages/Blogs";
 import BlogForm from "./admin/pages/BlogForm";
+import HireRequests from "./admin/pages/HireRequests";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(
@@ -177,6 +178,7 @@ const App = () => {
           <Route index element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="contacts" element={<Contacts />} />
+          <Route path="hire-requests" element={<HireRequests />} />
           <Route path="blogs" element={<Blogs />} />
           <Route path="blogs/new" element={<BlogForm />} />
           <Route path="blogs/:id/edit" element={<BlogForm />} />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageSquare, FileText, ArrowRight, TrendingUp } from "lucide-react";
-import { getContacts, getBlogs } from "../api";
+import { MessageSquare, FileText, ArrowRight, TrendingUp, UserCheck } from "lucide-react";
+import { getContacts, getBlogs, getHireRequests } from "../api";
 import { useAuth } from "../context/AuthContext";
 
 const StatCard = ({ icon: Icon, label, value, color, to }) => (
@@ -24,21 +24,16 @@ const StatCard = ({ icon: Icon, label, value, color, to }) => (
 
 const Dashboard = () => {
   const { user } = useAuth();
-  const [stats, setStats] = useState({ contacts: null, blogs: null });
+  const [stats, setStats] = useState({ contacts: null, blogs: null, hireRequests: null });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.allSettled([getContacts(), getBlogs(1, 1)]).then(
-      ([contactsRes, blogsRes]) => {
+    Promise.allSettled([getContacts(), getBlogs(1, 1), getHireRequests()]).then(
+      ([contactsRes, blogsRes, hireRes]) => {
         setStats({
-          contacts:
-            contactsRes.status === "fulfilled"
-              ? contactsRes.value.contacts?.length
-              : "—",
-          blogs:
-            blogsRes.status === "fulfilled"
-              ? blogsRes.value.total
-              : "—",
+          contacts: contactsRes.status === "fulfilled" ? contactsRes.value.contacts?.length : "—",
+          blogs: blogsRes.status === "fulfilled" ? blogsRes.value.total : "—",
+          hireRequests: hireRes.status === "fulfilled" ? hireRes.value.hireRequests?.length : "—",
         });
         setLoading(false);
       }
@@ -58,13 +53,20 @@ const Dashboard = () => {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <StatCard
           icon={MessageSquare}
           label="Total Contacts"
           value={loading ? "…" : stats.contacts}
           color="bg-blue-600"
           to="/admin/contacts"
+        />
+        <StatCard
+          icon={UserCheck}
+          label="Hire Requests"
+          value={loading ? "…" : stats.hireRequests}
+          color="bg-violet-600"
+          to="/admin/hire-requests"
         />
         <StatCard
           icon={FileText}
@@ -87,6 +89,12 @@ const Dashboard = () => {
             className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
           >
             + New Blog Post
+          </Link>
+          <Link
+            to="/admin/hire-requests"
+            className="bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium px-4 py-2 rounded-lg transition"
+          >
+            View Hire Requests
           </Link>
           <Link
             to="/admin/contacts"

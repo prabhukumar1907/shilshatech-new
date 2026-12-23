@@ -621,7 +621,7 @@ export default function HireADeveloper() {
               title="Request a developer"
               subtitle="Share a few details and we’ll prepare an email with your hiring request."
               badgeText="Project inquiry"
-              buttonText="Prepare inquiry email"
+              buttonText="Submit Request"
               textareaPlaceholder="What are you building? Include the skills, team size, and timeline you have in mind."
               theme={{
                 primary: brandTheme.primaryBlue,

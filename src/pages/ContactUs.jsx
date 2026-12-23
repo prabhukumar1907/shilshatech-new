@@ -378,7 +378,33 @@ const ContactForm = memo(function ContactForm({
   onToggleCountry,
   onSearchCountry,
   onSelectCountry,
+  onSubmit,
+  submitting,
+  submitted,
+  submitError,
+  validatePhone,
 }) {
+  if (submitted) {
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/40 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-7">
+        <div className="absolute left-0 right-0 top-0 h-1 rounded-t-2xl bg-linear-to-r from-[#276ea5] via-[#38bdf8] to-[#1d4ed8]" />
+        <div className="flex flex-col items-center justify-center py-12 text-center">
+          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950/40">
+            <CheckCircle2 size={32} className="text-emerald-500" />
+          </div>
+          <h3 className="text-2xl font-black text-slate-900 dark:text-white">Message Sent!</h3>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+            Thank you for reaching out. Our team will review your message and get back to you shortly.
+          </p>
+          <div className="mt-6 flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            We typically respond within 24 hours
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/40 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-7">
       {/* Gradient accent */}
@@ -406,27 +432,7 @@ const ContactForm = memo(function ContactForm({
         </div>
       </div>
 
-      <form
-        action="https://formsubmit.co/info@shilshatech.com"
-        method="POST"
-        onSubmit={(e) => {
-          if (!validatePhone(formData.phone)) {
-            e.preventDefault();
-            alert(selectedCountry?.code === "IN" || selectedCountry?.name === "India"
-              ? "Please enter a valid 10-digit mobile number for India"
-              : "Please enter a valid phone number (7-15 digits)");
-          }
-        }}
-        className="space-y-5"
-      >
-        <input
-          type="hidden"
-          name="_subject"
-          value="New Website Contact Form Submission"
-        />
-
-        <input type="hidden" name="_captcha" value="false" />
-
+      <form onSubmit={onSubmit} className="space-y-5">
         <div className="grid gap-4 md:grid-cols-2">
           <InputField
             label="Your Name"
@@ -514,6 +520,13 @@ const ContactForm = memo(function ContactForm({
           />
         </div>
 
+        {submitError && (
+          <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-400">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+            {submitError}
+          </div>
+        )}
+
         <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <ShieldCheck size={14} className="text-emerald-500" />
@@ -522,13 +535,26 @@ const ContactForm = memo(function ContactForm({
 
           <button
             type="submit"
-            className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-linear-to-r from-[#276ea5] to-[#1d4ed8] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0"
+            disabled={submitting}
+            className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-linear-to-r from-[#276ea5] to-[#1d4ed8] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
-            Send Message
-            <ArrowRight
-              size={15}
-              className="transition-transform group-hover:translate-x-1"
-            />
+            {submitting ? (
+              <>
+                <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                </svg>
+                Sending…
+              </>
+            ) : (
+              <>
+                Send Message
+                <ArrowRight
+                  size={15}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </>
+            )}
           </button>
         </div>
       </form>
@@ -552,6 +578,10 @@ const ContactUs = () => {
     subject: "",
     message: "",
   });
+
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -670,6 +700,52 @@ const ContactUs = () => {
     }
     return digitCount >= 7 && digitCount <= 15;
   }, [selectedCountry]);
+
+  const handleSubmit = useCallback(async (e) => {
+    e.preventDefault();
+    setSubmitError("");
+
+    if (!validatePhone(formData.phone)) {
+      const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+      setSubmitError(
+        isIndia
+          ? "Please enter a valid 10-digit mobile number for India."
+          : "Please enter a valid phone number (7–15 digits)."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        country: formData.country,
+        countryCode: formData.dialCode,
+        subject: formData.subject,
+        message: formData.message,
+      };
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Something went wrong. Please try again.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || "Failed to send message. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }, [formData, selectedCountry, validatePhone]);
 
   return (
     <>
@@ -845,6 +921,11 @@ const ContactUs = () => {
                   onToggleCountry={handleToggleCountry}
                   onSearchCountry={handleSearchCountry}
                   onSelectCountry={handleSelectCountry}
+                  onSubmit={handleSubmit}
+                  submitting={submitting}
+                  submitted={submitted}
+                  submitError={submitError}
+                  validatePhone={validatePhone}
                 />
               </motion.div>
             </div>
