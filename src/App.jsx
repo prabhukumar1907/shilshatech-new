@@ -5,6 +5,14 @@ import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import PageLoader from "./lib/PageLoader";
 import Home from "./pages/Home";
+import { AuthProvider } from "./admin/context/AuthContext";
+import AdminLogin from "./admin/pages/AdminLogin";
+import AdminLayout from "./admin/components/AdminLayout";
+import ProtectedRoute from "./admin/components/ProtectedRoute";
+import Dashboard from "./admin/pages/Dashboard";
+import Contacts from "./admin/pages/Contacts";
+import Blogs from "./admin/pages/Blogs";
+import BlogForm from "./admin/pages/BlogForm";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(
@@ -154,11 +162,35 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => {
   return (
-    <>
-      <ScrollToTop />
-      <Navbar />
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
+    <AuthProvider>
+      <Routes>
+        {/* ── Admin routes (no Navbar / Footer) ── */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="contacts" element={<Contacts />} />
+          <Route path="blogs" element={<Blogs />} />
+          <Route path="blogs/new" element={<BlogForm />} />
+          <Route path="blogs/:id/edit" element={<BlogForm />} />
+        </Route>
+
+        {/* ── Public site routes ── */}
+        <Route
+          path="/*"
+          element={
+            <>
+              <ScrollToTop />
+              <Navbar />
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ai-development" element={<AiDevelopmentPage />} />
           <Route
@@ -412,10 +444,14 @@ const App = () => {
             <Route path="ppc-services" element={<PpcCampaignsPage />} />
             <Route path="best-orm-services" element={<OrmServicesPage />} />
           </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </>
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </>
+          }
+        />
+      </Routes>
+    </AuthProvider>
   );
 };
 
