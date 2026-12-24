@@ -241,7 +241,7 @@ const RequestForm = ({
         message: formData.message.trim(),
       };
 
-      const res = await fetch("/api/hire", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/hire`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
