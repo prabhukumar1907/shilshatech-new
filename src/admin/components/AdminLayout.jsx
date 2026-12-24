@@ -7,6 +7,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import logo from "../../assets/shilshalogofinal.webp";
 import AdminHeader from "./AdminHeader";
+import { logoutApi } from "../api";
 
 const BRAND = "#447bbb";
 const BRAND2 = "#2d5a9e";
@@ -46,9 +47,15 @@ const AdminLayout = () => {
   //   else document.documentElement.classList.remove("dark");
   // });
 
-  const handleLogout = () => {
-    logout();
-    navigate("/admin/login", { replace: true });
+  const handleLogout = async () => {
+    try {
+      await logoutApi();
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      logout();
+      navigate("/admin/login", { replace: true });
+    }
   };
 
   return (

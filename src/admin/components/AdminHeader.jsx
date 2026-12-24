@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { LayoutDashboard, Bell, Settings, Lock, LogOut, ChevronDown, MessageSquare, UserCheck, FileText, Sun, Moon } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { logoutApi } from "../api";
 
 const BRAND = "#447bbb";
 const BRAND2 = "#2d5a9e";
@@ -60,9 +61,15 @@ const AdminHeader = ({ currentPage, onMenuClick }) => {
     });
   };
 
-  const handleLogout = () => {
-    logout();
-    navigate("/admin/login", { replace: true });
+  const handleLogout = async () => {
+    try {
+      await logoutApi();
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      logout();
+      navigate("/admin/login", { replace: true });
+    }
   };
 
   const handleChangePassword = () => {

@@ -151,11 +151,15 @@ const BlogForm = () => {
           {/* Actions */}
           <div className="flex gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
             <Btn type="button" variant="outline" onClick={() => navigate("/admin/blogs")}>Cancel</Btn>
-            <Btn type="submit" variant="primary" disabled={loading}
-              className="text-white hover:opacity-90 shadow-md"
-              style={{ background: GRADIENTS.primary }}>
-              {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Saving…</> : <><Save className="w-4 h-4" />{isEdit ? "Update Post" : "Publish Post"}</>}
-            </Btn>
+            <button type="submit" disabled={loading}
+              className="group relative overflow-hidden text-white font-semibold py-2.5 px-6 rounded-xl text-sm transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer hover:shadow-xl hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]"
+              style={{ background: GRADIENTS.primary, boxShadow: "0 4px 20px rgba(68,123,187,0.4)" }}>
+              <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              <span className="relative flex items-center gap-2">
+                {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Saving…</> : <><Save className="w-4 h-4" />{isEdit ? "Update Post" : "Publish Post"}</>}
+              </span>
+            </button>
           </div>
         </form>
       </Card>

@@ -36,7 +36,7 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       const data = await loginApi(form.email, form.password);
-      login(data.token, data.user);
+      login(data.accessToken, data.refreshToken, data.user);
       // Apply saved theme on login
       const saved = localStorage.getItem("admin_theme");
       if (saved === "light") document.documentElement.classList.remove("dark");

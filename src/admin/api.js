@@ -1,92 +1,51 @@
-const BASE = "/api";
-
-const getToken = () => localStorage.getItem("admin_token");
-
-const authHeaders = () => ({
-  "Content-Type": "application/json",
-  Authorization: `Bearer ${getToken()}`,
-});
-
-async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, options);
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.message || `Request failed: ${res.status}`);
-  }
-  return data;
-}
+import apiClient from "./apiClient";
 
 // Auth
 export const loginApi = (email, password) =>
-  request("/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
+  apiClient.post("/auth/login", { email, password }).then((res) => res.data);
 
 // Contacts
 export const getContacts = () =>
-  request("/contact", { headers: authHeaders() });
+  apiClient.get("/contact").then((res) => res.data);
 
 export const replyToContact = (id, replyMessage) =>
-  request(`/contact/${id}/reply`, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify({ replyMessage }),
-  });
+  apiClient.post(`/contact/${id}/reply`, { replyMessage }).then((res) => res.data);
 
 // Hire Requests
 export const getHireRequests = () =>
-  request("/hire", { headers: authHeaders() });
+  apiClient.get("/hire").then((res) => res.data);
 
 export const getHireRequest = (id) =>
-  request(`/hire/${id}`, { headers: authHeaders() });
+  apiClient.get(`/hire/${id}`).then((res) => res.data);
 
 export const replyToHire = (id, replyMessage) =>
-  request(`/hire/${id}/reply`, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify({ replyMessage }),
-  });
+  apiClient.post(`/hire/${id}/reply`, { replyMessage }).then((res) => res.data);
 
 export const deleteHireRequest = (id) =>
-  request(`/hire/${id}`, {
-    method: "DELETE",
-    headers: authHeaders(),
-  });
+  apiClient.delete(`/hire/${id}`).then((res) => res.data);
 
 export const submitHireRequest = (data) =>
-  request("/hire", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
+  apiClient.post("/hire", data).then((res) => res.data);
 
 // Dashboard
 export const getDashboardOverview = () =>
-  request("/dashboard/overview", { headers: authHeaders() });
+  apiClient.get("/dashboard/overview").then((res) => res.data);
 
 export const getDashboardStats = (period = "weekly") =>
-  request(`/dashboard/stats?period=${period}`, { headers: authHeaders() });
+  apiClient.get(`/dashboard/stats?period=${period}`).then((res) => res.data);
+
 export const getBlogs = (page = 1, limit = 10) =>
-  request(`/blogs?page=${page}&limit=${limit}`, { headers: authHeaders() });
+  apiClient.get(`/blogs?page=${page}&limit=${limit}`).then((res) => res.data);
 
 export const createBlog = (data) =>
-  request("/blogs", {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify(data),
-  });
+  apiClient.post("/blogs", data).then((res) => res.data);
 
 export const updateBlog = (id, data) =>
-  request(`/blogs/${id}`, {
-    method: "PUT",
-    headers: authHeaders(),
-    body: JSON.stringify(data),
-  });
+  apiClient.put(`/blogs/${id}`, data).then((res) => res.data);
 
 export const deleteBlog = (id) =>
-  request(`/blogs/${id}`, {
-    method: "DELETE",
-    headers: authHeaders(),
-  });
+  apiClient.delete(`/blogs/${id}`).then((res) => res.data);
+
+export const logoutApi = () =>
+  apiClient.post("/auth/logout").then((res) => res.data);
+
