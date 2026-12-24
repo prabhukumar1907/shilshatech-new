@@ -87,7 +87,7 @@ const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
 const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
-import SvelteServicesPage from "./pages/technologies/Svelte";
+const SvelteServicesPage = lazy(() => import("./pages/technologies/Svelte"));
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
