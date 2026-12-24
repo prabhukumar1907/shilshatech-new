@@ -313,7 +313,8 @@ const AdminHeader = ({
                   <Lock className="w-4 h-4 text-slate-400" />
                   Change Password
                 </button>
-                <button
+                
+                {/* <button
                   type="button"
                   onClick={() => {
                     setShowProfileMenu(false);
@@ -323,7 +324,7 @@ const AdminHeader = ({
                 >
                   <ExternalLink className="w-4 h-4 text-slate-400" />
                   View Website
-                </button>
+                </button> */}
               </div>
 
               <div className="p-1.5 border-t border-slate-100 dark:border-white/8">
