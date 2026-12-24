@@ -830,7 +830,8 @@ const ContactUs = () => {
         message: formData.message,
       };
 
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/contact`, {
+      const apiUrl = import.meta.env.DEV ? "/api" : `${import.meta.env.VITE_API_URL}/api`;
+      const res = await fetch(`${apiUrl}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

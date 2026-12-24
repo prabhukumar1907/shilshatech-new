@@ -13,40 +13,59 @@ import {
   Moon,
   Menu,
   ExternalLink,
+  Eye,
+  Check,
+  Trash2,
+  Loader2,
+  X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { logoutApi } from "../api";
+import { logoutApi, getNotifications, getUnreadCount, markAsRead, markAllAsRead, deleteNotification } from "../api";
 
 const BRAND = "#447bbb";
 const BRAND_DARK = "#2d5a9e";
 
-const notifications = [
-  {
-    id: 1,
-    title: "New contact submission",
-    message: "John Doe sent a contact form",
-    time: "2 min ago",
-    icon: MessageSquare,
-    to: "/admin/contacts",
-  },
-  {
-    id: 2,
-    title: "Hire request received",
-    message: "New developer enquiry from Sarah",
-    time: "15 min ago",
-    icon: UserCheck,
-    to: "/admin/hire-requests",
-  },
-  {
-    id: 3,
-    title: "Blog published",
-    message: "Your article is now live",
-    time: "1 hour ago",
-    icon: FileText,
-    to: "/admin/blogs",
-  },
-];
+const formatRelativeTime = (dateString) => {
+  if (!dateString) return "";
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  if (diffDays < 7) return `${diffDays}d ago`;
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+};
+
+const getNotificationIcon = (type) => {
+  switch (type) {
+    case "contact":
+      return MessageSquare;
+    case "hire":
+      return UserCheck;
+    case "blog_view":
+    case "blog_like":
+      return Eye;
+    default:
+      return Bell;
+  }
+};
+
+const getPriorityColor = (priority) => {
+  switch (priority) {
+    case "high":
+      return "bg-red-500";
+    case "medium":
+      return "bg-amber-500";
+    default:
+      return "bg-slate-400";
+  }
+};
 
 const AdminHeader = ({
   currentPage = "Dashboard",
@@ -62,6 +81,10 @@ const AdminHeader = ({
     const s = localStorage.getItem("admin_theme");
     return s ? s === "dark" : true;
   });
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [loadingNotifications, setLoadingNotifications] = useState(false);
+  const [markingAllRead, setMarkingAllRead] = useState(false);
   const notificationsRef = useRef(null);
   const profileRef = useRef(null);
 
@@ -80,6 +103,40 @@ const AdminHeader = ({
     if (dark) document.documentElement.classList.add("dark");
     else document.documentElement.classList.remove("dark");
   }, [dark]);
+
+  // Fetch unread count periodically
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      try {
+        const data = await getUnreadCount();
+        setUnreadCount(data.unreadCount || 0);
+      } catch (error) {
+        console.error("Failed to fetch unread count:", error);
+      }
+    };
+
+    fetchUnreadCount();
+    const interval = setInterval(fetchUnreadCount, 60000); // Poll every 60 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  // Fetch notifications when dropdown opens
+  useEffect(() => {
+    if (showNotifications) {
+      const fetchNotifications = async () => {
+        setLoadingNotifications(true);
+        try {
+          const data = await getNotifications(10, 0, false);
+          setNotifications(data.notifications || []);
+        } catch (error) {
+          console.error("Failed to fetch notifications:", error);
+        } finally {
+          setLoadingNotifications(false);
+        }
+      };
+      fetchNotifications();
+    }
+  }, [showNotifications]);
 
   // Close dropdowns on outside click or Escape
   useEffect(() => {
@@ -133,6 +190,55 @@ const AdminHeader = ({
   const handleChangePassword = () => {
     navigate("/admin/change-password");
     setShowProfileMenu(false);
+  };
+
+  const handleNotificationClick = async (notification) => {
+    try {
+      if (!notification.isRead) {
+        await markAsRead(notification._id);
+        setUnreadCount((prev) => Math.max(0, prev - 1));
+        setNotifications((prev) =>
+          prev.map((n) => (n._id === notification._id ? { ...n, isRead: true } : n))
+        );
+      }
+
+      // Navigate based on notification type
+      if (notification.type === "contact" && notification.relatedId) {
+        navigate(`/admin/contacts`, { state: { selectedId: notification.relatedId } });
+      } else if (notification.type === "hire" && notification.relatedId) {
+        navigate(`/admin/hire-requests`, { state: { selectedId: notification.relatedId } });
+      } else if (notification.type === "blog_view" && notification.relatedId) {
+        navigate(`/admin/blogs`);
+      }
+
+      setShowNotifications(false);
+    } catch (error) {
+      console.error("Failed to mark notification as read:", error);
+    }
+  };
+
+  const handleMarkAllAsRead = async () => {
+    setMarkingAllRead(true);
+    try {
+      await markAllAsRead();
+      setUnreadCount(0);
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    } catch (error) {
+      console.error("Failed to mark all as read:", error);
+    } finally {
+      setMarkingAllRead(false);
+    }
+  };
+
+  const handleDeleteNotification = async (e, id) => {
+    e.stopPropagation();
+    try {
+      await deleteNotification(id);
+      setNotifications((prev) => prev.filter((n) => n._id !== id));
+      setUnreadCount((prev) => Math.max(0, prev - 1));
+    } catch (error) {
+      console.error("Failed to delete notification:", error);
+    }
   };
 
   return (
@@ -198,52 +304,116 @@ const AdminHeader = ({
             }`}
           >
             <Bell className="w-4.5 h-4.5" />
-            <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-[#447bbb] dark:bg-[#7eb2f0] rounded-full ring-2 ring-white dark:ring-[#0f1420]" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full ring-2 ring-white dark:ring-[#0f1420]">
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#131926] rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 overflow-hidden z-50">
+            <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-[#131926] rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 overflow-hidden z-50">
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-white/8">
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Notifications
                   </h3>
                   <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                    Recent activity summary
+                    {unreadCount > 0 ? `${unreadCount} unread` : "All caught up"}
                   </p>
                 </div>
-                <span className="text-[11px] font-semibold text-[#447bbb] dark:text-[#7eb2f0] bg-[#447bbb]/10 dark:bg-[#447bbb]/15 px-2 py-0.5 rounded-full">
-                  {notifications.length} new
-                </span>
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleMarkAllAsRead}
+                    disabled={markingAllRead}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 px-2 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {markingAllRead ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Check className="w-3 h-3" />
+                    )}
+                    Mark all read
+                  </button>
+                )}
               </div>
 
-              <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-white/6">
-                {notifications.map((notif) => (
-                  <button
-                    key={notif.id}
-                    type="button"
-                    onClick={() => {
-                      setShowNotifications(false);
-                      navigate(notif.to);
-                    }}
-                    className="w-full text-left p-3.5 hover:bg-slate-50 dark:hover:bg-white/4 transition-colors cursor-pointer flex items-start gap-3"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0] flex items-center justify-center shrink-0 mt-0.5">
-                      <notif.icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-800 dark:text-slate-200 truncate">
-                        {notif.title}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                        {notif.message}
-                      </p>
-                      <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
-                        {notif.time}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+              <div className="max-h-80 overflow-y-auto">
+                {loadingNotifications ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
+                  </div>
+                ) : notifications.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
+                    <Bell className="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" />
+                    <p className="text-sm text-slate-500 dark:text-slate-400">No notifications yet</p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-slate-100 dark:divide-white/6">
+                    {notifications.map((notif) => {
+                      const NotifIcon = getNotificationIcon(notif.type);
+                      return (
+                        <button
+                          key={notif._id}
+                          type="button"
+                          onClick={() => handleNotificationClick(notif)}
+                          className={`w-full text-left p-3.5 hover:bg-slate-50 dark:hover:bg-white/4 transition-colors cursor-pointer flex items-start gap-3 ${
+                            !notif.isRead ? "bg-[#447bbb]/5 dark:bg-[#447bbb]/10" : ""
+                          }`}
+                        >
+                          <div className="relative shrink-0 mt-0.5">
+                            <div className={`w-8 h-8 rounded-lg ${
+                              !notif.isRead
+                                ? "bg-[#447bbb] text-white"
+                                : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                            } flex items-center justify-center`}>
+                              <NotifIcon className="w-4 h-4" />
+                            </div>
+                            <span className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-[#131926] ${getPriorityColor(notif.priority)}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-start justify-between gap-2">
+                              <p className={`text-sm font-medium truncate ${
+                                !notif.isRead
+                                  ? "text-slate-900 dark:text-white"
+                                  : "text-slate-600 dark:text-slate-300"
+                              }`}>
+                                {notif.title}
+                              </p>
+                              <button
+                                type="button"
+                                onClick={(e) => handleDeleteNotification(e, notif._id)}
+                                className="shrink-0 p-1 rounded hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-colors"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                              {notif.message}
+                            </p>
+                            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+                              {formatRelativeTime(notif.createdAt)}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="px-4 py-2 border-t border-slate-100 dark:border-white/8">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate("/admin/notifications");
+                    setShowNotifications(false);
+                  }}
+                  className="w-full text-center text-xs font-medium text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 py-2 rounded-lg transition-colors cursor-pointer"
+                >
+                  View all notifications
+                </button>
               </div>
             </div>
           )}

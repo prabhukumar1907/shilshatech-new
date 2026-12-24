@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   ExternalLink,
   Lock,
+  Bell,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import logo from "../../assets/shilshalogofinal.webp";
@@ -44,6 +45,12 @@ const navItems = [
     label: "Blog Management",
     icon: FileText,
     desc: "Posts & articles",
+  },
+  {
+    to: "/admin/notifications",
+    label: "Notifications",
+    icon: Bell,
+    desc: "Alerts & updates",
   },
 ];
 

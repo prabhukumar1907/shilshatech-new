@@ -52,3 +52,19 @@ export const logoutApi = () =>
 export const changePasswordApi = (currentPassword, newPassword) =>
   apiClient.post("/auth/change-password", { currentPassword, newPassword }).then((res) => res.data);
 
+// Notifications
+export const getNotifications = (limit = 20, skip = 0, unreadOnly = false) =>
+  apiClient.get(`/notifications?limit=${limit}&skip=${skip}&unreadOnly=${unreadOnly}`).then((res) => res.data);
+
+export const getUnreadCount = () =>
+  apiClient.get("/notifications/unread-count").then((res) => res.data);
+
+export const markAsRead = (id) =>
+  apiClient.put(`/notifications/${id}/read`).then((res) => res.data);
+
+export const markAllAsRead = () =>
+  apiClient.put("/notifications/read-all").then((res) => res.data);
+
+export const deleteNotification = (id) =>
+  apiClient.delete(`/notifications/${id}`).then((res) => res.data);
+
