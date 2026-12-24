@@ -1,51 +1,92 @@
-import { useState } from "react";
-import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, Outlet, useNavigate, useLocation, Link } from "react-router-dom";
 import {
-  LayoutDashboard, MessageSquare, FileText, LogOut,
-  X, ChevronRight, UserCheck, Lock,
-  Sparkles, Crown} from "lucide-react";
+  LayoutDashboard,
+  MessageSquare,
+  FileText,
+  LogOut,
+  X,
+  ChevronRight,
+  UserCheck,
+  ShieldCheck,
+  ExternalLink,
+  Lock,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import logo from "../../assets/shilshalogofinal.webp";
 import AdminHeader from "./AdminHeader";
 import { logoutApi } from "../api";
 
 const BRAND = "#447bbb";
-const BRAND2 = "#2d5a9e";
+const BRAND_DARK = "#2d5a9e";
 
 const navItems = [
-  { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, desc: "Overview & stats", color: "from-blue-500 to-cyan-500" },
-  { to: "/admin/contacts", label: "Contacts", icon: MessageSquare, desc: "Form submissions", color: "from-purple-500 to-pink-500" },
-  { to: "/admin/hire-requests", label: "Hire Requests", icon: UserCheck, desc: "Developer enquiries", color: "from-green-500 to-emerald-500" },
-  { to: "/admin/blogs", label: "Blog Management", icon: FileText, desc: "Posts & articles", color: "from-orange-500 to-red-500" },
+  {
+    to: "/admin/dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    desc: "Overview & metrics",
+  },
+  {
+    to: "/admin/contacts",
+    label: "Contacts",
+    icon: MessageSquare,
+    desc: "Form submissions",
+  },
+  {
+    to: "/admin/hire-requests",
+    label: "Hire Requests",
+    icon: UserCheck,
+    desc: "Developer enquiries",
+  },
+  {
+    to: "/admin/blogs",
+    label: "Blog Management",
+    icon: FileText,
+    desc: "Posts & articles",
+  },
 ];
 
+const getPageMeta = (pathname) => {
+  if (pathname.startsWith("/admin/blogs/new")) {
+    return { title: "New Blog Post", section: "Blog Management", icon: FileText };
+  }
+  if (/^\/admin\/blogs\/[^/]+\/edit/.test(pathname)) {
+    return { title: "Edit Blog Post", section: "Blog Management", icon: FileText };
+  }
+  if (pathname.startsWith("/admin/change-password")) {
+    return { title: "Change Password", section: "Account", icon: Lock };
+  }
+  const matched = navItems.find(
+    (item) => pathname === item.to || pathname.startsWith(`${item.to}/`)
+  );
+  if (matched) {
+    return { title: matched.label, section: "Admin Console", icon: matched.icon };
+  }
+  return { title: "Dashboard", section: "Admin Console", icon: LayoutDashboard };
+};
+
 const AdminLayout = () => {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  // const [dark, setDark] = useState(() => {
-  //   const s = localStorage.getItem("admin_theme");
-  //   return s ? s === "dark" : true;
-  // });
+  const [sidebarOpenPath, setSidebarOpenPath] = useState(null);
+  const sidebarOpen = sidebarOpenPath === location.pathname;
 
-  // Get current page title from navItems
-  const currentPage = navItems.find(item => item.to === location.pathname)?.label || "Dashboard";
+  const openSidebar = () => setSidebarOpenPath(location.pathname);
+  const closeSidebar = () => setSidebarOpenPath(null);
 
-  // const toggleTheme = () => {
-  //   setDark((v) => {
-  //     const next = !v;
-  //     localStorage.setItem("admin_theme", next ? "dark" : "light");
-  //     if (next) document.documentElement.classList.add("dark");
-  //     else document.documentElement.classList.remove("dark");
-  //     return next;
-  //   });
-  // };
+  const pageMeta = getPageMeta(location.pathname);
 
-  // useState(() => {
-  //   if (dark) document.documentElement.classList.add("dark");
-  //   else document.documentElement.classList.remove("dark");
-  // });
+  // Close mobile sidebar on Escape key
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSidebarOpenPath(null);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [sidebarOpen]);
 
   const handleLogout = async () => {
     try {
@@ -59,113 +100,161 @@ const AdminLayout = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-100 dark:bg-[#0e1117] transition-colors">
+    <div className="min-h-screen flex bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white font-['Inter','Open_Sans',sans-serif] transition-colors duration-200">
       {/* Mobile overlay */}
       {sidebarOpen && (
-        <div className="fixed inset-0 bg-black/40 dark:bg-black/60 z-20 lg:hidden backdrop-blur-sm"
-          onClick={() => setSidebarOpen(false)} />
+        <div
+          className="fixed inset-0 bg-slate-950/50 dark:bg-black/65 z-20 lg:hidden backdrop-blur-[2px] transition-opacity"
+          onClick={closeSidebar}
+          aria-hidden="true"
+        />
       )}
 
       {/* ── Sidebar ── */}
-      <aside className={`fixed top-0 left-0 h-full w-64 z-30 flex flex-col
-        bg-white dark:bg-[#131720] border-r border-slate-200 dark:border-white/[0.06]
-        transition-transform duration-300 lg:translate-x-0
-        ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
-
-        {/* Logo */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 dark:border-white/[0.06] shrink-0">
-          <div className="flex flex-col items-center gap-1 flex-1 min-w-0 cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
-            <div className="relative flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#447bbb]/20 to-[#2d5a9e]/20 rounded-lg blur-sm" />
-              <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto object-contain relative z-10" />
+      <aside
+        className={`fixed top-0 left-0 h-full w-64 z-30 flex flex-col
+          bg-white dark:bg-[#0f1420] border-r border-slate-200/80 dark:border-white/8
+          shadow-xl shadow-slate-900/5 lg:shadow-none
+          transition-transform duration-250 ease-out lg:translate-x-0
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+      >
+        {/* Top Logo Header */}
+        <div className="relative flex items-center justify-center px-4 h-16 border-b border-slate-200/70 dark:border-white/8 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate("/admin/dashboard")}
+            className="flex flex-col items-center justify-center gap-0.5 min-w-0 group cursor-pointer"
+            title="Shilsha Technologies Admin"
+          >
+            <div className="inline-flex items-center justify-center bg-white rounded-md px-2 py-0.5 border border-slate-200/70 dark:border-transparent shadow-2xs group-hover:shadow-xs transition-shadow">
+              <img
+                src={logo}
+                alt="Shilsha Technologies"
+                className="h-6 w-auto object-contain"
+              />
             </div>
-            <span className="text-xs font-bold text-slate-800 dark:text-white truncate">
+            <span className="text-[11px] font-bold tracking-tight text-slate-800 dark:text-slate-100 leading-tight truncate">
               Shilsha Technologies
             </span>
-          </div>
-          <button onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg cursor-pointer text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition flex-shrink-0">
+          </button>
+
+          <button
+            type="button"
+            onClick={closeSidebar}
+            aria-label="Close navigation menu"
+            className="lg:hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg cursor-pointer text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/8 transition-colors"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Brand badge */}
-        <div className="px-4 pt-4 pb-2">
-          <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border backdrop-blur-sm shadow-sm"
-            style={{ background: `linear-gradient(135deg, rgba(68,123,187,0.1), rgba(45,90,158,0.05))`, borderColor: "rgba(68,123,187,0.25)" }}>
-            <div className="relative">
-              <div className="absolute inset-0 bg-[#447bbb]/20 rounded-full blur-md" />
-              <Crown className="w-3.5 h-3.5 relative z-10" style={{ color: BRAND }} />
-            </div>
-            <span className="text-xs font-bold tracking-widest uppercase" style={{ color: BRAND }}>
-              Admin Panel
+        {/* Console Status Badge */}
+        <div className="px-4 pt-4 pb-2 shrink-0">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/4 border border-slate-200/70 dark:border-white/8">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)] shrink-0" />
+            <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300">
+              Admin Console
             </span>
-            <Sparkles className="w-3 h-3 ml-auto text-[#447bbb]/60" />
+            <ShieldCheck className="w-3.5 h-3.5 ml-auto text-[#447bbb] dark:text-[#7eb2f0]" />
           </div>
         </div>
 
-        {/* Nav label */}
-        <p className="px-5 pt-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600">
+        {/* Navigation Section */}
+        <p className="px-5 pt-4 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 shrink-0">
           Navigation
         </p>
 
-        {/* Nav items */}
-        <nav className="flex-1 px-3 space-y-1 overflow-y-auto pb-4">
-          {navItems.map(({ to, label, icon: Icon, desc, color }) => (
-            <NavLink key={to} to={to} onClick={() => setSidebarOpen(false)}>
+        <nav className="flex-1 px-3 space-y-1 overflow-y-auto pb-4" aria-label="Admin navigation">
+          {navItems.map(({ to, label, icon: Icon, desc }) => (
+            <NavLink key={to} to={to} onClick={closeSidebar} className="block">
               {({ isActive }) => (
                 <div
-                  className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer group
-                    ${isActive ? "text-white shadow-lg shadow-[#447bbb]/25" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white"}`}
-                  style={isActive ? { background: `linear-gradient(135deg, ${BRAND}, ${BRAND2})` } : {}}
+                  className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 cursor-pointer group ${
+                    isActive
+                      ? "text-white shadow-md shadow-[#447bbb]/25"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                  style={
+                    isActive
+                      ? {
+                          background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                        }
+                      : undefined
+                  }
                 >
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-200
-                    ${isActive ? "bg-white/20 shadow-inner" : `bg-gradient-to-br ${color} bg-opacity-10`}`}>
-                    <Icon className={`w-4 h-4 transition ${isActive ? "text-white" : "text-white"}`} />
+                  <div
+                    className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors ${
+                      isActive
+                        ? "bg-white/18 text-white"
+                        : "bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 group-hover:text-[#447bbb] dark:group-hover:text-[#7eb2f0] group-hover:bg-[#447bbb]/10 dark:group-hover:bg-[#447bbb]/15"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className={`text-sm font-semibold truncate ${isActive ? "text-white" : ""}`}>{label}</p>
-                    <p className={`text-[10px] truncate ${isActive ? "text-white/70" : "text-slate-400 dark:text-slate-600"}`}>{desc}</p>
+                    <p
+                      className={`text-sm font-semibold truncate leading-tight ${
+                        isActive ? "text-white" : ""
+                      }`}
+                    >
+                      {label}
+                    </p>
+                    <p
+                      className={`text-[11px] truncate mt-0.5 leading-tight ${
+                        isActive
+                          ? "text-white/75"
+                          : "text-slate-400 dark:text-slate-500"
+                      }`}
+                    >
+                      {desc}
+                    </p>
                   </div>
-                  {isActive && <ChevronRight className="w-4 h-4 text-white/80 shrink-0" />}
+                  {isActive && (
+                    <ChevronRight className="w-4 h-4 text-white/80 shrink-0" />
+                  )}
                 </div>
               )}
             </NavLink>
           ))}
         </nav>
 
-        {/* Divider */}
-        <div className="mx-4 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-white/[0.06] to-transparent" />
+        {/* Bottom Actions */}
+        <div className="p-3 border-t border-slate-200/70 dark:border-white/8 space-y-1 shrink-0">
+          <Link
+            to="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
+            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 shrink-0">
+              <ExternalLink className="w-4 h-4" />
+            </span>
+            <span className="truncate">View website</span>
+          </Link>
 
-        {/* Bottom section */}
-        <div className="p-4 space-y-2">
-          {/* Theme toggle */}
-          {/* <button onClick={toggleTheme}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white transition-all duration-200 hover:scale-[1.02]">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06] group-hover:bg-slate-200 dark:group-hover:bg-white/[0.1] transition">
-              {dark ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-500" />}
-            </div>
-            {dark ? "Light mode" : "Dark mode"}
-          </button> */}
-
-          {/* Logout */}
-          <button onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-all duration-200">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/[0.06]">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-colors group"
+          >
+            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 group-hover:bg-red-100/80 dark:group-hover:bg-red-500/15 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors shrink-0">
               <LogOut className="w-4 h-4" />
-            </div>
-            Sign out
+            </span>
+            <span className="truncate">Sign out</span>
           </button>
         </div>
       </aside>
 
-      {/* ── Main area ── */}
-      <div className="flex-1 flex flex-col lg:ml-64 min-w-0">
-        {/* Header */}
-        <AdminHeader currentPage={currentPage} onMenuClick={() => setSidebarOpen(true)} />
+      {/* ── Main Content Area ── */}
+      <div className="flex-1 flex flex-col lg:ml-64 min-w-0 min-h-screen">
+        <AdminHeader
+          currentPage={pageMeta.title}
+          pageSection={pageMeta.section}
+          PageIcon={pageMeta.icon}
+          onMenuClick={openSidebar}
+        />
 
-        {/* Page content */}
-        <main className="flex-1 p-5 md:p-7 overflow-y-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-7 overflow-y-auto">
           <Outlet />
         </main>
       </div>
