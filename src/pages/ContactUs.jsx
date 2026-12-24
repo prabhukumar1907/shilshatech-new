@@ -129,6 +129,7 @@ const LazyMap = memo(function LazyMap() {
 
 const CountrySelector = memo(function CountrySelector({
   loadingCountries,
+  submitting,
   selectedCountry,
   countrySearch,
   isDropdownOpen,
@@ -146,7 +147,9 @@ const CountrySelector = memo(function CountrySelector({
       <button
         type="button"
         onClick={onToggle}
-        disabled={loadingCountries}
+        disabled={loadingCountries || submitting}
+        aria-expanded={isDropdownOpen}
+        aria-haspopup="listbox"
         className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm transition-all hover:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:hover:border-slate-600"
       >
         <span className="flex min-w-0 items-center gap-2">
@@ -174,6 +177,7 @@ const CountrySelector = memo(function CountrySelector({
             type="text"
             value={countrySearch}
             onChange={onSearch}
+            disabled={submitting}
             autoFocus
             placeholder="Search country..."
             className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-400 dark:border-slate-700 dark:bg-slate-950"
@@ -185,6 +189,7 @@ const CountrySelector = memo(function CountrySelector({
                 <button
                   key={`${item.code}-${item.name}`}
                   type="button"
+                  disabled={submitting}
                   onClick={() => onSelect(item)}
                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${
                     selectedCountry?.name === item.name
@@ -403,7 +408,7 @@ const ContactForm = memo(function ContactForm({
           <button
             type="button"
             onClick={onReset}
-            className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#276ea5] to-[#1d4ed8] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 cursor-pointer"
+            className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-[#276ea5] to-[#1d4ed8] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 cursor-pointer"
           >
             <Send size={16} className="transition-transform group-hover:translate-x-1" />
             Send another message
@@ -440,7 +445,11 @@ const ContactForm = memo(function ContactForm({
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-5">
+      <form
+        onSubmit={onSubmit}
+        className="space-y-5"
+        aria-busy={submitting}
+      >
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
@@ -455,6 +464,7 @@ const ContactForm = memo(function ContactForm({
               maxLength={100}
               value={formData.name}
               onChange={onChange}
+              disabled={submitting}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
             />
             {formData.name && /\d/.test(formData.name) && (
@@ -475,6 +485,7 @@ const ContactForm = memo(function ContactForm({
               maxLength={254}
               value={formData.email}
               onChange={onChange}
+              disabled={submitting}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
             />
           </div>
@@ -483,6 +494,7 @@ const ContactForm = memo(function ContactForm({
         <div className="grid gap-4 md:grid-cols-2">
           <CountrySelector
             loadingCountries={loadingCountries}
+            submitting={submitting}
             selectedCountry={selectedCountry}
             countrySearch={countrySearch}
             isDropdownOpen={isDropdownOpen}
@@ -511,6 +523,7 @@ const ContactForm = memo(function ContactForm({
                 maxLength={selectedCountry?.code === "IN" || selectedCountry?.name === "India" ? 10 : 15}
                 value={formData.phone}
                 onChange={onChange}
+                disabled={submitting}
                 className="w-full bg-transparent px-3.5 py-3 text-sm outline-none dark:text-white"
               />
             </div>
@@ -529,6 +542,7 @@ const ContactForm = memo(function ContactForm({
             maxLength={150}
             value={formData.subject}
             onChange={onChange}
+            disabled={submitting}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
           />
         </div>
@@ -547,6 +561,7 @@ const ContactForm = memo(function ContactForm({
             maxLength={2000}
             value={formData.message}
             onChange={onChange}
+            disabled={submitting}
             className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950"
           />
           <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
@@ -572,7 +587,8 @@ const ContactForm = memo(function ContactForm({
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || loadingCountries}
+            aria-busy={submitting}
             className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-linear-to-r from-[#276ea5] to-[#1d4ed8] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {submitting ? (
@@ -581,7 +597,7 @@ const ContactForm = memo(function ContactForm({
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                 </svg>
-                Sending…
+                Sending your message...
               </>
             ) : (
               <>
@@ -594,6 +610,16 @@ const ContactForm = memo(function ContactForm({
             )}
           </button>
         </div>
+
+        {submitting && (
+          <p
+            className="text-center text-xs text-slate-500 dark:text-slate-400"
+            role="status"
+            aria-live="polite"
+          >
+            Please wait while we send your message. Do not close this page.
+          </p>
+        )}
       </form>
     </div>
   );
@@ -619,6 +645,7 @@ const ContactUs = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const submissionLockRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -740,6 +767,10 @@ const ContactUs = () => {
 
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
+
+    // Prevent duplicate submissions before React updates the submitting state.
+    if (submissionLockRef.current) return;
+
     setSubmitError("");
 
     // Validate name - should not contain numbers
@@ -785,7 +816,9 @@ const ContactUs = () => {
       return;
     }
 
+    submissionLockRef.current = true;
     setSubmitting(true);
+
     try {
       const payload = {
         name: formData.name,
@@ -813,6 +846,7 @@ const ContactUs = () => {
     } catch (err) {
       setSubmitError(err.message || "Failed to send message. Please try again.");
     } finally {
+      submissionLockRef.current = false;
       setSubmitting(false);
     }
   }, [formData, selectedCountry, validatePhone]);
@@ -965,10 +999,6 @@ const ContactUs = () => {
             </motion.div>
           </div>
         </section>
-
-        {/* ---------------------------------------------------------------- */}
-        {/* Main Contact Area                                                 */}
-        {/* ---------------------------------------------------------------- */}
 
         <section className="relative px-5 pb-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
