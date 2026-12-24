@@ -382,7 +382,7 @@ const ContactForm = memo(function ContactForm({
   submitting,
   submitted,
   submitError,
-  validatePhone,
+  onReset,
 }) {
   if (submitted) {
     return (
@@ -400,6 +400,14 @@ const ContactForm = memo(function ContactForm({
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             We typically respond within 24 hours
           </div>
+          <button
+            type="button"
+            onClick={onReset}
+            className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#276ea5] to-[#1d4ed8] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all hover:-translate-y-0.5 hover:shadow-blue-500/30 active:translate-y-0 cursor-pointer"
+          >
+            <Send size={16} className="transition-transform group-hover:translate-x-1" />
+            Send another message
+          </button>
         </div>
       </div>
     );
@@ -434,27 +442,42 @@ const ContactForm = memo(function ContactForm({
 
       <form onSubmit={onSubmit} className="space-y-5">
         <div className="grid gap-4 md:grid-cols-2">
-          <InputField
-            label="Your Name"
-            type="text"
-            name="name"
-            placeholder="Enter your name"
-            required
-            autoComplete="name"
-            value={formData.name}
-            onChange={onChange}
-          />
+          <div>
+            <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              Your Name <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your name"
+              required
+              autoComplete="name"
+              maxLength={100}
+              value={formData.name}
+              onChange={onChange}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
+            />
+            {formData.name && /\d/.test(formData.name) && (
+              <p className="mt-1 text-[10px] text-red-500">Name should not contain numbers</p>
+            )}
+          </div>
 
-          <InputField
-            label="Email Address"
-            type="email"
-            name="email"
-            placeholder="john@example.com"
-            required
-            autoComplete="email"
-            value={formData.email}
-            onChange={onChange}
-          />
+          <div>
+            <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+              Email Address <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              placeholder="john@example.com"
+              required
+              autoComplete="email"
+              maxLength={254}
+              value={formData.email}
+              onChange={onChange}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
+            />
+          </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -471,7 +494,7 @@ const ContactForm = memo(function ContactForm({
 
           <div>
             <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-              Phone Number
+              Phone Number <span className="text-red-500">*</span>
             </label>
 
             <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-all focus-within:border-[#276ea5] focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:focus-within:bg-slate-950">
@@ -494,19 +517,25 @@ const ContactForm = memo(function ContactForm({
           </div>
         </div>
 
-        <InputField
-          label="Project Subject"
-          type="text"
-          name="subject"
-          placeholder="App / Web Development"
-          required
-          value={formData.subject}
-          onChange={onChange}
-        />
+        <div>
+          <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+            Project Subject <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            name="subject"
+            placeholder="App / Web Development"
+            required
+            maxLength={150}
+            value={formData.subject}
+            onChange={onChange}
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:hover:border-slate-600 dark:focus:bg-slate-950"
+          />
+        </div>
 
         <div>
           <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-            Your Message
+            Your Message <span className="text-red-500">*</span>
           </label>
 
           <textarea
@@ -514,10 +543,18 @@ const ContactForm = memo(function ContactForm({
             rows={4}
             placeholder="Tell us about your project goals, scope, budget, and timeline..."
             required
+            minLength={20}
+            maxLength={2000}
             value={formData.message}
             onChange={onChange}
             className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#276ea5] focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white dark:focus:bg-slate-950"
           />
+          <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
+            <span>Minimum 20 characters</span>
+            <span className={formData.message.length < 20 ? "text-red-500" : formData.message.length > 1800 ? "text-amber-500" : ""}>
+              {formData.message.length} / 2000
+            </span>
+          </div>
         </div>
 
         {submitError && (
@@ -705,6 +742,19 @@ const ContactUs = () => {
     e.preventDefault();
     setSubmitError("");
 
+    // Validate name - should not contain numbers
+    if (/\d/.test(formData.name)) {
+      setSubmitError("Name should not contain numbers.");
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setSubmitError("Please enter a valid email address.");
+      return;
+    }
+
     if (!validatePhone(formData.phone)) {
       const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
       setSubmitError(
@@ -712,6 +762,26 @@ const ContactUs = () => {
           ? "Please enter a valid 10-digit mobile number for India."
           : "Please enter a valid phone number (7–15 digits)."
       );
+      return;
+    }
+
+    if (formData.message.length < 20) {
+      setSubmitError("Message must be at least 20 characters long.");
+      return;
+    }
+
+    if (formData.message.length > 2000) {
+      setSubmitError("Message must not exceed 2000 characters.");
+      return;
+    }
+
+    if (formData.subject.length < 3) {
+      setSubmitError("Subject must be at least 3 characters long.");
+      return;
+    }
+
+    if (formData.subject.length > 150) {
+      setSubmitError("Subject must not exceed 150 characters.");
       return;
     }
 
@@ -746,6 +816,20 @@ const ContactUs = () => {
       setSubmitting(false);
     }
   }, [formData, selectedCountry, validatePhone]);
+
+  const handleReset = useCallback(() => {
+    setFormData({
+      name: "",
+      email: "",
+      country: selectedCountry?.name || "",
+      dialCode: selectedCountry?.dial_code || "+91",
+      phone: "",
+      subject: "",
+      message: "",
+    });
+    setSubmitted(false);
+    setSubmitError("");
+  }, [selectedCountry]);
 
   return (
     <>
@@ -925,7 +1009,7 @@ const ContactUs = () => {
                   submitting={submitting}
                   submitted={submitted}
                   submitError={submitError}
-                  validatePhone={validatePhone}
+                  onReset={handleReset}
                 />
               </motion.div>
             </div>

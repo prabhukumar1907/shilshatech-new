@@ -74,7 +74,7 @@ const AdminLayout = () => {
 
         {/* Logo */}
         <div className="flex items-center justify-between px-5 h-16 border-b border-slate-100 dark:border-white/[0.06] shrink-0">
-          <div className="flex flex-col items-center gap-1 flex-1 min-w-0">
+          <div className="flex flex-col items-center gap-1 flex-1 min-w-0 cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
             <div className="relative flex-shrink-0">
               <div className="absolute inset-0 bg-gradient-to-r from-[#447bbb]/20 to-[#2d5a9e]/20 rounded-lg blur-sm" />
               <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto object-contain relative z-10" />

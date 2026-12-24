@@ -123,7 +123,7 @@ const AdminLogin = () => {
           <div className="max-w-lg w-full space-y-6 lg:space-y-8">
             {/* Logo with Glow */}
             <div className="text-center shrink-0">
-              <div className="inline-flex items-center justify-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl p-4 lg:p-5 shadow-2xl relative group">
+              <div className="inline-flex items-center justify-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl p-4 lg:p-5 shadow-2xl relative group cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
                 <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <img src={logo} alt="Shilsha Technologies" className="h-12 lg:h-14 w-auto relative z-10" />
               </div>
@@ -214,7 +214,7 @@ const AdminLogin = () => {
         <div className="w-full max-w-md relative z-10">
           {/* Mobile Logo */}
           <div className="lg:hidden text-center mb-6 shrink-0">
-            <div className="inline-flex items-center justify-center mb-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-3 shadow-lg">
+            <div className="inline-flex items-center justify-center mb-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-3 shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
               <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto" />
             </div>
             <div className="flex items-center justify-center gap-2 mb-2">
