@@ -17,7 +17,6 @@ const navItems = [
   { to: "/admin/contacts", label: "Contacts", icon: MessageSquare, desc: "Form submissions", color: "from-purple-500 to-pink-500" },
   { to: "/admin/hire-requests", label: "Hire Requests", icon: UserCheck, desc: "Developer enquiries", color: "from-green-500 to-emerald-500" },
   { to: "/admin/blogs", label: "Blog Management", icon: FileText, desc: "Posts & articles", color: "from-orange-500 to-red-500" },
-  { to: "/admin/change-password", label: "Change Password", icon: Lock, desc: "Security settings", color: "from-slate-500 to-slate-600" },
 ];
 
 const AdminLayout = () => {
