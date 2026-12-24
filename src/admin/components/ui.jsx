@@ -233,6 +233,86 @@ export const RepliedBlock = ({ message, repliedAt }) => (
   </div>
 );
 
+/* ── Conversation Thread ─────────────────────────────────────────── */
+export const ConversationThread = ({ replies, originalMessage, originalSender = "User" }) => {
+  const formatTime = (date) => {
+    if (!date) return "";
+    const d = new Date(date);
+    const now = new Date();
+    const diffMs = now - d;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  };
+
+  const getInitials = (name) => {
+    if (!name) return "?";
+    return name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+  };
+
+  if (!replies || replies.length === 0) {
+    return (
+      <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/8">
+        <p className="text-xs text-slate-400 dark:text-slate-500 text-center py-4">
+          No replies yet
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/8 space-y-3">
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+        Conversation
+      </p>
+      {replies.map((reply, idx) => {
+        const isAdmin = reply.sender === "admin";
+        return (
+          <div
+            key={idx}
+            className={`flex gap-3 ${isAdmin ? "flex-row" : "flex-row-reverse"}`}
+          >
+            <div
+              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-bold ${
+                isAdmin
+                  ? "bg-[#447bbb] text-white"
+                  : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+              }`}
+            >
+              {getInitials(reply.senderName)}
+            </div>
+            <div className={`flex-1 max-w-[85%] ${isAdmin ? "text-left" : "text-right"}`}>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  {reply.senderName}
+                </span>
+                <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                  {formatTime(reply.createdAt)}
+                </span>
+              </div>
+              <div
+                className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                  isAdmin
+                    ? "bg-[#447bbb]/10 dark:bg-[#447bbb]/20 text-slate-800 dark:text-slate-200 rounded-tl-none"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-tr-none"
+                }`}
+              >
+                {reply.message}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 /* ── Textarea ───────────────────────────────────────────────────── */
 export const Textarea = ({ ...props }) => (
   <textarea

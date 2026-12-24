@@ -26,6 +26,7 @@ import {
   ModalFooter,
   DetailField,
   RepliedBlock,
+  ConversationThread,
   Btn,
   Textarea,
 } from "../components/ui";
@@ -337,8 +338,17 @@ const Contacts = () => {
       const updated = data.contact || {
         ...selected,
         isReplied: true,
-        repliedAt: new Date().toISOString(),
-        replyMessage: replyText.trim(),
+        lastReplyAt: new Date().toISOString(),
+        replies: [
+          ...(selected.replies || []),
+          {
+            message: replyText.trim(),
+            sender: "admin",
+            senderName: "Shilsha Tech",
+            senderEmail: "admin@shilshatech.com",
+            createdAt: new Date().toISOString(),
+          },
+        ],
       };
       setContacts((prev) =>
         prev.map((c) => (c._id === selected._id ? updated : c))
@@ -704,55 +714,51 @@ const Contacts = () => {
                 </p>
               </div>
             )}
-            {selected.isReplied && selected.replyMessage && (
+            {selected.replies && selected.replies.length > 0 ? (
+              <ConversationThread replies={selected.replies} />
+            ) : selected.isReplied && selected.replyMessage ? (
               <RepliedBlock
                 message={selected.replyMessage}
                 repliedAt={selected.repliedAt}
               />
-            )}
+            ) : null}
           </ModalBody>
           <ModalFooter>
-            {selected.isReplied ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 text-center py-1">
-                A reply has already been sent for this contact.
-              </p>
-            ) : (
-              <div className="space-y-3">
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Reply to {selected.email}
-                </label>
-                <Textarea
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  rows={3}
-                  placeholder="Write your reply here…"
-                />
-                {replyError && (
-                  <p className="text-red-500 text-xs">{replyError}</p>
-                )}
-                <div className="flex gap-2 pt-1">
-                  <Btn variant="outline" className="flex-1" onClick={closeModal}>
-                    Cancel
-                  </Btn>
-                  <Btn
-                    variant="primary"
-                    className="flex-1"
-                    onClick={handleReply}
-                    disabled={replying || !replyText.trim()}
-                  >
-                    {replying ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Sending…
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" /> Send Reply
-                      </>
-                    )}
-                  </Btn>
-                </div>
+            <div className="space-y-3 w-full">
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Reply to {selected.email}
+              </label>
+              <Textarea
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                rows={3}
+                placeholder="Write your reply here…"
+              />
+              {replyError && (
+                <p className="text-red-500 text-xs">{replyError}</p>
+              )}
+              <div className="flex gap-2 pt-1">
+                <Btn variant="outline" className="flex-1" onClick={closeModal}>
+                  Close
+                </Btn>
+                <Btn
+                  variant="primary"
+                  className="flex-1"
+                  onClick={handleReply}
+                  disabled={replying || !replyText.trim()}
+                >
+                  {replying ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" /> Send Reply
+                    </>
+                  )}
+                </Btn>
               </div>
-            )}
+            </div>
           </ModalFooter>
         </Modal>
       )}

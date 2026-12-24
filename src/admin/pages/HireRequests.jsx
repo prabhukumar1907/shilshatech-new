@@ -34,6 +34,7 @@ import {
   ModalFooter,
   DetailField,
   RepliedBlock,
+  ConversationThread,
   Btn,
   Textarea,
 } from "../components/ui";
@@ -421,8 +422,17 @@ const HireRequests = () => {
       const updated = data.hireRequest || {
         ...selected,
         isReplied: true,
-        repliedAt: new Date().toISOString(),
-        replyMessage: replyText.trim(),
+        lastReplyAt: new Date().toISOString(),
+        replies: [
+          ...(selected.replies || []),
+          {
+            message: replyText.trim(),
+            sender: "admin",
+            senderName: "Shilsha Tech",
+            senderEmail: "admin@shilshatech.com",
+            createdAt: new Date().toISOString(),
+          },
+        ],
       };
       setSelected(updated);
       setAllRequests((prev) =>
@@ -872,74 +882,61 @@ const HireRequests = () => {
                     </p>
                   </div>
                 )}
-                {selected.isReplied && selected.replyMessage && (
+                {selected.replies && selected.replies.length > 0 ? (
+                  <ConversationThread replies={selected.replies} />
+                ) : selected.isReplied && selected.replyMessage ? (
                   <RepliedBlock
                     message={selected.replyMessage}
                     repliedAt={selected.repliedAt}
                   />
-                )}
+                ) : null}
               </>
             )}
           </ModalBody>
           <ModalFooter>
-            {selected.isReplied ? (
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs text-slate-400 dark:text-slate-500">
-                  A reply has already been sent.
-                </p>
+            <div className="space-y-3 w-full">
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Reply to {selected.businessEmail}
+              </label>
+              <Textarea
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                rows={3}
+                placeholder="Write your reply here…"
+              />
+              {replyError && (
+                <p className="text-red-500 text-xs">{replyError}</p>
+              )}
+              <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(selected)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors"
+                  aria-label="Delete request"
+                  className="p-2.5 rounded-xl cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
                 >
-                  <Trash2 className="w-3.5 h-3.5" /> Delete
+                  <Trash2 className="w-4 h-4" />
                 </button>
+                <Btn variant="outline" className="flex-1" onClick={closeModal}>
+                  Close
+                </Btn>
+                <Btn
+                  variant="primary"
+                  className="flex-1"
+                  onClick={handleReply}
+                  disabled={replying || !replyText.trim()}
+                >
+                  {replying ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" /> Send Reply
+                    </>
+                  )}
+                </Btn>
               </div>
-            ) : (
-              <div className="space-y-3">
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  Reply to {selected.businessEmail}
-                </label>
-                <Textarea
-                  value={replyText}
-                  onChange={(e) => setReplyText(e.target.value)}
-                  rows={3}
-                  placeholder="Write your reply here…"
-                />
-                {replyError && (
-                  <p className="text-red-500 text-xs">{replyError}</p>
-                )}
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDelete(selected)}
-                    aria-label="Delete request"
-                    className="p-2.5 rounded-xl cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                  <Btn variant="outline" className="flex-1" onClick={closeModal}>
-                    Cancel
-                  </Btn>
-                  <Btn
-                    variant="primary"
-                    className="flex-1"
-                    onClick={handleReply}
-                    disabled={replying || !replyText.trim()}
-                  >
-                    {replying ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Sending…
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" /> Send Reply
-                      </>
-                    )}
-                  </Btn>
-                </div>
-              </div>
-            )}
+            </div>
           </ModalFooter>
         </Modal>
       )}
