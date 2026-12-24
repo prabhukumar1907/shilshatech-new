@@ -223,7 +223,7 @@ const ContactCard = ({ contact, onOpen }) => (
       {/* Message excerpt */}
       {contact.message && (
         <div className="bg-slate-50 dark:bg-white/3 rounded-xl px-3 py-2.5 border border-slate-100 dark:border-white/6 mb-4">
-          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed break-words">
+          <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed wrap-break-word">
             {contact.message}
           </p>
         </div>
@@ -590,7 +590,7 @@ const Contacts = () => {
                   <tr
                     key={c._id}
                     className={`hover:bg-slate-50/80 dark:hover:bg-white/3 transition-colors ${
-                      !c.isRead ? "bg-[#447bbb]/[0.03] dark:bg-[#447bbb]/[0.05]" : ""
+                      !c.isRead ? "bg-[#447bbb]/3 dark:bg-[#447bbb]/5" : ""
                     }`}
                   >
                     <td className="px-5 py-3.5">
