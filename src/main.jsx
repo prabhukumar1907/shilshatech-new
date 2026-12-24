@@ -8,7 +8,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 // Enable StrictMode only in development to catch potential issues
 // Disable in production to reduce main-thread work overhead
-const isDevelopment = import.meta.env.VITE_APP_MODE === "development";
+const isDevelopment = import.meta.env.VITE_APP_MODE === "dev";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   isDevelopment ? (

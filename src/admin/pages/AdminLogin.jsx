@@ -1,22 +1,46 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Lock, Mail, Loader2, ShieldCheck, ArrowRight, Shield, BarChart3, Globe, Users, FileText, TrendingUp, Layers, Sparkles, Star, ChevronRight, Cloud, Database, Server } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Loader2,
+  AlertCircle,
+  ArrowRight,
+  ArrowLeft,
+  ShieldCheck,
+  FileText,
+  MessageSquare,
+  UserCheck,
+  Sun,
+  Moon,
+} from "lucide-react";
 import { loginApi } from "../api";
 import { useAuth } from "../context/AuthContext";
 import logo from "../../assets/shilshalogofinal.webp";
 
-/* ── Brand & Gradients ── */
-const BRAND  = "#447bbb";
-const BRAND2 = "#2d5a9e";
-const BRAND3 = "#1e3a5f";
+/* ── Brand Colors ── */
+const BRAND = "#447bbb";
+const BRAND_DARK = "#2d5a9e";
 
-const GRADIENTS = {
-  primary: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND2} 50%, ${BRAND3} 100%)`,
-  primarySoft: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND2} 100%)`,
-  leftPanel: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND2} 30%, ${BRAND3} 60%, #0f1f33 100%)`,
-  accent: `linear-gradient(135deg, #f59e0b 0%, #d97706 100%)`,
-  glass: `linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%)`,
-};
+const modules = [
+  {
+    icon: MessageSquare,
+    label: "Contacts",
+    detail: "Manage client enquiries",
+  },
+  {
+    icon: UserCheck,
+    label: "Hire Requests",
+    detail: "Track developer leads",
+  },
+  {
+    icon: FileText,
+    label: "Blog CMS",
+    detail: "Publish & edit articles",
+  },
+];
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -26,9 +50,28 @@ const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("admin_theme");
+    return saved ? saved === "dark" : true;
+  });
 
-  const handleChange = (e) =>
+  useEffect(() => {
+    if (isDark) document.documentElement.classList.add("dark");
+    else document.documentElement.classList.remove("dark");
+  }, [isDark]);
+
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      localStorage.setItem("admin_theme", next ? "dark" : "light");
+      return next;
+    });
+  };
+
+  const handleChange = (e) => {
+    if (error) setError("");
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,274 +86,366 @@ const AdminLogin = () => {
       else document.documentElement.classList.add("dark");
       navigate("/admin/dashboard", { replace: true });
     } catch (err) {
-      const errorMessage = err.response?.data?.message || err.message || "Invalid credentials";
+      const errorMessage =
+        err.response?.data?.message || err.message || "Invalid email or password";
       setError(errorMessage);
     } finally {
       setLoading(false);
     }
   };
 
-  const inputCls = "w-full bg-slate-50/80 dark:bg-slate-800/60 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#447bbb]/40 focus:border-[#447bbb] transition shadow-sm";
+  const inputCls =
+    "w-full h-11 bg-slate-50/90 dark:bg-[#0b101b] border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl pl-10 pr-4 text-sm outline-none transition-all duration-150 focus:bg-white dark:focus:bg-[#101726] focus:border-[#447bbb] focus:ring-4 focus:ring-[#447bbb]/15";
 
   return (
-    <>
-      {/* Custom Animations */}
+    <div className="h-screen overflow-hidden w-full flex bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white font-['Inter','Open_Sans',sans-serif] transition-colors duration-200">
       <style>{`
-        @keyframes gradientShift {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
-          50% { transform: translateY(-20px) translateX(10px); opacity: 0.6; }
-        }
-        @keyframes spin-slow {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes shake {
+        @keyframes loginShake {
           0%, 100% { transform: translateX(0); }
-          10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-          20%, 40%, 60%, 80% { transform: translateX(5px); }
+          20%, 60% { transform: translateX(-4px); }
+          40%, 80% { transform: translateX(4px); }
         }
-        .animate-gradient {
-          animation: gradientShift 15s ease infinite;
-        }
-        .animate-float {
-          animation: float 8s ease-in-out infinite;
-        }
-        .animate-spin-slow {
-          animation: spin-slow 20s linear infinite;
-        }
-        .animate-shake {
-          animation: shake 0.5s ease-in-out;
+        .login-shake {
+          animation: loginShake 0.35s ease-in-out;
         }
       `}</style>
 
-      <div className="h-screen bg-gradient-to-br from-slate-100 via-slate-50 to-blue-50 dark:from-slate-950 dark:via-slate-900 dark:to-blue-950/30 flex overflow-hidden">
-      {/* Left Panel - Content */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {/* Animated Gradient Background */}
-        <div className="absolute inset-0 animate-gradient" style={{ 
-          background: GRADIENTS.leftPanel,
-          backgroundSize: '200% 200%',
-          animation: 'gradientShift 15s ease infinite'
-        }} />
+      {/* ── Left Brand Showcase Panel ── */}
+      <aside className="hidden lg:flex lg:w-[52%] xl:w-[54%] h-full relative overflow-hidden flex-col justify-between p-7 xl:p-11 text-white bg-[#091426]">
+        {/* Architectural background layers */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `
+              radial-gradient(circle at 14% 16%, rgba(68, 123, 187, 0.42) 0%, transparent 46%),
+              radial-gradient(circle at 86% 84%, rgba(37, 99, 235, 0.24) 0%, transparent 50%),
+              radial-gradient(circle at 72% 20%, rgba(126, 178, 240, 0.14) 0%, transparent 40%),
+              linear-gradient(155deg, #091426 0%, #0e213d 52%, #08111f 100%)
+            `,
+          }}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.18]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+            maskImage:
+              "radial-gradient(ellipse 82% 76% at 50% 46%, black 32%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 82% 76% at 50% 46%, black 32%, transparent 100%)",
+          }}
+        />
+        {/* Subtle right edge divider glow */}
+        <div className="absolute inset-y-0 right-0 w-px bg-linear-to-b from-transparent via-white/15 to-transparent pointer-events-none" />
 
-        {/* Decorative Animated Circles */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-gradient-to-br from-yellow-400/20 to-orange-500/10 blur-3xl animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute -bottom-40 -right-40 w-[30rem] h-[30rem] rounded-full bg-gradient-to-br from-blue-400/20 to-purple-500/10 blur-3xl animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-        <div className="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-gradient-to-br from-cyan-400/15 to-teal-500/10 blur-2xl animate-pulse" style={{ animationDuration: '12s', animationDelay: '4s' }} />
-
-        {/* Floating Particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-1 h-1 bg-white/30 rounded-full animate-float"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${5 + Math.random() * 10}s`
-              }}
+        {/* Top Bar: Logo + Console Badge */}
+        <div className="relative z-10 flex items-center justify-between gap-4 shrink-0">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-lg shadow-black/25 hover:shadow-xl transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            title="Go to Shilsha Technologies website"
+          >
+            <img
+              src={logo}
+              alt="Shilsha Technologies"
+              className="h-7 w-auto object-contain"
             />
-          ))}
+          </button>
+
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 border border-white/[0.14] backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" />
+            <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-200">
+              Admin Console
+            </span>
+          </div>
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 flex flex-col justify-center items-center p-8 lg:p-12 text-white h-full">
-          <div className="max-w-lg w-full space-y-6 lg:space-y-8">
-            {/* Logo with Glow */}
-            <div className="text-center shrink-0">
-              <div className="inline-flex items-center justify-center bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl p-4 lg:p-5 shadow-2xl relative group cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <img src={logo} alt="Shilsha Technologies" className="h-12 lg:h-14 w-auto relative z-10" />
+        {/* Center Hero + Compact Dashboard Preview */}
+        <div className="relative z-10 my-auto py-4 max-w-xl w-full">
+          <h1 className="text-[28px] xl:text-[38px] font-bold tracking-tight leading-[1.14] text-white">
+            One workspace to run your{" "}
+            <span className="bg-linear-to-r from-[#8dc0f8] to-[#5d9be8] bg-clip-text text-transparent">
+              digital operations
+            </span>
+            .
+          </h1>
+          <p className="mt-2.5 xl:mt-3.5 text-sm xl:text-[15px] leading-relaxed text-slate-300/90 max-w-md">
+            Review enquiries, coordinate developer hire requests, and publish
+            content across Shilsha Technologies from one secure portal.
+          </p>
+
+          {/* Stylized Dashboard Preview Card */}
+          <div className="mt-6 xl:mt-8 rounded-2xl border border-white/12 bg-white/5 backdrop-blur-xl p-4 xl:p-5 shadow-2xl shadow-black/35">
+            {/* Window header */}
+            <div className="flex items-center justify-between pb-3 border-b border-white/9">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-300/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
+                <span className="ml-2 text-xs font-medium text-slate-300/90">
+                  Overview Snapshot
+                </span>
               </div>
+              <span className="text-[10px] font-semibold tracking-wide uppercase text-[#93c5fd] bg-[#447bbb]/25 border border-[#7eb2f0]/30 px-2.5 py-0.5 rounded-full">
+                Live Admin
+              </span>
             </div>
 
-            {/* Hero Text with Enhanced Styling */}
-            <div className="text-center shrink-0">
-              <div className="flex items-center justify-center gap-3 mb-3">
-                <Star className="w-5 h-5 lg:w-6 lg:h-6 text-yellow-300 animate-spin-slow" style={{ animationDuration: '20s' }} />
-                <h1 className="text-3xl lg:text-4xl font-black tracking-tight bg-gradient-to-r from-white via-yellow-100 to-white bg-clip-text text-transparent">
-                  Admin Portal
-                </h1>
-                <Star className="w-5 h-5 lg:w-6 lg:h-6 text-yellow-300 animate-spin-slow" style={{ animationDuration: '20s', animationDirection: 'reverse' }} />
+            {/* Module mini cards */}
+            <div className="grid grid-cols-3 gap-2.5 xl:gap-3 mt-3.5">
+              {modules.map(({ icon: Icon, label, detail }) => (
+                <div
+                  key={label}
+                  className="rounded-xl bg-white/5 border border-white/8 p-3 hover:bg-white/9 transition-colors"
+                >
+                  <div
+                    className="w-7 h-7 xl:w-8 xl:h-8 rounded-lg flex items-center justify-center mb-2"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, rgba(68,123,187,0.38), rgba(45,90,158,0.28))",
+                      border: "1px solid rgba(147,197,253,0.2)",
+                    }}
+                  >
+                    <Icon className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#a4ccf7]" />
+                  </div>
+                  <p className="text-xs font-semibold text-white">{label}</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                    {detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Decorative activity sparkline */}
+            <div className="mt-3 rounded-xl bg-white/3 border border-white/[0.07] px-3.5 py-2.5">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[11px] font-medium text-slate-300/85">
+                  Workspace Activity
+                </span>
+                <span className="text-[11px] text-emerald-300 font-medium inline-flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Synced & Encrypted
+                </span>
               </div>
-              <p className="text-base lg:text-lg text-white/85 leading-relaxed font-light">
-                Powerful tools to manage your digital presence with ease
+              <svg
+                viewBox="0 0 360 44"
+                className="w-full h-10 overflow-visible"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="loginSparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#60a5fa" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 34 C 34 31, 48 21, 78 24 C 108 27, 124 11, 156 15 C 188 19, 206 25, 236 16 C 266 7, 294 20, 326 10 C 340 6, 350 8, 360 5 L 360 44 L 0 44 Z"
+                  fill="url(#loginSparkFill)"
+                />
+                <path
+                  d="M0 34 C 34 31, 48 21, 78 24 C 108 27, 124 11, 156 15 C 188 19, 206 25, 236 16 C 266 7, 294 20, 326 10 C 340 6, 350 8, 360 5"
+                  stroke="#7eb2f0"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <circle cx="326" cy="10" r="3" fill="#bfdbfe" />
+                <circle cx="326" cy="10" r="6.5" fill="#60a5fa" fillOpacity="0.25" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="relative z-10 flex items-center justify-between text-xs text-slate-400 shrink-0">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#7eb2f0]" />
+            <span>Role-protected administrator access</span>
+          </div>
+          <span>© {new Date().getFullYear()} Shilsha Technologies</span>
+        </div>
+      </aside>
+
+      {/* ── Right Sign-In Panel ── */}
+      <main className="flex-1 h-full flex flex-col relative overflow-hidden">
+        {/* Subtle ambient accent */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: isDark
+              ? "radial-gradient(circle at 80% 15%, rgba(68, 123, 187, 0.14) 0%, transparent 45%), radial-gradient(circle at 20% 90%, rgba(45, 90, 158, 0.10) 0%, transparent 45%)"
+              : "radial-gradient(circle at 80% 15%, rgba(68, 123, 187, 0.09) 0%, transparent 45%), radial-gradient(circle at 20% 90%, rgba(147, 197, 253, 0.12) 0%, transparent 45%)",
+          }}
+        />
+
+        {/* Top Utility Bar */}
+        <div className="relative z-10 flex items-center justify-between px-5 sm:px-8 pt-3.5 sm:pt-5 shrink-0">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to website
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#131926]/80 backdrop-blur-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-600" />
+            )}
+          </button>
+        </div>
+
+        {/* Form Area */}
+        <div className="relative z-10 flex-1 min-h-0 flex items-start justify-center pt-5 pb-4 px-5 sm:pt-8 sm:px-8 lg:items-center lg:py-4">
+          <div className="w-full max-w-100">
+            {/* Mobile Logo */}
+            <div className="lg:hidden mb-4 sm:mb-5 flex justify-start">
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 border border-slate-200 shadow-sm cursor-pointer"
+              >
+                <img
+                  src={logo}
+                  alt="Shilsha Technologies"
+                  className="h-6 w-auto object-contain"
+                />
+              </button>
+            </div>
+
+            {/* Header */}
+            <div className="mb-3">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 mb-4 rounded-full bg-[#447bbb]/10 border border-[#447bbb]/20 text-[10px] font-semibold uppercase tracking-wider text-[#447bbb] dark:text-[#8dc0f8]">
+                <Lock className="w-3 h-3" />
+                Administrator Login
+              </div>
+              <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Welcome back
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Sign in with your admin credentials to continue.
               </p>
             </div>
 
-            {/* Enhanced Stats Row */}
-            <div className="grid grid-cols-3 gap-3 lg:gap-4 shrink-0">
-              {[
-                { icon: FileText, label: "Blogs", color: "from-blue-400 to-cyan-400" },
-                { icon: Users, label: "Users", color: "from-purple-400 to-pink-400" },
-                { icon: Globe, label: "Global", color: "from-green-400 to-emerald-400" },
-              ].map((stat, index) => (
-                <div key={index} className="group bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl rounded-2xl p-4 lg:p-5 border border-white/20 flex flex-col items-center justify-center text-center hover:from-white/20 hover:to-white/10 transition-all duration-300 hover:scale-105 cursor-default">
-                  <div className={`w-10 h-10 lg:w-12 lg:h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center mb-3 shadow-lg group-hover:shadow-xl transition-shadow`}>
-                    <stat.icon className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
+            {/* Login Card */}
+            <div className="bg-white/95 dark:bg-[#111724]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/8 rounded-2xl p-5 sm:p-6 shadow-xl shadow-slate-200/70 dark:shadow-black/50">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="admin-email"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Email address
+                  </label>
+                  <div className="relative group">
+                    <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-[#447bbb] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="admin-email"
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="admin@shilshatech.com"
+                      className={inputCls}
+                    />
                   </div>
-                  <p className="text-xs text-white/60 font-medium">{stat.label}</p>
                 </div>
-              ))}
+
+                {/* Password */}
+                <div>
+                  <label
+                    htmlFor="admin-password"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Password
+                  </label>
+                  <div className="relative group">
+                    <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-[#447bbb] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="admin-password"
+                      type={showPassword ? "text" : "password"}
+                      name="password"
+                      autoComplete="current-password"
+                      value={form.password}
+                      onChange={handleChange}
+                      required
+                      placeholder="Enter your password"
+                      className={`${inputCls} pr-11`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Error Alert */}
+                {error && (
+                  <div
+                    role="alert"
+                    className="login-shake flex items-start gap-2 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300 rounded-xl px-3 py-2 text-xs sm:text-sm"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500 dark:text-red-400" />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-11 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed hover:brightness-110 active:scale-[0.99] group mt-1"
+                  style={{
+                    background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                    boxShadow: "0 8px 20px -6px rgba(68, 123, 187, 0.55)",
+                  }}
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Signing in…
+                    </>
+                  ) : (
+                    <>
+                      Sign in to Console
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </>
+                  )}
+                </button>
+              </form>
             </div>
 
-            {/* Enhanced Features Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 shrink-0">
-              {[
-                {
-                  icon: BarChart3,
-                  title: "Analytics",
-                  description: "Real-time insights",
-                  color: "from-blue-500 to-cyan-500"
-                },
-                {
-                  icon: TrendingUp,
-                  title: "Growth",
-                  description: "Track progress",
-                  color: "from-green-500 to-emerald-500"
-                },
-                {
-                  icon: Database,
-                  title: "Data",
-                  description: "Secure storage",
-                  color: "from-purple-500 to-pink-500"
-                },
-                {
-                  icon: Cloud,
-                  title: "Cloud",
-                  description: "Anytime access",
-                  color: "from-orange-500 to-red-500"
-                }
-              ].map((feature, index) => (
-                <div key={index} className="group flex items-center gap-3 lg:gap-4 bg-gradient-to-r from-white/15 to-white/5 backdrop-blur-xl rounded-2xl p-3 lg:p-4 border border-white/20 hover:from-white/20 hover:to-white/10 transition-all duration-300 hover:scale-[1.02] cursor-default">
-                  <div className={`w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-gradient-to-br ${feature.color} flex items-center justify-center shrink-0 shadow-lg group-hover:shadow-xl transition-shadow`}>
-                    <feature.icon className="w-5 h-5 lg:w-5.5 lg:h-5.5 text-white" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-sm lg:text-base mb-0.5">{feature.title}</h3>
-                    <p className="text-xs text-white/60 group-hover:text-white/80 transition-colors">{feature.description}</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-white/40 group-hover:text-white/80 group-hover:translate-x-1 transition-all ml-auto" />
-                </div>
-              ))}
+            {/* Security Footnote */}
+            <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Protected area · Authorized personnel only</span>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Right Panel - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-4 lg:p-12 overflow-y-auto relative">
-        {/* Background Decoration */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 right-20 w-64 h-64 bg-gradient-to-br from-blue-100/50 to-cyan-100/50 dark:from-blue-500/10 dark:to-cyan-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 left-20 w-80 h-80 bg-gradient-to-br from-purple-100/50 to-pink-100/50 dark:from-purple-500/10 dark:to-pink-500/10 rounded-full blur-3xl" />
-        </div>
-
-        <div className="w-full max-w-md relative z-10">
-          {/* Mobile Logo */}
-          <div className="lg:hidden text-center mb-6 shrink-0">
-            <div className="inline-flex items-center justify-center mb-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 rounded-2xl p-3 shadow-lg cursor-pointer hover:scale-105 transition-transform duration-300" onClick={() => navigate("/")}>
-              <img src={logo} alt="Shilsha Technologies" className="h-8 w-auto" />
-            </div>
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Star className="w-4 h-4 text-yellow-500" />
-              <h1 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Welcome back</h1>
-              <Star className="w-4 h-4 text-yellow-500" />
-            </div>
-            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Sign in to your admin account</p>
-          </div>
-
-          {/* Desktop Header */}
-          <div className="hidden lg:block mb-6 lg:mb-8 shrink-0">
-            <div className="flex items-center gap-3 mb-2">
-              <Star className="w-5 h-5 text-yellow-500" />
-              <h1 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Welcome back</h1>
-              <Star className="w-5 h-5 text-yellow-500" />
-            </div>
-            <p className="text-slate-500 dark:text-slate-400 text-sm lg:text-base">Sign in to your admin account to continue</p>
-          </div>
-
-          {/* Card */}
-          <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 lg:p-8 shadow-2xl shadow-slate-200/60 dark:shadow-black/40 relative overflow-hidden">
-            {/* Animated Gradient Border Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-0 hover:opacity-100 transition-opacity duration-500" />
-
-            {/* Decorative Icons */}
-            <div className="absolute -top-6 -right-6 w-20 h-20 bg-gradient-to-br from-blue-100 to-cyan-100 dark:from-blue-500/10 dark:to-cyan-500/10 rounded-full opacity-60 animate-pulse" />
-            <div className="absolute -bottom-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-500/10 dark:to-pink-500/10 rounded-full opacity-60 animate-pulse" style={{ animationDelay: '1s' }} />
-            <Lock className="absolute top-4 right-4 w-5 h-5 text-slate-200 dark:text-slate-700 opacity-50" />
-            <Shield className="absolute bottom-4 left-4 w-5 h-5 text-slate-200 dark:text-slate-700 opacity-50" />
-
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-
-              {/* Email */}
-              <div className="group">
-                <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-3 group-focus-within:text-[#447bbb] transition-colors">
-                  <Mail className="w-3.5 h-3.5" />
-                  Email address
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#447bbb]/20 to-[#2d5a9e]/20 rounded-xl opacity-0 group-focus-within:opacity-100 transition-opacity blur-sm" />
-                  <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#447bbb] transition-colors z-10" />
-                  <input type="email" name="email" value={form.email} onChange={handleChange}
-                    required placeholder="user@example.com"
-                    className={`${inputCls} pl-12 relative z-10`} />
-                </div>
-              </div>
-
-              {/* Password */}
-              <div className="group">
-                <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-3 group-focus-within:text-[#447bbb] transition-colors">
-                  <Lock className="w-3.5 h-3.5" />
-                  Password
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#447bbb]/20 to-[#2d5a9e]/20 rounded-xl opacity-0 group-focus-within:opacity-100 transition-opacity blur-sm" />
-                  <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#447bbb] transition-colors z-10" />
-                  <input type={showPassword ? "text" : "password"} name="password"
-                    value={form.password} onChange={handleChange}
-                    required placeholder="••••••••"
-                    className={`${inputCls} pl-12 pr-12 relative z-10`} />
-                  <button type="button" onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition z-10">
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Error */}
-              {error && (
-                <div className="flex items-center gap-2 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 rounded-xl px-3.5 py-2.5 text-sm animate-shake">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  {error}
-                </div>
-              )}
-
-              {/* Submit */}
-              <button type="submit" disabled={loading}
-                className="w-full disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 lg:py-3.5 rounded-xl text-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:shadow-2xl hover:-translate-y-0.5 relative overflow-hidden group"
-                style={{ background: GRADIENTS.primary, boxShadow: "0 4px 20px rgba(68,123,187,0.4)" }}>
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Signing in…</> : <>Sign in <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></>}
-              </button>
-            </form>
-          </div>
-
-          {/* Footer note */}
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-600 mt-6 lg:mt-8 shrink-0">
-            <Shield className="w-3.5 h-3.5" />
-            <span>Shilsha Technologies · Admin Portal</span>
-            <Shield className="w-3.5 h-3.5" />
-          </div>
-        </div>
-      </div>
+      </main>
     </div>
-    </>
   );
 };
 
