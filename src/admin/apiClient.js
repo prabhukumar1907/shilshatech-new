@@ -1,9 +1,9 @@
 import axios from "axios";
 
-const BASE_URL = "/api";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:6000";
 
 const apiClient = axios.create({
-  baseURL: BASE_URL,
+  baseURL: `${BASE_URL}/api`,
   headers: {
     "Content-Type": "application/json",
   },
@@ -36,6 +36,11 @@ apiClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
+    // Skip token refresh for login endpoint
+    if (originalRequest.url?.includes("/auth/login")) {
+      return Promise.reject(error);
+    }
+
     if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
@@ -55,7 +60,7 @@ apiClient.interceptors.response.use(
 
       try {
         const refreshToken = localStorage.getItem("admin_refreshToken");
-        const response = await axios.post(`${BASE_URL}/auth/refresh-token`, {
+        const response = await axios.post(`${BASE_URL}/api/auth/refresh-token`, {
           refreshToken,
         });
 

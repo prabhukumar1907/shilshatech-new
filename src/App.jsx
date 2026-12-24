@@ -14,6 +14,7 @@ import Contacts from "./admin/pages/Contacts";
 import Blogs from "./admin/pages/Blogs";
 import BlogForm from "./admin/pages/BlogForm";
 import HireRequests from "./admin/pages/HireRequests";
+import ChangePassword from "./admin/pages/ChangePassword";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(
@@ -182,6 +183,7 @@ const App = () => {
           <Route path="blogs" element={<Blogs />} />
           <Route path="blogs/new" element={<BlogForm />} />
           <Route path="blogs/:id/edit" element={<BlogForm />} />
+          <Route path="change-password" element={<ChangePassword />} />
         </Route>
 
         {/* ── Public site routes ── */}

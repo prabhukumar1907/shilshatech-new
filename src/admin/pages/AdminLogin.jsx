@@ -43,7 +43,8 @@ const AdminLogin = () => {
       else document.documentElement.classList.add("dark");
       navigate("/admin/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message || "Invalid credentials");
+      const errorMessage = err.response?.data?.message || err.message || "Invalid credentials";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

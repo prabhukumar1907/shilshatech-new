@@ -73,8 +73,7 @@ const AdminHeader = ({ currentPage, onMenuClick }) => {
   };
 
   const handleChangePassword = () => {
-    // TODO: Implement change password functionality
-    console.log("Change password clicked");
+    navigate("/admin/change-password");
     setShowProfileMenu(false);
   };
 

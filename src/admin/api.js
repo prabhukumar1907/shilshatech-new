@@ -49,3 +49,6 @@ export const deleteBlog = (id) =>
 export const logoutApi = () =>
   apiClient.post("/auth/logout").then((res) => res.data);
 
+export const changePasswordApi = (currentPassword, newPassword) =>
+  apiClient.post("/auth/change-password", { currentPassword, newPassword }).then((res) => res.data);
+
