@@ -19,6 +19,7 @@ import {
   Building2,
   MessageSquare,
   X,
+  MessageSquareText,
 } from "lucide-react";
 import {
   getHireRequests,
@@ -77,6 +78,16 @@ const UnreadPill = () => (
   </span>
 );
 
+const ReplyCountBadge = ({ count }) => {
+  if (!count || count === 0) return null;
+  return (
+    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-violet-500/10 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-200/70 dark:border-violet-500/20">
+      <MessageSquareText className="w-3 h-3" />
+      {count}
+    </span>
+  );
+};
+
 /* ── Skeleton ── */
 const SkeletonCard = () => (
   <div className={`${panelCls} p-5 animate-pulse flex flex-col gap-3.5`}>
@@ -101,6 +112,7 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
   const replied = requests.filter((r) => r.isReplied).length;
   const pending = requests.filter((r) => !r.isReplied).length;
   const unread = requests.filter((r) => !r.isRead).length;
+  const totalReplies = requests.reduce((sum, r) => sum + (r.replies?.length || 0), 0);
 
   const items = [
     {
@@ -131,18 +143,31 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
       icon: Eye,
       tint: "bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
     },
+    {
+      key: "totalReplies",
+      label: "Total Replies",
+      value: totalReplies,
+      icon: MessageSquareText,
+      tint: "bg-violet-500/10 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400",
+    },
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
       {items.map(({ key, label, value, icon: Icon, tint }) => {
         const isActive = activeFilter === key;
+        const isClickable = key !== "totalReplies";
+        const Card = isClickable ? "button" : "div";
         return (
-          <button
+          <Card
             key={key}
-            type="button"
-            onClick={() => onSelect(key)}
-            className={`${panelCls} px-4 py-3.5 flex items-center gap-3.5 text-left transition-all duration-150 cursor-pointer hover:border-[#447bbb]/40 dark:hover:border-[#447bbb]/40 ${
+            type={isClickable ? "button" : undefined}
+            onClick={isClickable ? () => onSelect(key) : undefined}
+            className={`${panelCls} px-4 py-3.5 flex items-center gap-3.5 text-left transition-all duration-150 ${
+              isClickable
+                ? "cursor-pointer hover:border-[#447bbb]/40 dark:hover:border-[#447bbb]/40"
+                : "cursor-default"
+            } ${
               isActive
                 ? "ring-2 ring-[#447bbb]/30 border-[#447bbb]/60 dark:border-[#447bbb]/60"
                 : ""
@@ -161,7 +186,7 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
                 {label}
               </p>
             </div>
-          </button>
+          </Card>
         );
       })}
     </div>
@@ -201,8 +226,9 @@ const HireCard = ({ req, onOpen, onDelete }) => (
         </div>
       </div>
 
-      <div className="mb-3">
+      <div className="mb-3 flex items-center gap-2">
         <StatusBadge isReplied={req.isReplied} />
+        <ReplyCountBadge count={req.replies?.length || 0} />
       </div>
 
       {/* Metadata */}
@@ -419,24 +445,39 @@ const HireRequests = () => {
     setReplyError("");
     try {
       const data = await replyToHire(selected._id, replyText.trim());
-      const updated = data.hireRequest || {
-        ...selected,
-        isReplied: true,
-        lastReplyAt: new Date().toISOString(),
-        replies: [
-          ...(selected.replies || []),
-          {
-            message: replyText.trim(),
-            sender: "admin",
-            senderName: "Shilsha Tech",
-            senderEmail: "admin@shilshatech.com",
-            createdAt: new Date().toISOString(),
-          },
-        ],
-      };
+      const updated = data.hireRequest
+        ? {
+            ...data.hireRequest,
+            isReplied: true,
+            replies: data.hireRequest.replies || [
+              ...(selected.replies || []),
+              {
+                message: replyText.trim(),
+                sender: "admin",
+                senderName: "Shilsha Tech",
+                senderEmail: "admin@shilshatech.com",
+                createdAt: new Date().toISOString(),
+              },
+            ],
+          }
+        : {
+            ...selected,
+            isReplied: true,
+            lastReplyAt: new Date().toISOString(),
+            replies: [
+              ...(selected.replies || []),
+              {
+                message: replyText.trim(),
+                sender: "admin",
+                senderName: "Shilsha Tech",
+                senderEmail: "admin@shilshatech.com",
+                createdAt: new Date().toISOString(),
+              },
+            ],
+          };
       setSelected(updated);
       setAllRequests((prev) =>
-        prev.map((r) => (r._id === selected._id ? { ...r, ...updated } : r))
+        prev.map((r) => (r._id === selected._id ? updated : r))
       );
       setReplyText("");
     } catch (err) {
@@ -719,7 +760,10 @@ const HireRequests = () => {
                       {fmtDate(r.createdAt)}
                     </td>
                     <td className="px-5 py-3.5 hidden sm:table-cell">
-                      <StatusBadge isReplied={r.isReplied} />
+                      <div className="flex items-center gap-2">
+                        <StatusBadge isReplied={r.isReplied} />
+                        <ReplyCountBadge count={r.replies?.length || 0} />
+                      </div>
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center justify-end gap-1.5">

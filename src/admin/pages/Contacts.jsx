@@ -16,6 +16,7 @@ import {
   List,
   Eye,
   X,
+  MessageSquareText,
 } from "lucide-react";
 import { getContacts, replyToContact } from "../api";
 import {
@@ -71,6 +72,16 @@ const UnreadPill = () => (
   </span>
 );
 
+const ReplyCountBadge = ({ count }) => {
+  if (!count || count === 0) return null;
+  return (
+    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-violet-500/10 dark:bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-200/70 dark:border-violet-500/20">
+      <MessageSquareText className="w-3 h-3" />
+      {count}
+    </span>
+  );
+};
+
 /* ── Skeleton ── */
 const SkeletonCard = () => (
   <div className={`${panelCls} p-5 animate-pulse flex flex-col gap-3.5`}>
@@ -95,6 +106,7 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
   const replied = contacts.filter((c) => c.isReplied).length;
   const pending = contacts.filter((c) => !c.isReplied).length;
   const unread = contacts.filter((c) => !c.isRead).length;
+  const totalReplies = contacts.reduce((sum, c) => sum + (c.replies?.length || 0), 0);
 
   const items = [
     {
@@ -125,18 +137,31 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
       icon: Eye,
       tint: "bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400",
     },
+    {
+      key: "totalReplies",
+      label: "Total Replies",
+      value: totalReplies,
+      icon: MessageSquareText,
+      tint: "bg-violet-500/10 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400",
+    },
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
       {items.map(({ key, label, value, icon: Icon, tint }) => {
         const isActive = activeFilter === key;
+        const isClickable = key !== "totalReplies";
+        const Card = isClickable ? "button" : "div";
         return (
-          <button
+          <Card
             key={key}
-            type="button"
-            onClick={() => onSelect(key)}
-            className={`${panelCls} px-4 py-3.5 flex items-center gap-3.5 text-left transition-all duration-150 cursor-pointer hover:border-[#447bbb]/40 dark:hover:border-[#447bbb]/40 ${
+            type={isClickable ? "button" : undefined}
+            onClick={isClickable ? () => onSelect(key) : undefined}
+            className={`${panelCls} px-4 py-3.5 flex items-center gap-3.5 text-left transition-all duration-150 ${
+              isClickable
+                ? "cursor-pointer hover:border-[#447bbb]/40 dark:hover:border-[#447bbb]/40"
+                : "cursor-default"
+            } ${
               isActive
                 ? "ring-2 ring-[#447bbb]/30 border-[#447bbb]/60 dark:border-[#447bbb]/60"
                 : ""
@@ -155,7 +180,7 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
                 {label}
               </p>
             </div>
-          </button>
+          </Card>
         );
       })}
     </div>
@@ -195,8 +220,9 @@ const ContactCard = ({ contact, onOpen }) => (
         </div>
       </div>
 
-      <div className="mb-3">
+      <div className="mb-3 flex items-center gap-2">
         <StatusBadge isReplied={contact.isReplied} />
+        <ReplyCountBadge count={contact.replies?.length || 0} />
       </div>
 
       {/* Metadata */}
@@ -335,21 +361,36 @@ const Contacts = () => {
     setReplyError("");
     try {
       const data = await replyToContact(selected._id, replyText.trim());
-      const updated = data.contact || {
-        ...selected,
-        isReplied: true,
-        lastReplyAt: new Date().toISOString(),
-        replies: [
-          ...(selected.replies || []),
-          {
-            message: replyText.trim(),
-            sender: "admin",
-            senderName: "Shilsha Tech",
-            senderEmail: "admin@shilshatech.com",
-            createdAt: new Date().toISOString(),
-          },
-        ],
-      };
+      const updated = data.contact
+        ? {
+            ...data.contact,
+            isReplied: true,
+            replies: data.contact.replies || [
+              ...(selected.replies || []),
+              {
+                message: replyText.trim(),
+                sender: "admin",
+                senderName: "Shilsha Tech",
+                senderEmail: "admin@shilshatech.com",
+                createdAt: new Date().toISOString(),
+              },
+            ],
+          }
+        : {
+            ...selected,
+            isReplied: true,
+            lastReplyAt: new Date().toISOString(),
+            replies: [
+              ...(selected.replies || []),
+              {
+                message: replyText.trim(),
+                sender: "admin",
+                senderName: "Shilsha Tech",
+                senderEmail: "admin@shilshatech.com",
+                createdAt: new Date().toISOString(),
+              },
+            ],
+          };
       setContacts((prev) =>
         prev.map((c) => (c._id === selected._id ? updated : c))
       );
@@ -629,7 +670,10 @@ const Contacts = () => {
                       {fmtDate(c.createdAt)}
                     </td>
                     <td className="px-5 py-3.5 hidden sm:table-cell">
-                      <StatusBadge isReplied={c.isReplied} />
+                      <div className="flex items-center gap-2">
+                        <StatusBadge isReplied={c.isReplied} />
+                        <ReplyCountBadge count={c.replies?.length || 0} />
+                      </div>
                     </td>
                     <td className="px-5 py-3.5 text-right">
                       <button
