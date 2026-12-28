@@ -22,6 +22,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { getBlogs, deleteBlog } from "../api";
+import { useAuth, isAdmin } from "../context/AuthContext";
 import {
   ErrorAlert,
   Modal,
@@ -101,7 +102,7 @@ const CoverThumb = ({ src, alt, status }) => {
 };
 
 /* ── Blog Card (grid view) ── */
-const BlogCard = ({ blog, onDelete }) => (
+const BlogCard = ({ blog, onDelete, canDelete }) => (
   <article
     className={`${panelCls} group overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-white/15`}
   >
@@ -181,14 +182,16 @@ const BlogCard = ({ blog, onDelete }) => (
         >
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
-        <button
-          type="button"
-          onClick={() => onDelete(blog)}
-          aria-label={`Delete ${blog.title}`}
-          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition-colors bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 border border-red-200/60 dark:border-red-500/20"
-        >
-          <Trash2 className="w-3.5 h-3.5" />
-        </button>
+        {canDelete && (
+          <button
+            type="button"
+            onClick={() => onDelete(blog)}
+            aria-label={`Delete ${blog.title}`}
+            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition-colors bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 border border-red-200/60 dark:border-red-500/20"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
     </div>
   </article>
@@ -260,6 +263,9 @@ const StatsBar = ({ total, blogs, activeFilter, onSelect }) => {
 
 /* ── Main component ── */
 const Blogs = () => {
+  const { user } = useAuth();
+  const canDelete = isAdmin();
+  
   const [blogs, setBlogs] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -559,7 +565,7 @@ const Blogs = () => {
       {!loading && filtered.length > 0 && viewMode === "grid" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((blog) => (
-            <BlogCard key={blog._id} blog={blog} onDelete={setConfirmDelete} />
+            <BlogCard key={blog._id} blog={blog} onDelete={setConfirmDelete} canDelete={canDelete} />
           ))}
         </div>
       )}
@@ -644,14 +650,16 @@ const Blogs = () => {
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDelete(blog)}
-                          aria-label={`Delete ${blog.title}`}
-                          className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        {canDelete && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDelete(blog)}
+                            aria-label={`Delete ${blog.title}`}
+                            className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -694,7 +702,7 @@ const Blogs = () => {
       )}
 
       {/* Delete confirm modal */}
-      {confirmDelete && (
+      {confirmDelete && canDelete && (
         <Modal onClose={() => setConfirmDelete(null)}>
           <ModalHeader
             title="Delete Post?"

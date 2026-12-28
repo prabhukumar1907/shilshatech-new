@@ -9,8 +9,10 @@ import BlogList from "./pages/BlogList";
 import BlogDetail from "./pages/BlogDetail";
 import { AuthProvider } from "./admin/context/AuthContext";
 import AdminLogin from "./admin/pages/AdminLogin";
+import EditorLogin from "./admin/pages/EditorLogin";
 import AdminLayout from "./admin/components/AdminLayout";
 import ProtectedRoute from "./admin/components/ProtectedRoute";
+import PermissionRoute from "./admin/components/PermissionRoute";
 import Dashboard from "./admin/pages/Dashboard";
 import Contacts from "./admin/pages/Contacts";
 import Blogs from "./admin/pages/Blogs";
@@ -18,6 +20,9 @@ import BlogForm from "./admin/pages/BlogForm";
 import HireRequests from "./admin/pages/HireRequests";
 import ChangePassword from "./admin/pages/ChangePassword";
 import Notifications from "./admin/pages/Notifications";
+import UserManagement from "./admin/pages/UserManagement";
+import Forbidden from "./admin/pages/Forbidden";
+import { PERMISSIONS } from "./admin/utils/permissions";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(
@@ -171,6 +176,8 @@ const App = () => {
       <Routes>
         {/* ── Admin routes (no Navbar / Footer) ── */}
         <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/login" element={<EditorLogin />} />
+        <Route path="/admin/forbidden" element={<Forbidden />} />
         <Route
           path="/admin"
           element={
@@ -180,14 +187,71 @@ const App = () => {
           }
         >
           <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="contacts" element={<Contacts />} />
-          <Route path="hire-requests" element={<HireRequests />} />
-          <Route path="blogs" element={<Blogs />} />
-          <Route path="blogs/new" element={<BlogForm />} />
-          <Route path="blogs/:id/edit" element={<BlogForm />} />
+          <Route
+            path="dashboard"
+            element={
+              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+                <Dashboard />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="contacts"
+            element={
+              <PermissionRoute permission={PERMISSIONS.CONTACTS}>
+                <Contacts />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="hire-requests"
+            element={
+              <PermissionRoute permission={PERMISSIONS.HIRE_REQUESTS}>
+                <HireRequests />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <Blogs />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs/new"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <BlogForm />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs/:id/edit"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <BlogForm />
+              </PermissionRoute>
+            }
+          />
           <Route path="change-password" element={<ChangePassword />} />
-          <Route path="notifications" element={<Notifications />} />
+          <Route
+            path="notifications"
+            element={
+              <PermissionRoute permission={PERMISSIONS.NOTIFICATIONS}>
+                <Notifications />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="users"
+            element={
+              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+                <UserManagement />
+              </PermissionRoute>
+            }
+          />
         </Route>
 
         {/* ── Public site routes ── */}

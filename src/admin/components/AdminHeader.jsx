@@ -69,12 +69,15 @@ const getPriorityColor = (priority) => {
 
 const AdminHeader = ({
   currentPage = "Dashboard",
-  pageSection = "Admin Console",
+  pageSection,
   PageIcon = LayoutDashboard,
   onMenuClick,
 }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  
+  // Determine section based on role if not provided
+  const section = pageSection || (user?.role === "admin" ? "Admin Console" : "Editor Portal");
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [dark, setDark] = useState(() => {
@@ -171,7 +174,12 @@ const AdminHeader = ({
       console.error("Logout error:", error);
     } finally {
       logout();
-      navigate("/admin/login", { replace: true });
+      // Redirect to appropriate login based on role
+      if (user?.role === "admin") {
+        navigate("/admin/login", { replace: true });
+      } else {
+        navigate("/login", { replace: true });
+      }
     }
   };
 
@@ -248,7 +256,7 @@ const AdminHeader = ({
           </div>
           <div className="flex items-center gap-1.5 min-w-0 text-sm">
             <span className="hidden md:inline text-slate-400 dark:text-slate-500 font-medium truncate">
-              {pageSection}
+              {section}
             </span>
             <ChevronRight className="hidden md:inline w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0" />
             <h1 className="font-semibold text-slate-900 dark:text-white truncate">
@@ -275,137 +283,139 @@ const AdminHeader = ({
           )}
         </button>
 
-        {/* Notifications */}
-        <div className="relative" ref={notificationsRef}>
-          <button
-            type="button"
-            onClick={() => {
-              setShowNotifications((v) => !v);
-              setShowProfileMenu(false);
-            }}
-            aria-label="Notifications"
-            aria-expanded={showNotifications}
-            className={`relative inline-flex items-center justify-center w-9 h-9 rounded-lg cursor-pointer border transition-colors ${
-              showNotifications
-                ? "bg-slate-100 dark:bg-white/8 border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
-                : "border-transparent hover:border-slate-200 dark:hover:border-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/6"
-            }`}
-          >
-            <Bell className="w-4.5 h-4.5" />
-            {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full ring-2 ring-white dark:ring-[#0f1420]">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </span>
-            )}
-          </button>
+        {/* Notifications - Admin only */}
+        {user?.role === "admin" && (
+          <div className="relative" ref={notificationsRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setShowNotifications((v) => !v);
+                setShowProfileMenu(false);
+              }}
+              aria-label="Notifications"
+              aria-expanded={showNotifications}
+              className={`relative inline-flex items-center justify-center w-9 h-9 rounded-lg cursor-pointer border transition-colors ${
+                showNotifications
+                  ? "bg-slate-100 dark:bg-white/8 border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
+                  : "border-transparent hover:border-slate-200 dark:hover:border-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/6"
+              }`}
+            >
+              <Bell className="w-4.5 h-4.5" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full ring-2 ring-white dark:ring-[#0f1420]">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </button>
 
-          {showNotifications && (
-            <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-[#131926] rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 overflow-hidden z-50">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-white/8">
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                    Notifications
-                  </h3>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                    {unreadCount > 0 ? `${unreadCount} unread` : "All caught up"}
-                  </p>
+            {showNotifications && (
+              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-[#131926] rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 border border-slate-200/80 dark:border-white/10 overflow-hidden z-50">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-white/8">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                      Notifications
+                    </h3>
+                    <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                      {unreadCount > 0 ? `${unreadCount} unread` : "All caught up"}
+                    </p>
+                  </div>
+                  {unreadCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleMarkAllAsRead}
+                      disabled={markingAllRead}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 px-2 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      {markingAllRead ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Check className="w-3 h-3" />
+                      )}
+                      Mark all read
+                    </button>
+                  )}
                 </div>
-                {unreadCount > 0 && (
+
+                <div className="max-h-80 overflow-y-auto">
+                  {loadingNotifications ? (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
+                    </div>
+                  ) : notifications.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
+                      <Bell className="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" />
+                      <p className="text-sm text-slate-500 dark:text-slate-400">No notifications yet</p>
+                    </div>
+                  ) : (
+                    <div className="divide-y divide-slate-100 dark:divide-white/6">
+                      {notifications.map((notif) => {
+                        const NotifIcon = getNotificationIcon(notif.type);
+                        return (
+                          <button
+                            key={notif._id}
+                            type="button"
+                            onClick={() => handleNotificationClick(notif)}
+                            className={`w-full text-left p-3.5 hover:bg-slate-50 dark:hover:bg-white/4 transition-colors cursor-pointer flex items-start gap-3 ${
+                              !notif.isRead ? "bg-[#447bbb]/5 dark:bg-[#447bbb]/10" : ""
+                            }`}
+                          >
+                            <div className="relative shrink-0 mt-0.5">
+                              <div className={`w-8 h-8 rounded-lg ${
+                                !notif.isRead
+                                  ? "bg-[#447bbb] text-white"
+                                  : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                              } flex items-center justify-center`}>
+                                <NotifIcon className="w-4 h-4" />
+                              </div>
+                              <span className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-[#131926] ${getPriorityColor(notif.priority)}`} />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between gap-2">
+                                <p className={`text-sm font-medium truncate ${
+                                  !notif.isRead
+                                    ? "text-slate-900 dark:text-white"
+                                    : "text-slate-600 dark:text-slate-300"
+                                }`}>
+                                  {notif.title}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={(e) => handleDeleteNotification(e, notif._id)}
+                                  className="shrink-0 p-1 rounded hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              </div>
+                              <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                {notif.message}
+                              </p>
+                              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+                                {formatRelativeTime(notif.createdAt)}
+                              </p>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="px-4 py-2 border-t border-slate-100 dark:border-white/8">
                   <button
                     type="button"
-                    onClick={handleMarkAllAsRead}
-                    disabled={markingAllRead}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 px-2 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                    onClick={() => {
+                      navigate("/admin/notifications");
+                      setShowNotifications(false);
+                    }}
+                    className="w-full text-center text-xs font-medium text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 py-2 rounded-lg transition-colors cursor-pointer"
                   >
-                    {markingAllRead ? (
-                      <Loader2 className="w-3 h-3 animate-spin" />
-                    ) : (
-                      <Check className="w-3 h-3" />
-                    )}
-                    Mark all read
+                    View all notifications
                   </button>
-                )}
+                </div>
               </div>
-
-              <div className="max-h-80 overflow-y-auto">
-                {loadingNotifications ? (
-                  <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
-                  </div>
-                ) : notifications.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
-                    <Bell className="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" />
-                    <p className="text-sm text-slate-500 dark:text-slate-400">No notifications yet</p>
-                  </div>
-                ) : (
-                  <div className="divide-y divide-slate-100 dark:divide-white/6">
-                    {notifications.map((notif) => {
-                      const NotifIcon = getNotificationIcon(notif.type);
-                      return (
-                        <button
-                          key={notif._id}
-                          type="button"
-                          onClick={() => handleNotificationClick(notif)}
-                          className={`w-full text-left p-3.5 hover:bg-slate-50 dark:hover:bg-white/4 transition-colors cursor-pointer flex items-start gap-3 ${
-                            !notif.isRead ? "bg-[#447bbb]/5 dark:bg-[#447bbb]/10" : ""
-                          }`}
-                        >
-                          <div className="relative shrink-0 mt-0.5">
-                            <div className={`w-8 h-8 rounded-lg ${
-                              !notif.isRead
-                                ? "bg-[#447bbb] text-white"
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-                            } flex items-center justify-center`}>
-                              <NotifIcon className="w-4 h-4" />
-                            </div>
-                            <span className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-[#131926] ${getPriorityColor(notif.priority)}`} />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between gap-2">
-                              <p className={`text-sm font-medium truncate ${
-                                !notif.isRead
-                                  ? "text-slate-900 dark:text-white"
-                                  : "text-slate-600 dark:text-slate-300"
-                              }`}>
-                                {notif.title}
-                              </p>
-                              <button
-                                type="button"
-                                onClick={(e) => handleDeleteNotification(e, notif._id)}
-                                className="shrink-0 p-1 rounded hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                              {notif.message}
-                            </p>
-                            <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
-                              {formatRelativeTime(notif.createdAt)}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <div className="px-4 py-2 border-t border-slate-100 dark:border-white/8">
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigate("/admin/notifications");
-                    setShowNotifications(false);
-                  }}
-                  className="w-full text-center text-xs font-medium text-[#447bbb] dark:text-[#7eb2f0] hover:bg-[#447bbb]/10 dark:hover:bg-[#447bbb]/15 py-2 rounded-lg transition-colors cursor-pointer"
-                >
-                  View all notifications
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {/* Divider */}
         <div className="h-6 w-px bg-slate-200 dark:bg-white/10 mx-1" />
@@ -438,8 +448,8 @@ const AdminHeader = ({
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 max-w-32 truncate">
                 {user?.name || "Admin"}
               </p>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                Administrator
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 capitalize">
+                {user?.role === "admin" ? "Administrator" : user?.role || "Editor"}
               </p>
             </div>
             <ChevronDown

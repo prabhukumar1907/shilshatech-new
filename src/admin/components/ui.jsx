@@ -175,8 +175,8 @@ export const Pagination = ({ page, totalPages, onPrev, onNext }) =>
   ) : null;
 
 /* ── Modal ──────────────────────────────────────────────────────── */
-export const Modal = ({ onClose, children }) => (
-  <div className="fixed inset-0 bg-black/50 dark:bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
+export const Modal = ({ onClose, children, isOpen = true }) => (
+  <div className={`fixed inset-0 bg-black/50 dark:bg-black/70 z-50 flex items-center justify-center p-4 ${isOpen ? '' : 'hidden'}`} onClick={onClose}>
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl flex flex-col max-h-[90vh]"
       onClick={(e) => e.stopPropagation()}>
       {children}

@@ -33,8 +33,9 @@ import {
   Legend,
 } from "recharts";
 import { getDashboardOverview, getDashboardStats } from "../api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth, hasPermission } from "../context/AuthContext";
 import { ErrorAlert } from "../components/ui";
+import { PERMISSIONS } from "../utils/permissions";
 
 /* ── Brand & Chart Palette ── */
 const BRAND = "#447bbb";
@@ -316,6 +317,10 @@ const Dashboard = () => {
   const [statsLoading, setStatsLoading] = useState(true);
   const [statsError, setStatsError] = useState("");
 
+  const canViewContacts = hasPermission(PERMISSIONS.CONTACTS);
+  const canViewHireRequests = hasPermission(PERMISSIONS.HIRE_REQUESTS);
+  const canViewBlogs = hasPermission(PERMISSIONS.BLOGS);
+
   const loadOverview = useCallback(async () => {
     setOvLoading(true);
     setOvError("");
@@ -439,16 +444,18 @@ const Dashboard = () => {
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
-          <Link
-            to="/admin/blogs/new"
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.99] shadow-md shadow-[#447bbb]/25"
-            style={{
-              background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
-            }}
-          >
-            <Plus className="w-4 h-4" />
-            New Post
-          </Link>
+          {canViewBlogs && (
+            <Link
+              to="/admin/blogs/new"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:brightness-110 active:scale-[0.99] shadow-md shadow-[#447bbb]/25"
+              style={{
+                background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+              }}
+            >
+              <Plus className="w-4 h-4" />
+              New Post
+            </Link>
+          )}
         </div>
       </div>
 
@@ -456,227 +463,249 @@ const Dashboard = () => {
 
       {/* ── Primary KPI Cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard
-          icon={MessageSquare}
-          label="Total Contacts"
-          to="/admin/contacts"
-          value={totals.contacts}
-          loading={ovLoading}
-          curr={stats?.summary?.contacts}
-          prev={stats?.previousPeriod?.contacts}
-          sub={
-            totals.unreadContacts > 0
-              ? `${totals.unreadContacts} unread · ${totals.unrepliedContacts ?? 0} pending reply`
-              : "All contacts read"
-          }
-          accentCls="bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0]"
-          barColor={`linear-gradient(90deg, ${BRAND}, #60a5fa)`}
-        />
+        {canViewContacts && (
+          <StatCard
+            icon={MessageSquare}
+            label="Total Contacts"
+            to="/admin/contacts"
+            value={totals.contacts}
+            loading={ovLoading}
+            curr={stats?.summary?.contacts}
+            prev={stats?.previousPeriod?.contacts}
+            sub={
+              totals.unreadContacts > 0
+                ? `${totals.unreadContacts} unread · ${totals.unrepliedContacts ?? 0} pending reply`
+                : "All contacts read"
+            }
+            accentCls="bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0]"
+            barColor={`linear-gradient(90deg, ${BRAND}, #60a5fa)`}
+          />
+        )}
 
-        <StatCard
-          icon={UserCheck}
-          label="Hire Requests"
-          to="/admin/hire-requests"
-          value={totals.hireRequests}
-          loading={ovLoading}
-          curr={stats?.summary?.hireRequests}
-          prev={stats?.previousPeriod?.hireRequests}
-          sub={
-            totals.unreadHireRequests > 0
-              ? `${totals.unreadHireRequests} unread · ${totals.unrepliedHireRequests ?? 0} pending reply`
-              : "All enquiries read"
-          }
-          accentCls="bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
-          barColor="linear-gradient(90deg, #6366f1, #818cf8)"
-        />
+        {canViewHireRequests && (
+          <StatCard
+            icon={UserCheck}
+            label="Hire Requests"
+            to="/admin/hire-requests"
+            value={totals.hireRequests}
+            loading={ovLoading}
+            curr={stats?.summary?.hireRequests}
+            prev={stats?.previousPeriod?.hireRequests}
+            sub={
+              totals.unreadHireRequests > 0
+                ? `${totals.unreadHireRequests} unread · ${totals.unrepliedHireRequests ?? 0} pending reply`
+                : "All enquiries read"
+            }
+            accentCls="bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
+            barColor="linear-gradient(90deg, #6366f1, #818cf8)"
+          />
+        )}
 
-        <StatCard
-          icon={FileText}
-          label="Blog Posts"
-          to="/admin/blogs"
-          value={totals.blogs}
-          loading={ovLoading}
-          sub={`${publishedBlogs} published · ${draftBlogs} drafts`}
-          accentCls="bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400"
-          barColor="linear-gradient(90deg, #0ea5e9, #38bdf8)"
-        />
+        {canViewBlogs && (
+          <StatCard
+            icon={FileText}
+            label="Blog Posts"
+            to="/admin/blogs"
+            value={totals.blogs}
+            loading={ovLoading}
+            sub={`${publishedBlogs} published · ${draftBlogs} drafts`}
+            accentCls="bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400"
+            barColor="linear-gradient(90deg, #0ea5e9, #38bdf8)"
+          />
+        )}
       </div>
 
       {/* ── Secondary Status Strip ── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <MetricPill
-          label="Unread contacts"
-          value={totals.unreadContacts}
-          icon={MailWarning}
-          loading={ovLoading}
-          tintCls="bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0]"
-        />
-        <MetricPill
-          label="Pending contacts"
-          value={totals.unrepliedContacts}
-          icon={Clock}
-          loading={ovLoading}
-          tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
-        />
-        <MetricPill
-          label="Closed contacts"
-          value={totals.closedContacts}
-          icon={XCircle}
-          loading={ovLoading}
-          tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
-        />
-        <MetricPill
-          label="Unread hire reqs"
-          value={totals.unreadHireRequests}
-          icon={UserCheck}
-          loading={ovLoading}
-          tintCls="bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
-        />
-        <MetricPill
-          label="Pending hire reqs"
-          value={totals.unrepliedHireRequests}
-          icon={Clock}
-          loading={ovLoading}
-          tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
-        />
-        <MetricPill
-          label="Closed hire reqs"
-          value={totals.closedHireRequests}
-          icon={XCircle}
-          loading={ovLoading}
-          tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
-        />
-        <MetricPill
-          label="Published blogs"
-          value={totals.publishedBlogs}
-          icon={Eye}
-          loading={ovLoading}
-          tintCls="bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-        />
-        <MetricPill
-          label="Draft blogs"
-          value={totals.draftBlogs}
-          icon={PenLine}
-          loading={ovLoading}
-          tintCls="bg-slate-500/10 dark:bg-white/8 text-slate-600 dark:text-slate-300"
-        />
+        {canViewContacts && (
+          <>
+            <MetricPill
+              label="Unread contacts"
+              value={totals.unreadContacts}
+              icon={MailWarning}
+              loading={ovLoading}
+              tintCls="bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0]"
+            />
+            <MetricPill
+              label="Pending contacts"
+              value={totals.unrepliedContacts}
+              icon={Clock}
+              loading={ovLoading}
+              tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
+            />
+            <MetricPill
+              label="Closed contacts"
+              value={totals.closedContacts}
+              icon={XCircle}
+              loading={ovLoading}
+              tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
+            />
+          </>
+        )}
+        {canViewHireRequests && (
+          <>
+            <MetricPill
+              label="Unread hire reqs"
+              value={totals.unreadHireRequests}
+              icon={UserCheck}
+              loading={ovLoading}
+              tintCls="bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
+            />
+            <MetricPill
+              label="Pending hire reqs"
+              value={totals.unrepliedHireRequests}
+              icon={Clock}
+              loading={ovLoading}
+              tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
+            />
+            <MetricPill
+              label="Closed hire reqs"
+              value={totals.closedHireRequests}
+              icon={XCircle}
+              loading={ovLoading}
+              tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
+            />
+          </>
+        )}
+        {canViewBlogs && (
+          <>
+            <MetricPill
+              label="Published blogs"
+              value={totals.publishedBlogs}
+              icon={Eye}
+              loading={ovLoading}
+              tintCls="bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+            />
+            <MetricPill
+              label="Draft blogs"
+              value={totals.draftBlogs}
+              icon={PenLine}
+              loading={ovLoading}
+              tintCls="bg-slate-500/10 dark:bg-white/8 text-slate-600 dark:text-slate-300"
+            />
+          </>
+        )}
       </div>
 
       {/* ── Recent Activity Section (comes FIRST before charts) ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Recent Contacts */}
-        <section className={`${panelCls} p-5 flex flex-col`}>
-          <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-100 dark:border-white/6">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0] flex items-center justify-center shrink-0">
-                <Inbox className="w-4 h-4" />
+        {canViewContacts && (
+          <section className={`${panelCls} p-5 flex flex-col`}>
+            <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-100 dark:border-white/6">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#7eb2f0] flex items-center justify-center shrink-0">
+                  <Inbox className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                    Recent Contacts
+                  </h2>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                    Latest contact form enquiries
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                  Recent Contacts
-                </h2>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                  Latest contact form enquiries
-                </p>
-              </div>
+
+              <Link
+                to="/admin/contacts"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:opacity-80 transition-opacity shrink-0"
+              >
+                View all
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <Link
-              to="/admin/contacts"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:opacity-80 transition-opacity shrink-0"
-            >
-              View all
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="flex-1 divide-y divide-slate-100/80 dark:divide-white/5">
-            {ovLoading ? (
-              <RecentSkeleton />
-            ) : overview?.recentContacts?.length ? (
-              overview.recentContacts.map((c) => (
-                <RecentRow
-                  key={c._id}
-                  name={c.name}
-                  subtitle={c.subject || c.email}
-                  isRead={c.isRead}
-                  isReplied={c.isReplied}
-                  isClosed={c.isClosed}
-                  date={c.createdAt}
-                  to="/admin/contacts"
-                  avatarTone="bg-[#447bbb]/12 dark:bg-[#447bbb]/20 text-[#2d5a9e] dark:text-[#93c5fd]"
-                />
-              ))
-            ) : (
-              <div className="py-10 text-center">
-                <Inbox className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
-                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                  No contacts yet
-                </p>
-                <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-                  New contact submissions will appear here.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
+            <div className="flex-1 divide-y divide-slate-100/80 dark:divide-white/5">
+              {ovLoading ? (
+                <RecentSkeleton />
+              ) : overview?.recentContacts?.length ? (
+                overview.recentContacts.map((c) => (
+                  <RecentRow
+                    key={c._id}
+                    name={c.name}
+                    subtitle={c.subject || c.email}
+                    isRead={c.isRead}
+                    isReplied={c.isReplied}
+                    isClosed={c.isClosed}
+                    date={c.createdAt}
+                    to="/admin/contacts"
+                    avatarTone="bg-[#447bbb]/12 dark:bg-[#447bbb]/20 text-[#2d5a9e] dark:text-[#93c5fd]"
+                  />
+                ))
+              ) : (
+                <div className="py-10 text-center">
+                  <Inbox className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
+                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    No contacts yet
+                  </p>
+                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                    New contact submissions will appear here.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Recent Hire Requests */}
-        <section className={`${panelCls} p-5 flex flex-col`}>
-          <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-100 dark:border-white/6">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <Users className="w-4 h-4" />
+        {canViewHireRequests && (
+          <section className={`${panelCls} p-5 flex flex-col`}>
+            <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-100 dark:border-white/6">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <Users className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                    Recent Hire Requests
+                  </h2>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                    Latest developer hiring leads
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                  Recent Hire Requests
-                </h2>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                  Latest developer hiring leads
-                </p>
-              </div>
+
+              <Link
+                to="/admin/hire-requests"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:opacity-80 transition-opacity shrink-0"
+              >
+                View all
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
 
-            <Link
-              to="/admin/hire-requests"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#447bbb] dark:text-[#7eb2f0] hover:opacity-80 transition-opacity shrink-0"
-            >
-              View all
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="flex-1 divide-y divide-slate-100/80 dark:divide-white/5">
-            {ovLoading ? (
-              <RecentSkeleton />
-            ) : overview?.recentHireRequests?.length ? (
-              overview.recentHireRequests.map((r) => (
-                <RecentRow
-                  key={r._id}
-                  name={r.fullName}
-                  subtitle={r.businessEmail}
-                  isRead={r.isRead}
-                  isReplied={r.isReplied}
-                  isClosed={r.isClosed}
-                  date={r.createdAt}
-                  to="/admin/hire-requests"
-                  avatarTone="bg-indigo-500/12 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"
-                />
-              ))
-            ) : (
-              <div className="py-10 text-center">
-                <Users className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
-                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                  No hire requests yet
-                </p>
-                <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-                  Incoming developer enquiries will appear here.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
+            <div className="flex-1 divide-y divide-slate-100/80 dark:divide-white/5">
+              {ovLoading ? (
+                <RecentSkeleton />
+              ) : overview?.recentHireRequests?.length ? (
+                overview.recentHireRequests.map((r) => (
+                  <RecentRow
+                    key={r._id}
+                    name={r.fullName}
+                    subtitle={r.businessEmail}
+                    isRead={r.isRead}
+                    isReplied={r.isReplied}
+                    isClosed={r.isClosed}
+                    date={r.createdAt}
+                    to="/admin/hire-requests"
+                    avatarTone="bg-indigo-500/12 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"
+                  />
+                ))
+              ) : (
+                <div className="py-10 text-center">
+                  <Users className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
+                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    No hire requests yet
+                  </p>
+                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                    Incoming developer enquiries will appear here.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* ── Analytics & Charts Section ── */}

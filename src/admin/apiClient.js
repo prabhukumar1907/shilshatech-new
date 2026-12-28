@@ -38,6 +38,12 @@ apiClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
+    // Handle 403 Forbidden - redirect to forbidden page
+    if (error.response?.status === 403) {
+      window.location.href = "/admin/forbidden";
+      return Promise.reject(error);
+    }
+
     // Skip token refresh for login endpoint
     if (originalRequest.url?.includes("/auth/login")) {
       return Promise.reject(error);

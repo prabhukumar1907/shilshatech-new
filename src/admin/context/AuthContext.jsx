@@ -46,3 +46,29 @@ export const useAuth = () => {
   if (!ctx) throw new Error("useAuth must be used within AuthProvider");
   return ctx;
 };
+
+export const hasPermission = (permission) => {
+  const { user } = useAuth();
+  if (!user) return false;
+  if (user.role === "admin") return true;
+  return user.permissions?.includes(permission) || false;
+};
+
+export const hasAnyPermission = (permissions) => {
+  const { user } = useAuth();
+  if (!user) return false;
+  if (user.role === "admin") return true;
+  return permissions.some((p) => user.permissions?.includes(p));
+};
+
+export const hasAllPermissions = (permissions) => {
+  const { user } = useAuth();
+  if (!user) return false;
+  if (user.role === "admin") return true;
+  return permissions.every((p) => user.permissions?.includes(p));
+};
+
+export const isAdmin = () => {
+  const { user } = useAuth();
+  return user?.role === "admin";
+};

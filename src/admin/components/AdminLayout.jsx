@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { NavLink, Outlet, useNavigate, useLocation, Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -12,8 +12,10 @@ import {
   ExternalLink,
   Lock,
   Bell,
+  Users,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth, hasPermission } from "../context/AuthContext";
+import { PERMISSIONS } from "../utils/permissions";
 import logo from "../../assets/shilshalogofinal.webp";
 import AdminHeader from "./AdminHeader";
 import { logoutApi } from "../api";
@@ -27,28 +29,48 @@ const navItems = [
     label: "Dashboard",
     icon: LayoutDashboard,
     desc: "Overview & metrics",
+    permission: PERMISSIONS.DASHBOARD,
   },
   {
     to: "/admin/contacts",
     label: "Contacts",
     icon: MessageSquare,
     desc: "Form submissions",
+    permission: PERMISSIONS.CONTACTS,
   },
   {
     to: "/admin/hire-requests",
     label: "Hire Requests",
     icon: UserCheck,
     desc: "Developer enquiries",
+    permission: PERMISSIONS.HIRE_REQUESTS,
   },
   {
     to: "/admin/blogs",
     label: "Blog Management",
     icon: FileText,
     desc: "Posts & articles",
+    permission: PERMISSIONS.BLOGS,
+  },
+  // {
+  //   to: "/admin/notifications",
+  //   label: "Notifications",
+  //   icon: Bell,
+  //   desc: "Alerts & updates",
+  //   permission: PERMISSIONS.NOTIFICATIONS,
+  // },
+  {
+    to: "/admin/users",
+    label: "User Management",
+    icon: Users,
+    desc: "Admin users & roles",
+    adminOnly: true,
   },
 ];
 
-const getPageMeta = (pathname) => {
+const getPageMeta = (pathname, userRole) => {
+  const section = userRole === "admin" ? "Admin Console" : "Editor Portal";
+  
   if (pathname.startsWith("/admin/blogs/new")) {
     return { title: "New Blog Post", section: "Blog Management", icon: FileText };
   }
@@ -58,17 +80,20 @@ const getPageMeta = (pathname) => {
   if (pathname.startsWith("/admin/change-password")) {
     return { title: "Change Password", section: "Account", icon: Lock };
   }
+  if (pathname.startsWith("/admin/users")) {
+    return { title: "User Management", section: "Admin Console", icon: Users };
+  }
   const matched = navItems.find(
     (item) => pathname === item.to || pathname.startsWith(`${item.to}/`)
   );
   if (matched) {
-    return { title: matched.label, section: "Admin Console", icon: matched.icon };
+    return { title: matched.label, section, icon: matched.icon };
   }
-  return { title: "Dashboard", section: "Admin Console", icon: LayoutDashboard };
+  return { title: "Dashboard", section, icon: LayoutDashboard };
 };
 
 const AdminLayout = () => {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpenPath, setSidebarOpenPath] = useState(null);
@@ -77,7 +102,13 @@ const AdminLayout = () => {
   const openSidebar = () => setSidebarOpenPath(location.pathname);
   const closeSidebar = () => setSidebarOpenPath(null);
 
-  const pageMeta = getPageMeta(location.pathname);
+  const filteredNavItems = useMemo(() => {
+    if (!user) return [];
+    if (user.role === "admin") return navItems;
+    return navItems.filter((item) => !item.adminOnly && (!item.permission || user.permissions?.includes(item.permission)));
+  }, [user]);
+
+  const pageMeta = getPageMeta(location.pathname, user?.role);
 
   // Close mobile sidebar on Escape key
   useEffect(() => {
@@ -154,7 +185,7 @@ const AdminLayout = () => {
           <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/4 border border-slate-200/70 dark:border-white/8">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.65)] shrink-0" />
             <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-600 dark:text-slate-300">
-              Admin Console
+              {user?.role === "admin" ? "Admin Console" : "Editor Portal"}
             </span>
             <ShieldCheck className="w-3.5 h-3.5 ml-auto text-[#447bbb] dark:text-[#7eb2f0]" />
           </div>
@@ -162,11 +193,11 @@ const AdminLayout = () => {
 
         {/* Navigation Section */}
         <p className="px-5 pt-4 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 shrink-0">
-          Navigation
+          {user?.role === "admin" ? "Admin Navigation" : "Editor Navigation"}
         </p>
 
         <nav className="flex-1 px-3 space-y-1 overflow-y-auto pb-4" aria-label="Admin navigation">
-          {navItems.map(({ to, label, icon: Icon, desc }) => (
+          {filteredNavItems.map(({ to, label, icon: Icon, desc }) => (
             <NavLink key={to} to={to} onClick={closeSidebar} className="block">
               {({ isActive }) => (
                 <div

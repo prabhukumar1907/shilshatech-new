@@ -88,3 +88,16 @@ export const markAllAsRead = () =>
 export const deleteNotification = (id) =>
   apiClient.delete(`/notifications/${id}`).then((res) => res.data);
 
+// User Management (Admin only)
+export const getUsers = () =>
+  apiClient.get("/auth/users").then((res) => res.data);
+
+export const createUser = (userData) =>
+  apiClient.post("/auth/create-user", userData).then((res) => res.data);
+
+export const updateUser = (id, userData) =>
+  apiClient.put(`/auth/users/${id}`, userData).then((res) => res.data);
+
+export const deleteUser = (id) =>
+  apiClient.delete(`/auth/users/${id}`).then((res) => res.data);
+
