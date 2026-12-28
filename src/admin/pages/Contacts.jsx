@@ -17,8 +17,10 @@ import {
   Eye,
   X,
   MessageSquareText,
+  XCircle,
+  RotateCcw,
 } from "lucide-react";
-import { getContacts, replyToContact } from "../api";
+import { getContacts, replyToContact, markContactClosed, markContactOpen } from "../api";
 import {
   ErrorAlert,
   Modal,
@@ -65,6 +67,13 @@ const StatusBadge = ({ isReplied }) =>
     </span>
   );
 
+const ClosedBadge = () => (
+  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200/70 dark:border-rose-500/20">
+    <XCircle className="w-3 h-3" />
+    Closed
+  </span>
+);
+
 const UnreadPill = () => (
   <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#447bbb]/10 dark:bg-[#447bbb]/20 text-[#447bbb] dark:text-[#8dc0f8]">
     <span className="w-1.5 h-1.5 rounded-full bg-[#447bbb] dark:bg-[#7eb2f0]" />
@@ -106,6 +115,7 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
   const replied = contacts.filter((c) => c.isReplied).length;
   const pending = contacts.filter((c) => !c.isReplied).length;
   const unread = contacts.filter((c) => !c.isRead).length;
+  const closed = contacts.filter((c) => c.isClosed).length;
   const totalReplies = contacts.reduce((sum, c) => sum + (c.replies?.length || 0), 0);
 
   const items = [
@@ -138,6 +148,13 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
       tint: "bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400",
     },
     {
+      key: "closed",
+      label: "Closed",
+      value: closed,
+      icon: XCircle,
+      tint: "bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400",
+    },
+    {
       key: "totalReplies",
       label: "Total Replies",
       value: totalReplies,
@@ -147,7 +164,7 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+    <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-5">
       {items.map(({ key, label, value, icon: Icon, tint }) => {
         const isActive = activeFilter === key;
         const isClickable = key !== "totalReplies";
@@ -188,7 +205,7 @@ const StatsBar = ({ contacts, activeFilter, onSelect }) => {
 };
 
 /* ── Contact Card (grid view) ── */
-const ContactCard = ({ contact, onOpen }) => (
+const ContactCard = ({ contact, onOpen, onToggleClose }) => (
   <article
     className={`${panelCls} relative overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-white/15`}
   >
@@ -213,6 +230,7 @@ const ContactCard = ({ contact, onOpen }) => (
               {displayName(contact)}
             </h3>
             {!contact.isRead && <UnreadPill />}
+            {contact.isClosed && <ClosedBadge />}
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
             {contact.email || "—"}
@@ -261,32 +279,51 @@ const ContactCard = ({ contact, onOpen }) => (
         <span className="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
           {fmtDate(contact.createdAt)}
         </span>
-        <button
-          type="button"
-          onClick={() => onOpen(contact)}
-          className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-            contact.isReplied
-              ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
-              : "text-white hover:brightness-110 shadow-xs"
-          }`}
-          style={
-            contact.isReplied
-              ? undefined
-              : {
-                  background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
-                }
-          }
-        >
-          {contact.isReplied ? (
-            <>
-              <Eye className="w-3.5 h-3.5" /> View
-            </>
-          ) : (
-            <>
-              <Send className="w-3.5 h-3.5" /> Reply
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onToggleClose(contact)}
+            aria-label={contact.isClosed ? "Reopen contact" : "Close contact"}
+            className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+              contact.isClosed
+                ? "text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                : "text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+            }`}
+            title={contact.isClosed ? "Reopen" : "Close"}
+          >
+            {contact.isClosed ? (
+              <RotateCcw className="w-5 h-5" />
+            ) : (
+              <XCircle className="w-5 h-5" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpen(contact)}
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
+              contact.isReplied
+                ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
+                : "text-white hover:brightness-110 shadow-xs"
+            }`}
+            style={
+              contact.isReplied
+                ? undefined
+                : {
+                    background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                  }
+            }
+          >
+            {contact.isReplied ? (
+              <>
+                <Eye className="w-3.5 h-3.5" /> View
+              </>
+            ) : (
+              <>
+                <Send className="w-3.5 h-3.5" /> Reply
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </div>
   </article>
@@ -304,6 +341,7 @@ const Contacts = () => {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [viewMode, setViewMode] = useState("grid");
+  const [confirmClose, setConfirmClose] = useState(null);
 
   const fetchContacts = async () => {
     setLoading(true);
@@ -405,6 +443,33 @@ const Contacts = () => {
     }
   };
 
+  const handleToggleClose = async (contact) => {
+    setConfirmClose(contact);
+  };
+
+  const confirmToggleClose = async () => {
+    if (!confirmClose) return;
+    try {
+      if (confirmClose.isClosed) {
+        await markContactOpen(confirmClose._id);
+        setContacts((prev) =>
+          prev.map((c) => (c._id === confirmClose._id ? { ...c, isClosed: false } : c))
+        );
+        setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: false } : prev));
+      } else {
+        await markContactClosed(confirmClose._id);
+        setContacts((prev) =>
+          prev.map((c) => (c._id === confirmClose._id ? { ...c, isClosed: true } : c))
+        );
+        setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
+      }
+    } catch (err) {
+      console.error("Failed to toggle close status:", err);
+    } finally {
+      setConfirmClose(null);
+    }
+  };
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return contacts.filter((c) => {
@@ -418,7 +483,8 @@ const Contacts = () => {
         filterStatus === "all" ||
         (filterStatus === "replied" && c.isReplied) ||
         (filterStatus === "pending" && !c.isReplied) ||
-        (filterStatus === "unread" && !c.isRead);
+        (filterStatus === "unread" && !c.isRead) ||
+        (filterStatus === "closed" && c.isClosed);
       return matchSearch && matchStatus;
     });
   }, [contacts, search, filterStatus]);
@@ -493,6 +559,7 @@ const Contacts = () => {
                 { value: "replied", label: "Replied" },
                 { value: "pending", label: "Pending" },
                 { value: "unread", label: "Unread" },
+                { value: "closed", label: "Closed" },
               ].map((f) => {
                 const isActive = filterStatus === f.value;
                 return (
@@ -601,7 +668,7 @@ const Contacts = () => {
       {!loading && filtered.length > 0 && viewMode === "grid" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((c) => (
-            <ContactCard key={c._id} contact={c} onOpen={openModal} />
+            <ContactCard key={c._id} contact={c} onOpen={openModal} onToggleClose={handleToggleClose} />
           ))}
         </div>
       )}
@@ -654,6 +721,7 @@ const Contacts = () => {
                             {displayName(c)}
                           </span>
                           {!c.isRead && <UnreadPill />}
+                          {c.isClosed && <ClosedBadge />}
                         </div>
                       </div>
                     </td>
@@ -676,32 +744,51 @@ const Contacts = () => {
                       </div>
                     </td>
                     <td className="px-5 py-3.5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => openModal(c)}
-                        className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-                          c.isReplied
-                            ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
-                            : "text-white hover:brightness-110 shadow-xs"
-                        }`}
-                        style={
-                          c.isReplied
-                            ? undefined
-                            : {
-                                background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
-                              }
-                        }
-                      >
-                        {c.isReplied ? (
-                          <>
-                            <Eye className="w-3.5 h-3.5" /> View
-                          </>
-                        ) : (
-                          <>
-                            <Send className="w-3.5 h-3.5" /> Reply
-                          </>
-                        )}
-                      </button>
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleClose(c)}
+                          aria-label={c.isClosed ? "Reopen contact" : "Close contact"}
+                          className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+                            c.isClosed
+                              ? "text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                              : "text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                          }`}
+                          title={c.isClosed ? "Reopen" : "Close"}
+                        >
+                          {c.isClosed ? (
+                            <RotateCcw className="w-5 h-5" />
+                          ) : (
+                            <XCircle className="w-5 h-5" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openModal(c)}
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
+                            c.isReplied
+                              ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
+                              : "text-white hover:brightness-110 shadow-xs"
+                          }`}
+                          style={
+                            c.isReplied
+                              ? undefined
+                              : {
+                                  background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                                }
+                          }
+                        >
+                          {c.isReplied ? (
+                            <>
+                              <Eye className="w-3.5 h-3.5" /> View
+                            </>
+                          ) : (
+                            <>
+                              <Send className="w-3.5 h-3.5" /> Reply
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -721,7 +808,12 @@ const Contacts = () => {
                 ? new Date(selected.createdAt).toLocaleString("en-IN")
                 : "—"
             }`}
-            aside={<StatusBadge isReplied={selected.isReplied} />}
+            aside={
+              <div className="flex items-center gap-2">
+                {selected.isClosed && <ClosedBadge />}
+                <StatusBadge isReplied={selected.isReplied} />
+              </div>
+            }
             onClose={closeModal}
           />
           <ModalBody>
@@ -769,9 +861,32 @@ const Contacts = () => {
           </ModalBody>
           <ModalFooter>
             <div className="space-y-3 w-full">
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                Reply to {selected.email}
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Reply to {selected.email}
+                </label>
+                <button
+                  type="button"
+                  onClick={() => handleToggleClose(selected)}
+                  aria-label={selected.isClosed ? "Reopen contact" : "Close contact"}
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-slate-500 dark:text-slate-400 ${
+                    selected.isClosed
+                      ? "hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                      : "hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                  }`}
+                  title={selected.isClosed ? "Reopen" : "Close"}
+                >
+                  {selected.isClosed ? (
+                    <>
+                      <RotateCcw className="w-5 h-5" /> Reopen
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="w-5 h-5" /> Close
+                    </>
+                  )}
+                </button>
+              </div>
               <Textarea
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
@@ -802,6 +917,39 @@ const Contacts = () => {
                   )}
                 </Btn>
               </div>
+            </div>
+          </ModalFooter>
+        </Modal>
+      )}
+
+      {/* Close/Reopen confirmation modal */}
+      {confirmClose && (
+        <Modal onClose={() => setConfirmClose(null)}>
+          <ModalHeader
+            title={confirmClose.isClosed ? "Reopen Contact" : "Close Contact"}
+            onClose={() => setConfirmClose(null)}
+          />
+          <ModalBody>
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Are you sure you want to {confirmClose.isClosed ? "reopen" : "close"} this contact from{" "}
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {displayName(confirmClose)}
+              </span>
+              ?
+            </p>
+          </ModalBody>
+          <ModalFooter>
+            <div className="flex gap-2">
+              <Btn variant="outline" onClick={() => setConfirmClose(null)}>
+                Cancel
+              </Btn>
+              <Btn
+                variant="primary"
+                onClick={confirmToggleClose}
+                className={confirmClose.isClosed ? "bg-emerald-500 hover:bg-emerald-600" : "bg-red-500 hover:bg-red-600"}
+              >
+                {confirmClose.isClosed ? "Reopen" : "Close"}
+              </Btn>
             </div>
           </ModalFooter>
         </Modal>

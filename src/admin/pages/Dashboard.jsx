@@ -18,6 +18,7 @@ import {
   PenLine,
   MailWarning,
   ChevronRight,
+  XCircle,
 } from "lucide-react";
 import {
   AreaChart,
@@ -199,7 +200,7 @@ const MetricPill = ({ label, value, icon: Icon, tintCls, loading }) => (
 );
 
 /* ── Recent List Row ── */
-const RecentRow = ({ name, subtitle, isRead, isReplied, date, to, avatarTone }) => {
+const RecentRow = ({ name, subtitle, isRead, isReplied, isClosed, date, to, avatarTone }) => {
   const initial = name?.trim()?.[0]?.toUpperCase() || "?";
 
   return (
@@ -222,6 +223,12 @@ const RecentRow = ({ name, subtitle, isRead, isReplied, date, to, avatarTone }) 
             <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#447bbb]/10 dark:bg-[#447bbb]/20 text-[#447bbb] dark:text-[#8dc0f8]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#447bbb] dark:bg-[#7eb2f0]" />
               New
+            </span>
+          )}
+          {isClosed && (
+            <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200/70 dark:border-rose-500/20">
+              <XCircle className="w-2.5 h-2.5" />
+              Closed
             </span>
           )}
         </div>
@@ -496,7 +503,7 @@ const Dashboard = () => {
       </div>
 
       {/* ── Secondary Status Strip ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <MetricPill
           label="Unread contacts"
           value={totals.unreadContacts}
@@ -512,6 +519,13 @@ const Dashboard = () => {
           tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
         />
         <MetricPill
+          label="Closed contacts"
+          value={totals.closedContacts}
+          icon={XCircle}
+          loading={ovLoading}
+          tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
+        />
+        <MetricPill
           label="Unread hire reqs"
           value={totals.unreadHireRequests}
           icon={UserCheck}
@@ -524,6 +538,13 @@ const Dashboard = () => {
           icon={Clock}
           loading={ovLoading}
           tintCls="bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400"
+        />
+        <MetricPill
+          label="Closed hire reqs"
+          value={totals.closedHireRequests}
+          icon={XCircle}
+          loading={ovLoading}
+          tintCls="bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400"
         />
         <MetricPill
           label="Published blogs"
@@ -580,6 +601,7 @@ const Dashboard = () => {
                   subtitle={c.subject || c.email}
                   isRead={c.isRead}
                   isReplied={c.isReplied}
+                  isClosed={c.isClosed}
                   date={c.createdAt}
                   to="/admin/contacts"
                   avatarTone="bg-[#447bbb]/12 dark:bg-[#447bbb]/20 text-[#2d5a9e] dark:text-[#93c5fd]"
@@ -636,6 +658,7 @@ const Dashboard = () => {
                   subtitle={r.businessEmail}
                   isRead={r.isRead}
                   isReplied={r.isReplied}
+                  isClosed={r.isClosed}
                   date={r.createdAt}
                   to="/admin/hire-requests"
                   avatarTone="bg-indigo-500/12 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300"

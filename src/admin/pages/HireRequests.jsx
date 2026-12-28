@@ -20,12 +20,16 @@ import {
   MessageSquare,
   X,
   MessageSquareText,
+  XCircle,
+  RotateCcw,
 } from "lucide-react";
 import {
   getHireRequests,
   getHireRequest,
   replyToHire,
   deleteHireRequest,
+  markHireRequestClosed,
+  markHireRequestOpen,
 } from "../api";
 import {
   ErrorAlert,
@@ -71,6 +75,13 @@ const StatusBadge = ({ isReplied }) =>
     </span>
   );
 
+const ClosedBadge = () => (
+  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-200/70 dark:border-rose-500/20">
+    <XCircle className="w-3 h-3" />
+    Closed
+  </span>
+);
+
 const UnreadPill = () => (
   <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300">
     <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400" />
@@ -112,6 +123,7 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
   const replied = requests.filter((r) => r.isReplied).length;
   const pending = requests.filter((r) => !r.isReplied).length;
   const unread = requests.filter((r) => !r.isRead).length;
+  const closed = requests.filter((r) => r.isClosed).length;
   const totalReplies = requests.reduce((sum, r) => sum + (r.replies?.length || 0), 0);
 
   const items = [
@@ -144,6 +156,13 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
       tint: "bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400",
     },
     {
+      key: "closed",
+      label: "Closed",
+      value: closed,
+      icon: XCircle,
+      tint: "bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400",
+    },
+    {
       key: "totalReplies",
       label: "Total Replies",
       value: totalReplies,
@@ -153,7 +172,7 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+    <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
       {items.map(({ key, label, value, icon: Icon, tint }) => {
         const isActive = activeFilter === key;
         const isClickable = key !== "totalReplies";
@@ -194,7 +213,7 @@ const StatsBar = ({ requests, activeFilter, onSelect }) => {
 };
 
 /* ── Hire Request Card (grid view) ── */
-const HireCard = ({ req, onOpen, onDelete }) => (
+const HireCard = ({ req, onOpen, onDelete, onToggleClose }) => (
   <article
     className={`${panelCls} relative overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-white/15`}
   >
@@ -219,6 +238,7 @@ const HireCard = ({ req, onOpen, onDelete }) => (
               {req.fullName || "—"}
             </h3>
             {!req.isRead && <UnreadPill />}
+            {req.isClosed && <ClosedBadge />}
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
             {req.businessEmail || "—"}
@@ -280,6 +300,23 @@ const HireCard = ({ req, onOpen, onDelete }) => (
         <div className="flex items-center gap-1.5">
           <button
             type="button"
+            onClick={() => onToggleClose(req)}
+            aria-label={req.isClosed ? "Reopen request" : "Close request"}
+            className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+              req.isClosed
+                ? "text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                : "text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+            }`}
+            title={req.isClosed ? "Reopen" : "Close"}
+          >
+            {req.isClosed ? (
+              <RotateCcw className="w-5 h-5" />
+            ) : (
+              <XCircle className="w-5 h-5" />
+            )}
+          </button>
+          <button
+            type="button"
             onClick={() => onDelete(req)}
             aria-label={`Delete request from ${req.fullName}`}
             className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
@@ -334,6 +371,7 @@ const HireRequests = () => {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [viewMode, setViewMode] = useState("grid");
+  const [confirmClose, setConfirmClose] = useState(null);
 
   const fetchRequests = useCallback(async () => {
     setLoading(true);
@@ -390,7 +428,8 @@ const HireRequests = () => {
         filterStatus === "all" ||
         (filterStatus === "replied" && r.isReplied) ||
         (filterStatus === "pending" && !r.isReplied) ||
-        (filterStatus === "unread" && !r.isRead);
+        (filterStatus === "unread" && !r.isRead) ||
+        (filterStatus === "closed" && r.isClosed);
       return matchSearch && matchStatus;
     });
   }, [allRequests, search, filterStatus]);
@@ -489,6 +528,33 @@ const HireRequests = () => {
     }
   };
 
+  const handleToggleClose = async (req) => {
+    setConfirmClose(req);
+  };
+
+  const confirmToggleClose = async () => {
+    if (!confirmClose) return;
+    try {
+      if (confirmClose.isClosed) {
+        await markHireRequestOpen(confirmClose._id);
+        setAllRequests((prev) =>
+          prev.map((r) => (r._id === confirmClose._id ? { ...r, isClosed: false } : r))
+        );
+        setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: false } : prev));
+      } else {
+        await markHireRequestClosed(confirmClose._id);
+        setAllRequests((prev) =>
+          prev.map((r) => (r._id === confirmClose._id ? { ...r, isClosed: true } : r))
+        );
+        setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
+      }
+    } catch (err) {
+      console.error("Failed to toggle close status:", err);
+    } finally {
+      setConfirmClose(null);
+    }
+  };
+
   const handleDelete = async (id) => {
     setDeleting(id);
     try {
@@ -575,6 +641,7 @@ const HireRequests = () => {
                 { value: "replied", label: "Replied" },
                 { value: "pending", label: "Pending" },
                 { value: "unread", label: "Unread" },
+                { value: "closed", label: "Closed" },
               ].map((f) => {
                 const isActive = filterStatus === f.value;
                 return (
@@ -689,6 +756,7 @@ const HireRequests = () => {
               req={r}
               onOpen={openDetail}
               onDelete={setConfirmDelete}
+              onToggleClose={handleToggleClose}
             />
           ))}
         </div>
@@ -744,6 +812,7 @@ const HireRequests = () => {
                             {r.fullName || "—"}
                           </span>
                           {!r.isRead && <UnreadPill />}
+                          {r.isClosed && <ClosedBadge />}
                         </div>
                       </div>
                     </td>
@@ -767,6 +836,23 @@ const HireRequests = () => {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleClose(r)}
+                          aria-label={r.isClosed ? "Reopen request" : "Close request"}
+                          className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
+                            r.isClosed
+                              ? "text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                              : "text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                          }`}
+                          title={r.isClosed ? "Reopen" : "Close"}
+                        >
+                          {r.isClosed ? (
+                            <RotateCcw className="w-5 h-5" />
+                          ) : (
+                            <XCircle className="w-5 h-5" />
+                          )}
+                        </button>
                         <button
                           type="button"
                           onClick={() => openDetail(r)}
@@ -852,7 +938,12 @@ const HireRequests = () => {
                 ? new Date(selected.createdAt).toLocaleString("en-IN")
                 : "—"
             }`}
-            aside={<StatusBadge isReplied={selected.isReplied} />}
+            aside={
+              <div className="flex items-center gap-2">
+                {selected.isClosed && <ClosedBadge />}
+                <StatusBadge isReplied={selected.isReplied} />
+              </div>
+            }
             onClose={closeModal}
           />
           <ModalBody>
@@ -939,9 +1030,32 @@ const HireRequests = () => {
           </ModalBody>
           <ModalFooter>
             <div className="space-y-3 w-full">
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                Reply to {selected.businessEmail}
-              </label>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Reply to {selected.businessEmail}
+                </label>
+                <button
+                  type="button"
+                  onClick={() => handleToggleClose(selected)}
+                  aria-label={selected.isClosed ? "Reopen request" : "Close request"}
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-slate-500 dark:text-slate-400 ${
+                    selected.isClosed
+                      ? "hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                      : "hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                  }`}
+                  title={selected.isClosed ? "Reopen" : "Close"}
+                >
+                  {selected.isClosed ? (
+                    <>
+                      <RotateCcw className="w-5 h-5" /> Reopen
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="w-5 h-5" /> Close
+                    </>
+                  )}
+                </button>
+              </div>
               <Textarea
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
@@ -1032,6 +1146,39 @@ const HireRequests = () => {
                     <Trash2 className="w-4 h-4" /> Delete
                   </>
                 )}
+              </Btn>
+            </div>
+          </ModalFooter>
+        </Modal>
+      )}
+
+      {/* Close/Reopen confirmation modal */}
+      {confirmClose && (
+        <Modal onClose={() => setConfirmClose(null)}>
+          <ModalHeader
+            title={confirmClose.isClosed ? "Reopen Hire Request" : "Close Hire Request"}
+            onClose={() => setConfirmClose(null)}
+          />
+          <ModalBody>
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              Are you sure you want to {confirmClose.isClosed ? "reopen" : "close"} this hire request from{" "}
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {confirmClose.fullName}
+              </span>
+              ?
+            </p>
+          </ModalBody>
+          <ModalFooter>
+            <div className="flex gap-2">
+              <Btn variant="outline" onClick={() => setConfirmClose(null)}>
+                Cancel
+              </Btn>
+              <Btn
+                variant="primary"
+                onClick={confirmToggleClose}
+                className={confirmClose.isClosed ? "bg-emerald-500 hover:bg-emerald-600" : "bg-red-500 hover:bg-red-600"}
+              >
+                {confirmClose.isClosed ? "Reopen" : "Close"}
               </Btn>
             </div>
           </ModalFooter>

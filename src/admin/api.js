@@ -11,6 +11,12 @@ export const getContacts = () =>
 export const replyToContact = (id, replyMessage) =>
   apiClient.post(`/contact/${id}/reply`, { replyMessage }).then((res) => res.data);
 
+export const markContactClosed = (id) =>
+  apiClient.put(`/contact/${id}/close`).then((res) => res.data);
+
+export const markContactOpen = (id) =>
+  apiClient.put(`/contact/${id}/open`).then((res) => res.data);
+
 // Hire Requests
 export const getHireRequests = () =>
   apiClient.get("/hire").then((res) => res.data);
@@ -23,6 +29,12 @@ export const replyToHire = (id, replyMessage) =>
 
 export const deleteHireRequest = (id) =>
   apiClient.delete(`/hire/${id}`).then((res) => res.data);
+
+export const markHireRequestClosed = (id) =>
+  apiClient.put(`/hire/${id}/close`).then((res) => res.data);
+
+export const markHireRequestOpen = (id) =>
+  apiClient.put(`/hire/${id}/open`).then((res) => res.data);
 
 export const submitHireRequest = (data) =>
   apiClient.post("/hire", data).then((res) => res.data);
