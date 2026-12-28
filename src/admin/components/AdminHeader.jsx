@@ -104,30 +104,18 @@ const AdminHeader = ({
     else document.documentElement.classList.remove("dark");
   }, [dark]);
 
-  // Fetch unread count periodically
-  useEffect(() => {
-    const fetchUnreadCount = async () => {
-      try {
-        const data = await getUnreadCount();
-        setUnreadCount(data.unreadCount || 0);
-      } catch (error) {
-        console.error("Failed to fetch unread count:", error);
-      }
-    };
-
-    fetchUnreadCount();
-    const interval = setInterval(fetchUnreadCount, 60000); // Poll every 60 seconds
-    return () => clearInterval(interval);
-  }, []);
-
-  // Fetch notifications when dropdown opens
+  // Fetch unread count and notifications when dropdown opens
   useEffect(() => {
     if (showNotifications) {
       const fetchNotifications = async () => {
         setLoadingNotifications(true);
         try {
-          const data = await getNotifications(10, 0, false);
-          setNotifications(data.notifications || []);
+          const [notifData, countData] = await Promise.all([
+            getNotifications(10, 0, false),
+            getUnreadCount(),
+          ]);
+          setNotifications(notifData.notifications || []);
+          setUnreadCount(countData.unreadCount || 0);
         } catch (error) {
           console.error("Failed to fetch notifications:", error);
         } finally {
