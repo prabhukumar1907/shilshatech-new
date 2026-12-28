@@ -77,11 +77,12 @@ const SkeletonCard = () => (
 );
 
 /* ── Thumbnail preview ── */
-const CoverThumb = ({ src, alt, status }) => {
+/* ── Thumbnail preview ── */
+const CoverThumb = ({ src, alt, status, viewCount = 0 }) => {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative h-32 bg-slate-100 dark:bg-white/4 overflow-hidden border-b border-slate-100 dark:border-white/6">
+    <div className="relative h-42 bg-slate-100 dark:bg-white/4 overflow-hidden border-b border-slate-100 dark:border-white/6">
       {src && !failed ? (
         <img
           src={src}
@@ -94,8 +95,16 @@ const CoverThumb = ({ src, alt, status }) => {
           <FileText className="w-8 h-8 text-[#447bbb]/50 dark:text-[#7eb2f0]/50" />
         </div>
       )}
+
+      {/* Status */}
       <div className="absolute top-2.5 right-2.5">
         <StatusBadge status={status || "draft"} />
+      </div>
+
+      {/* View Count */}
+      <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-xs font-medium shadow-sm">
+        <Eye className="w-3.5 h-3.5" />
+        <span>{Number(viewCount).toLocaleString("en-IN")}</span>
       </div>
     </div>
   );
@@ -106,7 +115,7 @@ const BlogCard = ({ blog, onDelete, canDelete }) => (
   <article
     className={`${panelCls} group overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 dark:hover:border-white/15`}
   >
-    <CoverThumb src={blog.featuredImage} alt={blog.title} status={blog.status} />
+    <CoverThumb src={blog.featuredImage} alt={blog.title} status={blog.status} viewCount={blog.viewCount} />
 
     <div className="p-5 flex flex-col flex-1">
       <h3 className="font-semibold text-slate-900 dark:text-white text-sm leading-snug line-clamp-2 group-hover:text-[#447bbb] dark:group-hover:text-[#7eb2f0] transition-colors">

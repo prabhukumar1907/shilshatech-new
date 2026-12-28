@@ -273,7 +273,8 @@ const UserManagement = () => {
         </div>
       )}
 
-      <ModalFooter>
+      {/* Plain row instead of ModalFooter: ModalBody already provides the padding */}
+      <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
         <Btn variant="ghost" onClick={onClose}>
           Cancel
         </Btn>
@@ -290,7 +291,7 @@ const UserManagement = () => {
             </>
           )}
         </Btn>
-      </ModalFooter>
+      </div>
     </form>
   );
 

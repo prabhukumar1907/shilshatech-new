@@ -145,28 +145,42 @@ const BlogDetail = () => {
           ? "/api"
           : `${import.meta.env.VITE_API_URL}/api`;
 
-        const response = await fetch(`${apiUrl}/blogs?page=1&limit=100`);
-        const data = await response.json();
+        // Try to fetch blog by slug from API
+        const response = await fetch(`${apiUrl}/blogs/${slug}`);
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (data.blog) {
+            setBlog(data.blog);
+            
+            // Fetch related blogs
+            const relatedResponse = await fetch(`${apiUrl}/blogs?page=1&limit=6`);
+            const relatedData = await relatedResponse.json();
+            const backendBlogs = relatedData.blogs || [];
+            
+            // Combine with static blogs for related articles
+            const allBlogs = [...TRENDING_BLOGS, ...backendBlogs];
+            const others = allBlogs.filter((b) => b.slug !== slug);
+            const sameCategory = data.blog.category
+              ? others.filter((b) => b.category === data.blog.category)
+              : [];
+            const differentCategory = data.blog.category
+              ? others.filter((b) => b.category !== data.blog.category)
+              : others;
 
-        // Combine static blogs with backend blogs
-        const backendBlogs = response.ok ? (data.blogs || []) : [];
-        const allBlogs = [...TRENDING_BLOGS, ...backendBlogs];
-        const foundBlog = allBlogs.find((b) => b.slug === slug);
-
-        if (foundBlog) {
-          setBlog(foundBlog);
-
-          const others = allBlogs.filter((b) => b.slug !== slug);
-          const sameCategory = foundBlog.category
-            ? others.filter((b) => b.category === foundBlog.category)
-            : [];
-          const differentCategory = foundBlog.category
-            ? others.filter((b) => b.category !== foundBlog.category)
-            : others;
-
-          setRelatedBlogs([...sameCategory, ...differentCategory].slice(0, 3));
+            setRelatedBlogs([...sameCategory, ...differentCategory].slice(0, 3));
+          } else {
+            setError("Blog post not found");
+          }
         } else {
-          setError("Blog post not found");
+          // If API fails or returns 404, fall back to static blogs
+          const foundBlog = TRENDING_BLOGS.find((b) => b.slug === slug);
+          if (foundBlog) {
+            setBlog(foundBlog);
+            setRelatedBlogs(TRENDING_BLOGS.filter((b) => b.slug !== slug).slice(0, 3));
+          } else {
+            setError("Blog post not found");
+          }
         }
       } catch {
         // Try to find in static blogs even if fetch fails
