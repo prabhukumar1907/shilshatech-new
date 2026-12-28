@@ -63,7 +63,7 @@ export const markAsRead = (id) =>
   apiClient.put(`/notifications/${id}/read`).then((res) => res.data);
 
 export const markAllAsRead = () =>
-  apiClient.put("/notifications/read-all").then((res) => res.data);
+  apiClient.put("/notifications/mark-all-read").then((res) => res.data);
 
 export const deleteNotification = (id) =>
   apiClient.delete(`/notifications/${id}`).then((res) => res.data);

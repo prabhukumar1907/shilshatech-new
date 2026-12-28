@@ -384,7 +384,7 @@ const AdminHeader = ({
                               <button
                                 type="button"
                                 onClick={(e) => handleDeleteNotification(e, notif._id)}
-                                className="shrink-0 p-1 rounded hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-colors"
+                                className="shrink-0 p-1 rounded hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
                               >
                                 <X className="w-3 h-3" />
                               </button>

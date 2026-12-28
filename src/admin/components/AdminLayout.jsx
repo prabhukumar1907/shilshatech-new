@@ -46,12 +46,6 @@ const navItems = [
     icon: FileText,
     desc: "Posts & articles",
   },
-  {
-    to: "/admin/notifications",
-    label: "Notifications",
-    icon: Bell,
-    desc: "Alerts & updates",
-  },
 ];
 
 const getPageMeta = (pathname) => {
