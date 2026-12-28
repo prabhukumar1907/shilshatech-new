@@ -1,0 +1,454 @@
+import { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
+import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Code, Cpu, Cloud, Database, Rocket, Lightbulb } from "lucide-react";
+
+import Footer from "../components/Footer";
+
+const BRAND = "#447bbb";
+const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND} 0%, #2d5a9e 100%)`;
+
+const formatDate = (dateStr) => {
+  if (!dateStr) return "";
+  return new Date(dateStr).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const calculateReadTime = (text = "") => {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+};
+
+const BlogListSkeleton = () => (
+  <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#070b14]">
+    <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-24 pb-14 sm:py-24 animate-pulse">
+      <div className="space-y-4 mb-12">
+        <div className="h-4 w-32 rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="h-12 w-full max-w-2xl rounded-xl bg-slate-200 dark:bg-slate-800" />
+        <div className="h-5 w-full max-w-xl rounded bg-slate-200 dark:bg-slate-800" />
+      </div>
+      <div className="h-64 sm:h-80 rounded-3xl bg-slate-200 dark:bg-slate-800 mb-12" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="space-y-3">
+            <div className="aspect-[16/10] rounded-2xl bg-slate-200 dark:bg-slate-800" />
+            <div className="h-6 w-full rounded bg-slate-200 dark:bg-slate-800" />
+            <div className="h-4 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const BlogList = () => {
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest");
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const apiUrl = import.meta.env.DEV
+          ? "/api"
+          : `${import.meta.env.VITE_API_URL}/api`;
+        const response = await fetch(
+          `${apiUrl}/blogs?page=1&limit=12&status=published`
+        );
+        const data = await response.json();
+        if (response.ok) {
+          setBlogs(data.blogs || []);
+        } else {
+          setError(data.message || "Failed to load blogs");
+        }
+      } catch {
+        setError("Failed to load blogs. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlogs();
+  }, []);
+
+  const categories = useMemo(
+    () => ["All", ...new Set(blogs.map((b) => b.category).filter(Boolean))],
+    [blogs]
+  );
+
+  const filteredBlogs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = blogs.filter((b) => {
+      const matchesCategory =
+        selectedCategory === "All" || b.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        b.title?.toLowerCase().includes(q) ||
+        b.shortDescription?.toLowerCase().includes(q) ||
+        b.category?.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+
+    return [...filtered].sort((a, b) => {
+      const dateA = new Date(a.createdAt || 0).getTime();
+      const dateB = new Date(b.createdAt || 0).getTime();
+      return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+    });
+  }, [blogs, selectedCategory, searchQuery, sortOrder]);
+
+  const showFeatured =
+    selectedCategory === "All" &&
+    !searchQuery.trim() &&
+    sortOrder === "newest" &&
+    blogs.length > 0;
+  const featuredBlog = showFeatured ? filteredBlogs[0] : null;
+
+  if (loading) return <BlogListSkeleton />;
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-8 py-12 bg-[#fcfcfd] dark:bg-[#070b14]">
+        <div className="max-w-md w-full text-center bg-white dark:bg-[#0f1624] rounded-3xl px-6 py-9 sm:px-10 sm:py-12 border border-slate-200 dark:border-white/10">
+          <div className="w-16 h-16 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-5">
+            <BookOpen className="w-8 h-8" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+            Unable to load articles
+          </h2>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">{error}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            style={{ background: BRAND_GRADIENT }}
+            className="h-11 px-7 rounded-full text-white text-sm font-semibold cursor-pointer hover:opacity-90 transition"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (blogs.length === 0) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#070b14]">
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-8 py-20 sm:py-32">
+          <div className="text-center max-w-md px-4">
+            <div className="w-16 h-16 rounded-2xl bg-[#447bbb]/10 text-[#447bbb] flex items-center justify-center mx-auto mb-5">
+              <BookOpen className="w-8 h-8" />
+            </div>
+            <p className="text-slate-900 dark:text-white font-bold text-xl">
+              No blogs published yet
+            </p>
+            <p className="text-slate-500 dark:text-slate-400 text-sm mt-2">
+              Check back soon for fresh tech insights and practical guides!
+            </p>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
+      {/* Hero: centered, icons on both sides */}
+      <div className="bg-gradient-to-b from-[#447bbb]/20 via-[#447bbb]/[0.07] to-transparent">
+      <section className="relative w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-8 text-center">
+        {[
+          [Code, "top-28 -left-20"], [Cpu, "top-52 -left-32"], [Cloud, "bottom-6 -left-16"],
+          [Database, "top-28 -right-20"], [Rocket, "top-52 -right-32"], [Lightbulb, "bottom-6 -right-16"],
+        ].map(([Icon, pos], i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className={`hidden xl:flex absolute ${pos} w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white shadow-lg shadow-[#447bbb]/10`}
+          >
+            <Icon className="w-6 h-6" />
+          </span>
+        ))}
+
+        <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#0f1624] border border-[#447bbb]/30 text-sm font-semibold text-[#2d5a9e] dark:text-[#7eb2f0] mb-4 shadow-sm">
+          <Lightbulb className="w-4 h-4" />
+          Shilsha Technologies Insights
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          <span className="bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
+            Ideas to help you move forward.
+          </span>
+        </h1>
+        <p className="max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 mb-7">
+          Explore tech insights, development strategies, AI trends, and
+          practical ideas designed to help you build stronger digital
+          solutions.
+        </p>
+
+        <div className="relative max-w-xl mx-auto">
+          <Search className="w-5 h-5 text-slate-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search title, topic, author..."
+            className="block w-full h-12 pl-12 pr-12 rounded-full text-sm bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-white/10 shadow-lg shadow-[#447bbb]/10 focus:outline-none focus:ring-2 focus:ring-[#447bbb]/30 focus:border-[#447bbb]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+
+        <p className="mt-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          {blogs.length}+ tech insights, {Math.max(0, categories.length - 1)}+ topics covered, fresh stories weekly
+        </p>
+      </section>
+      </div>
+
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20">
+        {/* Category pills */}
+        <div className="flex overflow-x-auto pb-2 mb-8">
+          <div className="flex gap-2 mx-auto">
+            {categories.map((category) => {
+              const isActive = selectedCategory === category;
+              const count =
+                category === "All"
+                  ? blogs.length
+                  : blogs.filter((b) => b.category === category).length;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  style={isActive ? { background: BRAND_GRADIENT } : undefined}
+                  className={`h-9 px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer border ${
+                    isActive
+                      ? "border-transparent text-white"
+                      : "border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-600 dark:text-slate-300 hover:border-[#447bbb]/50"
+                  }`}
+                >
+                  {category} <span className="opacity-70 text-xs">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <section aria-labelledby="latest-articles-heading">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 id="latest-articles-heading" className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                {selectedCategory === "All" && !searchQuery.trim()
+                  ? "Latest articles"
+                  : `${selectedCategory} articles`}
+              </h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                Showing {filteredBlogs.length} {filteredBlogs.length === 1 ? "article" : "articles"}
+                {searchQuery.trim() ? ` for “${searchQuery.trim()}”` : ""}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
+              className="h-10 px-4 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] hover:border-[#447bbb]/50 cursor-pointer"
+            >
+              Sort: {sortOrder === "newest" ? "Newest" : "Oldest"}
+            </button>
+          </div>
+
+          {filteredBlogs.length === 0 ? (
+            <div className="text-center px-5 py-16 rounded-3xl border border-dashed border-slate-300 dark:border-white/15">
+              <p className="font-bold mb-1">No articles match your filter</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                Try clearing your search query or switching to another topic.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setSearchQuery("");
+                }}
+                style={{ background: BRAND_GRADIENT }}
+                className="h-10 px-5 rounded-full text-white text-sm font-semibold cursor-pointer"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+              {filteredBlogs.map((blog) => {
+                const isLead = blog === featuredBlog;
+                return (
+                  <Link
+                    key={blog._id || blog.slug}
+                    to={`/blog/${blog.slug}`}
+                    className={`group flex flex-col ${isLead ? "sm:col-span-2 lg:row-span-2" : ""}`}
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-2xl bg-[#447bbb]/10 mb-4 ${
+                        isLead ? "aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[320px]" : "aspect-[16/10]"
+                      }`}
+                    >
+                      {blog.featuredImage ? (
+                        <img
+                          src={blog.featuredImage}
+                          alt={blog.title}
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <BookOpen className="w-10 h-10 text-[#447bbb]/40" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                      {blog.category && (
+                        <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">{blog.category}</span>
+                      )}
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {formatDate(blog.createdAt)}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" />
+                        {calculateReadTime(blog.content || blog.shortDescription)}
+                      </span>
+                    </div>
+                    <h3
+                      className={`font-bold leading-snug line-clamp-2 mb-2 group-hover:text-[#447bbb] transition-colors ${
+                        isLead ? "text-2xl sm:text-3xl" : "text-lg"
+                      }`}
+                    >
+                      {blog.title}
+                    </h3>
+                    {blog.shortDescription && (
+                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
+                        {blog.shortDescription}
+                      </p>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                      Read article
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* Browse by topic */}
+        {categories.length > 1 && (
+          <section className="mt-14 sm:mt-20">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">Browse by topic</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+              Pick a topic to see its articles. Each one shows the newest post.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-slate-200 dark:border-white/10">
+              {categories.slice(1).map((category) => {
+                const posts = blogs.filter((b) => b.category === category);
+                const count = posts.length;
+                const latest = [...posts].sort(
+                  (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+                )[0];
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setSearchQuery("");
+                      document
+                        .getElementById("latest-articles-heading")
+                        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                    className="group min-w-0 flex items-center gap-3 py-3 text-left border-b border-slate-200 dark:border-white/10 cursor-pointer"
+                  >
+                    <span className="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white flex items-center justify-center">
+                      <BookOpen className="w-4 h-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm font-bold truncate group-hover:text-[#447bbb]">{category}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                          {count} {count === 1 ? "article" : "articles"}
+                        </span>
+                      </span>
+                      <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {latest?.title}
+                      </span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#447bbb]" />
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* What you'll find */}
+        <section className="mt-14 sm:mt-20">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-6">What you’ll find here</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              [Code, "Engineering notes", "Development strategies and lessons from real projects, written by the Shilsha team."],
+              [Database, "Architecture breakdowns", "How systems fit together, and the trade-offs behind the design choices."],
+              [Cpu, "AI trends", "Practical ideas on where AI helps when you are building digital solutions."],
+            ].map(([Icon, title, text]) => (
+              <div key={title} className="pt-5 border-t-2 border-[#447bbb]/30">
+                <span className="w-10 h-10 mb-3 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-[#447bbb] to-[#2d5a9e]">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <h3 className="font-bold mb-1">{title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA Band */}
+        <section className="relative isolate mt-14 sm:mt-20">
+          <div aria-hidden="true" className="pointer-events-none absolute -z-10 left-6 -top-6 w-32 h-32 rounded-full bg-[#447bbb]/30 blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -z-10 right-10 -bottom-6 w-40 h-40 rounded-full bg-[#447bbb]/25 blur-2xl" />
+          <div className="rounded-3xl bg-white/40 dark:bg-white/[0.05] backdrop-blur-xl border border-white/70 dark:border-white/15 ring-1 ring-[#447bbb]/15 shadow-lg shadow-[#447bbb]/10 px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-1.5">
+                Building something ambitious?
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Explore how the Shilsha team turns practical engineering and AI
+                ideas into reliable digital products.
+              </p>
+            </div>
+            <Link
+              to="/contact-us"
+              style={{ background: BRAND_GRADIENT }}
+              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full text-white text-sm font-bold hover:opacity-90 transition"
+            >
+              Get in touch
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default BlogList;

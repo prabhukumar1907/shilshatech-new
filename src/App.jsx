@@ -5,6 +5,8 @@ import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import PageLoader from "./lib/PageLoader";
 import Home from "./pages/Home";
+import BlogList from "./pages/BlogList";
+import BlogDetail from "./pages/BlogDetail";
 import { AuthProvider } from "./admin/context/AuthContext";
 import AdminLogin from "./admin/pages/AdminLogin";
 import AdminLayout from "./admin/components/AdminLayout";
@@ -198,6 +200,8 @@ const App = () => {
               <Suspense fallback={<PageLoader />}>
                 <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/blogs" element={<BlogList />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/ai-development" element={<AiDevelopmentPage />} />
           <Route
             path="/ai-development/:capability"

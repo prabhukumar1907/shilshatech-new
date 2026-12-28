@@ -37,11 +37,19 @@ export const getDashboardStats = (period = "weekly") =>
 export const getBlogs = (page = 1, limit = 10) =>
   apiClient.get(`/blogs?page=${page}&limit=${limit}`).then((res) => res.data);
 
-export const createBlog = (data) =>
-  apiClient.post("/blogs", data).then((res) => res.data);
+export const createBlog = (data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.post("/blogs", data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
 
-export const updateBlog = (id, data) =>
-  apiClient.put(`/blogs/${id}`, data).then((res) => res.data);
+export const updateBlog = (id, data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.put(`/blogs/${id}`, data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
 
 export const deleteBlog = (id) =>
   apiClient.delete(`/blogs/${id}`).then((res) => res.data);

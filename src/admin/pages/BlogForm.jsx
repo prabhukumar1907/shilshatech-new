@@ -9,6 +9,8 @@ import {
   EyeOff,
   FileText,
   Tag,
+  Upload,
+  X,
 } from "lucide-react";
 import { getBlogs, createBlog, updateBlog } from "../api";
 import { ErrorAlert } from "../components/ui";
@@ -51,7 +53,7 @@ const BlogForm = () => {
   const [form, setForm] = useState({
     title: "",
     slug: "",
-    excerpt: "",
+    shortDescription: "",
     content: "",
     author: "",
     category: "",
@@ -59,6 +61,7 @@ const BlogForm = () => {
     status: "draft",
     image: "",
   });
+  const [featuredImageFile, setFeaturedImageFile] = useState(null);
   const [slugManual, setSlugManual] = useState(false);
   const [loading, setLoading] = useState(false);
   const [fetchingBlog, setFetchingBlog] = useState(isEdit);
@@ -76,7 +79,7 @@ const BlogForm = () => {
           setForm({
             title: blog.title || "",
             slug: blog.slug || "",
-            excerpt: blog.excerpt || "",
+            shortDescription: blog.shortDescription || blog.excerpt || "",
             content: blog.content || "",
             author: blog.author || "",
             category: blog.category || "",
@@ -119,16 +122,46 @@ const BlogForm = () => {
     setError("");
     setLoading(true);
     try {
-      const payload = {
-        ...form,
-        featuredImage: form.image,
-        tags: form.tags
-          .split(",")
-          .map((t) => t.trim())
-          .filter(Boolean),
-      };
-      if (isEdit) await updateBlog(id, payload);
-      else await createBlog(payload);
+      let response;
+      if (featuredImageFile) {
+        // Use FormData when uploading image
+        const formData = new FormData();
+        formData.append("title", form.title);
+        formData.append("content", form.content);
+        formData.append("featuredImage", featuredImageFile);
+        if (form.shortDescription) formData.append("shortDescription", form.shortDescription);
+        if (form.author) formData.append("author", form.author);
+        if (form.category) formData.append("category", form.category);
+        if (form.slug) formData.append("slug", form.slug);
+        if (form.status) formData.append("status", form.status);
+        if (form.tags) {
+          const tagsArray = form.tags
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean);
+          tagsArray.forEach((tag) => formData.append("tags", tag));
+        }
+
+        if (isEdit) {
+          response = await updateBlog(id, formData);
+        } else {
+          response = await createBlog(formData);
+        }
+      } else {
+        // Use JSON payload when no image upload
+        const payload = {
+          ...form,
+          featuredImage: form.image,
+          tags: form.tags
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+        };
+        // Remove excerpt from payload if it exists (legacy field)
+        delete payload.excerpt;
+        if (isEdit) await updateBlog(id, payload);
+        else await createBlog(payload);
+      }
       navigate("/admin/blogs");
     } catch (err) {
       setError(
@@ -277,20 +310,20 @@ const BlogForm = () => {
             </p>
           </div>
 
-          {/* Excerpt */}
+          {/* Short Description */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor="blog-excerpt" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="blog-shortDescription" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Short Description
               </label>
               <span className="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
-                {form.excerpt.length} chars
+                {form.shortDescription.length} chars
               </span>
             </div>
             <textarea
-              id="blog-excerpt"
-              name="excerpt"
-              value={form.excerpt}
+              id="blog-shortDescription"
+              name="shortDescription"
+              value={form.shortDescription}
               onChange={handleChange}
               rows={2}
               placeholder="A brief summary shown on blog cards and search results…"
@@ -437,14 +470,54 @@ const BlogForm = () => {
               Cover Image
             </h2>
 
-            <input
-              name="image"
-              value={form.image}
-              onChange={handleChange}
-              placeholder="https://example.com/cover.jpg"
-              className={fieldCls}
-            />
+            {/* File Upload */}
+            <div>
+              <label
+                htmlFor="featured-image-upload"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-white/3 hover:bg-slate-100 dark:hover:bg-white/6 transition-colors cursor-pointer"
+              >
+                <Upload className="w-4 h-4 text-slate-400" />
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {featuredImageFile
+                    ? featuredImageFile.name
+                    : "Choose image file"}
+                </span>
+              </label>
+              <input
+                id="featured-image-upload"
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    setFeaturedImageFile(file);
+                    setForm((prev) => ({
+                      ...prev,
+                      image: URL.createObjectURL(file),
+                    }));
+                    setPreviewFailedUrl("");
+                  }
+                }}
+                className="hidden"
+              />
+            </div>
 
+            {/* Remove file button */}
+            {featuredImageFile && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFeaturedImageFile(null);
+                  setForm((prev) => ({ ...prev, image: "" }));
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+                Remove image
+              </button>
+            )}
+
+            {/* Preview */}
             <div className="h-36 rounded-xl overflow-hidden border border-dashed border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-white/3 flex items-center justify-center">
               {form.image && previewFailedUrl !== form.image ? (
                 <img
@@ -457,9 +530,9 @@ const BlogForm = () => {
                 <div className="text-center px-4">
                   <ImageIcon className="w-7 h-7 mx-auto text-slate-300 dark:text-slate-600 mb-1.5" />
                   <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                    {form.image && previewFailedUrl === form.image
-                      ? "Could not load image URL"
-                      : "Paste an image URL to preview"}
+                    {featuredImageFile
+                      ? "Image preview"
+                      : "Upload an image to preview"}
                   </p>
                 </div>
               )}
