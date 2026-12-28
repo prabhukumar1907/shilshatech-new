@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Code, Cpu, Cloud, Database, Rocket, Lightbulb } from "lucide-react";
 
 import Footer from "../components/Footer";
+import blog1Image from "../assets/images/blogs/blog_1.jpg";
+import blog2Image from "../assets/images/blogs/blog_2.jpg";
+import blog3Image from "../assets/images/blogs/blog_3.jpg";
+import blog4Image from "../assets/images/blogs/blog4.jpg";
 
 const BRAND = "#447bbb";
 const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND} 0%, #2d5a9e 100%)`;
@@ -44,6 +48,80 @@ const BlogListSkeleton = () => (
   </div>
 );
 
+// Static trending blogs data
+const TRENDING_BLOGS = [
+  {
+    _id: "static-1",
+    slug: "the-future-of-ai-in-software-development",
+    title: "The Future of AI in Software Development",
+    shortDescription: "Explore how artificial intelligence is revolutionizing the way we build, test, and deploy software applications.",
+    content: "Artificial intelligence is transforming the software development landscape in unprecedented ways. From intelligent code completion to automated testing and deployment, AI tools are becoming indispensable for developers. This article explores the current state of AI in software development and what the future holds.",
+    author: "Shilsha Editorial",
+    category: "AI & ML",
+    tags: ["AI", "Software Development", "Future Tech"],
+    status: "published",
+    featuredImage: blog1Image,
+    createdAt: "2024-12-20T00:00:00.000Z",
+    isStatic: true,
+  },
+  {
+    _id: "static-2",
+    slug: "building-scalable-react-applications-in-2024",
+    title: "Building Scalable React Applications in 2024",
+    shortDescription: "Learn best practices and architectural patterns for building scalable React applications that can grow with your business.",
+    content: "Building scalable React applications requires careful planning and the right architectural patterns. In this guide, we explore modern React development practices, state management solutions, performance optimization techniques, and deployment strategies that help your application scale efficiently.",
+    author: "Shilsha Editorial",
+    category: "Web Development",
+    tags: ["React", "Scalability", "Frontend"],
+    status: "published",
+    featuredImage: blog2Image,
+    createdAt: "2024-12-18T00:00:00.000Z",
+    isStatic: true,
+  },
+  {
+    _id: "static-3",
+    slug: "cloud-native-development-best-practices",
+    title: "Cloud-Native Development Best Practices",
+    shortDescription: "Discover the essential principles and practices for building cloud-native applications that are resilient, scalable, and maintainable.",
+    content: "Cloud-native development represents a paradigm shift in how we design and build applications. This article covers the core principles of cloud-native architecture, including microservices, containerization, DevOps practices, and continuous delivery strategies that enable organizations to build robust, scalable systems.",
+    author: "Shilsha Editorial",
+    category: "DevOps",
+    tags: ["Cloud", "DevOps", "Microservices"],
+    status: "published",
+    featuredImage: blog3Image,
+    createdAt: "2024-12-15T00:00:00.000Z",
+    isStatic: true,
+  },
+  {
+    _id: "static-4",
+    slug: "optimizing-database-performance-for-large-scale-apps",
+    title: "Optimizing Database Performance for Large-Scale Apps",
+    shortDescription: "Master database optimization techniques to ensure your application performs well as it scales to millions of users.",
+    content: "Database performance is critical for the success of any large-scale application. This comprehensive guide covers indexing strategies, query optimization, caching techniques, database sharding, and monitoring practices that help maintain optimal performance as your application grows.",
+    author: "Shilsha Editorial",
+    category: "Technology",
+    tags: ["Database", "Performance", "Optimization"],
+    status: "published",
+    featuredImage: blog4Image,
+    createdAt: "2024-12-12T00:00:00.000Z",
+    isStatic: true,
+  },
+  {
+    _id: "static-5",
+    slug: "the-rise-of-low-code-platforms",
+    title: "The Rise of Low-Code Platforms",
+    shortDescription: "Understand how low-code platforms are democratizing software development and empowering non-technical users to build applications.",
+    content: "Low-code platforms are revolutionizing software development by enabling users with little to no coding experience to build functional applications. This article explores the benefits and limitations of low-code platforms, use cases where they excel, and how they complement traditional development approaches.",
+    author: "Shilsha Editorial",
+    category: "Technology",
+    tags: ["Low-Code", "No-Code", "Development"],
+    status: "published",
+    featuredImage: blog1Image,
+    createdAt: "2024-12-10T00:00:00.000Z",
+    isStatic: true,
+  },
+];
+
 const BlogList = () => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,12 +143,17 @@ const BlogList = () => {
         );
         const data = await response.json();
         if (response.ok) {
-          setBlogs(data.blogs || []);
+          // Merge static blogs with backend blogs
+          const backendBlogs = data.blogs || [];
+          const allBlogs = [...TRENDING_BLOGS, ...backendBlogs];
+          setBlogs(allBlogs);
         } else {
-          setError(data.message || "Failed to load blogs");
+          // If API fails, still show static blogs
+          setBlogs(TRENDING_BLOGS);
         }
       } catch {
-        setError("Failed to load blogs. Please try again.");
+        // If fetch fails, still show static blogs
+        setBlogs(TRENDING_BLOGS);
       } finally {
         setLoading(false);
       }
