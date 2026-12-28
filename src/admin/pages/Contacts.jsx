@@ -32,6 +32,7 @@ import {
   ConversationThread,
   Btn,
   Textarea,
+  Toast,
 } from "../components/ui";
 
 /* ── Brand ── */
@@ -263,6 +264,12 @@ const ContactCard = ({ contact, onOpen, onToggleClose }) => (
             <span className="truncate">{contact.country}</span>
           </div>
         )}
+        {contact.closedAt && (
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <Clock className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <span className="truncate">Closed: {new Date(contact.closedAt).toLocaleDateString("en-IN")}</span>
+          </div>
+        )}
       </div>
 
       {/* Message excerpt */}
@@ -301,19 +308,19 @@ const ContactCard = ({ contact, onOpen, onToggleClose }) => (
             type="button"
             onClick={() => onOpen(contact)}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-              contact.isReplied
+              contact.isReplied || contact.isClosed
                 ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
                 : "text-white hover:brightness-110 shadow-xs"
             }`}
             style={
-              contact.isReplied
+              contact.isReplied || contact.isClosed
                 ? undefined
                 : {
                     background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
                   }
             }
           >
-            {contact.isReplied ? (
+            {contact.isReplied || contact.isClosed ? (
               <>
                 <Eye className="w-3.5 h-3.5" /> View
               </>
@@ -342,6 +349,12 @@ const Contacts = () => {
   const [filterStatus, setFilterStatus] = useState("all");
   const [viewMode, setViewMode] = useState("grid");
   const [confirmClose, setConfirmClose] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (type, message) => {
+    setToast({ type, message });
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const fetchContacts = async () => {
     setLoading(true);
@@ -385,12 +398,14 @@ const Contacts = () => {
     setSelected(c);
     setReplyText("");
     setReplyError("");
+    showToast("info", `Viewing contact: ${displayName(c)}`);
   };
 
   const closeModal = () => {
     setSelected(null);
     setReplyText("");
     setReplyError("");
+    showToast("info", "Contact detail closed");
   };
 
   const handleReply = async () => {
@@ -456,15 +471,18 @@ const Contacts = () => {
           prev.map((c) => (c._id === confirmClose._id ? { ...c, isClosed: false } : c))
         );
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: false } : prev));
+        showToast("success", "Contact reopened successfully");
       } else {
         await markContactClosed(confirmClose._id);
         setContacts((prev) =>
           prev.map((c) => (c._id === confirmClose._id ? { ...c, isClosed: true } : c))
         );
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
+        showToast("success", "Contact closed successfully");
       }
     } catch (err) {
       console.error("Failed to toggle close status:", err);
+      showToast("error", "Failed to update contact status");
     } finally {
       setConfirmClose(null);
     }
@@ -686,6 +704,7 @@ const Contacts = () => {
                     "Subject",
                     "Country",
                     "Date",
+                    "Closed At",
                     "Status",
                     "",
                   ].map((h, i) => (
@@ -695,8 +714,9 @@ const Contacts = () => {
                         ${i === 2 ? "hidden md:table-cell" : ""}
                         ${i === 3 ? "hidden lg:table-cell" : ""}
                         ${i === 4 ? "hidden lg:table-cell" : ""}
-                        ${i === 5 ? "hidden sm:table-cell" : ""}
-                        ${i === 6 ? "text-right" : ""}`}
+                        ${i === 5 ? "hidden lg:table-cell" : ""}
+                        ${i === 6 ? "hidden sm:table-cell" : ""}
+                        ${i === 7 ? "text-right" : ""}`}
                     >
                       {h}
                     </th>
@@ -737,6 +757,9 @@ const Contacts = () => {
                     <td className="px-5 py-3.5 text-xs text-slate-400 dark:text-slate-500 hidden lg:table-cell tabular-nums whitespace-nowrap">
                       {fmtDate(c.createdAt)}
                     </td>
+                    <td className="px-5 py-3.5 text-xs text-slate-400 dark:text-slate-500 hidden lg:table-cell tabular-nums whitespace-nowrap">
+                      {c.closedAt ? new Date(c.closedAt).toLocaleDateString("en-IN") : "—"}
+                    </td>
                     <td className="px-5 py-3.5 hidden sm:table-cell">
                       <div className="flex items-center gap-2">
                         <StatusBadge isReplied={c.isReplied} />
@@ -766,19 +789,19 @@ const Contacts = () => {
                           type="button"
                           onClick={() => openModal(c)}
                           className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-                            c.isReplied
+                            c.isReplied || c.isClosed
                               ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
                               : "text-white hover:brightness-110 shadow-xs"
                           }`}
                           style={
-                            c.isReplied
+                            c.isReplied || c.isClosed
                               ? undefined
                               : {
                                   background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
                                 }
                           }
                         >
-                          {c.isReplied ? (
+                          {c.isReplied || c.isClosed ? (
                             <>
                               <Eye className="w-3.5 h-3.5" /> View
                             </>
@@ -840,6 +863,13 @@ const Contacts = () => {
                 value={selected.subject}
               />
             )}
+            {selected.closedAt && (
+              <DetailField
+                icon={Clock}
+                label="Closed At"
+                value={new Date(selected.closedAt).toLocaleString("en-IN")}
+              />
+            )}
             {selected.message && (
               <div className="pt-1">
                 <p className="text-xs font-medium text-slate-400 dark:text-slate-500 mb-1.5">
@@ -898,7 +928,7 @@ const Contacts = () => {
               )}
               <div className="flex gap-2 pt-1">
                 <Btn variant="outline" className="flex-1" onClick={closeModal}>
-                  Close
+                  <X className="w-4 h-4" /> Close
                 </Btn>
                 <Btn
                   variant="primary"
@@ -926,33 +956,69 @@ const Contacts = () => {
       {confirmClose && (
         <Modal onClose={() => setConfirmClose(null)}>
           <ModalHeader
-            title={confirmClose.isClosed ? "Reopen Contact" : "Close Contact"}
+            title={confirmClose.isClosed ? "Reopen Contact?" : "Close Contact?"}
             onClose={() => setConfirmClose(null)}
           />
           <ModalBody>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              Are you sure you want to {confirmClose.isClosed ? "reopen" : "close"} this contact from{" "}
-              <span className="font-semibold text-slate-900 dark:text-white">
-                {displayName(confirmClose)}
-              </span>
-              ?
-            </p>
+            <div className="flex items-start gap-4">
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                confirmClose.isClosed
+                  ? "bg-emerald-50 dark:bg-emerald-500/10"
+                  : "bg-red-50 dark:bg-red-500/10"
+              }`}>
+                {confirmClose.isClosed ? (
+                  <RotateCcw className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
+                ) : (
+                  <XCircle className="w-5 h-5 text-red-500 dark:text-red-400" />
+                )}
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                  {displayName(confirmClose)}
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  This contact will be {confirmClose.isClosed ? "reopened" : "closed"}.
+                </p>
+              </div>
+            </div>
           </ModalBody>
           <ModalFooter>
             <div className="flex gap-2">
-              <Btn variant="outline" onClick={() => setConfirmClose(null)}>
-                Cancel
+              <Btn
+                variant="outline"
+                className="flex-1"
+                onClick={() => setConfirmClose(null)}
+              >
+                <X className="w-4 h-4" /> Cancel
               </Btn>
               <Btn
-                variant="primary"
+                variant={confirmClose.isClosed ? "ghost" : "danger"}
+                className={`flex-1 text-white ${confirmClose.isClosed ? "hover:brightness-110" : ""}`}
                 onClick={confirmToggleClose}
-                className={confirmClose.isClosed ? "bg-emerald-500 hover:bg-emerald-600" : "bg-red-500 hover:bg-red-600"}
+                style={confirmClose.isClosed ? { background: "linear-gradient(135deg, #10b981, #34d399)" } : undefined}
               >
-                {confirmClose.isClosed ? "Reopen" : "Close"}
+                {confirmClose.isClosed ? (
+                  <>
+                    <RotateCcw className="w-4 h-4" /> Reopen
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="w-4 h-4" /> Close
+                  </>
+                )}
               </Btn>
             </div>
           </ModalFooter>
         </Modal>
+      )}
+
+      {/* Toast notification */}
+      {toast && (
+        <Toast
+          type={toast.type}
+          message={toast.message}
+          onClose={() => setToast(null)}
+        />
       )}
     </div>
   );

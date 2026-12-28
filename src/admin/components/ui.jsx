@@ -1,6 +1,6 @@
 // Shared Admin UI primitives — brand color #447bbb, light + dark via Tailwind dark:
 
-import { CheckCircle2, Clock, Eye, AlertCircle } from "lucide-react";
+import { CheckCircle2, Clock, Eye, AlertCircle, Check, X, Info, Trash2, RotateCcw, XCircle } from "lucide-react";
 
 /* ── Brand color helpers (used inline where Tailwind can't generate #447bbb) */
 export const BRAND       = "#447bbb";
@@ -193,7 +193,7 @@ export const ModalHeader = ({ title, subtitle, aside, onClose }) => (
     <div className="flex items-center gap-2 ml-4">
       {aside}
       <button onClick={onClose} className="p-1.5 rounded-lg cursor-pointer text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-        <span className="text-lg leading-none">×</span>
+        <X className="w-5 h-5" />
       </button>
     </div>
   </div>
@@ -323,3 +323,43 @@ export const Textarea = ({ ...props }) => (
     {...props}
   />
 );
+
+/* ── Toast Notification ───────────────────────────────────────────── */
+export const Toast = ({ type = "success", message, onClose }) => {
+  const styles = {
+    success: {
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      border: "border-emerald-200 dark:border-emerald-500/20",
+      text: "text-emerald-700 dark:text-emerald-400",
+      icon: Check,
+    },
+    error: {
+      bg: "bg-red-50 dark:bg-red-500/10",
+      border: "border-red-200 dark:border-red-500/20",
+      text: "text-red-700 dark:text-red-400",
+      icon: X,
+    },
+    info: {
+      bg: "bg-blue-50 dark:bg-blue-500/10",
+      border: "border-blue-200 dark:border-blue-500/20",
+      text: "text-blue-700 dark:text-blue-400",
+      icon: Info,
+    },
+  };
+
+  const style = styles[type] || styles.info;
+  const Icon = style.icon;
+
+  return (
+    <div className={`fixed top-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg ${style.bg} ${style.border} ${style.text} animate-in slide-in-from-top-2 fade-in duration-300`}>
+      <Icon className="w-5 h-5 shrink-0" />
+      <span className="text-sm font-medium">{message}</span>
+      <button
+        onClick={onClose}
+        className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+      >
+        <X className="w-4 h-4" />
+      </button>
+    </div>
+  );
+};

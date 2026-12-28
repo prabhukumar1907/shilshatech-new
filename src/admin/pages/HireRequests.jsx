@@ -42,6 +42,7 @@ import {
   ConversationThread,
   Btn,
   Textarea,
+  Toast,
 } from "../components/ui";
 
 /* ── Brand ── */
@@ -281,6 +282,12 @@ const HireCard = ({ req, onOpen, onDelete, onToggleClose }) => (
             <span className="truncate">{req.country}</span>
           </div>
         )}
+        {req.closedAt && (
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <Clock className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <span className="truncate">Closed: {new Date(req.closedAt).toLocaleDateString("en-IN")}</span>
+          </div>
+        )}
       </div>
 
       {/* Requirements preview */}
@@ -321,25 +328,25 @@ const HireCard = ({ req, onOpen, onDelete, onToggleClose }) => (
             aria-label={`Delete request from ${req.fullName}`}
             className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-5 h-5" />
           </button>
           <button
             type="button"
             onClick={() => onOpen(req)}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-              req.isReplied
+              req.isReplied || req.isClosed
                 ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
                 : "text-white hover:brightness-110 shadow-xs"
             }`}
             style={
-              req.isReplied
+              req.isReplied || req.isClosed
                 ? undefined
                 : {
                     background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
                   }
             }
           >
-            {req.isReplied ? (
+            {req.isReplied || req.isClosed ? (
               <>
                 <Eye className="w-3.5 h-3.5" /> View
               </>
@@ -372,6 +379,12 @@ const HireRequests = () => {
   const [filterStatus, setFilterStatus] = useState("all");
   const [viewMode, setViewMode] = useState("grid");
   const [confirmClose, setConfirmClose] = useState(null);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (type, message) => {
+    setToast({ type, message });
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const fetchRequests = useCallback(async () => {
     setLoading(true);
@@ -455,6 +468,7 @@ const HireRequests = () => {
     setSelected(req);
     setReplyText("");
     setReplyError("");
+    showToast("info", `Viewing hire request: ${req.fullName}`);
     if (!req.isRead) {
       setLoadingDetail(true);
       try {
@@ -476,6 +490,7 @@ const HireRequests = () => {
     setSelected(null);
     setReplyText("");
     setReplyError("");
+    showToast("info", "Hire request detail closed");
   };
 
   const handleReply = async () => {
@@ -541,15 +556,18 @@ const HireRequests = () => {
           prev.map((r) => (r._id === confirmClose._id ? { ...r, isClosed: false } : r))
         );
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: false } : prev));
+        showToast("success", "Hire request reopened successfully");
       } else {
         await markHireRequestClosed(confirmClose._id);
         setAllRequests((prev) =>
           prev.map((r) => (r._id === confirmClose._id ? { ...r, isClosed: true } : r))
         );
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
+        showToast("success", "Hire request closed successfully");
       }
     } catch (err) {
       console.error("Failed to toggle close status:", err);
+      showToast("error", "Failed to update request status");
     } finally {
       setConfirmClose(null);
     }
@@ -562,8 +580,10 @@ const HireRequests = () => {
       setConfirmDelete(null);
       if (selected?._id === id) closeModal();
       setAllRequests((prev) => prev.filter((r) => r._id !== id));
+      showToast("success", "Hire request deleted successfully");
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Delete failed");
+      showToast("error", "Failed to delete hire request");
     } finally {
       setDeleting(null);
     }
@@ -775,6 +795,7 @@ const HireRequests = () => {
                     "Role",
                     "Country",
                     "Date",
+                    "Closed At",
                     "Status",
                     "Actions",
                   ].map((h, i) => (
@@ -784,8 +805,9 @@ const HireRequests = () => {
                         ${i === 2 ? "hidden md:table-cell" : ""}
                         ${i === 3 ? "hidden lg:table-cell" : ""}
                         ${i === 4 ? "hidden lg:table-cell" : ""}
-                        ${i === 5 ? "hidden sm:table-cell" : ""}
-                        ${i === 6 ? "text-right" : ""}`}
+                        ${i === 5 ? "hidden lg:table-cell" : ""}
+                        ${i === 6 ? "hidden sm:table-cell" : ""}
+                        ${i === 7 ? "text-right" : ""}`}
                     >
                       {h}
                     </th>
@@ -828,6 +850,9 @@ const HireRequests = () => {
                     <td className="px-5 py-3.5 text-xs text-slate-400 dark:text-slate-500 hidden lg:table-cell tabular-nums whitespace-nowrap">
                       {fmtDate(r.createdAt)}
                     </td>
+                    <td className="px-5 py-3.5 text-xs text-slate-400 dark:text-slate-500 hidden lg:table-cell tabular-nums whitespace-nowrap">
+                      {r.closedAt ? new Date(r.closedAt).toLocaleDateString("en-IN") : "—"}
+                    </td>
                     <td className="px-5 py-3.5 hidden sm:table-cell">
                       <div className="flex items-center gap-2">
                         <StatusBadge isReplied={r.isReplied} />
@@ -857,19 +882,19 @@ const HireRequests = () => {
                           type="button"
                           onClick={() => openDetail(r)}
                           className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer transition-all duration-150 ${
-                            r.isReplied
+                            r.isReplied || r.isClosed
                               ? "bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/12"
                               : "text-white hover:brightness-110 shadow-xs"
                           }`}
                           style={
-                            r.isReplied
+                            r.isReplied || r.isClosed
                               ? undefined
                               : {
                                   background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
                                 }
                           }
                         >
-                          {r.isReplied ? (
+                          {r.isReplied || r.isClosed ? (
                             <>
                               <Eye className="w-3.5 h-3.5" /> View
                             </>
@@ -885,7 +910,7 @@ const HireRequests = () => {
                           aria-label={`Delete request from ${r.fullName}`}
                           className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-5 h-5" />
                         </button>
                       </div>
                     </td>
@@ -1007,6 +1032,13 @@ const HireRequests = () => {
                     value={selected.skypeId}
                   />
                 )}
+                {selected.closedAt && (
+                  <DetailField
+                    icon={Clock}
+                    label="Closed At"
+                    value={new Date(selected.closedAt).toLocaleString("en-IN")}
+                  />
+                )}
                 {selected.message && (
                   <div className="pt-1">
                     <p className="text-xs font-medium text-slate-400 dark:text-slate-500 mb-1.5 flex items-center gap-1.5">
@@ -1072,10 +1104,10 @@ const HireRequests = () => {
                   aria-label="Delete request"
                   className="p-2.5 rounded-xl cursor-pointer transition-colors text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-5 h-5" />
                 </button>
                 <Btn variant="outline" className="flex-1" onClick={closeModal}>
-                  Close
+                  <X className="w-4 h-4" /> Close
                 </Btn>
                 <Btn
                   variant="primary"
@@ -1129,7 +1161,7 @@ const HireRequests = () => {
                 className="flex-1"
                 onClick={() => setConfirmDelete(null)}
               >
-                Cancel
+                <X className="w-4 h-4" /> Cancel
               </Btn>
               <Btn
                 variant="danger"
@@ -1156,33 +1188,69 @@ const HireRequests = () => {
       {confirmClose && (
         <Modal onClose={() => setConfirmClose(null)}>
           <ModalHeader
-            title={confirmClose.isClosed ? "Reopen Hire Request" : "Close Hire Request"}
+            title={confirmClose.isClosed ? "Reopen Request?" : "Close Request?"}
             onClose={() => setConfirmClose(null)}
           />
           <ModalBody>
-            <p className="text-sm text-slate-600 dark:text-slate-300">
-              Are you sure you want to {confirmClose.isClosed ? "reopen" : "close"} this hire request from{" "}
-              <span className="font-semibold text-slate-900 dark:text-white">
-                {confirmClose.fullName}
-              </span>
-              ?
-            </p>
+            <div className="flex items-start gap-4">
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                confirmClose.isClosed
+                  ? "bg-emerald-50 dark:bg-emerald-500/10"
+                  : "bg-red-50 dark:bg-red-500/10"
+              }`}>
+                {confirmClose.isClosed ? (
+                  <RotateCcw className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
+                ) : (
+                  <XCircle className="w-5 h-5 text-red-500 dark:text-red-400" />
+                )}
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white mb-1">
+                  {confirmClose.fullName}
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  This hire request will be {confirmClose.isClosed ? "reopened" : "closed"}.
+                </p>
+              </div>
+            </div>
           </ModalBody>
           <ModalFooter>
             <div className="flex gap-2">
-              <Btn variant="outline" onClick={() => setConfirmClose(null)}>
-                Cancel
+              <Btn
+                variant="outline"
+                className="flex-1"
+                onClick={() => setConfirmClose(null)}
+              >
+                <X className="w-4 h-4" /> Cancel
               </Btn>
               <Btn
-                variant="primary"
+                variant={confirmClose.isClosed ? "ghost" : "danger"}
+                className={`flex-1 text-white ${confirmClose.isClosed ? "hover:brightness-110" : ""}`}
                 onClick={confirmToggleClose}
-                className={confirmClose.isClosed ? "bg-emerald-500 hover:bg-emerald-600" : "bg-red-500 hover:bg-red-600"}
+                style={confirmClose.isClosed ? { background: "linear-gradient(135deg, #10b981, #34d399)" } : undefined}
               >
-                {confirmClose.isClosed ? "Reopen" : "Close"}
+                {confirmClose.isClosed ? (
+                  <>
+                    <RotateCcw className="w-4 h-4" /> Reopen
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="w-4 h-4" /> Close
+                  </>
+                )}
               </Btn>
             </div>
           </ModalFooter>
         </Modal>
+      )}
+
+      {/* Toast notification */}
+      {toast && (
+        <Toast
+          type={toast.type}
+          message={toast.message}
+          onClose={() => setToast(null)}
+        />
       )}
     </div>
   );

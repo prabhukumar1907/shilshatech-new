@@ -19,6 +19,7 @@ import {
   List,
   X,
   User,
+  ExternalLink,
 } from "lucide-react";
 import { getBlogs, deleteBlog } from "../api";
 import {
@@ -28,6 +29,7 @@ import {
   ModalBody,
   ModalFooter,
   Btn,
+  Toast,
 } from "../components/ui";
 
 /* ── Brand ── */
@@ -170,6 +172,15 @@ const BlogCard = ({ blog, onDelete }) => (
         >
           <Pencil className="w-3.5 h-3.5" /> Edit
         </Link>
+        <a
+          href={`/blog/${blog.slug}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${blog.title}`}
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition-colors bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/12 border border-slate-200/60 dark:border-white/8"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
         <button
           type="button"
           onClick={() => onDelete(blog)}
@@ -259,7 +270,13 @@ const Blogs = () => {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [viewMode, setViewMode] = useState("grid");
+  const [toast, setToast] = useState(null);
   const limit = 12;
+
+  const showToast = (type, message) => {
+    setToast({ type, message });
+    setTimeout(() => setToast(null), 3000);
+  };
 
   const fetchBlogs = useCallback(async (p) => {
     setLoading(true);
@@ -312,6 +329,7 @@ const Blogs = () => {
     try {
       await deleteBlog(id);
       setConfirmDelete(null);
+      showToast("success", "Blog post deleted successfully");
       if (blogs.length === 1 && page > 1) {
         handlePageChange(page - 1);
       } else {
@@ -319,6 +337,7 @@ const Blogs = () => {
       }
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Delete failed");
+      showToast("error", "Failed to delete blog post");
     } finally {
       setDeletingId(null);
     }
@@ -616,6 +635,15 @@ const Blogs = () => {
                         >
                           <Pencil className="w-3 h-3" /> Edit
                         </Link>
+                        <a
+                          href={`/blog/${blog.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${blog.title}`}
+                          className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/8"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
                         <button
                           type="button"
                           onClick={() => setConfirmDelete(blog)}
@@ -694,7 +722,7 @@ const Blogs = () => {
                 className="flex-1"
                 onClick={() => setConfirmDelete(null)}
               >
-                Cancel
+                <X className="w-4 h-4" /> Cancel
               </Btn>
               <Btn
                 variant="danger"
@@ -715,6 +743,15 @@ const Blogs = () => {
             </div>
           </ModalFooter>
         </Modal>
+      )}
+
+      {/* Toast notification */}
+      {toast && (
+        <Toast
+          type={toast.type}
+          message={toast.message}
+          onClose={() => setToast(null)}
+        />
       )}
     </div>
   );
