@@ -245,60 +245,60 @@ const BlogList = () => {
     <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
       {/* Hero: centered, icons on both sides */}
       <div className="bg-gradient-to-b from-[#447bbb]/20 via-[#447bbb]/[0.07] to-transparent">
-      <section className="relative w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-8 text-center">
-        {[
-          [Code, "top-28 -left-20"], [Cpu, "top-52 -left-32"], [Cloud, "bottom-6 -left-16"],
-          [Database, "top-28 -right-20"], [Rocket, "top-52 -right-32"], [Lightbulb, "bottom-6 -right-16"],
-        ].map(([Icon, pos], i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={`hidden xl:flex absolute ${pos} w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white shadow-lg shadow-[#447bbb]/10`}
-          >
-            <Icon className="w-6 h-6" />
-          </span>
-        ))}
-
-        <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#0f1624] border border-[#447bbb]/30 text-sm font-semibold text-[#2d5a9e] dark:text-[#7eb2f0] mb-4 shadow-sm">
-          <Lightbulb className="w-4 h-4" />
-          Shilsha Technologies Insights
-        </p>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-          <span className="bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
-            Ideas to help you move forward.
-          </span>
-        </h1>
-        <p className="max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 mb-7">
-          Explore tech insights, development strategies, AI trends, and
-          practical ideas designed to help you build stronger digital
-          solutions.
-        </p>
-
-        <div className="relative max-w-xl mx-auto">
-          <Search className="w-5 h-5 text-slate-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search title, topic, author..."
-            className="block w-full h-12 pl-12 pr-12 rounded-full text-sm bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-white/10 shadow-lg shadow-[#447bbb]/10 focus:outline-none focus:ring-2 focus:ring-[#447bbb]/30 focus:border-[#447bbb]"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              aria-label="Clear search"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+        <section className="relative w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-8 text-center">
+          {[
+            [Code, "top-28 -left-20"], [Cpu, "top-52 -left-32"], [Cloud, "bottom-6 -left-16"],
+            [Database, "top-28 -right-20"], [Rocket, "top-52 -right-32"], [Lightbulb, "bottom-6 -right-16"],
+          ].map(([Icon, pos], i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className={`hidden xl:flex absolute ${pos} w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white shadow-lg shadow-[#447bbb]/10`}
             >
-              <X size={16} />
-            </button>
-          )}
-        </div>
+              <Icon className="w-6 h-6" />
+            </span>
+          ))}
 
-        <p className="mt-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          {blogs.length}+ tech insights, {Math.max(0, categories.length - 1)}+ topics covered, fresh stories weekly
-        </p>
-      </section>
+          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#0f1624] border border-[#447bbb]/30 text-sm font-semibold text-[#2d5a9e] dark:text-[#7eb2f0] mb-4 shadow-sm">
+            <Lightbulb className="w-4 h-4" />
+            Shilsha Technologies Insights
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            <span className="bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
+              Ideas to help you move forward.
+            </span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 mb-7">
+            Explore tech insights, development strategies, AI trends, and
+            practical ideas designed to help you build stronger digital
+            solutions.
+          </p>
+
+          <div className="relative max-w-xl mx-auto">
+            <Search className="w-5 h-5 text-slate-400 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search title, topic, author..."
+              className="block w-full h-12 pl-12 pr-12 rounded-full text-sm bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-white/10 shadow-lg shadow-[#447bbb]/10 focus:outline-none focus:ring-2 focus:ring-[#447bbb]/30 focus:border-[#447bbb]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+
+          <p className="mt-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            {blogs.length}+ tech insights, {Math.max(0, categories.length - 1)}+ topics covered, fresh stories weekly
+          </p>
+        </section>
       </div>
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20">
@@ -318,11 +318,10 @@ const BlogList = () => {
                   type="button"
                   onClick={() => setSelectedCategory(category)}
                   style={isActive ? { background: BRAND_GRADIENT } : undefined}
-                  className={`h-9 px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer border ${
-                    isActive
+                  className={`h-9 px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer border ${isActive
                       ? "border-transparent text-white"
                       : "border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-600 dark:text-slate-300 hover:border-[#447bbb]/50"
-                  }`}
+                    }`}
                 >
                   {category} <span className="opacity-70 text-xs">{count}</span>
                 </button>
@@ -372,64 +371,124 @@ const BlogList = () => {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-              {filteredBlogs.map((blog) => {
-                const isLead = blog === featuredBlog;
-                return (
-                  <Link
-                    key={blog._id || blog.slug}
-                    to={`/blog/${blog.slug}`}
-                    className={`group flex flex-col ${isLead ? "sm:col-span-2 lg:row-span-2" : ""}`}
-                  >
-                    <div
-                      className={`relative overflow-hidden rounded-2xl bg-[#447bbb]/10 mb-4 ${
-                        isLead ? "aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[320px]" : "aspect-[16/10]"
-                      }`}
-                    >
-                      {blog.featuredImage ? (
-                        <img
-                          src={blog.featuredImage}
-                          alt={blog.title}
-                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <BookOpen className="w-10 h-10 text-[#447bbb]/40" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-2">
-                      {blog.category && (
-                        <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">{blog.category}</span>
+            <div className="space-y-10 sm:space-y-12">
+              {/* Featured article */}
+              {featuredBlog && (
+                <Link
+                  to={`/blog/${featuredBlog.slug}`}
+                  className="group grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:shadow-xl hover:shadow-[#447bbb]/10 transition-all duration-300"
+                >
+                  <div className="relative h-[260px] sm:h-[340px] lg:h-[390px] overflow-hidden bg-[#447bbb]/10">
+                    {featuredBlog.featuredImage ? (
+                      <img
+                        src={featuredBlog.featuredImage}
+                        alt={featuredBlog.title}
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <BookOpen className="w-12 h-12 text-[#447bbb]/40" />
+                      </div>
+                    )}
+                    <span className="absolute left-5 top-5 rounded-full bg-white/95 dark:bg-[#0f1624]/95 px-3 py-1.5 text-xs font-bold text-[#2d5a9e] dark:text-[#7eb2f0] shadow-sm">
+                      Featured article
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400 mb-4">
+                      {featuredBlog.category && (
+                        <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                          {featuredBlog.category}
+                        </span>
                       )}
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
-                        {formatDate(blog.createdAt)}
+                        {formatDate(featuredBlog.createdAt)}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        {calculateReadTime(blog.content || blog.shortDescription)}
+                        {calculateReadTime(featuredBlog.content || featuredBlog.shortDescription)}
                       </span>
                     </div>
-                    <h3
-                      className={`font-bold leading-snug line-clamp-2 mb-2 group-hover:text-[#447bbb] transition-colors ${
-                        isLead ? "text-2xl sm:text-3xl" : "text-lg"
-                      }`}
-                    >
-                      {blog.title}
+
+                    <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight mb-4 group-hover:text-[#447bbb] transition-colors">
+                      {featuredBlog.title}
                     </h3>
-                    {blog.shortDescription && (
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
-                        {blog.shortDescription}
+
+                    {featuredBlog.shortDescription && (
+                      <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-4 mb-6">
+                        {featuredBlog.shortDescription}
                       </p>
                     )}
-                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
-                      Read article
-                      <ArrowRight className="w-4 h-4" />
+
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#447bbb] dark:text-[#7eb2f0]">
+                      Read featured article
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>
-                  </Link>
-                );
-              })}
+                  </div>
+                </Link>
+              )}
+
+              {/* Article cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                {filteredBlogs
+                  .filter((blog) => !featuredBlog || blog !== featuredBlog)
+                  .map((blog) => (
+                    <Link
+                      key={blog._id || blog.slug}
+                      to={`/blog/${blog.slug}`}
+                      className="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#447bbb]/10 transition-all duration-300"
+                    >
+                      <div className="relative h-[220px] sm:h-[230px] lg:h-[240px] overflow-hidden bg-[#447bbb]/10">
+                        {blog.featuredImage ? (
+                          <img
+                            src={blog.featuredImage}
+                            alt={blog.title}
+                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <BookOpen className="w-10 h-10 text-[#447bbb]/40" />
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                          {blog.category && (
+                            <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                              {blog.category}
+                            </span>
+                          )}
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="w-3.5 h-3.5" />
+                            {formatDate(blog.createdAt)}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5" />
+                            {calculateReadTime(blog.content || blog.shortDescription)}
+                          </span>
+                        </div>
+
+                        <h3 className="text-lg font-bold leading-snug line-clamp-2 mb-3 group-hover:text-[#447bbb] transition-colors">
+                          {blog.title}
+                        </h3>
+
+                        {blog.shortDescription && (
+                          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3 mb-5">
+                            {blog.shortDescription}
+                          </p>
+                        )}
+
+                        <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                          Read article
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+              </div>
             </div>
           )}
         </section>
