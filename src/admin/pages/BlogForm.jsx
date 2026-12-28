@@ -124,7 +124,7 @@ const BlogForm = () => {
     try {
       let response;
       if (featuredImageFile) {
-        // Use FormData when uploading image
+        // Use FormData when uploading image file
         const formData = new FormData();
         formData.append("title", form.title);
         formData.append("content", form.content);
@@ -148,10 +148,10 @@ const BlogForm = () => {
           response = await createBlog(formData);
         }
       } else {
-        // Use JSON payload when no image upload
+        // Use JSON payload when no file upload (URL or no image)
         const payload = {
           ...form,
-          featuredImage: form.image,
+          featuredImage: form.image || "", // Include URL if provided, empty string if not
           tags: form.tags
             .split(",")
             .map((t) => t.trim())
@@ -516,6 +516,28 @@ const BlogForm = () => {
                 Remove image
               </button>
             )}
+
+            {/* Image URL Input */}
+            <div>
+              <label htmlFor="image-url" className={labelCls}>
+                Or paste image URL
+              </label>
+              <input
+                id="image-url"
+                type="url"
+                value={form.image}
+                onChange={(e) => {
+                  setForm((prev) => ({ ...prev, image: e.target.value }));
+                  setPreviewFailedUrl("");
+                  // Clear file upload when URL is entered
+                  if (e.target.value && featuredImageFile) {
+                    setFeaturedImageFile(null);
+                  }
+                }}
+                placeholder="https://example.com/image.jpg"
+                className={fieldCls}
+              />
+            </div>
 
             {/* Preview */}
             <div className="h-36 rounded-xl overflow-hidden border border-dashed border-slate-200 dark:border-white/12 bg-slate-50 dark:bg-white/3 flex items-center justify-center">
