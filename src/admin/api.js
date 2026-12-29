@@ -46,8 +46,10 @@ export const getDashboardOverview = () =>
 export const getDashboardStats = (period = "weekly") =>
   apiClient.get(`/dashboard/stats?period=${period}`).then((res) => res.data);
 
-export const getBlogs = (page = 1, limit = 10) =>
-  apiClient.get(`/blogs?page=${page}&limit=${limit}`).then((res) => res.data);
+export const getBlogs = (page = 1, limit = 10, filters = {}) => {
+  const params = new URLSearchParams({ page, limit, ...filters });
+  return apiClient.get(`/blogs?${params}`).then((res) => res.data);
+};
 
 export const createBlog = (data) => {
   const isFormData = data instanceof FormData;
@@ -65,6 +67,9 @@ export const updateBlog = (id, data) => {
 
 export const deleteBlog = (id) =>
   apiClient.delete(`/blogs/${id}`).then((res) => res.data);
+
+export const getBlogAnalytics = (timeRange = "monthly") =>
+  apiClient.get(`/blogs/analytics?timeRange=${timeRange}`).then((res) => res.data);
 
 export const logoutApi = () =>
   apiClient.post("/auth/logout").then((res) => res.data);
@@ -100,4 +105,70 @@ export const updateUser = (id, userData) =>
 
 export const deleteUser = (id) =>
   apiClient.delete(`/auth/users/${id}`).then((res) => res.data);
+
+// Job Management
+export const getJobs = (page = 1, limit = 10, filters = {}) => {
+  const params = new URLSearchParams({ page, limit, ...filters });
+  return apiClient.get(`/jobs/all?${params}`).then((res) => res.data);
+};
+
+export const getJob = (id) =>
+  apiClient.get(`/jobs/${id}`).then((res) => res.data);
+
+export const getJobAdmin = (id) =>
+  apiClient.get(`/jobs/admin/${id}`).then((res) => res.data);
+
+export const createJob = (data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.post("/jobs", data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
+
+export const updateJob = (id, data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.put(`/jobs/${id}`, data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
+
+export const deleteJob = (id) =>
+  apiClient.delete(`/jobs/${id}`).then((res) => res.data);
+
+// Job Applications
+export const getJobApplications = (page = 1, limit = 10, filters = {}) => {
+  const params = new URLSearchParams({ page, limit, ...filters });
+  return apiClient.get(`/jobs/applications?${params}`).then((res) => res.data);
+};
+
+export const getJobApplication = (id) =>
+  apiClient.get(`/jobs/applications/${id}`).then((res) => res.data);
+
+export const submitJobApplication = (data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.post("/jobs/applications", data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
+
+export const updateApplicationStatus = (id, status) =>
+  apiClient.put(`/jobs/applications/${id}/status`, { status }).then((res) => res.data);
+
+export const addApplicationNote = (id, note) =>
+  apiClient.post(`/jobs/applications/${id}/notes`, { note }).then((res) => res.data);
+
+export const scheduleInterview = (id, interviewData) =>
+  apiClient.put(`/jobs/applications/${id}/interview`, interviewData).then((res) => res.data);
+
+export const deleteApplication = (id) =>
+  apiClient.delete(`/jobs/applications/${id}`).then((res) => res.data);
+
+// Public API (no auth required)
+export const getPublicJobs = (filters = {}) => {
+  const params = new URLSearchParams(filters);
+  return apiClient.get(`/jobs?${params}`).then((res) => res.data);
+};
+
+export const getPublicJob = (id) =>
+  apiClient.get(`/jobs/${id}`).then((res) => res.data);
 

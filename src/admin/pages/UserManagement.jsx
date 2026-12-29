@@ -12,6 +12,8 @@ import {
   Loader2,
   Search,
   Crown,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { getUsers, createUser, updateUser, deleteUser } from "../api";
 import { useAuth, isAdmin } from "../context/AuthContext";
@@ -66,6 +68,7 @@ const PERMISSION_LABELS = {
   hire_requests: "Hire Requests",
   dashboard: "Dashboard",
   notifications: "Notifications",
+  jobs: "Jobs",
 };
 
 const formatDate = (dateStr) => {
@@ -94,9 +97,11 @@ const UserManagement = () => {
     email: "",
     password: "",
     role: "viewer",
+    permissions: [],
   });
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Toast state
   const [toast, setToast] = useState(null);
@@ -124,7 +129,7 @@ const UserManagement = () => {
   }, [loadUsers]);
 
   const handleAddUser = () => {
-    setFormData({ name: "", email: "", password: "", role: "viewer" });
+    setFormData({ name: "", email: "", password: "", role: "viewer", permissions: [] });
     setFormError("");
     setShowAddModal(true);
   };
@@ -136,6 +141,7 @@ const UserManagement = () => {
       email: user.email,
       password: "",
       role: user.role,
+      permissions: user.permissions || [],
     });
     setFormError("");
     setShowEditModal(true);
@@ -152,7 +158,10 @@ const UserManagement = () => {
     setSubmitting(true);
 
     try {
-      await createUser(formData);
+      await createUser({
+        ...formData,
+        permissions: formData.permissions,
+      });
       showToast("success", "User created successfully");
       setShowAddModal(false);
       loadUsers();
@@ -172,6 +181,7 @@ const UserManagement = () => {
       await updateUser(selectedUser._id, {
         name: formData.name,
         role: formData.role,
+        permissions: formData.permissions,
       });
       showToast("success", "User updated successfully");
       setShowEditModal(false);
@@ -237,15 +247,24 @@ const UserManagement = () => {
 
       {!isEdit && (
         <Field label="Password" required>
-          <input
-            type="password"
-            value={formData.password}
-            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-            className={inputCls}
-            placeholder="Enter password"
-            required
-            minLength={6}
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              value={formData.password}
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              className={`${inputCls} pr-10`}
+              placeholder="Enter password"
+              required
+              minLength={6}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
+            >
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
         </Field>
       )}
 
@@ -266,6 +285,34 @@ const UserManagement = () => {
         </select>
       </Field>
 
+      <Field label="Permissions">
+        <div className="grid grid-cols-3 gap-2">
+          {Object.entries(PERMISSION_LABELS).map(([key, label]) => (
+            <label key={key} className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formData.permissions.includes(key)}
+                onChange={(e) => {
+                  if (e.target.checked) {
+                    setFormData({
+                      ...formData,
+                      permissions: [...formData.permissions, key],
+                    });
+                  } else {
+                    setFormData({
+                      ...formData,
+                      permissions: formData.permissions.filter((p) => p !== key),
+                    });
+                  }
+                }}
+                className="w-4 h-4 rounded border-slate-300 text-[#447bbb] focus:ring-[#447bbb]"
+              />
+              <span className="text-sm text-slate-700 dark:text-slate-300">{label}</span>
+            </label>
+          ))}
+        </div>
+      </Field>
+
       {formError && (
         <div className="flex items-center gap-2 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400 rounded-xl px-3 py-2 text-xs">
           <X className="w-4 h-4 shrink-0" />
@@ -275,7 +322,7 @@ const UserManagement = () => {
 
       {/* Plain row instead of ModalFooter: ModalBody already provides the padding */}
       <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-        <Btn variant="ghost" onClick={onClose}>
+        <Btn variant="ghost" type="button" onClick={onClose}>
           Cancel
         </Btn>
         <Btn variant="primary" type="submit" disabled={submitting}>
