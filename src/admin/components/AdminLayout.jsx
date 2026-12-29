@@ -171,7 +171,7 @@ const AdminLayout = () => {
         <div className="relative flex items-center justify-center px-4 h-16 border-b border-slate-200/70 dark:border-white/8 shrink-0">
           <button
             type="button"
-            onClick={() => navigate("/admin/dashboard")}
+            onClick={() => navigate(user?.role === "admin" ? "/admin/dashboard" : "/admin/blogs")}
             className="flex flex-col items-center justify-center gap-0.5 min-w-0 group cursor-pointer"
             title="Shilsha Technologies Admin"
           >
