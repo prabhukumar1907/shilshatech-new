@@ -1,5 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { Extension } from "@tiptap/core";
 import {
   ArrowLeft,
   Loader2,
@@ -11,6 +14,12 @@ import {
   Tag,
   Upload,
   X,
+  Bold,
+  Italic,
+  List,
+  ListOrdered,
+  Heading,
+  Monitor,
 } from "lucide-react";
 import { getBlogs, createBlog, updateBlog } from "../api";
 import { ErrorAlert } from "../components/ui";
@@ -38,6 +47,128 @@ const fieldCls =
 
 const labelCls =
   "block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5";
+
+/* ── Custom Placeholder Extension ── */
+const CustomPlaceholder = Extension.create({
+  name: "customPlaceholder",
+
+  addOptions() {
+    return {
+      placeholder: "",
+    };
+  },
+
+  addGlobalAttributes() {
+    return [
+      {
+        types: ["paragraph"],
+        attributes: {
+          "data-placeholder": {
+            default: this.options.placeholder,
+          },
+        },
+      },
+    ];
+  },
+});
+
+/* ── Rich Text Editor Component ── */
+const RichTextEditor = ({ content, onChange, placeholder }) => {
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      CustomPlaceholder.configure({
+        placeholder: placeholder || "Start typing...",
+      }),
+    ],
+    content: content,
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+    editorProps: {
+      attributes: {
+        class: "ProseMirror focus:outline-none min-h-[200px] p-3 text-sm text-slate-900 dark:text-white",
+      },
+    },
+  });
+
+  if (!editor) return null;
+
+  return (
+    <div className="border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden focus-within:border-[#447bbb] focus-within:ring-4 focus-within:ring-[#447bbb]/15 transition-all">
+      {/* Toolbar */}
+      <div className="flex items-center gap-1 p-2 bg-slate-50 dark:bg-[#0b101b] border-b border-slate-200 dark:border-slate-700/50">
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleBold().run()}
+          className={`p-2 rounded-lg transition-colors ${
+            editor.isActive("bold")
+              ? "bg-[#447bbb] text-white"
+              : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+          }`}
+          title="Bold"
+        >
+          <Bold className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+          className={`p-2 rounded-lg transition-colors ${
+            editor.isActive("italic")
+              ? "bg-[#447bbb] text-white"
+              : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+          }`}
+          title="Italic"
+        >
+          <Italic className="w-4 h-4" />
+        </button>
+        <div className="w-px h-5 bg-slate-300 dark:bg-slate-600 mx-1" />
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+          className={`p-2 rounded-lg transition-colors ${
+            editor.isActive("heading", { level: 2 })
+              ? "bg-[#447bbb] text-white"
+              : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+          }`}
+          title="Heading"
+        >
+          <Heading className="w-4 h-4" />
+        </button>
+        <div className="w-px h-5 bg-slate-300 dark:bg-slate-600 mx-1" />
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+          className={`p-2 rounded-lg transition-colors ${
+            editor.isActive("bulletList")
+              ? "bg-[#447bbb] text-white"
+              : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+          }`}
+          title="Bullet List"
+        >
+          <List className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+          className={`p-2 rounded-lg transition-colors ${
+            editor.isActive("orderedList")
+              ? "bg-[#447bbb] text-white"
+              : "text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+          }`}
+          title="Numbered List"
+        >
+          <ListOrdered className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Editor Content */}
+      <div className="bg-white dark:bg-[#0b101b]">
+        <EditorContent editor={editor} />
+      </div>
+    </div>
+  );
+};
 
 const slugify = (text) =>
   text
@@ -67,6 +198,8 @@ const BlogForm = () => {
   const [fetchingBlog, setFetchingBlog] = useState(isEdit);
   const [error, setError] = useState("");
   const [previewFailedUrl, setPreviewFailedUrl] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
 
   useEffect(() => {
     if (!isEdit) return;
@@ -76,6 +209,19 @@ const BlogForm = () => {
         if (!active) return;
         const blog = data.blogs?.find((b) => b._id === id);
         if (blog) {
+          // Check if blog can be edited (within 24 hours of creation)
+          if (blog.createdAt) {
+            const createdDate = new Date(blog.createdAt);
+            const now = new Date();
+            const hoursSinceCreation = (now - createdDate) / (1000 * 60 * 60);
+            if (hoursSinceCreation > 24) {
+              setError("This blog post cannot be edited as it was created more than 24 hours ago.");
+              setIsLocked(true);
+              setFetchingBlog(false);
+              return;
+            }
+          }
+
           setForm({
             title: blog.title || "",
             slug: blog.slug || "",
@@ -120,6 +266,27 @@ const BlogForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    // Double-check 24-hour restriction for edit mode
+    if (isEdit) {
+      try {
+        const data = await getBlogs(1, 100);
+        const blog = data.blogs?.find((b) => b._id === id);
+        if (blog && blog.createdAt) {
+          const createdDate = new Date(blog.createdAt);
+          const now = new Date();
+          const hoursSinceCreation = (now - createdDate) / (1000 * 60 * 60);
+          if (hoursSinceCreation > 24) {
+            setError("This blog post cannot be edited as it was created more than 24 hours ago.");
+            return;
+          }
+        }
+      } catch (err) {
+        setError("Failed to verify blog post. Please try again.");
+        return;
+      }
+    }
+
     setLoading(true);
     try {
       let response;
@@ -184,8 +351,9 @@ const BlogForm = () => {
   );
 
   const wordCount = useMemo(() => {
-    const trimmed = form.content.trim();
-    return trimmed ? trimmed.split(/\s+/).length : 0;
+    // Strip HTML tags to get plain text for word count
+    const plainText = form.content.replace(/<[^>]*>/g, "").trim();
+    return plainText ? plainText.split(/\s+/).length : 0;
   }, [form.content]);
 
   if (fetchingBlog) {
@@ -199,6 +367,16 @@ const BlogForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="max-w-6xl space-y-5">
+      {/* Lock warning */}
+      {isLocked && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-500/20 dark:bg-amber-500/10">
+          <p className="text-sm font-medium text-amber-800 dark:text-amber-400">
+            This blog post cannot be edited as it was created more than 24 hours ago.
+          </p>
+        </div>
+      )}
+
+      <div className={isLocked ? 'opacity-50 pointer-events-none' : ''}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -225,6 +403,25 @@ const BlogForm = () => {
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
           <button
             type="button"
+            onClick={() => setShowPreview(!showPreview)}
+            className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-semibold transition-all duration-150 cursor-pointer ${
+              showPreview
+                ? "text-white shadow-md"
+                : "bg-white dark:bg-[#111724] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/6"
+            }`}
+            style={
+              showPreview
+                ? {
+                    background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                  }
+                : undefined
+            }
+          >
+            <Monitor className="w-4 h-4" />
+            Preview
+          </button>
+          <button
+            type="button"
             onClick={() => navigate("/admin/blogs")}
             className="h-10 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111724] text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/6 transition-colors cursor-pointer"
           >
@@ -232,7 +429,7 @@ const BlogForm = () => {
           </button>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || isLocked}
             className="inline-flex items-center gap-2 h-10 px-5 rounded-xl text-white text-sm font-semibold transition-all duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed hover:brightness-110 active:scale-[0.99] shadow-md shadow-[#447bbb]/25"
             style={{
               background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
@@ -259,8 +456,112 @@ const BlogForm = () => {
 
       <ErrorAlert>{error}</ErrorAlert>
 
-      {/* Two-column editorial layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+      {/* Preview Section */}
+      {showPreview ? (
+        <div className={`${panelCls} p-5 sm:p-6 space-y-6`}>
+          <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-white/6">
+            <div className="w-10 h-10 rounded-xl bg-[#447bbb]/10 dark:bg-[#447bbb]/15 flex items-center justify-center">
+              <Monitor className="w-5 h-5 text-[#447bbb] dark:text-[#7eb2f0]" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+                Blog Preview
+              </h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                See how your blog post will appear to readers
+              </p>
+            </div>
+          </div>
+
+          {/* Cover Image Preview */}
+          {form.image && previewFailedUrl !== form.image && (
+            <div className="relative h-64 rounded-xl overflow-hidden border border-slate-200 dark:border-white/8">
+              <img
+                src={form.image}
+                alt="Cover preview"
+                onError={() => setPreviewFailedUrl(form.image)}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-3 right-3">
+                {form.status === "published" ? (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/20">
+                    <Eye className="w-3 h-3" />
+                    Published
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-500/20">
+                    <EyeOff className="w-3 h-3" />
+                    Draft
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Title and Meta */}
+          <div className="space-y-3">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+              {form.title || "Untitled Post"}
+            </h1>
+            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+              {form.author && (
+                <span className="flex items-center gap-1.5">
+                  <FileText className="w-4 h-4" />
+                  {form.author}
+                </span>
+              )}
+              {form.category && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#447bbb]/10 dark:bg-[#447bbb]/15 text-[#447bbb] dark:text-[#8dc0f8] font-medium text-xs">
+                  <Tag className="w-3 h-3" />
+                  {form.category}
+                </span>
+              )}
+              <span className="text-xs text-slate-400">
+                /blog/{form.slug || "untitled"}
+              </span>
+            </div>
+          </div>
+
+          {/* Short Description */}
+          {form.shortDescription && (
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              {form.shortDescription}
+            </p>
+          )}
+
+          {/* Content Preview */}
+          {form.content ? (
+            <div className="prose prose-slate dark:prose-invert max-w-none">
+              <div
+                dangerouslySetInnerHTML={{ __html: form.content }}
+                className="text-slate-700 dark:text-slate-300"
+              />
+            </div>
+          ) : (
+            <div className="text-center py-12 text-slate-400 dark:text-slate-500">
+              <FileText className="w-12 h-12 mx-auto mb-3 text-slate-300 dark:text-slate-600" />
+              <p className="text-sm">No content yet</p>
+            </div>
+          )}
+
+          {/* Tags */}
+          {parsedTags.length > 0 && (
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-white/6">
+              {parsedTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-white/6 text-slate-600 dark:text-slate-300"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+        {/* Two-column editorial layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
         {/* Main Content Column */}
         <div className={`${panelCls} lg:col-span-2 p-5 sm:p-6 space-y-5`}>
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-white/6">
@@ -341,15 +642,10 @@ const BlogForm = () => {
                 {wordCount} word{wordCount !== 1 ? "s" : ""}
               </span>
             </div>
-            <textarea
-              id="blog-content"
-              name="content"
-              value={form.content}
-              onChange={handleChange}
-              required
-              rows={14}
+            <RichTextEditor
+              content={form.content}
+              onChange={(html) => setForm(prev => ({ ...prev, content: html }))}
               placeholder="Write your blog post content here…"
-              className={`${fieldCls} resize-y font-mono text-xs leading-relaxed`}
             />
           </div>
         </div>
@@ -561,6 +857,9 @@ const BlogForm = () => {
             </div>
           </div>
         </div>
+      </div>
+        </>
+      )}
       </div>
     </form>
   );

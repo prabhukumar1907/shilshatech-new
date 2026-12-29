@@ -13,6 +13,7 @@ import {
   Lock,
   Bell,
   Users,
+  Briefcase,
 } from "lucide-react";
 import { useAuth, hasPermission } from "../context/AuthContext";
 import { PERMISSIONS } from "../utils/permissions";
@@ -52,6 +53,13 @@ const navItems = [
     desc: "Posts & articles",
     permission: PERMISSIONS.BLOGS,
   },
+  {
+    to: "/admin/jobs",
+    label: "Job Management",
+    icon: Briefcase,
+    desc: "Jobs & applications",
+    permission: PERMISSIONS.JOBS,
+  },
   // {
   //   to: "/admin/notifications",
   //   label: "Notifications",
@@ -76,6 +84,15 @@ const getPageMeta = (pathname, userRole) => {
   }
   if (/^\/admin\/blogs\/[^/]+\/edit/.test(pathname)) {
     return { title: "Edit Blog Post", section: "Blog Management", icon: FileText };
+  }
+  if (pathname.startsWith("/admin/jobs/new")) {
+    return { title: "New Job", section: "Job Management", icon: Briefcase };
+  }
+  if (/^\/admin\/jobs\/[^/]+\/edit/.test(pathname)) {
+    return { title: "Edit Job", section: "Job Management", icon: Briefcase };
+  }
+  if (pathname.startsWith("/admin/jobs/applications")) {
+    return { title: "Job Applications", section: "Job Management", icon: Briefcase };
   }
   if (pathname.startsWith("/admin/change-password")) {
     return { title: "Change Password", section: "Account", icon: Lock };

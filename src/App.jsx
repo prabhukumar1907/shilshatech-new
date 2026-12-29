@@ -22,6 +22,10 @@ import ChangePassword from "./admin/pages/ChangePassword";
 import Notifications from "./admin/pages/Notifications";
 import UserManagement from "./admin/pages/UserManagement";
 import Forbidden from "./admin/pages/Forbidden";
+import Jobs from "./admin/pages/Jobs";
+import JobForm from "./admin/pages/JobForm";
+import JobApplications from "./admin/pages/JobApplications";
+import ApplicationDetail from "./admin/pages/ApplicationDetail";
 import { PERMISSIONS } from "./admin/utils/permissions";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
@@ -37,6 +41,8 @@ const QualityAssurance = lazy(
 const AppSupport = lazy(() => import("./pages/services/AppSupport"));
 const AIRPASolutions = lazy(() => import("./pages/services/AIRPASolutions"));
 const Careers = lazy(() => import("./pages/careers/Careers"));
+const JobDetail = lazy(() => import("./pages/careers/JobDetail"));
+const JobApplicationForm = lazy(() => import("./pages/careers/JobApplicationForm"));
 const HireADeveloper = lazy(() => import("./pages/HireADeveloper"));
 const FullStackDeveloper = lazy(
   () => import("./pages/hireDeveloper/FullStackDeveloper"),
@@ -252,6 +258,46 @@ const App = () => {
               </PermissionRoute>
             }
           />
+          <Route
+            path="jobs"
+            element={
+              <PermissionRoute permission={PERMISSIONS.JOBS}>
+                <Jobs />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="jobs/new"
+            element={
+              <PermissionRoute permission={PERMISSIONS.JOBS}>
+                <JobForm />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="jobs/:id/edit"
+            element={
+              <PermissionRoute permission={PERMISSIONS.JOBS}>
+                <JobForm />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="jobs/applications"
+            element={
+              <PermissionRoute permission={PERMISSIONS.JOBS}>
+                <JobApplications />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="jobs/applications/:id"
+            element={
+              <PermissionRoute permission={PERMISSIONS.JOBS}>
+                <ApplicationDetail />
+              </PermissionRoute>
+            }
+          />
         </Route>
 
         {/* ── Public site routes ── */}
@@ -287,6 +333,8 @@ const App = () => {
             element={<AiCapabilityPage />}
           />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/careers/:id" element={<JobDetail />} />
+          <Route path="/careers/:id/apply" element={<JobApplicationForm />} />
           <Route path="/team" element={<Team />} />
           <Route
             path="/services/application-support"

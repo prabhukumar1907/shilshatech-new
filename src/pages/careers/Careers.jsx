@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Footer from "../../components/Footer";
 import SEO from "../../components/SEO";
+import apiClient from "../../apiClient";
 
 const Careers = () => {
+  const navigate = useNavigate();
   const theme = {
     primary: "#286b94",
     secondary: "#173f67",
@@ -10,192 +13,86 @@ const Careers = () => {
     light: "#eaf4ff",
   };
 
-  const jobs = [
-    {
-      title: "Senior React Developer",
-      type: "Full Time",
-      location: "Gurugram / Remote",
-      experience: "3+ Years",
-      department: "Engineering",
-      description:
-        "Build responsive product experiences with React, TypeScript, and modern frontend tools. Translate product requirements and design files into clean, reusable components. Improve application performance, accessibility, and browser compatibility. Work closely with designers, backend engineers, and product teammates from planning through release. Review code, share technical ideas, and help maintain a consistent frontend architecture. We’re looking for someone with 3+ years of hands-on experience shipping production web applications.",
-      tags: [
-        "React",
-        "TypeScript",
-        "Next.js",
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "Tailwind CSS",
-        "REST APIs",
-        "Git",
-        "Jest",
-        "Responsive Design",
-        "Web Accessibility",
-      ],
-    },
-    {
-      title: "Backend Developer",
-      type: "Full Time",
-      location: "Gurugram / Remote",
-      experience: "2+ Years",
-      department: "Engineering",
-      description:
-        "Design and maintain reliable APIs and backend services for customer-facing products. Turn business requirements into secure, well-documented, and scalable solutions. Work with databases, integrations, and background processes to keep systems dependable. Monitor performance, troubleshoot issues, and improve services as usage grows. Partner with frontend engineers and product teammates throughout delivery. We’re looking for someone with 2+ years of backend development experience and a strong foundation in Node.js.",
-      tags: [
-        "Node.js",
-        "Express.js",
-        "JavaScript",
-        "MongoDB",
-        "PostgreSQL",
-        "REST APIs",
-        "GraphQL",
-        "Redis",
-        "Docker",
-        "JWT / OAuth",
-        "Git",
-        "Jest",
-      ],
-    },
-    {
-      title: "UI/UX Designer",
-      type: "Full Time",
-      location: "Gurugram / Hybrid",
-      experience: "2+ Years",
-      department: "Design",
-      description:
-        "Shape clear and useful experiences for web and mobile products, from early ideas to polished interfaces. Conduct user research and translate findings into journeys, wireframes, and prototypes. Create accessible visual designs and maintain reusable patterns in our design system. Collaborate with product and engineering to test ideas and prepare thoughtful handoffs. Use feedback and product data to refine experiences after launch. We’re looking for someone with 2+ years of product design experience and a strong Figma portfolio.",
-      tags: [
-        "Figma",
-        "User Research",
-        "Wireframing",
-        "Prototyping",
-        "Interaction Design",
-        "Visual Design",
-        "Design Systems",
-        "Usability Testing",
-        "Accessibility",
-        "Responsive UI",
-        "Information Architecture",
-        "Developer Handoff",
-      ],
-    },
-    {
-      title: "Full Stack Developer",
-      type: "Full Time",
-      location: "Gurugram / Remote",
-      experience: "3+ Years",
-      department: "Engineering",
-      description:
-        "Build complete product features across React interfaces, APIs, and data layers. Help shape technical approaches that are maintainable, secure, and ready to scale. Collaborate with design and product to break down requirements and deliver useful improvements. Write readable code, review pull requests, and contribute to a healthy development workflow. Investigate issues across the stack and support smooth releases. We’re looking for someone with 3+ years of full stack experience across modern JavaScript technologies.",
-      tags: [
-        "React",
-        "Node.js",
-        "TypeScript",
-        "JavaScript",
-        "PostgreSQL",
-        "MongoDB",
-        "REST APIs",
-        "HTML5",
-        "CSS3",
-        "Git",
-        "Docker",
-        "Automated Testing",
-      ],
-    },
-    {
-      title: "QA Automation Engineer",
-      type: "Full Time",
-      location: "Gurugram / Hybrid",
-      experience: "2+ Years",
-      department: "Engineering",
-      description:
-        "Help ensure every release is reliable by building thoughtful test coverage across our web products. Create and maintain automated end-to-end, integration, and regression tests. Work with developers to reproduce issues, identify risk, and prevent defects earlier in delivery. Test APIs, browser behavior, and responsive layouts across supported devices. Improve test reporting and keep quality checks practical and dependable. We’re looking for someone with 2+ years of QA experience and hands-on automation skills.",
-      tags: [
-        "Playwright",
-        "Cypress",
-        "Selenium",
-        "JavaScript",
-        "TypeScript",
-        "API Testing",
-        "Postman",
-        "Jest",
-        "Regression Testing",
-        "CI/CD",
-        "Git",
-        "Bug Tracking",
-      ],
-    },
-    {
-      title: "DevOps / Cloud Engineer",
-      type: "Full Time",
-      location: "Gurugram / Remote",
-      experience: "3+ Years",
-      department: "Engineering",
-      description:
-        "Build and operate the cloud infrastructure that supports our applications and engineering teams. Improve deployment pipelines, observability, and infrastructure automation. Help teams ship safely with repeatable environments and clear release practices. Monitor availability, investigate incidents, and strengthen security and backup processes. Work with developers to improve performance, reliability, and cloud cost efficiency. We’re looking for someone with 3+ years of cloud or platform engineering experience.",
-      tags: [
-        "AWS",
-        "Docker",
-        "Kubernetes",
-        "Terraform",
-        "Linux",
-        "GitHub Actions",
-        "CI/CD",
-        "Networking",
-        "Prometheus",
-        "Grafana",
-        "Security",
-        "Bash / Python",
-      ],
-    },
-    {
-      title: "Product Manager",
-      type: "Full Time",
-      location: "Gurugram / Hybrid",
-      experience: "3+ Years",
-      department: "Product",
-      description:
-        "Guide product work from discovery through delivery, keeping customer needs and business goals in view. Gather insights from users, stakeholders, and product data to identify valuable opportunities. Shape roadmaps, write clear requirements, and help teams make focused trade-offs. Coordinate design, engineering, and delivery around measurable outcomes. Review launches and use feedback to inform what comes next. We’re looking for a product manager with 3+ years of experience delivering digital products.",
-      tags: [
-        "Product Strategy",
-        "Roadmapping",
-        "User Research",
-        "Requirements",
-        "Agile",
-        "Jira",
-        "Analytics",
-        "Prioritization",
-        "Stakeholder Management",
-        "Experimentation",
-        "User Stories",
-        "Product Launches",
-      ],
-    },
-    {
-      title: "Data Analyst",
-      type: "Full Time",
-      location: "Gurugram / Hybrid",
-      experience: "2+ Years",
-      department: "Product",
-      description:
-        "Turn product and business data into clear insights that help teams make better decisions. Define useful metrics and build dashboards for ongoing product performance. Query, clean, and validate data from multiple sources. Partner with product and engineering to investigate questions and communicate findings. Help improve event tracking and data quality over time. We’re looking for an analyst with 2+ years of experience and strong SQL and visualization skills.",
-      tags: [
-        "SQL",
-        "Python",
-        "Excel",
-        "Power BI",
-        "Tableau",
-        "Data Visualization",
-        "Statistics",
-        "ETL",
-        "Product Analytics",
-        "Data Quality",
-        "A/B Testing",
-        "Communication",
-      ],
-    },
-  ];
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch jobs from API
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await apiClient.get("/jobs");
+        const allJobs = response.data.jobs || [];
+        console.log("All jobs:", allJobs);
+
+        // Filter for active jobs
+        const activeJobs = allJobs.filter((job) => {
+          const isActive = job.isActive !== false;
+          const notExpired = !job.expiryDate || new Date(job.expiryDate) > new Date();
+          return isActive && notExpired;
+        });
+
+        console.log("Active jobs:", activeJobs);
+        setJobs(activeJobs);
+      } catch (error) {
+        console.error("Failed to fetch jobs:", error);
+        setJobs([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
+
+  const formatJobForUI = (job) => {
+    const formatJobType = (type) => {
+      const labels = {
+        "full-time": "Full Time",
+        "part-time": "Part Time",
+        "contract": "Contract",
+        "internship": "Internship",
+        "remote": "Remote",
+      };
+      return labels[type] || type;
+    };
+
+    const formatExperienceLevel = (level) => {
+      const labels = {
+        "entry": "Entry Level",
+        "mid": "Mid Level",
+        "senior": "Senior Level",
+        "lead": "Lead",
+        "executive": "Executive",
+      };
+      return labels[level] || level;
+    };
+
+    const stripHtml = (html) => {
+      const tmp = document.createElement("DIV");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    };
+
+    let description = job.description;
+    if (Array.isArray(description)) {
+      description = description.join(" ");
+    }
+
+    return {
+      title: job.title,
+      type: formatJobType(job.jobType),
+      location: job.location,
+      experience: formatExperienceLevel(job.experienceLevel),
+      department: job.department || "Engineering",
+      description: (typeof description === 'string' ? stripHtml(description) : String(description)).substring(0, 300) + "...",
+      tags: Array.isArray(job.skills) ? job.skills : job.skills?.split(", ").filter(Boolean) || [],
+    };
+  };
+
+  const formattedJobs = jobs.map(formatJobForUI);
+  // console.log("Formatted jobs:", formattedJobs);
+  // console.log("Jobs state:", jobs);
+  // console.log("Loading state:", loading);
 
   const benefits = [
     {
@@ -241,8 +138,11 @@ const Careers = () => {
 
   const filteredJobs =
     selectedDepartment === "All"
-      ? jobs
-      : jobs.filter((job) => job.department === selectedDepartment);
+      ? formattedJobs
+      : formattedJobs.filter((job) => job.department === selectedDepartment);
+
+  console.log("Selected department:", selectedDepartment);
+  console.log("Filtered jobs:", filteredJobs);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -264,9 +164,11 @@ const Careers = () => {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [jobs, selectedDepartment]);
 
-  // Immediately make job cards visible when department changes (fast filtering)
+  // Reveal newly rendered job cards after the API response arrives as well.
+  // Previously this ran only when the department changed, so cards added after
+  // the initial fetch stayed at opacity: 0 until a filter was clicked.
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       revealRefs.current.forEach((element) => {
@@ -277,7 +179,7 @@ const Careers = () => {
     }, 50);
 
     return () => clearTimeout(timeoutId);
-  }, [selectedDepartment]);
+  }, [selectedDepartment, jobs]);
 
   const addRevealRef = (element) => {
     if (element && !revealRefs.current.includes(element)) {
@@ -322,13 +224,12 @@ ${formData.message || "No additional message provided."}
 
 Resume
 -------------------------
-${
-  formData.resume
-    ? `Selected file: ${formData.resume.name}
+${formData.resume
+        ? `Selected file: ${formData.resume.name}
 
 IMPORTANT: PLEASE ATTACH YOUR RESUME MANUALLY BEFORE SENDING THIS EMAIL.`
-    : "No resume selected."
-}
+        : "No resume selected."
+      }
 
 Regards,
 ${formData.name}
@@ -351,12 +252,23 @@ ${formData.name}
     }
 
     document.getElementById("resume")?.scrollIntoView({
-     behavior: "smooth",
+      behavior: "smooth",
       block: "start",
     });
   };
 
-  const departments = ["All", ...new Set(jobs.map((job) => job.department))];
+  const navigateToJobDetail = (jobTitle) => {
+    // Find the job ID from the jobs array
+    const job = jobs.find(j => j.title === jobTitle);
+    if (job && job._id) {
+      navigate(`/careers/${job._id}`);
+    } else {
+      // Fallback to resume form if no job ID
+      scrollToResume(jobTitle);
+    }
+  };
+
+  const departments = ["All", ...new Set(formattedJobs.map((job) => job.department))];
 
   const Icon = ({ name, size = 20, strokeWidth = 1.8 }) => {
     const common = {
@@ -670,24 +582,16 @@ ${formData.name}
           />
         </div>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-20 sm:pt-24 lg:px-8 lg:pb-28 lg:pt-32">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
+
+        <section className="relative z-10 mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 lg:px-8 lg:pb-20 lg:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+
+            {/* LEFT CONTENT */}
             <div ref={addRevealRef} className="careers-reveal">
+
               {/* Eyebrow */}
               <div
-                className="
-                  inline-flex items-center gap-2
-                  rounded-full
-                  border
-                  bg-white/80
-                  px-4 py-2
-                  text-xs font-bold
-                  uppercase tracking-[0.15em]
-                  shadow-sm
-                  backdrop-blur-xl
-                  dark:border-white/10
-                  dark:bg-white/4
-                "
+                className="inline-flex items-center gap-2 rounded-full border bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 sm:text-xs"
                 style={{
                   borderColor: `${theme.primary}25`,
                   color: theme.primary,
@@ -697,68 +601,41 @@ ${formData.name}
                   className="h-2 w-2 rounded-full"
                   style={{
                     background: theme.accent,
-                    boxShadow: `0 0 0 4px ${theme.accent}18`,
+                    boxShadow: `0 0 0 3px ${theme.accent}18`,
                   }}
                 />
                 We&apos;re building the future
               </div>
 
               {/* Heading */}
-              <h1 className="mt-7 max-w-4xl text-[48px] font-black leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl xl:text-[82px]">
+              <h1 className="mt-5 max-w-2xl text-[40px] font-black leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-[58px] xl:text-[64px]">
                 Do work that
                 <span
-                  className="
-                    career-gradient
-                    mt-2 block
-                    bg-linear-to-r
-                    bg-clip-text
-                    text-transparent
-                  "
+                  className="career-gradient mt-1 block bg-clip-text text-transparent"
                   style={{
-                    backgroundImage: `linear-gradient(
-                      90deg,
-                      ${theme.primary},
-                      ${theme.accent},
-                      ${theme.secondary}
-                    )`,
+                    backgroundImage: `linear-gradient(90deg, ${theme.primary}, ${theme.accent}, ${theme.secondary})`,
                   }}
                 >
                   actually matters.
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-400 sm:text-lg sm:leading-8">
+              {/* Description */}
+              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base sm:leading-7">
                 Join Shilsha Technologies and work alongside engineers,
                 designers and problem-solvers who are creating thoughtful
                 digital products for businesses around the world.
               </p>
 
               {/* CTA */}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button
                   type="button"
-                  onClick={() => scrollToResume()}
-                  className="
-                    career-shine
-                    group
-                    inline-flex items-center justify-center gap-2
-                    rounded-xl
-                    px-5 py-3
-                    text-sm font-bold text-white
-                    shadow-lg
-                    transition
-                    duration-300
-                    hover:-translate-y-1
-                    w-full
-                    sm:w-auto sm:gap-3 sm:px-6 sm:py-3.5
-                  "
+                  onClick={() => navigate("/careers/jobs")}
+                  className="career-shine group inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 sm:w-auto sm:px-6"
                   style={{
-                    background: `linear-gradient(
-                      135deg,
-                      ${theme.primary},
-                      ${theme.secondary}
-                    )`,
-                    boxShadow: `0 14px 35px ${theme.primary}30`,
+                    background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
+                    boxShadow: `0 10px 25px ${theme.primary}25`,
                   }}
                 >
                   Explore open roles
@@ -769,34 +646,14 @@ ${formData.name}
 
                 <a
                   href="#culture"
-                  className="
-                    inline-flex items-center justify-center gap-2
-                    rounded-xl
-                    border
-                    border-slate-200
-                    bg-white/80
-                    px-5 py-3
-                    text-sm font-bold
-                    text-slate-700
-                    shadow-sm
-                    backdrop-blur-xl
-                    transition
-                    duration-300
-                    hover:-translate-y-1
-                    hover:border-slate-300
-                    dark:border-white/10
-                    dark:bg-white/4
-                    dark:text-slate-200
-                    w-full
-                    sm:w-auto sm:px-6 sm:py-3.5
-                  "
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-5 py-3 text-sm font-bold text-slate-700 shadow-sm backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 sm:w-auto sm:px-6"
                 >
                   Discover our culture
                 </a>
               </div>
 
               {/* Stats */}
-              <div className="mt-12 grid max-w-2xl grid-cols-3 border-y border-slate-200/80 py-5 dark:border-white/10">
+              <div className="mt-9 grid max-w-xl grid-cols-3 border-y border-slate-200/80 py-4 dark:border-white/10">
                 {[
                   ["50+", "Team members"],
                   ["15+", "Countries served"],
@@ -805,16 +662,15 @@ ${formData.name}
                   <div
                     key={label}
                     ref={addRevealRef}
-                    className={`careers-reveal ${
-                      index > 0
+                    className={`careers-reveal px-3 first:pl-0 sm:px-5 ${index > 0
                         ? "border-l border-slate-200 dark:border-white/10"
                         : ""
-                    } px-4 first:pl-0`}
+                      }`}
                   >
-                    <p className="text-2xl font-black tracking-tight sm:text-3xl">
+                    <p className="text-xl font-black tracking-tight sm:text-2xl">
                       {number}
                     </p>
-                    <p className="mt-1 text-[11px] font-medium text-slate-500 sm:text-xs">
+                    <p className="mt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">
                       {label}
                     </p>
                   </div>
@@ -822,58 +678,29 @@ ${formData.name}
               </div>
             </div>
 
+            {/* RIGHT VISUAL */}
             <div
               ref={addRevealRef}
-              className="careers-reveal careers-delay-2 relative"
+              className="careers-reveal careers-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-none"
             >
+              {/* Background glow */}
               <div
-                className="
-                  career-pulse
-                  absolute inset-10
-                  rounded-[40px]
-                  blur-[70px]
-                "
+                className="career-pulse absolute inset-12 rounded-full blur-[65px]"
                 style={{
-                  background: `linear-gradient(
-                    135deg,
-                    ${theme.primary},
-                    ${theme.accent}
-                  )`,
-                  opacity: 0.14,
+                  background: `linear-gradient(135deg, ${theme.primary}, ${theme.accent})`,
+                  opacity: 0.13,
                 }}
               />
 
               <div className="career-float relative">
-                <div
-                  className="
-                    rounded-[30px]
-                    border
-                    border-slate-200/80
-                    bg-white/75
-                    p-2
-                    shadow-[0_30px_90px_rgba(15,23,42,.12)]
-                    backdrop-blur-2xl
-                    dark:border-white/10
-                    dark:bg-[#0b1420]/80
-                    dark:shadow-[0_30px_90px_rgba(0,0,0,.3)]
-                  "
-                >
-                  <div
-                    className="
-                      relative overflow-hidden
-                      rounded-3xl
-                      border
-                      border-slate-100
-                      bg-[#f8fafc]
-                      p-6
-                      dark:border-white/10
-                      dark:bg-[#07101a]
-                      sm:p-8
-                    "
-                  >
-                    {/* top glow */}
+
+                {/* Main Dashboard */}
+                <div className="rounded-[24px] border border-slate-200/80 bg-white/80 p-2 shadow-[0_25px_70px_rgba(15,23,42,.10)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0b1420]/85 dark:shadow-[0_25px_70px_rgba(0,0,0,.3)]">
+                  <div className="relative overflow-hidden rounded-[18px] border border-slate-100 bg-[#f8fafc] p-5 dark:border-white/10 dark:bg-[#07101a] sm:p-6">
+
+                    {/* Top glow */}
                     <div
-                      className="absolute -right-20 -top-25 h-72 w-72 rounded-full blur-[90px]"
+                      className="absolute -right-16 -top-16 h-52 w-52 rounded-full blur-[70px]"
                       style={{
                         background: theme.accent,
                         opacity: 0.12,
@@ -881,102 +708,86 @@ ${formData.name}
                     />
 
                     <div className="relative">
+
                       {/* Browser bar */}
                       <div className="flex items-center justify-between">
                         <div className="flex gap-1.5">
-                          <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                          <span className="h-2 w-2 rounded-full bg-red-400/80" />
+                          <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                          <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                         </div>
 
-                        <div className="hidden rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[9px] text-slate-400 dark:border-white/10 dark:bg-white/3 sm:block">
-                          https://www.shilshatech.com/careers
+                        <div className="hidden rounded-lg border border-slate-200 bg-white px-3 py-1 text-[9px] text-slate-400 dark:border-white/10 dark:bg-white/5 sm:block">
+                          shilshatech.com/careers
                         </div>
                       </div>
 
-                      {/* Visual header */}
-                      <div className="mt-10">
+                      {/* Visual Header */}
+                      <div className="mt-7">
                         <p
-                          className="text-[10px] font-bold uppercase tracking-[0.25em]"
+                          className="text-[9px] font-bold uppercase tracking-[0.22em]"
                           style={{ color: theme.primary }}
                         >
                           Your workspace
                         </p>
 
-                        <h3 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
+                        <h3 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
                           Create. Build. Impact.
                         </h3>
 
-                        <p className="mt-2 max-w-sm text-xs leading-5 text-slate-500">
+                        <p className="mt-1.5 max-w-xs text-[11px] leading-5 text-slate-500">
                           A place where ambitious people turn ideas into
                           meaningful products.
                         </p>
                       </div>
 
-                      {/* Mini dashboard */}
-                      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                      {/* Dashboard Cards */}
+                      <div className="mt-6 grid grid-cols-2 gap-3">
+
+                        {/* Innovation */}
                         <div
-                          className="
-                            rounded-2xl
-                            border
-                            p-5
-                          "
+                          className="rounded-xl border p-4"
                           style={{
                             borderColor: `${theme.primary}18`,
                             background: `${theme.primary}07`,
                           }}
                         >
                           <div
-                            className="
-                              flex h-10 w-10
-                              items-center justify-center
-                              rounded-xl
-                            "
+                            className="flex h-9 w-9 items-center justify-center rounded-lg"
                             style={{
                               background: `${theme.primary}15`,
                               color: theme.primary,
                             }}
                           >
-                            <Icon name="spark" size={20} />
+                            <Icon name="spark" size={18} />
                           </div>
 
-                          <p className="mt-8 text-xs font-bold">Innovation</p>
+                          <p className="mt-6 text-xs font-bold">
+                            Innovation
+                          </p>
 
-                          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                             <div
                               className="h-full w-[88%] rounded-full"
                               style={{
-                                background: `linear-gradient(
-                                  90deg,
-                                  ${theme.primary},
-                                  ${theme.accent}
-                                )`,
+                                background: `linear-gradient(90deg, ${theme.primary}, ${theme.accent})`,
                               }}
                             />
                           </div>
 
-                          <p className="mt-2 text-[10px] text-slate-400">
+                          <p className="mt-2 text-[9px] text-slate-400">
                             Always improving
                           </p>
                         </div>
 
-                        <div
-                          className="
-                            rounded-2xl
-                            border
-                            border-slate-200
-                            bg-white
-                            p-5
-                            dark:border-white/10
-                            dark:bg-white/2.5
-                          "
-                        >
-                          <div className="flex items-end gap-1">
-                            {[35, 48, 42, 66, 54, 82, 70].map(
+                        {/* Growth */}
+                        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/[0.025]">
+                          <div className="flex h-[52px] items-end gap-1">
+                            {[25, 35, 29, 45, 37, 55, 48].map(
                               (height, index) => (
                                 <div
                                   key={index}
-                                  className="flex-1 rounded-full"
+                                  className="flex-1 rounded-t-sm"
                                   style={{
                                     height: `${height}px`,
                                     background:
@@ -985,49 +796,35 @@ ${formData.name}
                                         : `${theme.primary}28`,
                                   }}
                                 />
-                              ),
+                              )
                             )}
                           </div>
 
-                          <p className="mt-5 text-xs font-bold">
+                          <p className="mt-3 text-xs font-bold">
                             Growth mindset
                           </p>
 
-                          <p className="mt-2 text-[10px] text-slate-400">
+                          <p className="mt-1.5 text-[9px] text-slate-400">
                             Learn every day
                           </p>
                         </div>
                       </div>
 
-                      {/* Bottom row */}
-                      <div
-                        className="
-                          mt-3 flex items-center
-                          gap-4 rounded-2xl
-                          border border-slate-200
-                          bg-white
-                          p-4
-                          dark:border-white/10
-                          dark:bg-white/2.5
-                        "
-                      >
+                      {/* Bottom Row */}
+                      <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/[0.025]">
                         <div
-                          className="
-                            flex h-10 w-10 shrink-0
-                            items-center justify-center
-                            rounded-xl
-                          "
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
                           style={{
                             background: `${theme.primary}12`,
                             color: theme.primary,
                           }}
                         >
-                          <Icon name="people" size={19} />
+                          <Icon name="people" size={17} />
                         </div>
 
-                        <div className="flex-1">
+                        <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold">
+                            <span className="text-[11px] font-bold">
                               People first
                             </span>
 
@@ -1042,9 +839,7 @@ ${formData.name}
                           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                             <div
                               className="h-full w-full rounded-full"
-                              style={{
-                                background: theme.primary,
-                              }}
+                              style={{ background: theme.primary }}
                             />
                           </div>
                         </div>
@@ -1053,62 +848,34 @@ ${formData.name}
                   </div>
                 </div>
 
-                {/* Floating card */}
-                <div
-                  className="
-                    absolute -bottom-6 -left-3
-                    rounded-2xl
-                    border
-                    border-slate-200/80
-                    bg-white/95
-                    px-4 py-3
-                    shadow-xl
-                    backdrop-blur-xl
-                    dark:border-white/10
-                    dark:bg-[#0b1420]/95
-                    sm:-left-7
-                  "
-                >
-                  <div className="flex items-center gap-3">
+                {/* Floating Card */}
+                <div className="absolute -bottom-4 -left-2 rounded-xl border border-slate-200/80 bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1420]/95 sm:-left-5">
+                  <div className="flex items-center gap-2.5">
                     <div
-                      className="flex h-9 w-9 items-center justify-center rounded-xl"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg"
                       style={{
                         background: `${theme.primary}12`,
                         color: theme.primary,
                       }}
                     >
-                      <Icon name="spark" size={17} />
+                      <Icon name="spark" size={15} />
                     </div>
 
                     <div>
-                      <p className="text-xs font-bold">People first</p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
+                      <p className="text-[11px] font-bold">People first</p>
+                      <p className="mt-0.5 text-[9px] text-slate-500">
                         Build · Learn · Grow
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Status */}
-                <div
-                  className="
-                    absolute -right-3 -top-4 z-10
-                    rounded-2xl
-                    border
-                    border-slate-200/80
-                    bg-white/95
-                    px-3 py-2
-                    shadow-xl
-                    backdrop-blur-xl
-                    dark:border-white/10
-                    dark:bg-[#0b1420]/95
-                    sm:px-4 sm:py-3
-                  "
-                >
+                {/* Hiring Status */}
+                <div className="absolute -right-2 -top-3 z-10 rounded-xl border border-slate-200/80 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1420]/95 sm:-right-3">
                   <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
+                    <span className="relative flex h-2 w-2">
                       <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60" />
-                      <span className="relative h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                      <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
                     </span>
 
                     <span className="text-[9px] font-bold sm:text-[10px]">
@@ -1116,10 +883,12 @@ ${formData.name}
                     </span>
                   </div>
                 </div>
+
               </div>
             </div>
           </div>
         </section>
+
 
         <section
           id="culture"
@@ -1240,7 +1009,7 @@ ${formData.name}
                       color: theme.primary,
                     }}
                   >
-                    {jobs.length} roles
+                    {formattedJobs.length} roles
                   </span>
                 </div>
 
@@ -1272,18 +1041,17 @@ ${formData.name}
                       cursor-pointer
                       text-xs font-bold
                       transition duration-200
-                      ${
-                        active
-                          ? "text-white shadow-sm"
-                          : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 dark:border-white/10 dark:bg-white/3 dark:text-slate-400"
+                      ${active
+                        ? "text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 dark:border-white/10 dark:bg-white/3 dark:text-slate-400"
                       }
                     `}
                     style={
                       active
                         ? {
-                            borderColor: theme.primary,
-                            background: theme.primary,
-                          }
+                          borderColor: theme.primary,
+                          background: theme.primary,
+                        }
                         : {}
                     }
                   >
@@ -1295,74 +1063,91 @@ ${formData.name}
           </div>
 
           <div key={selectedDepartment} className="mt-8 space-y-4">
-            {filteredJobs.map((job, index) => (
-              <div
-                key={job.title}
-                ref={addRevealRef}
-                className="careers-reveal career-card group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/2.5"
-                style={{
-                  transitionDelay: `${index * 30}ms`,
-                }}
-              >
-                <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
-                  <div className="min-w-0">
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:text-[#286b94] dark:group-hover:text-[#69a8ff]">
-                          {job.title}
-                        </h3>
+            {loading ? (
+              <div className="rounded-3xl border border-slate-200 p-12 text-center dark:border-white/10">
+                <p className="font-bold">Loading positions...</p>
+              </div>
+            ) : filteredJobs.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 p-12 text-center dark:border-white/10">
+                <p className="font-bold">No positions available.</p>
+                <p className="mt-2 text-sm text-slate-500">
+                  Check back later for new opportunities.
+                </p>
+                <p className="mt-2 text-xs text-slate-400">
+                  Debug: Total jobs: {formattedJobs.length}, Selected: {selectedDepartment}
+                </p>
+              </div>
+            ) : (
+              filteredJobs.map((job, index) => {
+                const originalJob = jobs.find(j => j.title === job.title);
+                return (
+                  <div
+                    key={originalJob?._id || job.title}
+                    ref={addRevealRef}
+                    className="careers-reveal career-card group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-white/2.5"
+                    style={{
+                      transitionDelay: `${index * 30}ms`,
+                    }}
+                  >
+                    <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10">
+                      <div className="min-w-0">
+                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                          <div className="flex flex-wrap items-center gap-3">
+                            <h3 className="text-xl font-bold tracking-tight transition-colors group-hover:text-[#286b94] dark:group-hover:text-[#69a8ff]">
+                              {job.title}
+                            </h3>
 
-                        <span
-                          className="rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide"
-                          style={{
-                            background: `${theme.primary}10`,
-                            color: theme.primary,
-                          }}
-                        >
-                          {job.type}
-                        </span>
-                        <span
-                          className="inline-flex w-fit items-center rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wide"
-                          style={{
-                            borderColor: `${theme.primary}25`,
-                            background: `${theme.primary}08`,
-                            color: theme.primary,
-                          }}
-                        >
-                          {job.department}
-                        </span>
-                      </div>
-                    </div>
+                            <span
+                              className="rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wide"
+                              style={{
+                                background: `${theme.primary}10`,
+                                color: theme.primary,
+                              }}
+                            >
+                              {job.type}
+                            </span>
+                            <span
+                              className="inline-flex w-fit items-center rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wide"
+                              style={{
+                                borderColor: `${theme.primary}25`,
+                                background: `${theme.primary}08`,
+                                color: theme.primary,
+                              }}
+                            >
+                              {job.department}
+                            </span>
+                          </div>
+                        </div>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Icon name="map" size={14} />
-                        {job.location}
-                      </div>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <Icon name="map" size={14} />
+                            {job.location}
+                          </div>
 
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Icon name="clock" size={14} />
-                        {job.experience}
-                      </div>
-                    </div>
+                          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <Icon name="clock" size={14} />
+                            {job.experience}
+                          </div>
+                        </div>
 
-                    <div className="mt-6 border-t border-slate-100 pt-5 dark:border-white/10">
-                      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
-                        About the role
-                      </p>
-                      <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-                        {job.description}
-                      </p>
-                    </div>
+                        <div className="mt-6 border-t border-slate-100 pt-5 dark:border-white/10">
+                          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+                            About the role
+                          </p>
+                          <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+                            {job.description}
+                          </p>
+                        </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-2">
-                      <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Skills
-                      </span>
-                      {job.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="
+                        <div className="mt-5 flex flex-wrap items-center gap-2">
+                          <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Skills
+                          </span>
+                          {job.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="
                             rounded-lg
                             border
                             border-slate-200
@@ -1374,17 +1159,17 @@ ${formData.name}
                             dark:bg-white/2.5
                             dark:text-slate-400
                           "
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
 
-                  <button
-                    type="button"
-                    onClick={() => scrollToResume(job.title)}
-                    className="
+                      <button
+                        type="button"
+                        onClick={() => navigateToJobDetail(job.title)}
+                        className="
                       group/apply
                       inline-flex
                       shrink-0
@@ -1401,33 +1186,26 @@ ${formData.name}
                       h-fit self-start justify-self-start px-4 py-2.5
                       lg:justify-self-end
                     "
-                    style={{
-                      borderColor: `${theme.primary}35`,
-                      color: theme.primary,
-                      background: `${theme.primary}07`,
-                    }}
-                  >
-                    Apply now
-                    <span className="transition-transform duration-300 group-hover/apply:translate-x-1">
-                      <Icon name="arrow" size={16} />
-                    </span>
-                  </button>
-                </div>
-              </div>
-            ))}
-
-            {filteredJobs.length === 0 && (
-              <div className="rounded-3xl border border-dashed border-slate-300 p-12 text-center dark:border-white/10">
-                <p className="font-bold">No roles found.</p>
-                <p className="mt-2 text-sm text-slate-500">
-                  Try selecting another department.
-                </p>
-              </div>
+                        style={{
+                          borderColor: `${theme.primary}35`,
+                          color: theme.primary,
+                          background: `${theme.primary}07`,
+                        }}
+                      >
+                        Apply now
+                        <span className="transition-transform duration-300 group-hover/apply:translate-x-1">
+                          <Icon name="arrow" size={16} />
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
             )}
           </div>
         </section>
 
-        <section
+        {/* <section
           id="resume"
           className="relative z-10 scroll-mt-20 px-6 pb-24 lg:px-8"
         >
@@ -1436,7 +1214,6 @@ ${formData.name}
             className="careers-reveal mx-auto max-w-7xl overflow-hidden rounded-4xl border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,.08)] dark:border-white/10 dark:bg-[#09121d] dark:shadow-none"
           >
             <div className="grid lg:grid-cols-[.78fr_1.22fr]">
-              {/* Form intro */}
               <div
                 className="relative overflow-hidden p-8 sm:p-10 lg:p-14"
                 style={{
@@ -1549,7 +1326,6 @@ ${formData.name}
                 </div>
               </div>
 
-              {/* Form */}
               <div className="p-8 sm:p-10 lg:p-14">
                 <div className="mb-8">
                   <p
@@ -1569,7 +1345,6 @@ ${formData.name}
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Name */}
                   <div>
                     <label
                       htmlFor="name"
@@ -1606,7 +1381,6 @@ ${formData.name}
                     />
                   </div>
 
-                  {/* Email + phone */}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -1676,7 +1450,6 @@ ${formData.name}
                     </div>
                   </div>
 
-                  {/* Position + experience */}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -1708,7 +1481,7 @@ ${formData.name}
                       >
                         <option value="">Select position</option>
 
-                        {jobs.map((job) => (
+                        {formattedJobs.map((job) => (
                           <option key={job.title} value={job.title}>
                             {job.title}
                           </option>
@@ -1756,7 +1529,6 @@ ${formData.name}
                     </div>
                   </div>
 
-                  {/* Resume */}
                   <div>
                     <label
                       htmlFor="resumeFile"
@@ -1836,7 +1608,6 @@ ${formData.name}
                     </label>
                   </div>
 
-                  {/* Message */}
                   <div>
                     <label
                       htmlFor="message"
@@ -1871,7 +1642,6 @@ ${formData.name}
                     />
                   </div>
 
-                  {/* Notice */}
                   <div
                     className="rounded-xl border p-4"
                     style={{
@@ -1901,7 +1671,6 @@ ${formData.name}
                     </div>
                   </div>
 
-                  {/* Success */}
                   {submitted && (
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-500/20 dark:bg-emerald-500/10">
                       <div className="flex gap-3">
@@ -1917,7 +1686,7 @@ ${formData.name}
                     </div>
                   )}
 
-                  {/* Submit */}
+               
                   <button
                     type="submit"
                     className="
@@ -1964,7 +1733,7 @@ ${formData.name}
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
 
       <Footer />
