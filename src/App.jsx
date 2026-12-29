@@ -184,120 +184,213 @@ const App = () => {
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/login" element={<EditorLogin />} />
         <Route path="/admin/forbidden" element={<Forbidden />} />
+        <Route path="/admin" element={<Navigate to="/" replace />} />
+
+        {/* Protected Admin Routes */}
         <Route
-          path="/admin"
+          path="/admin/dashboard"
           element={
             <ProtectedRoute>
               <AdminLayout />
             </ProtectedRoute>
           }
         >
-          <Route index element={<Navigate to="/admin/dashboard" replace />} />
-          <Route
-            path="dashboard"
-            element={
-              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
-                <Dashboard />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="contacts"
-            element={
-              <PermissionRoute permission={PERMISSIONS.CONTACTS}>
-                <Contacts />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="hire-requests"
-            element={
-              <PermissionRoute permission={PERMISSIONS.HIRE_REQUESTS}>
-                <HireRequests />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="blogs"
-            element={
-              <PermissionRoute permission={PERMISSIONS.BLOGS}>
-                <Blogs />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="blogs/new"
-            element={
-              <PermissionRoute permission={PERMISSIONS.BLOGS}>
-                <BlogForm />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="blogs/:id/edit"
-            element={
-              <PermissionRoute permission={PERMISSIONS.BLOGS}>
-                <BlogForm />
-              </PermissionRoute>
-            }
-          />
-          <Route path="change-password" element={<ChangePassword />} />
-          <Route
-            path="notifications"
-            element={
-              <PermissionRoute permission={PERMISSIONS.NOTIFICATIONS}>
-                <Notifications />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="users"
-            element={
-              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
-                <UserManagement />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="jobs"
-            element={
-              <PermissionRoute permission={PERMISSIONS.JOBS}>
-                <Jobs />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="jobs/new"
-            element={
-              <PermissionRoute permission={PERMISSIONS.JOBS}>
-                <JobForm />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="jobs/:id/edit"
-            element={
-              <PermissionRoute permission={PERMISSIONS.JOBS}>
-                <JobForm />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="jobs/applications"
-            element={
-              <PermissionRoute permission={PERMISSIONS.JOBS}>
-                <JobApplications />
-              </PermissionRoute>
-            }
-          />
-          <Route
-            path="jobs/applications/:id"
-            element={
-              <PermissionRoute permission={PERMISSIONS.JOBS}>
-                <ApplicationDetail />
-              </PermissionRoute>
-            }
-          />
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+              <Dashboard />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/contacts"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.CONTACTS}>
+              <Contacts />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/hire-requests"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.HIRE_REQUESTS}>
+              <HireRequests />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/blogs"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.BLOGS}>
+              <Blogs />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/blogs/new"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.BLOGS}>
+              <BlogForm />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/blogs/:id/edit"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.BLOGS}>
+              <BlogForm />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/change-password"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<ChangePassword />} />
+        </Route>
+
+        <Route
+          path="/admin/notifications"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.NOTIFICATIONS}>
+              <Notifications />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+              <UserManagement />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/jobs"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.JOBS}>
+              <Jobs />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/jobs/new"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.JOBS}>
+              <JobForm />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/jobs/:id/edit"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.JOBS}>
+              <JobForm />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/jobs/applications"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.JOBS}>
+              <JobApplications />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/jobs/applications/:id"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.JOBS}>
+              <ApplicationDetail />
+            </PermissionRoute>
+          } />
         </Route>
 
         {/* ── Public site routes ── */}
