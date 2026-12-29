@@ -309,263 +309,263 @@ const App = () => {
               <Navbar />
               <Suspense fallback={<PageLoader />}>
                 <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/blogs" element={<BlogList />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/ai-development" element={<AiDevelopmentPage />} />
-          <Route
-            path="/ai-development/:capability"
-            element={<AiCapabilityPage />}
-          />
-          <Route path="/ai-consulting-company" element={<AiConsultingPage />} />
-          <Route
-            path="/ai-consulting-company/:capability"
-            element={<AiCapabilityPage />}
-          />
-          <Route path="/ai-model-training" element={<ModelTrainingPage />} />
-          <Route
-            path="/ai-model-training/:capability"
-            element={<AiCapabilityPage />}
-          />
-          <Route path="/generative-ai" element={<GenerativeAiPage />} />
-          <Route
-            path="/generative-ai/:capability"
-            element={<AiCapabilityPage />}
-          />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/careers/:id" element={<JobDetail />} />
-          <Route path="/careers/:id/apply" element={<JobApplicationForm />} />
-          <Route path="/team" element={<Team />} />
-          <Route
-            path="/services/application-support"
-            element={<AppSupport />}
-          />
+                  <Route path="/" element={<Home />} />
+                  <Route path="/blogs" element={<BlogList />} />
+                  <Route path="/blog/:slug" element={<BlogDetail />} />
+                  <Route path="/ai-development" element={<AiDevelopmentPage />} />
+                  <Route
+                    path="/ai-development/:capability"
+                    element={<AiCapabilityPage />}
+                  />
+                  <Route path="/ai-consulting-company" element={<AiConsultingPage />} />
+                  <Route
+                    path="/ai-consulting-company/:capability"
+                    element={<AiCapabilityPage />}
+                  />
+                  <Route path="/ai-model-training" element={<ModelTrainingPage />} />
+                  <Route
+                    path="/ai-model-training/:capability"
+                    element={<AiCapabilityPage />}
+                  />
+                  <Route path="/generative-ai" element={<GenerativeAiPage />} />
+                  <Route
+                    path="/generative-ai/:capability"
+                    element={<AiCapabilityPage />}
+                  />
+                  <Route path="/careers" element={<Careers />} />
+                  <Route path="/careers/:id" element={<JobDetail />} />
+                  <Route path="/careers/:id/apply" element={<JobApplicationForm />} />
+                  <Route path="/team" element={<Team />} />
+                  <Route
+                    path="/services/application-support"
+                    element={<AppSupport />}
+                  />
 
-          <Route
-            path="/services/web-application-development"
-            element={<WebAppDevelopment />}
-          />
+                  <Route
+                    path="/services/web-application-development"
+                    element={<WebAppDevelopment />}
+                  />
 
-          <Route
-            path="/services/custom-software-development"
-            element={<CustomSoftwareDevelopment />}
-          />
+                  <Route
+                    path="/services/custom-software-development"
+                    element={<CustomSoftwareDevelopment />}
+                  />
 
-          <Route
-            path="/services/product-engineering"
-            element={<ProductEngineering />}
-          />
+                  <Route
+                    path="/services/product-engineering"
+                    element={<ProductEngineering />}
+                  />
 
-          <Route
-            path="/services/qa-automation"
-            element={<QualityAssurance />}
-          />
+                  <Route
+                    path="/services/qa-automation"
+                    element={<QualityAssurance />}
+                  />
 
-          <Route
-            path="/services/mobile-app-development"
-            element={<MobileAppDevelopment />}
-          />
+                  <Route
+                    path="/services/mobile-app-development"
+                    element={<MobileAppDevelopment />}
+                  />
 
-          <Route
-            path="/services/ai-rpa-solutions"
-            element={<AIRPASolutions />}
-          />
+                  <Route
+                    path="/services/ai-rpa-solutions"
+                    element={<AIRPASolutions />}
+                  />
 
-          <Route
-            path="/natural-language-processing"
-            element={<NaturalLanguageProcessingPage />}
-          />
-          <Route
-            path="/natural-language-processing/:capability"
-            element={<AiCapabilityPage />}
-          />
-          <Route path="/llm-development" element={<LlmDevelopmentPage />} />
-          <Route path="/hire-developers" element={<HireADeveloper />} />
-          <Route
-            path="/flutter-development-company-in-india"
-            element={<FlutterDeveloper />}
-          />
-          <Route
-            path="/laravel-development-company"
-            element={<LaravelDeveloper />}
-          />
-          <Route
-            path="/hire-developers/flutter-developer"
-            element={<Navigate to="/flutter-development-company-in-india" replace />}
-          />
-          <Route
-            path="/hire-developers/laravel-developer"
-            element={<Navigate to="/laravel-development-company" replace />}
-          />
+                  <Route
+                    path="/natural-language-processing"
+                    element={<NaturalLanguageProcessingPage />}
+                  />
+                  <Route
+                    path="/natural-language-processing/:capability"
+                    element={<AiCapabilityPage />}
+                  />
+                  <Route path="/llm-development" element={<LlmDevelopmentPage />} />
+                  <Route path="/hire-developers" element={<HireADeveloper />} />
+                  <Route
+                    path="/flutter-development-company-in-india"
+                    element={<FlutterDeveloper />}
+                  />
+                  <Route
+                    path="/laravel-development-company"
+                    element={<LaravelDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/flutter-developer"
+                    element={<Navigate to="/flutter-development-company-in-india" replace />}
+                  />
+                  <Route
+                    path="/hire-developers/laravel-developer"
+                    element={<Navigate to="/laravel-development-company" replace />}
+                  />
 
-          <Route
-            path="/hire-developers/full-stack-developer"
-            element={<FullStackDeveloper />}
-          />
-          <Route
-            path="/hire-developers/ai-ml-developer"
-            element={<AIMLDeveloper />}
-          />
-          <Route
-            path="/hire-developers/react-developer"
-            element={<ReactDeveloper />}
-          />
-          <Route
-            path="/hire-developers/nodejs-developer"
-            element={<NodejsDeveloper />}
-          />
-          <Route
-            path="/hire-developers/mern-stack-developer"
-            element={<MERNStackDeveloper />}
-          />
-          <Route
-            path="/hire-developers/mean-stack-developer"
-            element={<MEANStackDeveloper />}
-          />
-          <Route
-            path="/hire-developers/frontend-developer"
-            element={<FrontendDeveloper />}
-          />
-          <Route
-            path="/hire-developers/devops-engineer"
-            element={<DevOpsEngineer />}
-          />
+                  <Route
+                    path="/hire-developers/full-stack-developer"
+                    element={<FullStackDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/ai-ml-developer"
+                    element={<AIMLDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/react-developer"
+                    element={<ReactDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/nodejs-developer"
+                    element={<NodejsDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/mern-stack-developer"
+                    element={<MERNStackDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/mean-stack-developer"
+                    element={<MEANStackDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/frontend-developer"
+                    element={<FrontendDeveloper />}
+                  />
+                  <Route
+                    path="/hire-developers/devops-engineer"
+                    element={<DevOpsEngineer />}
+                  />
 
-          <Route
-            path="/hire-developers/dotnet-developer"
-            element={<DotnetDeveloper />}
-          />
+                  <Route
+                    path="/hire-developers/dotnet-developer"
+                    element={<DotnetDeveloper />}
+                  />
 
-          <Route
-            path="/hire-developers/mobile-app-developer"
-            element={<MobileAppDeveloper />}
-          />
+                  <Route
+                    path="/hire-developers/mobile-app-developer"
+                    element={<MobileAppDeveloper />}
+                  />
 
-          <Route
-            path="/hire-developers/backend-developer"
-            element={<BackendDeveloper />}
-          />
+                  <Route
+                    path="/hire-developers/backend-developer"
+                    element={<BackendDeveloper />}
+                  />
 
-          <Route
-            path="/hire-developers/python-developer"
-            element={<PythonDeveloper />}
-          />
+                  <Route
+                    path="/hire-developers/python-developer"
+                    element={<PythonDeveloper />}
+                  />
 
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/contact-us" element={<ContactUs />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route
-            path="/terms-and-conditions"
-            element={<TermsAndConditions />}
-          />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/about-us" element={<AboutUs />} />
+                  <Route path="/contact-us" element={<ContactUs />} />
+                  <Route path="/services" element={<ServicesPage />} />
+                  <Route
+                    path="/terms-and-conditions"
+                    element={<TermsAndConditions />}
+                  />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
-          <Route path="technologies" element={<Outlet />}>
-            <Route path="react-js" element={<ReactServicesPage />} />
-            <Route path="angular" element={<AngularServicesPage />} />
-            <Route path="vue-js" element={<VueJsServicePage />} />
-            <Route path="next-js" element={<NextJsServicePage />} />
-            <Route path="svelte" element={<SvelteServicesPage />} />
-            <Route
-              path="java-development-services"
-              element={<JavaServicesPage />}
-            />
-            <Route
-              path="nodejs-development-services"
-              element={<NodeJsServicesPage />}
-            />
-            <Route
-              path="dot-net-development-company"
-              element={<DotNetServicesPage />}
-            />
-            <Route
-              path="python-development-company"
-              element={<PythonServicesPage />}
-            />
-            <Route
-              path="laravel-development-company"
-              element={<LaravelServicesPage />}
-            />
-            <Route
-              path="spring-boot"
-              element={<SpringBootServicesPage />}
-            />
-            <Route
-              path="react-native-app-development"
-              element={<ReactNativeServicesPage />}
-            />
-            <Route
-              path="react-native-app-development"
-              element={<ReactNativeServicesPage />}
-            />
-            <Route
-              path="flutter-development-company"
-              element={<FlutterServicesPage />}
-            />
-            <Route
-              path="ios-app-development-company"
-              element={<IOSServicesPage />}
-            />
-            <Route
-              path="android-app-development-company"
-              element={<AndroidServicesPage />}
-            />
-            <Route
-              path="xamarin-app-development-company"
-              element={<DotNetMauiServicesPage />}
-            />
-            <Route path="aws-services" element={<AwsServicesPage />} />
-            <Route path="gcp-services" element={<GcpServicesPage />} />
-            <Route path="azure-services" element={<AzureServicesPage />} />
-            <Route path="docker" element={<DockerServicesPage />} />
-            <Route path="kubernetes" element={<KubernetesServicesPage />} />
-            <Route path="jenkins" element={<JenkinsServicesPage />} />
-            <Route
-              path="mysql-database-development-services-company"
-              element={<MysqlServicesPage />}
-            />
-            <Route
-              path="mongodb-development-services-company"
-              element={<MongodbServicesPage />}
-            />
-            <Route
-              path="postgresql-development-services"
-              element={<PostgresqlServicesPage />}
-            />
-            <Route path="redis" element={<RedisServicesPage />} />
-            <Route path="sql-server" element={<SQLServerServicesPage />} />
-            <Route
-              path="qa-automation"
-              element={<QaAutomationServicesPage />}
-            />
-            <Route
-              path="manual-testing"
-              element={<ManualTestingServicesPage />}
-            />
-            <Route
-              path="automation-testing"
-              element={<AutomationTestingServicesPage />}
-            />
-            <Route path="selenium" element={<SeleniumServicesPage />} />
-            <Route path="ui-ux-design" element={<UiUxDesignServicesPage />} />
-            <Route
-              path="graphic-design"
-              element={<GraphicDesignServicesPage />}
-            />
-            <Route path="web-design" element={<WebDesignServicesPage />} />
-            <Route
-              path="mobile-app-design"
-              element={<MobileAppDesignServicesPage />}
-            />
-            <Route
-              path="product-design"
-              element={<ProductDesignServicesPage />}
-            />
-            <Route path="best-seo-services" element={<SeoServicesPage />} />
-            <Route path="smo-services-company" element={<SmoServicesPage />} />
-            <Route path="ppc-services" element={<PpcCampaignsPage />} />
-            <Route path="best-orm-services" element={<OrmServicesPage />} />
-          </Route>
+                  <Route path="technologies" element={<Outlet />}>
+                    <Route path="react-js" element={<ReactServicesPage />} />
+                    <Route path="angular" element={<AngularServicesPage />} />
+                    <Route path="vue-js" element={<VueJsServicePage />} />
+                    <Route path="next-js" element={<NextJsServicePage />} />
+                    <Route path="svelte" element={<SvelteServicesPage />} />
+                    <Route
+                      path="java-development-services"
+                      element={<JavaServicesPage />}
+                    />
+                    <Route
+                      path="nodejs-development-services"
+                      element={<NodeJsServicesPage />}
+                    />
+                    <Route
+                      path="dot-net-development-company"
+                      element={<DotNetServicesPage />}
+                    />
+                    <Route
+                      path="python-development-company"
+                      element={<PythonServicesPage />}
+                    />
+                    <Route
+                      path="laravel-development-company"
+                      element={<LaravelServicesPage />}
+                    />
+                    <Route
+                      path="spring-boot"
+                      element={<SpringBootServicesPage />}
+                    />
+                    <Route
+                      path="react-native-app-development"
+                      element={<ReactNativeServicesPage />}
+                    />
+                    <Route
+                      path="react-native-app-development"
+                      element={<ReactNativeServicesPage />}
+                    />
+                    <Route
+                      path="flutter-development-company"
+                      element={<FlutterServicesPage />}
+                    />
+                    <Route
+                      path="ios-app-development-company"
+                      element={<IOSServicesPage />}
+                    />
+                    <Route
+                      path="android-app-development-company"
+                      element={<AndroidServicesPage />}
+                    />
+                    <Route
+                      path="xamarin-app-development-company"
+                      element={<DotNetMauiServicesPage />}
+                    />
+                    <Route path="aws-services" element={<AwsServicesPage />} />
+                    <Route path="gcp-services" element={<GcpServicesPage />} />
+                    <Route path="azure-services" element={<AzureServicesPage />} />
+                    <Route path="docker" element={<DockerServicesPage />} />
+                    <Route path="kubernetes" element={<KubernetesServicesPage />} />
+                    <Route path="jenkins" element={<JenkinsServicesPage />} />
+                    <Route
+                      path="mysql-database-development-services-company"
+                      element={<MysqlServicesPage />}
+                    />
+                    <Route
+                      path="mongodb-development-services-company"
+                      element={<MongodbServicesPage />}
+                    />
+                    <Route
+                      path="postgresql-development-services"
+                      element={<PostgresqlServicesPage />}
+                    />
+                    <Route path="redis" element={<RedisServicesPage />} />
+                    <Route path="sql-server" element={<SQLServerServicesPage />} />
+                    <Route
+                      path="qa-automation"
+                      element={<QaAutomationServicesPage />}
+                    />
+                    <Route
+                      path="manual-testing"
+                      element={<ManualTestingServicesPage />}
+                    />
+                    <Route
+                      path="automation-testing"
+                      element={<AutomationTestingServicesPage />}
+                    />
+                    <Route path="selenium" element={<SeleniumServicesPage />} />
+                    <Route path="ui-ux-design" element={<UiUxDesignServicesPage />} />
+                    <Route
+                      path="graphic-design"
+                      element={<GraphicDesignServicesPage />}
+                    />
+                    <Route path="web-design" element={<WebDesignServicesPage />} />
+                    <Route
+                      path="mobile-app-design"
+                      element={<MobileAppDesignServicesPage />}
+                    />
+                    <Route
+                      path="product-design"
+                      element={<ProductDesignServicesPage />}
+                    />
+                    <Route path="best-seo-services" element={<SeoServicesPage />} />
+                    <Route path="smo-services-company" element={<SmoServicesPage />} />
+                    <Route path="ppc-services" element={<PpcCampaignsPage />} />
+                    <Route path="best-orm-services" element={<OrmServicesPage />} />
+                  </Route>
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
