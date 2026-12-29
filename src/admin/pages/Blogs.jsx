@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   FileText,
   Plus,
@@ -343,6 +343,7 @@ const StatsBar = ({ total, blogs, activeFilter, onSelect }) => {
 const Blogs = () => {
   const { user } = useAuth();
   const canDelete = isAdmin();
+  const location = useLocation();
 
   const [blogs, setBlogs] = useState([]);
   const [total, setTotal] = useState(0);
@@ -452,6 +453,13 @@ const Blogs = () => {
     }
   }, [showAnalytics, analyticsTimeRange, fetchAnalytics]);
 
+  // Refresh blogs when navigating back from blog form
+  useEffect(() => {
+    if (location.pathname === "/admin/blogs") {
+      fetchBlogs(page);
+    }
+  }, [location.pathname]);
+
   const handlePageChange = (nextPage) => {
     setLoading(true);
     setError("");
@@ -476,6 +484,8 @@ const Blogs = () => {
       setDeletingId(null);
     }
   };
+
+
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -1200,10 +1210,16 @@ const Blogs = () => {
 
       {/* Delete confirm modal */}
       {confirmDelete && canDelete && (
-        <Modal onClose={() => setConfirmDelete(null)}>
+        <Modal onClose={() => {
+          setConfirmDelete(null);
+          fetchBlogs(page);
+        }}>
           <ModalHeader
             title="Delete Post?"
-            onClose={() => setConfirmDelete(null)}
+            onClose={() => {
+              setConfirmDelete(null);
+              fetchBlogs(page);
+            }}
           />
           <ModalBody>
             <div className="flex items-start gap-4">
@@ -1225,7 +1241,10 @@ const Blogs = () => {
               <Btn
                 variant="outline"
                 className="flex-1"
-                onClick={() => setConfirmDelete(null)}
+                onClick={() => {
+                  setConfirmDelete(null);
+                  fetchBlogs(page);
+                }}
               >
                 <X className="w-4 h-4" /> Cancel
               </Btn>

@@ -281,13 +281,7 @@ const Jobs = () => {
 
   useEffect(() => {
     fetchJobs();
-  }, [page, filterType, filterExperience, filterActive]);
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    setPage(1);
-    fetchJobs();
-  };
+  }, [page, filterType, filterExperience, filterActive, searchQuery]);
 
   const handleDelete = (id) => {
     setJobToDelete(id);
@@ -302,6 +296,7 @@ const Jobs = () => {
       setTotal((prev) => Math.max(0, prev - 1));
       setShowDeleteModal(false);
       setJobToDelete(null);
+      fetchJobs();
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Failed to delete job");
     }
@@ -697,11 +692,17 @@ const Jobs = () => {
       )}
 
       {/* Delete Confirmation Modal */}
-      <Modal isOpen={showDeleteModal} onClose={() => setShowDeleteModal(false)}>
+      <Modal isOpen={showDeleteModal} onClose={() => {
+        setShowDeleteModal(false);
+        fetchJobs();
+      }}>
         <ModalHeader
           title="Delete Job"
           subtitle="This action cannot be undone"
-          onClose={() => setShowDeleteModal(false)}
+          onClose={() => {
+            setShowDeleteModal(false);
+            fetchJobs();
+          }}
         />
         <ModalBody>
           <div className="flex items-start gap-3 mb-4">
@@ -719,7 +720,10 @@ const Jobs = () => {
           </div>
           <ModalFooter>
             <div className="flex items-center gap-3">
-              <Btn variant="ghost" onClick={() => setShowDeleteModal(false)}>
+              <Btn variant="ghost" onClick={() => {
+                setShowDeleteModal(false);
+                fetchJobs();
+              }}>
                 <X className="w-4 h-4" />
                 Cancel
               </Btn>

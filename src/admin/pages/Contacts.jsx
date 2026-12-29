@@ -405,6 +405,7 @@ const Contacts = () => {
     setSelected(null);
     setReplyText("");
     setReplyError("");
+    fetchContacts();
     showToast("info", "Contact detail closed");
   };
 
@@ -480,6 +481,7 @@ const Contacts = () => {
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
         showToast("success", "Contact closed successfully");
       }
+      fetchContacts();
     } catch (err) {
       console.error("Failed to toggle close status:", err);
       showToast("error", "Failed to update contact status");
