@@ -490,6 +490,7 @@ const HireRequests = () => {
     setSelected(null);
     setReplyText("");
     setReplyError("");
+    fetchRequests();
     showToast("info", "Hire request detail closed");
   };
 
@@ -565,6 +566,7 @@ const HireRequests = () => {
         setSelected((prev) => (prev?._id === confirmClose._id ? { ...prev, isClosed: true } : prev));
         showToast("success", "Hire request closed successfully");
       }
+      fetchRequests();
     } catch (err) {
       console.error("Failed to toggle close status:", err);
       showToast("error", "Failed to update request status");
@@ -580,6 +582,7 @@ const HireRequests = () => {
       setConfirmDelete(null);
       if (selected?._id === id) closeModal();
       setAllRequests((prev) => prev.filter((r) => r._id !== id));
+      fetchRequests();
       showToast("success", "Hire request deleted successfully");
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Delete failed");
@@ -1133,10 +1136,16 @@ const HireRequests = () => {
 
       {/* Delete confirm */}
       {confirmDelete && (
-        <Modal onClose={() => setConfirmDelete(null)}>
+        <Modal onClose={() => {
+          setConfirmDelete(null);
+          fetchRequests();
+        }}>
           <ModalHeader
             title="Delete Request?"
-            onClose={() => setConfirmDelete(null)}
+            onClose={() => {
+              setConfirmDelete(null);
+              fetchRequests();
+            }}
           />
           <ModalBody>
             <div className="flex items-start gap-4">
@@ -1159,7 +1168,10 @@ const HireRequests = () => {
               <Btn
                 variant="outline"
                 className="flex-1"
-                onClick={() => setConfirmDelete(null)}
+                onClick={() => {
+                  setConfirmDelete(null);
+                  fetchRequests();
+                }}
               >
                 <X className="w-4 h-4" /> Cancel
               </Btn>
