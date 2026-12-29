@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { ArrowLeft, Loader2, Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Card, Field, inputCls, ErrorAlert } from "../components/ui";
 import { changePasswordApi } from "../api";
@@ -13,6 +14,7 @@ const GRADIENTS = {
 
 const ChangePassword = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [form, setForm] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
@@ -20,6 +22,9 @@ const ChangePassword = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  // Determine redirect path based on user role
+  const redirectPath = user?.role === "admin" ? "/admin/dashboard" : "/admin/blogs";
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -60,7 +65,7 @@ const ChangePassword = () => {
       {/* Header */}
       <div className="flex items-center gap-3 mb-7">
         <button
-          onClick={() => navigate("/admin/dashboard")}
+          onClick={() => navigate(redirectPath)}
           className="p-2 rounded-lg cursor-pointer text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -157,7 +162,7 @@ const ChangePassword = () => {
           <div className="flex gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
             <button
               type="button"
-              onClick={() => navigate("/admin/dashboard")}
+              onClick={() => navigate(redirectPath)}
               className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
             >
               Cancel
