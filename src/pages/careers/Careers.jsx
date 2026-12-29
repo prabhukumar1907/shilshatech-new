@@ -631,8 +631,8 @@ ${formData.name}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <button
                   type="button"
-                  onClick={() => navigate("/careers/jobs")}
-                  className="career-shine group inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 sm:w-auto sm:px-6"
+                  onClick={() => document.getElementById("open-positions")?.scrollIntoView({ behavior: "smooth" })}
+                  className="career-shine group cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 sm:w-auto sm:px-6"
                   style={{
                     background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
                     boxShadow: `0 10px 25px ${theme.primary}25`,
@@ -988,7 +988,7 @@ ${formData.name}
         </section>
 
         <section
-          id="openings"
+          id="open-positions"
           className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-8"
         >
           <div ref={addRevealRef} className="careers-reveal">
