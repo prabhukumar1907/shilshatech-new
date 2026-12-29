@@ -1073,9 +1073,9 @@ ${formData.name}
                 <p className="mt-2 text-sm text-slate-500">
                   Check back later for new opportunities.
                 </p>
-                <p className="mt-2 text-xs text-slate-400">
+                {/* <p className="mt-2 text-xs text-slate-400">
                   Debug: Total jobs: {formattedJobs.length}, Selected: {selectedDepartment}
-                </p>
+                </p> */}
               </div>
             ) : (
               filteredJobs.map((job, index) => {
