@@ -534,46 +534,51 @@ const UserManagement = () => {
         <ModalBody>
           <div className={showDeleteModal ? '' : 'hidden'}>
             {selectedUser && (
-              <>
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="p-2 bg-red-100 dark:bg-red-500/10 rounded-xl shrink-0">
-                    <Trash2 className="w-5 h-5 text-red-600 dark:text-red-400" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-slate-900 dark:text-white">
-                      Are you sure you want to delete {selectedUser.name}?
-                    </p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                      This will permanently remove the user and all their data.
-                    </p>
-                  </div>
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-red-100 dark:bg-red-500/10 rounded-xl shrink-0">
+                  <Trash2 className="w-6 h-6 text-red-600 dark:text-red-400" />
                 </div>
-                <ModalFooter>
-                  <Btn variant="ghost" onClick={() => setShowDeleteModal(false)}>
-                    Cancel
-                  </Btn>
-                  <Btn
-                    variant="danger"
-                    onClick={handleConfirmDelete}
-                    disabled={submitting}
-                  >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Deleting...
-                      </>
-                    ) : (
-                      <>
-                        <Trash2 className="w-4 h-4" />
-                        Delete User
-                      </>
-                    )}
-                  </Btn>
-                </ModalFooter>
-              </>
+                <div className="flex-1">
+                  <p className="font-medium text-slate-900 dark:text-white text-base">
+                    Are you sure you want to delete <span className="font-semibold text-red-600 dark:text-red-400">{selectedUser.name}</span>?
+                  </p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                    This will permanently remove the user and all their data. This action cannot be undone.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
         </ModalBody>
+        <ModalFooter>
+          <div className="flex items-center gap-4">
+            <Btn variant="ghost" onClick={() => setShowDeleteModal(false)}>
+              Cancel
+            </Btn>
+            <button
+              type="button"
+              onClick={handleConfirmDelete}
+              disabled={submitting}
+              className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-red-500/25 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-red-400 to-red-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              <span className="relative flex items-center gap-2">
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="w-4 h-4" />
+                    Delete User
+                  </>
+                )}
+              </span>
+            </button>
+          </div>
+        </ModalFooter>
       </Modal>
     </div>
   );
