@@ -5,6 +5,24 @@ import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import PageLoader from "./lib/PageLoader";
 import Home from "./pages/Home";
+import BlogList from "./pages/BlogList";
+import BlogDetail from "./pages/BlogDetail";
+import { AuthProvider } from "./admin/context/AuthContext";
+import AdminLogin from "./admin/pages/AdminLogin";
+import EditorLogin from "./admin/pages/EditorLogin";
+import AdminLayout from "./admin/components/AdminLayout";
+import ProtectedRoute from "./admin/components/ProtectedRoute";
+import PermissionRoute from "./admin/components/PermissionRoute";
+import Dashboard from "./admin/pages/Dashboard";
+import Contacts from "./admin/pages/Contacts";
+import Blogs from "./admin/pages/Blogs";
+import BlogForm from "./admin/pages/BlogForm";
+import HireRequests from "./admin/pages/HireRequests";
+import ChangePassword from "./admin/pages/ChangePassword";
+import Notifications from "./admin/pages/Notifications";
+import UserManagement from "./admin/pages/UserManagement";
+import Forbidden from "./admin/pages/Forbidden";
+import { PERMISSIONS } from "./admin/utils/permissions";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
 const CustomSoftwareDevelopment = lazy(
@@ -77,7 +95,7 @@ const AngularServicesPage = lazy(() => import("./pages/technologies/Angular"));
 const LaravelServicesPage = lazy(() => import("./pages/technologies/Laravel"));
 const NextJsServicePage = lazy(() => import("./pages/technologies/NextJs"));
 const VueJsServicePage = lazy(() => import("./pages/technologies/VueJs"));
-import SvelteServicesPage from "./pages/technologies/Svelte";
+const SvelteServicesPage = lazy(() => import("./pages/technologies/Svelte"));
 const JavaServicesPage = lazy(() => import("./pages/technologies/Java"));
 const NodeJsServicesPage = lazy(() => import("./pages/technologies/NodeJs"));
 const DotNetServicesPage = lazy(() => import("./pages/technologies/DotNet"));
@@ -154,12 +172,100 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const App = () => {
   return (
-    <>
-      <ScrollToTop />
-      <Navbar />
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
+    <AuthProvider>
+      <Routes>
+        {/* ── Admin routes (no Navbar / Footer) ── */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/login" element={<EditorLogin />} />
+        <Route path="/admin/forbidden" element={<Forbidden />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route
+            path="dashboard"
+            element={
+              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+                <Dashboard />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="contacts"
+            element={
+              <PermissionRoute permission={PERMISSIONS.CONTACTS}>
+                <Contacts />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="hire-requests"
+            element={
+              <PermissionRoute permission={PERMISSIONS.HIRE_REQUESTS}>
+                <HireRequests />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <Blogs />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs/new"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <BlogForm />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="blogs/:id/edit"
+            element={
+              <PermissionRoute permission={PERMISSIONS.BLOGS}>
+                <BlogForm />
+              </PermissionRoute>
+            }
+          />
+          <Route path="change-password" element={<ChangePassword />} />
+          <Route
+            path="notifications"
+            element={
+              <PermissionRoute permission={PERMISSIONS.NOTIFICATIONS}>
+                <Notifications />
+              </PermissionRoute>
+            }
+          />
+          <Route
+            path="users"
+            element={
+              <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+                <UserManagement />
+              </PermissionRoute>
+            }
+          />
+        </Route>
+
+        {/* ── Public site routes ── */}
+        <Route
+          path="/*"
+          element={
+            <>
+              <ScrollToTop />
+              <Navbar />
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/blogs" element={<BlogList />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
           <Route path="/ai-development" element={<AiDevelopmentPage />} />
           <Route
             path="/ai-development/:capability"
@@ -412,10 +518,14 @@ const App = () => {
             <Route path="ppc-services" element={<PpcCampaignsPage />} />
             <Route path="best-orm-services" element={<OrmServicesPage />} />
           </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </>
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </>
+          }
+        />
+      </Routes>
+    </AuthProvider>
   );
 };
 
