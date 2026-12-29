@@ -166,13 +166,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.label}
-                  className="group relative flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:bg-slate-800/80 dark:shadow-black/20"
+                  className="group relative flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-102 hover:shadow-xl dark:bg-slate-800/80 dark:shadow-black/20"
+                  style={{ '--brand-color': item.color }}
                 >
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#276ea5] to-[#447bbb] opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:from-[#60a5fa] dark:to-[#7eb2f0]" />
+                  <div
+                    className="absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ backgroundColor: item.color }}
+                  />
                   <item.icon
                     size={16}
-                    color={item.color}
-                    className="relative z-10 transition-colors duration-300 group-hover:text-white"
+                    className="relative z-10 text-[#276ea5] transition-all duration-300 group-hover:scale-102 group-hover:text-white dark:text-[#60a5fa]"
                   />
                 </a>
               ))}
