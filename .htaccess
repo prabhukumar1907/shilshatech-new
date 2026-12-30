@@ -1,47 +1,62 @@
 RewriteEngine On
 
-# Redirect /index.html to / (301 for SEO)
-RewriteCond %{THE_REQUEST} /index\.html [NC]
-RewriteRule ^index\.html$ / [L,R=301]
+# SEO 301 REDIRECTS
+# Only redirect URLs requested by visitors.
+# Do not redirect internal SPA rewrites.
+# index.html -> homepage
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://www.shilshatech.com/ [R=301,L,NC]
 
-# Redirect /service.html to /services (301 for SEO)
-RewriteCond %{THE_REQUEST} /service\.html [NC]
-RewriteRule ^service\.html$ /services [L,R=301]
+# service.html -> services
+RewriteCond %{THE_REQUEST} \s/+service\.html(?:[?\s]) [NC]
+RewriteRule ^service\.html$ https://www.shilshatech.com/services [R=301,L,NC]
 
-# Redirect /about-shilshatech.html to /about-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /about-shilshatech\.html [NC]
-RewriteRule ^about-shilshatech\.html$ /about-us [L,R=301]
+# about-shilshatech.html -> about-us
+RewriteCond %{THE_REQUEST} \s/+about-shilshatech\.html(?:[?\s]) [NC]
+RewriteRule ^about-shilshatech\.html$ https://www.shilshatech.com/about-us [R=301,L,NC]
 
-# Redirect /contact.html to /contact-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /contact\.html [NC]
-RewriteRule ^contact\.html$ /contact-us [L,R=301]
+# contact.html -> contact-us
+RewriteCond %{THE_REQUEST} \s/+contact\.html(?:[?\s]) [NC]
+RewriteRule ^contact\.html$ https://www.shilshatech.com/contact-us [R=301,L,NC]
 
-# Redirect /contact-us.html to /contact-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /contact-us\.html [NC]
-RewriteRule ^contact-us\.html$ /contact-us [L,R=301]
+# contact-us.html -> contact-us
+RewriteCond %{THE_REQUEST} \s/+contact-us\.html(?:[?\s]) [NC]
+RewriteRule ^contact-us\.html$ https://www.shilshatech.com/contact-us [R=301,L,NC]
 
-# Redirect /careers.html to /careers (301 for SEO)
-RewriteCond %{THE_REQUEST} /careers\.html [NC]
-RewriteRule ^careers\.html$ /careers [L,R=301]
+# careers.html -> careers
+RewriteCond %{THE_REQUEST} \s/+careers\.html(?:[?\s]) [NC]
+RewriteRule ^careers\.html$ https://www.shilshatech.com/careers [R=301,L,NC]
 
-# Keep fingerprinted Vite assets cached for repeat visits. Public assets use a
-# shorter lifetime because their URLs are not fingerprinted.
+
+# Cache Control
 <IfModule mod_headers.c>
+
+  # Fingerprinted Vite assets: cache for one year
   <FilesMatch "-[A-Za-z0-9_-]{8,}\.(?:js|css|png|jpe?g|webp|avif|svg|woff2|mp4)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+
+  # Public assets: cache for 30 days
   <FilesMatch "\.(?:png|jpe?g|webp|avif|svg|ico|woff2|mp4|json|txt)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+
+  # Do not cache index.html
   <FilesMatch "^index\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+
 </IfModule>
 
-# Let Apache serve existing files and directories directly.
+
+# Serve existing files and directories
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Let the client-side router handle application routes.
+
+# Vite / React SPA Routing
+# Forward application routes to index.html
+# Internal rewrite only; do not redirect browser.
+
 RewriteRule ^ index.html [L]
