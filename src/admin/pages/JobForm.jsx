@@ -29,6 +29,21 @@ const JOB_TYPES = ["full-time", "part-time", "contract", "internship", "remote"]
 const EXPERIENCE_LEVELS = ["entry", "mid", "senior", "lead", "executive"];
 const DEPARTMENTS = ["Engineering", "Design", "Marketing", "Sales", "HR", "Finance", "Operations", "Other"];
 const STATUS_OPTIONS = ["active", "inactive", "closed", "draft", "expired"];
+const SALARY_RANGES = [
+  "Not Disclosed",
+  "Negotiable",
+  "₹1-2 LPA",
+  "₹2-3 LPA",
+  "₹3-4 LPA",
+  "₹4-5 LPA",
+  "₹5-10 LPA",
+  "₹10-15 LPA",
+  "₹15-20 LPA",
+  "₹20-30 LPA",
+  "₹30-50 LPA",
+  "₹50+ LPA",
+  "Custom",
+];
 
 const formatJobType = (type) => {
   const labels = {
@@ -211,6 +226,8 @@ const JobForm = () => {
     jobType: "",
     experienceLevel: "",
     salaryRange: "",
+    salaryRangeType: "",
+    customSalaryRange: "",
     department: "",
     skills: "",
     expiryDate: "",
@@ -230,6 +247,9 @@ const JobForm = () => {
         if (!active) return;
         if (data.job) {
           const jobStatus = data.job.status || "active";
+          const salaryRange = data.job.salaryRange || "";
+          // Determine if salary is a preset or custom
+          const isPreset = SALARY_RANGES.includes(salaryRange);
           setForm({
             title: data.job.title || "",
             description: data.job.description || "",
@@ -238,7 +258,9 @@ const JobForm = () => {
             location: data.job.location || "",
             jobType: data.job.jobType || "",
             experienceLevel: data.job.experienceLevel || "",
-            salaryRange: data.job.salaryRange || "",
+            salaryRange: isPreset ? salaryRange : "",
+            salaryRangeType: isPreset ? "preset" : "custom",
+            customSalaryRange: isPreset ? "" : salaryRange,
             department: data.job.department || "",
             skills: Array.isArray(data.job.skills) ? data.job.skills.join(", ") : "",
             expiryDate: data.job.expiryDate ? data.job.expiryDate.split("T")[0] : "",
@@ -269,6 +291,26 @@ const JobForm = () => {
       if (name === "status" && value === "draft") {
         updates.isActive = false;
       }
+      // Handle salary range type changes
+      if (name === "salaryRangeType") {
+        if (value === "preset") {
+          updates.salaryRange = prev.salaryRange || SALARY_RANGES[0];
+          updates.customSalaryRange = "";
+        } else if (value === "custom") {
+          updates.salaryRange = "";
+          updates.customSalaryRange = prev.customSalaryRange || "";
+        }
+      }
+      // If preset salary is changed to "Custom", switch to custom mode
+      if (name === "salaryRange" && value === "Custom") {
+        updates.salaryRangeType = "custom";
+        updates.salaryRange = "";
+        updates.customSalaryRange = prev.customSalaryRange || "";
+      }
+      // If custom salary is entered, ensure it's the active value
+      if (name === "customSalaryRange") {
+        updates.salaryRange = value;
+      }
       return { ...prev, ...updates };
     });
   };
@@ -280,6 +322,7 @@ const JobForm = () => {
     try {
       const payload = {
         ...form,
+        salaryRange: form.salaryRangeType === "custom" ? form.customSalaryRange : form.salaryRange,
         skills: form.skills
           .split(",")
           .map((s) => s.trim())
@@ -434,10 +477,10 @@ const JobForm = () => {
                   {formatExperienceLevel(form.experienceLevel)}
                 </span>
               )}
-              {form.salaryRange && (
+              {(form.salaryRange || form.customSalaryRange) && (
                 <span className="flex items-center gap-1.5">
                   <DollarSign className="w-4 h-4" />
-                  {form.salaryRange}
+                  {form.salaryRangeType === "custom" ? form.customSalaryRange : form.salaryRange}
                 </span>
               )}
               {form.department && (
@@ -711,16 +754,51 @@ const JobForm = () => {
               <label htmlFor="salaryRange" className={labelCls}>
                 Salary Range <span className="text-red-500">*</span>
               </label>
-              <input
+              <select
                 id="salaryRange"
                 name="salaryRange"
-                value={form.salaryRange}
-                onChange={handleChange}
+                value={form.salaryRangeType === "custom" ? "Custom" : form.salaryRange}
+                onChange={(e) => {
+                  if (e.target.value === "Custom") {
+                    handleChange({ target: { name: "salaryRange", value: "Custom" } });
+                  } else {
+                    setForm(prev => ({
+                      ...prev,
+                      salaryRange: e.target.value,
+                      salaryRangeType: "preset",
+                      customSalaryRange: "",
+                    }));
+                  }
+                }}
                 required
-                placeholder="e.g. ₹15-25 LPA"
                 className={fieldCls}
-              />
+              >
+                <option value="">Select range</option>
+                {SALARY_RANGES.map((range) => (
+                  <option key={range} value={range}>
+                    {range}
+                  </option>
+                ))}
+              </select>
             </div>
+
+            {/* Custom Salary Range Input */}
+            {form.salaryRangeType === "custom" && (
+              <div>
+                <label htmlFor="customSalaryRange" className={labelCls}>
+                  Custom Salary Range <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="customSalaryRange"
+                  name="customSalaryRange"
+                  value={form.customSalaryRange}
+                  onChange={handleChange}
+                  required
+                  placeholder="e.g. ₹12-18 LPA or Negotiable"
+                  className={fieldCls}
+                />
+              </div>
+            )}
 
             {/* Expiry Date */}
             <div>

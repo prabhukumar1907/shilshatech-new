@@ -49,8 +49,14 @@ const formatDate = (dateString) => {
   });
 };
 
-const getStatusBadge = (isActive) => {
-  if (isActive === true) {
+const getStatusBadge = (isActive, isExpired) => {
+  if (isExpired) {
+    return (
+      <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20">
+        Expired
+      </span>
+    );
+  } else if (isActive === true) {
     return (
       <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/20">
         Active
@@ -71,6 +77,28 @@ const getStatusBadge = (isActive) => {
   }
 };
 
+const getStatusColor = (status) => {
+  const colors = {
+    active: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-500/20",
+    inactive: "bg-slate-50 dark:bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-200/70 dark:border-slate-500/20",
+    closed: "bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border-red-200/70 dark:border-red-500/20",
+    draft: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200/70 dark:border-amber-500/20",
+    expired: "bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border-red-200/70 dark:border-red-500/20",
+  };
+  return colors[status] || colors.inactive;
+};
+
+const formatStatus = (status) => {
+  const labels = {
+    active: "Active",
+    inactive: "Inactive",
+    closed: "Closed",
+    draft: "Draft",
+    expired: "Expired",
+  };
+  return labels[status] || status;
+};
+
 const isExpired = (expiryDate) => {
   if (!expiryDate) return false;
   return new Date(expiryDate) < new Date();
@@ -89,10 +117,10 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
             {job.title}
           </h3>
           <div className="flex items-center gap-2 mt-2">
-            {getStatusBadge(job.isActive)}
-            {isExpired(job.expiryDate) && job.isActive && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20">
-                Expired
+            {getStatusBadge(job.isActive, isExpired(job.expiryDate))}
+            {job.status && job.status !== 'active' && (
+              <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${getStatusColor(job.status)}`}>
+                {formatStatus(job.status)}
               </span>
             )}
           </div>
@@ -175,7 +203,7 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
 
 /* ── Stats Bar ── */
 const StatsBar = ({ total, jobs, activeFilter, onSelect }) => {
-  const active = jobs.filter((j) => j.isActive === true).length;
+  const active = jobs.filter((j) => j.isActive === true && !isExpired(j.expiryDate)).length;
   const draft = jobs.filter((j) => j.status === "draft").length;
 
   const items = [
@@ -316,7 +344,7 @@ const Jobs = () => {
         if (filterActive === "draft") {
           matchActive = job.status === "draft";
         } else if (filterActive === "active") {
-          matchActive = job.isActive === true;
+          matchActive = job.isActive === true && !isExpired(job.expiryDate);
         }
       }
       return matchSearch && matchType && matchExperience && matchActive;
@@ -583,7 +611,10 @@ const Jobs = () => {
                     Experience
                   </th>
                   <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
-                    Status
+                    Job Status
+                  </th>
+                  <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
+                    Visibility
                   </th>
                   <th className="text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5">
                     Actions
@@ -606,10 +637,10 @@ const Jobs = () => {
                             {job.title}
                           </p>
                           <div className="flex items-center gap-2 mt-1">
-                            {getStatusBadge(job.isActive)}
-                            {isExpired(job.expiryDate) && job.isActive && (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200/70 dark:border-red-500/20">
-                                Expired
+                            {getStatusBadge(job.isActive, isExpired(job.expiryDate))}
+                            {job.status && job.status !== 'active' && (
+                              <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${getStatusColor(job.status)}`}>
+                                {formatStatus(job.status)}
                               </span>
                             )}
                           </div>
@@ -626,7 +657,14 @@ const Jobs = () => {
                       {job.experienceLevel || "—"}
                     </td>
                     <td className="px-5 py-3.5 hidden lg:table-cell">
-                      {getStatusBadge(job.isActive)}
+                      {job.status && job.status !== 'active' && (
+                        <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${getStatusColor(job.status)}`}>
+                          {formatStatus(job.status)}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-5 py-3.5 hidden lg:table-cell">
+                      {getStatusBadge(job.isActive, isExpired(job.expiryDate))}
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center justify-end gap-1.5">
