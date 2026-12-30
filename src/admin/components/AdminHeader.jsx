@@ -5,7 +5,6 @@ import {
   Lock,
   LogOut,
   ChevronDown,
-  ChevronRight,
   MessageSquare,
   UserCheck,
   FileText,
@@ -69,15 +68,11 @@ const getPriorityColor = (priority) => {
 
 const AdminHeader = ({
   currentPage = "Dashboard",
-  pageSection,
   PageIcon = LayoutDashboard,
   onMenuClick,
 }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  
-  // Determine section based on role if not provided
-  const section = pageSection || (user?.role === "admin" ? "Admin Console" : "Editor Portal");
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [dark, setDark] = useState(() => {
@@ -255,10 +250,6 @@ const AdminHeader = ({
             <PageIcon className="w-4 h-4" />
           </div>
           <div className="flex items-center gap-1.5 min-w-0 text-sm">
-            <span className="hidden md:inline text-slate-400 dark:text-slate-500 font-medium truncate">
-              {section}
-            </span>
-            <ChevronRight className="hidden md:inline w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0" />
             <h1 className="font-semibold text-slate-900 dark:text-white truncate">
               {currentPage}
             </h1>
