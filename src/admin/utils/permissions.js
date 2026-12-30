@@ -7,6 +7,7 @@ export const PERMISSIONS = {
   DASHBOARD: "dashboard",
   NOTIFICATIONS: "notifications",
   JOBS: "jobs",
+  PORTFOLIOS: "portfolios",
 };
 
 export const PERMISSION_ROUTES = {
@@ -16,6 +17,7 @@ export const PERMISSION_ROUTES = {
   [PERMISSIONS.DASHBOARD]: ["/admin/dashboard"],
   [PERMISSIONS.NOTIFICATIONS]: ["/admin/notifications"],
   [PERMISSIONS.JOBS]: ["/admin/jobs", "/admin/jobs/new", "/admin/jobs/:id/edit", "/admin/jobs/applications", "/admin/jobs/applications/:id"],
+  [PERMISSIONS.PORTFOLIOS]: ["/admin/portfolios", "/admin/portfolios/new", "/admin/portfolios/:id/edit"],
 };
 
 export const getPermissionForRoute = (pathname) => {
