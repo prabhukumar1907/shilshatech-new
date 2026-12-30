@@ -14,6 +14,8 @@ import {
   Crown,
   Eye,
   EyeOff,
+  AlertCircle,
+  Info,
 } from "lucide-react";
 import { getUsers, createUser, updateUser, deleteUser } from "../api";
 import { useAuth, isAdmin } from "../context/AuthContext";
@@ -78,6 +80,50 @@ const formatDate = (dateStr) => {
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 };
 
+const validatePassword = (password) => {
+  const errors = [];
+
+  if (!password) {
+    errors.push('Password is required');
+    return errors;
+  }
+
+  if (password.length < 8) {
+    errors.push('Password must be at least 8 characters long');
+  }
+
+  if (password.length > 128) {
+    errors.push('Password must not exceed 128 characters');
+  }
+
+  if (!/[a-z]/.test(password)) {
+    errors.push('Password must contain at least one lowercase letter');
+  }
+
+  if (!/[A-Z]/.test(password)) {
+    errors.push('Password must contain at least one uppercase letter');
+  }
+
+  if (!/[0-9]/.test(password)) {
+    errors.push('Password must contain at least one number');
+  }
+
+  if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+    errors.push('Password must contain at least one special character');
+  }
+
+  // Check for common weak passwords
+  const commonPasswords = [
+    'password', '12345678', 'qwerty', 'abc123', 'password123',
+    'admin', 'letmein', 'welcome', 'monkey', 'dragon'
+  ];
+  if (commonPasswords.includes(password.toLowerCase())) {
+    errors.push('Password is too common, please choose a stronger one');
+  }
+
+  return errors;
+};
+
 const UserManagement = () => {
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
@@ -100,6 +146,7 @@ const UserManagement = () => {
     permissions: [],
   });
   const [formError, setFormError] = useState("");
+  const [passwordErrors, setPasswordErrors] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -131,6 +178,7 @@ const UserManagement = () => {
   const handleAddUser = () => {
     setFormData({ name: "", email: "", password: "", role: "viewer", permissions: [] });
     setFormError("");
+    setPasswordErrors([]);
     setShowAddModal(true);
   };
 
@@ -144,6 +192,7 @@ const UserManagement = () => {
       permissions: user.permissions || [],
     });
     setFormError("");
+    setPasswordErrors([]);
     setShowEditModal(true);
   };
 
@@ -156,6 +205,15 @@ const UserManagement = () => {
     e.preventDefault();
     setFormError("");
     setSubmitting(true);
+
+    // Validate password
+    const passwordErrors = validatePassword(formData.password);
+    if (passwordErrors.length > 0) {
+      setPasswordErrors(passwordErrors);
+      setFormError("Please fix the password errors before submitting");
+      setSubmitting(false);
+      return;
+    }
 
     try {
       await createUser({
@@ -251,11 +309,14 @@ const UserManagement = () => {
             <input
               type={showPassword ? "text" : "password"}
               value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className={`${inputCls} pr-10`}
+              onChange={(e) => {
+                setFormData({ ...formData, password: e.target.value });
+                setPasswordErrors(validatePassword(e.target.value));
+              }}
+              className={`${inputCls} pr-10 ${passwordErrors.length > 0 && formData.password ? 'border-red-300 focus:border-red-500' : ''}`}
               placeholder="Enter password"
               required
-              minLength={6}
+              minLength={8}
             />
             <button
               type="button"
@@ -265,6 +326,60 @@ const UserManagement = () => {
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
+
+          {/* Password Requirements */}
+          {formData.password && (
+            <div className="mt-2 space-y-1">
+              <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                Password requirements:
+              </div>
+              <div className="grid grid-cols-2 gap-1">
+                {[
+                  { test: formData.password.length >= 8, text: 'At least 8 characters' },
+                  { test: formData.password.length <= 128, text: 'Max 128 characters' },
+                  { test: /[a-z]/.test(formData.password), text: 'One lowercase letter' },
+                  { test: /[A-Z]/.test(formData.password), text: 'One uppercase letter' },
+                  { test: /[0-9]/.test(formData.password), text: 'One number' },
+                  { test: /[!@#$%^&*(),.?":{}|<>]/.test(formData.password), text: 'One special character' },
+                ].map((req, idx) => (
+                  <div key={idx} className="flex items-center gap-1.5 text-[10px]">
+                    {req.test ? (
+                      <Check className="w-3 h-3 text-emerald-500" />
+                    ) : (
+                      <X className="w-3 h-3 text-slate-300" />
+                    )}
+                    <span className={req.test ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}>
+                      {req.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Password Errors */}
+          {passwordErrors.length > 0 && formData.password && (
+            <div className="mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2">
+              <ul className="space-y-1">
+                {passwordErrors.map((error, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-[10px] text-red-600 dark:text-red-400">
+                    <X className="w-3 h-3 shrink-0 mt-0.5" />
+                    {error}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Common Password Warning */}
+          {formData.password && ['password', '12345678', 'qwerty', 'abc123', 'password123', 'admin', 'letmein', 'welcome', 'monkey', 'dragon'].includes(formData.password.toLowerCase()) && (
+            <div className="mt-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2">
+              <div className="flex items-start gap-2 text-[10px] text-amber-600 dark:text-amber-400">
+                <Info className="w-3 h-3 shrink-0 mt-0.5" />
+                <span>This is a common password. Please choose a stronger one.</span>
+              </div>
+            </div>
+          )}
         </Field>
       )}
 
@@ -363,6 +478,24 @@ const UserManagement = () => {
       </PageHeader>
 
       <ErrorAlert>{error}</ErrorAlert>
+
+      {/* Security Warning Banner */}
+      <div className="rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 px-4 py-3">
+        <div className="flex items-start gap-3">
+          <Shield className="w-5 h-5 text-[#447bbb] shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              Security Best Practices
+            </p>
+            <ul className="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+              <li>• Use strong, unique passwords for all admin accounts</li>
+              <li>• Assign the minimum required permissions for each role</li>
+              <li>• Regularly review and remove inactive user accounts</li>
+              <li>• Enable two-factor authentication when available</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       {/* Search Bar */}
       <div className="relative">
@@ -505,6 +638,40 @@ const UserManagement = () => {
         />
         <ModalBody>
           <div className={showAddModal ? '' : 'hidden'}>
+            {/* Security Notice */}
+            <div className="mb-4 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 px-4 py-3">
+              <div className="flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
+                    Security Notice
+                  </p>
+                  <p className="mt-1 text-xs text-amber-700 dark:text-amber-400 leading-relaxed">
+                    Only create accounts for trusted team members. Admin users have full access to manage content, contacts, and job applications. Ensure strong passwords are used and roles are assigned appropriately.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Password Requirements Notice */}
+            <div className="mb-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 px-4 py-3">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">
+                    Password Requirements
+                  </p>
+                  <ul className="mt-1.5 space-y-1 text-xs text-blue-700 dark:text-blue-400">
+                    <li>• Minimum 8 characters, maximum 128 characters</li>
+                    <li>• At least one uppercase and one lowercase letter</li>
+                    <li>• At least one number (0-9)</li>
+                    <li>• At least one special character (!@#$%^&*(),.?":{}|&lt;&gt;)</li>
+                    <li>• Cannot be a common password (e.g., password, 12345678)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
             {renderUserForm({ onClose: () => setShowAddModal(false) })}
           </div>
         </ModalBody>
@@ -519,6 +686,21 @@ const UserManagement = () => {
         />
         <ModalBody>
           <div className={showEditModal ? '' : 'hidden'}>
+            {/* Security Notice */}
+            <div className="mb-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 px-4 py-3">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">
+                    Permission Guidelines
+                  </p>
+                  <p className="mt-1 text-xs text-blue-700 dark:text-blue-400 leading-relaxed">
+                    Review permissions carefully before updating. Grant only the minimum access needed for the user's role. Changes take effect immediately.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {selectedUser && renderUserForm({ isEdit: true, onClose: () => setShowEditModal(false) })}
           </div>
         </ModalBody>
@@ -534,17 +716,37 @@ const UserManagement = () => {
         <ModalBody>
           <div className={showDeleteModal ? '' : 'hidden'}>
             {selectedUser && (
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-red-100 dark:bg-red-500/10 rounded-xl shrink-0">
-                  <Trash2 className="w-6 h-6 text-red-600 dark:text-red-400" />
+              <div className="space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-red-100 dark:bg-red-500/10 rounded-xl shrink-0">
+                    <Trash2 className="w-6 h-6 text-red-600 dark:text-red-400" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-medium text-slate-900 dark:text-white text-base">
+                      Are you sure you want to delete <span className="font-semibold text-red-600 dark:text-red-400">{selectedUser.name}</span>?
+                    </p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                      This will permanently remove the user and all their data. This action cannot be undone.
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="font-medium text-slate-900 dark:text-white text-base">
-                    Are you sure you want to delete <span className="font-semibold text-red-600 dark:text-red-400">{selectedUser.name}</span>?
-                  </p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-                    This will permanently remove the user and all their data. This action cannot be undone.
-                  </p>
+
+                {/* Detailed Warning */}
+                <div className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-4 py-3">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <p className="text-sm font-semibold text-red-800 dark:text-red-300">
+                        Warning: Irreversible Action
+                      </p>
+                      <ul className="mt-1.5 space-y-1 text-xs text-red-700 dark:text-red-400">
+                        <li>• User will lose all access to the admin panel immediately</li>
+                        <li>• All user permissions and settings will be permanently deleted</li>
+                        <li>• Any content created by this user will remain but cannot be edited by them</li>
+                        <li>• This action cannot be reversed</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

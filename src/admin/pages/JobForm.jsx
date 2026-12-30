@@ -284,13 +284,9 @@ const JobForm = () => {
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
-        // Keep requirements and responsibilities as HTML from rich text editor
-        // If they contain HTML tags, keep them; otherwise treat as plain text
         requirements: form.requirements,
         responsibilities: form.responsibilities,
-        // Ensure status is explicitly included
         status: form.status,
-        // If status is draft, ensure isActive is false
         isActive: form.status === "draft" ? false : form.isActive,
       };
 
@@ -675,13 +671,14 @@ const JobForm = () => {
             {/* Department */}
             <div>
               <label htmlFor="department" className={labelCls}>
-                Department
+                Department <span className="text-red-500">*</span>
               </label>
               <select
                 id="department"
                 name="department"
                 value={form.department}
                 onChange={handleChange}
+                required
                 className={fieldCls}
               >
                 <option value="">Select department</option>
@@ -712,13 +709,14 @@ const JobForm = () => {
             {/* Salary Range */}
             <div>
               <label htmlFor="salaryRange" className={labelCls}>
-                Salary Range
+                Salary Range <span className="text-red-500">*</span>
               </label>
               <input
                 id="salaryRange"
                 name="salaryRange"
                 value={form.salaryRange}
                 onChange={handleChange}
+                required
                 placeholder="e.g. ₹15-25 LPA"
                 className={fieldCls}
               />
@@ -727,7 +725,7 @@ const JobForm = () => {
             {/* Expiry Date */}
             <div>
               <label htmlFor="expiry-date" className={labelCls}>
-                Expiry Date
+                Expiry Date <span className="text-red-500">*</span>
               </label>
               <input
                 id="expiry-date"
@@ -735,6 +733,7 @@ const JobForm = () => {
                 type="date"
                 value={form.expiryDate}
                 onChange={handleChange}
+                required
                 className={fieldCls}
               />
             </div>
@@ -742,13 +741,14 @@ const JobForm = () => {
             {/* Status */}
             <div>
               <label htmlFor="status" className={labelCls}>
-                Status
+                Status <span className="text-red-500">*</span>
               </label>
               <select
                 id="status"
                 name="status"
                 value={form.status}
                 onChange={handleChange}
+                required
                 className={fieldCls}
               >
                 {STATUS_OPTIONS.map((status) => (
@@ -762,13 +762,14 @@ const JobForm = () => {
             {/* Skills */}
             <div>
               <label htmlFor="skills" className={labelCls}>
-                Skills
+                Skills <span className="text-red-500">*</span>
               </label>
               <input
                 id="skills"
                 name="skills"
                 value={form.skills}
                 onChange={handleChange}
+                required
                 placeholder="React, Node.js, TypeScript"
                 className={fieldCls}
               />
