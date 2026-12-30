@@ -39,6 +39,7 @@ const navItems = [
     desc: "Form submissions",
     permission: PERMISSIONS.CONTACTS,
   },
+
   {
     to: "/admin/hire-requests",
     label: "Hire Requests",
@@ -68,6 +69,13 @@ const navItems = [
   //   permission: PERMISSIONS.NOTIFICATIONS,
   // },
   {
+    to: "/admin/portfolios",
+    label: "Portfolios",
+    icon: FileText,
+    desc: "Portfolio management",
+    permission: PERMISSIONS.PORTFOLIOS,
+  },
+  {
     to: "/admin/users",
     label: "User Management",
     icon: Users,
@@ -78,7 +86,7 @@ const navItems = [
 
 const getPageMeta = (pathname, userRole) => {
   const section = userRole === "admin" ? "Admin Console" : "Editor Portal";
-  
+
   if (pathname.startsWith("/admin/blogs/new")) {
     return { title: "New Blog Post", section: "Blog Management", icon: FileText };
   }
@@ -218,42 +226,38 @@ const AdminLayout = () => {
             <NavLink key={to} to={to} onClick={closeSidebar} className="block">
               {({ isActive }) => (
                 <div
-                  className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 cursor-pointer group ${
-                    isActive
+                  className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 cursor-pointer group ${isActive
                       ? "text-white shadow-md shadow-[#447bbb]/25"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
-                  }`}
+                    }`}
                   style={
                     isActive
                       ? {
-                          background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
-                        }
+                        background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+                      }
                       : undefined
                   }
                 >
                   <div
-                    className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors ${
-                      isActive
+                    className={`flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-colors ${isActive
                         ? "bg-white/18 text-white"
                         : "bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 group-hover:text-[#447bbb] dark:group-hover:text-[#7eb2f0] group-hover:bg-[#447bbb]/10 dark:group-hover:bg-[#447bbb]/15"
-                    }`}
+                      }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p
-                      className={`text-sm font-semibold truncate leading-tight ${
-                        isActive ? "text-white" : ""
-                      }`}
+                      className={`text-sm font-semibold truncate leading-tight ${isActive ? "text-white" : ""
+                        }`}
                     >
                       {label}
                     </p>
                     <p
-                      className={`text-[11px] truncate mt-0.5 leading-tight ${
-                        isActive
+                      className={`text-[11px] truncate mt-0.5 leading-tight ${isActive
                           ? "text-white/75"
                           : "text-slate-400 dark:text-slate-500"
-                      }`}
+                        }`}
                     >
                       {desc}
                     </p>

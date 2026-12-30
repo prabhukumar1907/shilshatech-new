@@ -26,6 +26,8 @@ import Jobs from "./admin/pages/Jobs";
 import JobForm from "./admin/pages/JobForm";
 import JobApplications from "./admin/pages/JobApplications";
 import ApplicationDetail from "./admin/pages/ApplicationDetail";
+import Portfolios from "./admin/pages/Portfolios";
+import PortfolioForm from "./admin/pages/PortfolioForm";
 import { PERMISSIONS } from "./admin/utils/permissions";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
@@ -374,6 +376,51 @@ const App = () => {
           <Route index element={
             <PermissionRoute permission={PERMISSIONS.JOBS}>
               <JobApplications />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/portfolios"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.PORTFOLIOS}>
+              <Portfolios />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/portfolios/new"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.PORTFOLIOS}>
+              <PortfolioForm />
+            </PermissionRoute>
+          } />
+        </Route>
+
+        <Route
+          path="/admin/portfolios/:id/edit"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.PORTFOLIOS}>
+              <PortfolioForm />
             </PermissionRoute>
           } />
         </Route>

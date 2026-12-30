@@ -4,7 +4,6 @@ import {
   Plus,
   Edit2,
   Trash2,
-  Shield,
   ShieldCheck,
   ShieldAlert,
   Check,
@@ -18,7 +17,7 @@ import {
   Info,
 } from "lucide-react";
 import { getUsers, createUser, updateUser, deleteUser } from "../api";
-import { useAuth, isAdmin } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   PageHeader,
   Table,
@@ -32,7 +31,6 @@ import {
   ModalBody,
   ModalFooter,
   Field,
-  FieldLabel,
   inputCls,
   Badge,
   EmptyState,
@@ -71,6 +69,7 @@ const PERMISSION_LABELS = {
   dashboard: "Dashboard",
   notifications: "Notifications",
   jobs: "Jobs",
+  portfolios: "Portfolios",
 };
 
 const formatDate = (dateStr) => {

@@ -172,3 +172,32 @@ export const getPublicJobs = (filters = {}) => {
 export const getPublicJob = (id) =>
   apiClient.get(`/jobs/${id}`).then((res) => res.data);
 
+// Portfolio Management
+export const getPortfolios = (page = 1, limit = 10, filters = {}) => {
+  const params = new URLSearchParams({ page, limit, ...filters });
+  return apiClient.get(`/portfolios?${params}`).then((res) => res.data);
+};
+
+export const getPortfolioBySlug = (slug) =>
+  apiClient.get(`/portfolios/${slug}`).then((res) => res.data);
+
+export const createPortfolio = (data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.post("/portfolios", data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
+
+export const updatePortfolio = (id, data) => {
+  const isFormData = data instanceof FormData;
+  return apiClient.put(`/portfolios/${id}`, data, {
+    headers: isFormData ? { "Content-Type": "multipart/form-data" } : undefined,
+  }).then((res) => res.data);
+};
+
+export const deletePortfolio = (id) =>
+  apiClient.delete(`/portfolios/${id}`).then((res) => res.data);
+
+export const getPortfolioAnalytics = (timeRange = "monthly") =>
+  apiClient.get(`/portfolios/analytics?timeRange=${timeRange}`).then((res) => res.data);
+
