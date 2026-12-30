@@ -7,6 +7,10 @@ RewriteEngine On
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
 RewriteRule ^index\.html$ https://www.shilshatech.com/ [R=301,L,NC]
 
+# Redirect old Android URL to correct page
+RewriteCond %{THE_REQUEST} \s/+android-development-services/?(?:[?\s]) [NC]
+RewriteRule ^android-development-services/?$ https://www.shilshatech.com/technologies/android-app-development-company [R=301,L,NC]
+
 # service.html -> services
 RewriteCond %{THE_REQUEST} \s/+service\.html(?:[?\s]) [NC]
 RewriteRule ^service\.html$ https://www.shilshatech.com/services [R=301,L,NC]
@@ -27,6 +31,33 @@ RewriteRule ^contact-us\.html$ https://www.shilshatech.com/contact-us [R=301,L,N
 RewriteCond %{THE_REQUEST} \s/+careers\.html(?:[?\s]) [NC]
 RewriteRule ^careers\.html$ https://www.shilshatech.com/careers [R=301,L,NC]
 
+# Redirect old iOS development URL
+RewriteCond %{THE_REQUEST} \s/+ios-app-development-company\.html(?:[?\s]) [NC]
+RewriteRule ^ios-app-development-company\.html$ https://www.shilshatech.com/technologies/ios-app-development-company [R=301,L,NC]
+
+# Redirect old ORM services URL
+RewriteCond %{THE_REQUEST} \s/+best-orm-services\.html(?:[?\s]) [NC]
+RewriteRule ^best-orm-services\.html$ https://www.shilshatech.com/technologies/best-orm-services [R=301,L,NC]
+
+# Redirect old Android development URL
+RewriteCond %{THE_REQUEST} \s/+android-app-development-company\.html(?:[?\s]) [NC]
+RewriteRule ^android-app-development-company\.html$ https://www.shilshatech.com/technologies/android-app-development-company [R=301,L,NC]
+
+# Redirect old Node.js development URL
+RewriteCond %{THE_REQUEST} \s/+nodejs-development-services\.html(?:[?\s]) [NC]
+RewriteRule ^nodejs-development-services\.html$ https://www.shilshatech.com/technologies/nodejs-development-services [R=301,L,NC]
+
+# Redirect old MongoDB development URL
+RewriteCond %{THE_REQUEST} \s/+mongodb-development-services-company\.html(?:[?\s]) [NC]
+RewriteRule ^mongodb-development-services-company\.html$ https://www.shilshatech.com/technologies/mongodb-development-services-company [R=301,L,NC]
+
+# Redirect old PPC services URL
+RewriteCond %{THE_REQUEST} \s/+ppc-services\.html(?:[?\s]) [NC]
+RewriteRule ^ppc-services\.html$ https://www.shilshatech.com/technologies/ppc-services [R=301,L,NC]
+
+# Redirect old mobile app development URL
+RewriteCond %{THE_REQUEST} \s/+mobile-app-development\.html(?:[?\s]) [NC]
+RewriteRule ^mobile-app-development\.html$ https://www.shilshatech.com/hire-developers/mobile-app-developer [R=301,L,NC]
 
 # Cache Control
 <IfModule mod_headers.c>
@@ -48,6 +79,8 @@ RewriteRule ^careers\.html$ https://www.shilshatech.com/careers [R=301,L,NC]
 
 </IfModule>
 
+# Return HTTP 404 for /404 route
+RewriteRule ^404/?$ - [R=404,L]
 
 # Serve existing files and directories
 RewriteCond %{REQUEST_FILENAME} -f [OR]

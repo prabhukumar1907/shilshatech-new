@@ -659,6 +659,7 @@ const App = () => {
                     <Route path="ppc-services" element={<PpcCampaignsPage />} />
                     <Route path="best-orm-services" element={<OrmServicesPage />} />
                   </Route>
+                   <Route path="/404" element={<NotFound />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

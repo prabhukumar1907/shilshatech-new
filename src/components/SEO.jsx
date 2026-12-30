@@ -57,13 +57,13 @@ const SEO = ({ title, description, keywords, canonical, faqItems = [], ogImage }
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      {canonical && <link rel="canonical" href={canonical} />}
+      <link rel="canonical" href={canonical || pageUrl} />
       <link rel="alternate" hrefLang="x-default" href={pageUrl} />
       <link rel="alternate" hrefLang="en-US" href={pageUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
-      {canonical && <meta property="og:url" content={canonical} />}
+      <meta property="og:url" content={canonical || pageUrl} />
       <meta property="og:image" content={ogImage || defaultOgImage} />
       <meta property="og:image:secure_url" content={ogImage || defaultOgImage} />
       <meta property="og:image:type" content="image/png" />
