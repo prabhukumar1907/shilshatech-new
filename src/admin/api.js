@@ -163,6 +163,9 @@ export const scheduleInterview = (id, interviewData) =>
 export const deleteApplication = (id) =>
   apiClient.delete(`/jobs/applications/${id}`).then((res) => res.data);
 
+export const sendInterviewEmail = (id, options = {}) =>
+  apiClient.post(`/jobs/applications/${id}/send-interview-email`, options).then((res) => res.data);
+
 // Public API (no auth required)
 export const getPublicJobs = (filters = {}) => {
   const params = new URLSearchParams(filters);
