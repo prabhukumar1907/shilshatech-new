@@ -1,11 +1,12 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 
-const SEO = ({ title, description, keywords, canonical, faqItems = [] }) => {
+const SEO = ({ title, description, keywords, canonical, faqItems = [], ogImage }) => {
   const { pathname } = useLocation();
   const pathSegments = pathname.split("/").filter(Boolean);
   const pageUrl =
     canonical || new URL(pathname, "https://www.shilshatech.com").toString();
+  const defaultOgImage = "https://www.shilshatech.com/shilshalogo.jpg";
   const breadcrumbItems = [
     {
       "@type": "ListItem",
@@ -63,9 +64,16 @@ const SEO = ({ title, description, keywords, canonical, faqItems = [] }) => {
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       {canonical && <meta property="og:url" content={canonical} />}
+      <meta property="og:image" content={ogImage || defaultOgImage} />
+      <meta property="og:image:secure_url" content={ogImage || defaultOgImage} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Shilsha Technologies logo" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage || defaultOgImage} />
       <script type="application/ld+json">{breadcrumbSchema}</script>
       {faqSchema && (
         <script type="application/ld+json">{faqSchema}</script>
