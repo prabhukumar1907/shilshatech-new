@@ -59,6 +59,10 @@ RewriteRule ^ppc-services\.html$ https://www.shilshatech.com/technologies/ppc-se
 RewriteCond %{THE_REQUEST} \s/+mobile-app-development\.html(?:[?\s]) [NC]
 RewriteRule ^mobile-app-development\.html$ https://www.shilshatech.com/hire-developers/mobile-app-developer [R=301,L,NC]
 
+# Redirect old UI/UX designing URL
+RewriteCond %{THE_REQUEST} \s/+ui-ux-designing\.html(?:[?\s]) [NC]
+RewriteRule ^ui-ux-designing\.html$ https://www.shilshatech.com/technologies/ui-ux-design [R=301,L,NC]
+
 # Cache Control
 <IfModule mod_headers.c>
 
