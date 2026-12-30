@@ -242,7 +242,7 @@ const MobileAppDevelopment = () => {
 
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    to="/contact"
+                    to="/contact-us"
                     className="group inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-[#276ea5] to-[#1d4ed8] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#276ea5]/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     Start Your App
@@ -636,7 +636,7 @@ const MobileAppDevelopment = () => {
               </div>
 
               <Link
-                to="/contact"
+                to="/contact-us"
                 className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#276ea5] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8]"
               >
                 Start a Conversation

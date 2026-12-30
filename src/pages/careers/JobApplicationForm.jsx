@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -24,6 +24,7 @@ import {
   ChevronDown,
   Info,
   CalendarClock,
+  Globe2,
 } from "lucide-react";
 
 import {
@@ -34,6 +35,8 @@ import {
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import SEO from "../../components/SEO";
+
+const COUNTRY_API = "https://countriesnow.space/api/v0.1/countries/codes";
 
 const BRAND = "#447bbb";
 const BRAND_DARK = "#2d5a9e";
@@ -48,6 +51,95 @@ const labelCls =
 
 const sectionCard =
   "rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-200/20 transition-shadow hover:shadow-md sm:p-7 dark:border-white/10 dark:bg-[#111724] dark:shadow-none";
+
+const CountrySelector = ({
+  loadingCountries,
+  submitting,
+  selectedCountry,
+  countrySearch,
+  isDropdownOpen,
+  filteredCountries,
+  onToggle,
+  onSearch,
+  onSelect,
+}) => {
+  return (
+    <div className="relative" role="combobox">
+      <label className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+        Country
+      </label>
+
+      <button
+        type="button"
+        onClick={onToggle}
+        disabled={loadingCountries || submitting}
+        aria-expanded={isDropdownOpen}
+        aria-haspopup="listbox"
+        className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm transition-all hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:hover:border-slate-600"
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          <Globe2 className="h-4 w-4 shrink-0 text-[#447bbb]" />
+
+          <span className="truncate">
+            {loadingCountries
+              ? "Loading countries..."
+              : selectedCountry
+                ? `${selectedCountry.name} (${selectedCountry.dial_code})`
+                : "Select Country"}
+          </span>
+        </span>
+
+        <ChevronDown
+          className={`h-4 w-4 text-slate-400 transition-transform ${
+            isDropdownOpen ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {isDropdownOpen && !loadingCountries && (
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+          <input
+            type="text"
+            value={countrySearch}
+            onChange={onSearch}
+            disabled={submitting}
+            autoFocus
+            placeholder="Search country..."
+            className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-blue-400 dark:border-slate-700 dark:bg-slate-950"
+          />
+
+          <div className="max-h-52 overflow-y-auto">
+            {filteredCountries.length > 0 ? (
+              filteredCountries.map((item) => (
+                <button
+                  key={`${item.code}-${item.name}`}
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => onSelect(item)}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs transition-colors ${
+                    selectedCountry?.name === item.name
+                      ? "bg-blue-50 font-bold text-[#447bbb] dark:bg-blue-950/40 dark:text-sky-400"
+                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                  }`}
+                >
+                  <span>{item.name}</span>
+
+                  <span className="font-mono text-[10px] text-slate-400">
+                    {item.dial_code}
+                  </span>
+                </button>
+              ))
+            ) : (
+              <div className="p-4 text-center text-xs text-slate-400">
+                No country found
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const SectionHeading = ({ icon: Icon, title, description }) => (
   <div className="mb-7 flex items-start gap-3">
@@ -112,9 +204,18 @@ const JobApplicationForm = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
+  // Country selector state
+  const [countries, setCountries] = useState([]);
+  const [loadingCountries, setLoadingCountries] = useState(true);
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
   const [form, setForm] = useState({
     fullName: "",
     email: "",
+    country: "",
+    dialCode: "+91",
     phone: "",
     location: "",
     coverLetter: "",
@@ -158,14 +259,137 @@ const JobApplicationForm = () => {
     fetchJob();
   }, [id]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchCountries = async () => {
+      try {
+        const response = await fetch(COUNTRY_API, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Country API failed");
+        }
+
+        const result = await response.json();
+
+        if (!result.error && Array.isArray(result.data)) {
+          const sorted = [...result.data].sort((a, b) =>
+            a.name.localeCompare(b.name),
+          );
+
+          setCountries(sorted);
+
+          const india =
+            sorted.find(
+              (country) =>
+                country.code === "IN" || country.name.toLowerCase() === "india",
+            ) || sorted[0];
+
+          if (india) {
+            setSelectedCountry(india);
+
+            setForm((prev) => ({
+              ...prev,
+              country: india.name,
+              dialCode: india.dial_code,
+            }));
+          }
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingCountries(false);
+        }
+      }
+    };
+
+    fetchCountries();
+
+    return () => controller.abort();
+  }, []);
+
+  const normalizedSearch = countrySearch.trim().toLowerCase();
+
+  const filteredCountries = useMemo(() => {
+    if (!normalizedSearch) return countries;
+
+    return countries.filter((country) => {
+      return (
+        country.name.toLowerCase().includes(normalizedSearch) ||
+        country.dial_code.includes(normalizedSearch)
+      );
+    });
+  }, [countries, normalizedSearch]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
+    // Validate phone number for India (10 digits required)
+    if (name === "phone") {
+      const digits = value.replace(/\D/g, "");
+      const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+      const maxDigits = isIndia ? 10 : 15;
+      const validValue = digits.slice(0, maxDigits);
+      setForm((prev) => ({
+        ...prev,
+        [name]: validValue,
+      }));
+    } else {
+      setForm((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
+
+  const handleSelectCountry = useCallback((country) => {
+    setSelectedCountry(country);
+
     setForm((prev) => ({
       ...prev,
-      [name]: value,
+      country: country.name,
+      dialCode: country.dial_code,
     }));
-  };
+
+    setCountrySearch("");
+    setIsDropdownOpen(false);
+  }, []);
+
+  const handleToggleCountry = useCallback(() => {
+    setIsDropdownOpen((prev) => !prev);
+  }, []);
+
+  const handleSearchCountry = useCallback((event) => {
+    setCountrySearch(event.target.value);
+  }, []);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest('[role="combobox"]')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [isDropdownOpen]);
+
+  const validatePhone = useCallback((phone) => {
+    const digitCount = phone.replace(/\D/g, "").length;
+    const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+    if (isIndia) {
+      return digitCount === 10;
+    }
+    return digitCount >= 7 && digitCount <= 15;
+  }, [selectedCountry]);
 
   const handleResumeChange = (e) => {
     const file = e.target.files?.[0];
@@ -245,10 +469,13 @@ const JobApplicationForm = () => {
       return;
     }
 
-    const phoneDigits = form.phone.replace(/\D/g, "");
-
-    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-      setError("Phone number must contain between 7 and 15 digits");
+    if (!validatePhone(form.phone)) {
+      const isIndia = selectedCountry?.code === "IN" || selectedCountry?.name === "India";
+      setError(
+        isIndia
+          ? "Please enter a valid 10-digit mobile number for India."
+          : "Please enter a valid phone number (7–15 digits)."
+      );
       return;
     }
 
@@ -324,7 +551,7 @@ const JobApplicationForm = () => {
       formData.append("jobId", id);
 
       Object.entries(form).forEach(([key, value]) => {
-        if (key !== "jobId" && value) {
+        if (key !== "jobId" && value !== undefined && value !== null && value !== "") {
           formData.append(key, value);
         }
       });
@@ -709,15 +936,42 @@ const JobApplicationForm = () => {
                         required
                       />
 
-                      <Field
-                        label="Phone Number"
-                        name="phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={handleChange}
-                        placeholder="+91 98765 43210"
-                        required
+                      <CountrySelector
+                        loadingCountries={loadingCountries}
+                        submitting={submitting}
+                        selectedCountry={selectedCountry}
+                        countrySearch={countrySearch}
+                        isDropdownOpen={isDropdownOpen}
+                        filteredCountries={filteredCountries}
+                        onToggle={handleToggleCountry}
+                        onSearch={handleSearchCountry}
+                        onSelect={handleSelectCountry}
                       />
+
+                      <div>
+                        <label className={labelCls}>
+                          Phone Number <span className="ml-1 text-red-500">*</span>
+                        </label>
+
+                        <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-all focus-within:border-[#447bbb] focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-950/70 dark:focus-within:bg-slate-950">
+                          <span className="flex items-center border-r border-slate-200 bg-slate-100 px-3 font-mono text-xs font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+                            {form.dialCode}
+                          </span>
+
+                          <input
+                            type="tel"
+                            name="phone"
+                            placeholder="98765 43210"
+                            required
+                            autoComplete="tel"
+                            maxLength={selectedCountry?.code === "IN" || selectedCountry?.name === "India" ? 10 : 15}
+                            value={form.phone}
+                            onChange={handleChange}
+                            disabled={submitting}
+                            className="w-full bg-transparent px-3.5 py-3 text-sm outline-none dark:text-white"
+                          />
+                        </div>
+                      </div>
 
                       <Field
                         label="Current Location"

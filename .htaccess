@@ -1,47 +1,103 @@
 RewriteEngine On
 
-# Redirect /index.html to / (301 for SEO)
-RewriteCond %{THE_REQUEST} /index\.html [NC]
-RewriteRule ^index\.html$ / [L,R=301]
+# SEO 301 REDIRECTS
+# Only redirect URLs requested by visitors.
+# Do not redirect internal SPA rewrites.
+# index.html -> homepage
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://www.shilshatech.com/ [R=301,L,NC]
 
-# Redirect /service.html to /services (301 for SEO)
-RewriteCond %{THE_REQUEST} /service\.html [NC]
-RewriteRule ^service\.html$ /services [L,R=301]
+# Redirect old Android URL to correct page
+RewriteCond %{THE_REQUEST} \s/+android-development-services/?(?:[?\s]) [NC]
+RewriteRule ^android-development-services/?$ https://www.shilshatech.com/technologies/android-app-development-company [R=301,L,NC]
 
-# Redirect /about-shilshatech.html to /about-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /about-shilshatech\.html [NC]
-RewriteRule ^about-shilshatech\.html$ /about-us [L,R=301]
+# service.html -> services
+RewriteCond %{THE_REQUEST} \s/+service\.html(?:[?\s]) [NC]
+RewriteRule ^service\.html$ https://www.shilshatech.com/services [R=301,L,NC]
 
-# Redirect /contact.html to /contact-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /contact\.html [NC]
-RewriteRule ^contact\.html$ /contact-us [L,R=301]
+# about-shilshatech.html -> about-us
+RewriteCond %{THE_REQUEST} \s/+about-shilshatech\.html(?:[?\s]) [NC]
+RewriteRule ^about-shilshatech\.html$ https://www.shilshatech.com/about-us [R=301,L,NC]
 
-# Redirect /contact-us.html to /contact-us (301 for SEO)
-RewriteCond %{THE_REQUEST} /contact-us\.html [NC]
-RewriteRule ^contact-us\.html$ /contact-us [L,R=301]
+# contact.html -> contact-us
+RewriteCond %{THE_REQUEST} \s/+contact\.html(?:[?\s]) [NC]
+RewriteRule ^contact\.html$ https://www.shilshatech.com/contact-us [R=301,L,NC]
 
-# Redirect /careers.html to /careers (301 for SEO)
-RewriteCond %{THE_REQUEST} /careers\.html [NC]
-RewriteRule ^careers\.html$ /careers [L,R=301]
+# contact-us.html -> contact-us
+RewriteCond %{THE_REQUEST} \s/+contact-us\.html(?:[?\s]) [NC]
+RewriteRule ^contact-us\.html$ https://www.shilshatech.com/contact-us [R=301,L,NC]
 
-# Keep fingerprinted Vite assets cached for repeat visits. Public assets use a
-# shorter lifetime because their URLs are not fingerprinted.
+# careers.html -> careers
+RewriteCond %{THE_REQUEST} \s/+careers\.html(?:[?\s]) [NC]
+RewriteRule ^careers\.html$ https://www.shilshatech.com/careers [R=301,L,NC]
+
+# Redirect old iOS development URL
+RewriteCond %{THE_REQUEST} \s/+ios-app-development-company\.html(?:[?\s]) [NC]
+RewriteRule ^ios-app-development-company\.html$ https://www.shilshatech.com/technologies/ios-app-development-company [R=301,L,NC]
+
+# Redirect old ORM services URL
+RewriteCond %{THE_REQUEST} \s/+best-orm-services\.html(?:[?\s]) [NC]
+RewriteRule ^best-orm-services\.html$ https://www.shilshatech.com/technologies/best-orm-services [R=301,L,NC]
+
+# Redirect old Android development URL
+RewriteCond %{THE_REQUEST} \s/+android-app-development-company\.html(?:[?\s]) [NC]
+RewriteRule ^android-app-development-company\.html$ https://www.shilshatech.com/technologies/android-app-development-company [R=301,L,NC]
+
+# Redirect old Node.js development URL
+RewriteCond %{THE_REQUEST} \s/+nodejs-development-services\.html(?:[?\s]) [NC]
+RewriteRule ^nodejs-development-services\.html$ https://www.shilshatech.com/technologies/nodejs-development-services [R=301,L,NC]
+
+# Redirect old MongoDB development URL
+RewriteCond %{THE_REQUEST} \s/+mongodb-development-services-company\.html(?:[?\s]) [NC]
+RewriteRule ^mongodb-development-services-company\.html$ https://www.shilshatech.com/technologies/mongodb-development-services-company [R=301,L,NC]
+
+# Redirect old PPC services URL
+RewriteCond %{THE_REQUEST} \s/+ppc-services\.html(?:[?\s]) [NC]
+RewriteRule ^ppc-services\.html$ https://www.shilshatech.com/technologies/ppc-services [R=301,L,NC]
+
+# Redirect old mobile app development URL
+RewriteCond %{THE_REQUEST} \s/+mobile-app-development\.html(?:[?\s]) [NC]
+RewriteRule ^mobile-app-development\.html$ https://www.shilshatech.com/hire-developers/mobile-app-developer [R=301,L,NC]
+
+# Redirect old UI/UX designing URL
+RewriteCond %{THE_REQUEST} \s/+ui-ux-designing\.html(?:[?\s]) [NC]
+RewriteRule ^ui-ux-designing\.html$ https://www.shilshatech.com/technologies/ui-ux-design [R=301,L,NC]
+
+# Redirect old web application development URL
+RewriteCond %{THE_REQUEST} \s/+web-application-development\.html(?:[?\s]) [NC]
+RewriteRule ^web-application-development\.html$ https://www.shilshatech.com/services/web-application-development [R=301,L,NC]
+
+# Cache Control
 <IfModule mod_headers.c>
+
+  # Fingerprinted Vite assets: cache for one year
   <FilesMatch "-[A-Za-z0-9_-]{8,}\.(?:js|css|png|jpe?g|webp|avif|svg|woff2|mp4)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+
+  # Public assets: cache for 30 days
   <FilesMatch "\.(?:png|jpe?g|webp|avif|svg|ico|woff2|mp4|json|txt)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+
+  # Do not cache index.html
   <FilesMatch "^index\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+
 </IfModule>
 
-# Let Apache serve existing files and directories directly.
+# Return HTTP 404 for /404 route
+RewriteRule ^404/?$ - [R=404,L]
+
+# Serve existing files and directories
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Let the client-side router handle application routes.
+
+# Vite / React SPA Routing
+# Forward application routes to index.html
+# Internal rewrite only; do not redirect browser.
+
 RewriteRule ^ index.html [L]

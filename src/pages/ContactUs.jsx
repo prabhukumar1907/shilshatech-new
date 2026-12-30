@@ -282,7 +282,7 @@ const ContactInformation = memo(function ContactInformation() {
           </a>
 
           <a
-            href="tel:+911204120113"
+            href="tel:+919266300671"
             className="group flex items-center gap-4 py-4 transition-colors hover:text-[#276ea5]"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#276ea5] dark:bg-blue-950/40 dark:text-[#38bdf8]">

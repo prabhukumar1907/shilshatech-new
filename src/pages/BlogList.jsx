@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight, BookOpen, Search, X, Code, Cpu, Cloud, Database, Rocket, Lightbulb } from "lucide-react";
 
 import Footer from "../components/Footer";
@@ -8,8 +9,21 @@ import blog2Image from "../assets/images/blogs/blog_2.jpg";
 import blog3Image from "../assets/images/blogs/blog_3.jpg";
 import blog4Image from "../assets/images/blogs/blog4.jpg";
 
-const BRAND = "#447bbb";
-const BRAND_GRADIENT = `linear-gradient(135deg, ${BRAND} 0%, #2d5a9e 100%)`;
+const theme = {
+  primary: "#276ea5",
+  cyan: "#38bdf8",
+  navy: "#07111f",
+};
+
+const BRAND = theme.primary;
+const BRAND_GRADIENT = `linear-gradient(135deg, ${theme.primary} 0%, ${theme.cyan} 100%)`;
+const BRAND_DARK = `${theme.primary}dd`;
+const BRAND_LIGHT = `${theme.cyan}80`;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "";
@@ -27,7 +41,7 @@ const calculateReadTime = (text = "") => {
 };
 
 const BlogListSkeleton = () => (
-  <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#070b14]">
+  <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#07111f]">
     <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-24 pb-14 sm:py-24 animate-pulse">
       <div className="space-y-4 mb-12">
         <div className="h-4 w-32 rounded bg-slate-200 dark:bg-slate-800" />
@@ -198,7 +212,7 @@ const BlogList = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 sm:px-8 py-12 bg-[#fcfcfd] dark:bg-[#070b14]">
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-8 py-12 bg-[#fcfcfd] dark:bg-[#07111f]">
         <div className="max-w-md w-full text-center bg-white dark:bg-[#0f1624] rounded-3xl px-6 py-9 sm:px-10 sm:py-12 border border-slate-200 dark:border-white/10">
           <div className="w-16 h-16 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-5">
             <BookOpen className="w-8 h-8" />
@@ -222,10 +236,10 @@ const BlogList = () => {
 
   if (blogs.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#070b14]">
+      <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#07111f]">
         <div className="flex-1 flex items-center justify-center px-4 sm:px-8 py-20 sm:py-32">
           <div className="text-center max-w-md px-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#447bbb]/10 text-[#447bbb] flex items-center justify-center mx-auto mb-5">
+            <div className="w-16 h-16 rounded-2xl bg-[#276ea5]/10 text-[#276ea5] flex items-center justify-center mx-auto mb-5">
               <BookOpen className="w-8 h-8" />
             </div>
             <p className="text-slate-900 dark:text-white font-bold text-xl">
@@ -242,10 +256,15 @@ const BlogList = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#070b14] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#07111f] text-slate-900 dark:text-slate-100">
       {/* Hero: centered, icons on both sides */}
-      <div className="bg-gradient-to-b from-[#447bbb]/20 via-[#447bbb]/[0.07] to-transparent">
-        <section className="relative w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-8 text-center">
+      <div className="bg-gradient-to-b from-[#276ea5]/20 via-[#276ea5]/[0.07] to-transparent">
+        <motion.section
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="relative w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-8 text-center"
+        >
           {[
             [Code, "top-28 -left-20"], [Cpu, "top-52 -left-32"], [Cloud, "bottom-6 -left-16"],
             [Database, "top-28 -right-20"], [Rocket, "top-52 -right-32"], [Lightbulb, "bottom-6 -right-16"],
@@ -253,21 +272,26 @@ const BlogList = () => {
             <span
               key={i}
               aria-hidden="true"
-              className={`hidden xl:flex absolute ${pos} w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white shadow-lg shadow-[#447bbb]/10`}
+              className={`hidden xl:flex absolute ${pos} w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-[#276ea5] to-[#38bdf8] text-white shadow-lg shadow-[#276ea5]/10`}
             >
               <Icon className="w-6 h-6" />
             </span>
           ))}
 
-          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#0f1624] border border-[#447bbb]/30 text-sm font-semibold text-[#2d5a9e] dark:text-[#7eb2f0] mb-4 shadow-sm">
+          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-[#0f1624] border border-[#276ea5]/30 text-sm font-semibold text-[#276ea5] dark:text-[#38bdf8] mb-4 shadow-sm">
             <Lightbulb className="w-4 h-4" />
             Shilsha Technologies Insights
           </p>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
-            <span className="bg-clip-text text-transparent" style={{ backgroundImage: BRAND_GRADIENT }}>
-              Ideas to help you move forward.
+          <motion.h1
+            variants={fadeUp}
+            transition={{ duration: 0.45 }}
+            className="max-w-3xl text-5xl font-black pb-2 leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-[clamp(4.2rem,6.2vw,5.8rem)]"
+          >
+            Ideas to help you
+            <span className="mt-1 block bg-gradient-to-r from-[#276ea5] via-[#38bdf8] to-[#38bdf8] bg-clip-text pb-4 text-transparent">
+              move forward.
             </span>
-          </h1>
+          </motion.h1>
           <p className="max-w-2xl mx-auto text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 mb-7">
             Explore tech insights, development strategies, AI trends, and
             practical ideas designed to help you build stronger digital
@@ -281,7 +305,7 @@ const BlogList = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search title, topic, author..."
-              className="block w-full h-12 pl-12 pr-12 rounded-full text-sm bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-white/10 shadow-lg shadow-[#447bbb]/10 focus:outline-none focus:ring-2 focus:ring-[#447bbb]/30 focus:border-[#447bbb]"
+              className="block w-full h-12 pl-12 pr-12 rounded-full text-sm bg-white dark:bg-[#0f1624] border border-slate-200 dark:border-white/10 shadow-lg shadow-[#276ea5]/10 focus:outline-none focus:ring-2 focus:ring-[#276ea5]/30 focus:border-[#276ea5]"
             />
             {searchQuery && (
               <button
@@ -298,7 +322,7 @@ const BlogList = () => {
           <p className="mt-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             {blogs.length}+ tech insights, {Math.max(0, categories.length - 1)}+ topics covered, fresh stories weekly
           </p>
-        </section>
+        </motion.section>
       </div>
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-14 sm:pb-20">
@@ -320,7 +344,7 @@ const BlogList = () => {
                   style={isActive ? { background: BRAND_GRADIENT } : undefined}
                   className={`h-9 px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer border ${isActive
                       ? "border-transparent text-white"
-                      : "border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-600 dark:text-slate-300 hover:border-[#447bbb]/50"
+                      : "border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-600 dark:text-slate-300 hover:border-[#276ea5]/50"
                     }`}
                 >
                   {category} <span className="opacity-70 text-xs">{count}</span>
@@ -346,7 +370,7 @@ const BlogList = () => {
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === "newest" ? "oldest" : "newest"))}
-              className="h-10 px-4 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] hover:border-[#447bbb]/50 cursor-pointer"
+              className="h-10 px-4 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] hover:border-[#276ea5]/50 cursor-pointer"
             >
               Sort: {sortOrder === "newest" ? "Newest" : "Oldest"}
             </button>
@@ -376,9 +400,9 @@ const BlogList = () => {
               {featuredBlog && (
                 <Link
                   to={`/blog/${featuredBlog.slug}`}
-                  className="group grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:shadow-xl hover:shadow-[#447bbb]/10 transition-all duration-300"
+                  className="group grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:shadow-xl hover:shadow-[#276ea5]/10 transition-all duration-300"
                 >
-                  <div className="relative h-[260px] sm:h-[340px] lg:h-[390px] overflow-hidden bg-[#447bbb]/10">
+                  <div className="relative h-[260px] sm:h-[340px] lg:h-[390px] overflow-hidden bg-[#276ea5]/10">
                     {featuredBlog.featuredImage ? (
                       <img
                         src={featuredBlog.featuredImage}
@@ -387,10 +411,10 @@ const BlogList = () => {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <BookOpen className="w-12 h-12 text-[#447bbb]/40" />
+                        <BookOpen className="w-12 h-12 text-[#276ea5]/40" />
                       </div>
                     )}
-                    <span className="absolute left-5 top-5 rounded-full bg-white/95 dark:bg-[#0f1624]/95 px-3 py-1.5 text-xs font-bold text-[#2d5a9e] dark:text-[#7eb2f0] shadow-sm">
+                    <span className="absolute left-5 top-5 rounded-full bg-white/95 dark:bg-[#0f1624]/95 px-3 py-1.5 text-xs font-bold text-[#276ea5] dark:text-[#38bdf8] shadow-sm">
                       Featured article
                     </span>
                   </div>
@@ -398,7 +422,7 @@ const BlogList = () => {
                   <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400 mb-4">
                       {featuredBlog.category && (
-                        <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                        <span className="font-semibold text-[#276ea5] dark:text-[#38bdf8]">
                           {featuredBlog.category}
                         </span>
                       )}
@@ -412,7 +436,7 @@ const BlogList = () => {
                       </span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight mb-4 group-hover:text-[#447bbb] transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight mb-4 group-hover:text-[#276ea5] transition-colors">
                       {featuredBlog.title}
                     </h3>
 
@@ -422,7 +446,7 @@ const BlogList = () => {
                       </p>
                     )}
 
-                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#447bbb] dark:text-[#7eb2f0]">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#276ea5] dark:text-[#38bdf8]">
                       Read featured article
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>
@@ -438,9 +462,9 @@ const BlogList = () => {
                     <Link
                       key={blog._id || blog.slug}
                       to={`/blog/${blog.slug}`}
-                      className="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#447bbb]/10 transition-all duration-300"
+                      className="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#276ea5]/10 transition-all duration-300"
                     >
-                      <div className="relative h-[220px] sm:h-[230px] lg:h-[240px] overflow-hidden bg-[#447bbb]/10">
+                      <div className="relative h-[220px] sm:h-[230px] lg:h-[240px] overflow-hidden bg-[#276ea5]/10">
                         {blog.featuredImage ? (
                           <img
                             src={blog.featuredImage}
@@ -449,7 +473,7 @@ const BlogList = () => {
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <BookOpen className="w-10 h-10 text-[#447bbb]/40" />
+                            <BookOpen className="w-10 h-10 text-[#276ea5]/40" />
                           </div>
                         )}
                       </div>
@@ -457,7 +481,7 @@ const BlogList = () => {
                       <div className="flex flex-1 flex-col p-5 sm:p-6">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
                           {blog.category && (
-                            <span className="font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                            <span className="font-semibold text-[#276ea5] dark:text-[#38bdf8]">
                               {blog.category}
                             </span>
                           )}
@@ -471,7 +495,7 @@ const BlogList = () => {
                           </span>
                         </div>
 
-                        <h3 className="text-lg font-bold leading-snug line-clamp-2 mb-3 group-hover:text-[#447bbb] transition-colors">
+                        <h3 className="text-lg font-bold leading-snug line-clamp-2 mb-3 group-hover:text-[#276ea5] transition-colors">
                           {blog.title}
                         </h3>
 
@@ -481,7 +505,7 @@ const BlogList = () => {
                           </p>
                         )}
 
-                        <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#447bbb] dark:text-[#7eb2f0]">
+                        <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#276ea5] dark:text-[#38bdf8]">
                           Read article
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </span>
@@ -520,12 +544,12 @@ const BlogList = () => {
                     }}
                     className="group min-w-0 flex items-center gap-3 py-3 text-left border-b border-slate-200 dark:border-white/10 cursor-pointer"
                   >
-                    <span className="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-[#447bbb] to-[#2d5a9e] text-white flex items-center justify-center">
+                    <span className="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-[#276ea5] to-[#38bdf8] text-white flex items-center justify-center">
                       <BookOpen className="w-4 h-4" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-bold truncate group-hover:text-[#447bbb]">{category}</span>
+                        <span className="text-sm font-bold truncate group-hover:text-[#276ea5]">{category}</span>
                         <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                           {count} {count === 1 ? "article" : "articles"}
                         </span>
@@ -534,7 +558,7 @@ const BlogList = () => {
                         {latest?.title}
                       </span>
                     </span>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#447bbb]" />
+                    <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#276ea5]" />
                   </button>
                 );
               })}
@@ -551,8 +575,8 @@ const BlogList = () => {
               [Database, "Architecture breakdowns", "How systems fit together, and the trade-offs behind the design choices."],
               [Cpu, "AI trends", "Practical ideas on where AI helps when you are building digital solutions."],
             ].map(([Icon, title, text]) => (
-              <div key={title} className="pt-5 border-t-2 border-[#447bbb]/30">
-                <span className="w-10 h-10 mb-3 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-[#447bbb] to-[#2d5a9e]">
+              <div key={title} className="pt-5 border-t-2 border-[#276ea5]/30">
+                <span className="w-10 h-10 mb-3 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-[#276ea5] to-[#38bdf8]">
                   <Icon className="w-5 h-5" />
                 </span>
                 <h3 className="font-bold mb-1">{title}</h3>
@@ -564,9 +588,9 @@ const BlogList = () => {
 
         {/* CTA Band */}
         <section className="relative isolate mt-14 sm:mt-20">
-          <div aria-hidden="true" className="pointer-events-none absolute -z-10 left-6 -top-6 w-32 h-32 rounded-full bg-[#447bbb]/30 blur-2xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -z-10 right-10 -bottom-6 w-40 h-40 rounded-full bg-[#447bbb]/25 blur-2xl" />
-          <div className="rounded-3xl bg-white/40 dark:bg-white/[0.05] backdrop-blur-xl border border-white/70 dark:border-white/15 ring-1 ring-[#447bbb]/15 shadow-lg shadow-[#447bbb]/10 px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div aria-hidden="true" className="pointer-events-none absolute -z-10 left-6 -top-6 w-32 h-32 rounded-full bg-[#276ea5]/30 blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -z-10 right-10 -bottom-6 w-40 h-40 rounded-full bg-[#276ea5]/25 blur-2xl" />
+          <div className="rounded-3xl bg-white/40 dark:bg-white/[0.05] backdrop-blur-xl border border-white/70 dark:border-white/15 ring-1 ring-[#276ea5]/15 shadow-lg shadow-[#276ea5]/10 px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-xl">
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-1.5">
                 Building something ambitious?
