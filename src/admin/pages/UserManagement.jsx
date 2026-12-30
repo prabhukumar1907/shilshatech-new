@@ -479,24 +479,6 @@ const UserManagement = () => {
 
       <ErrorAlert>{error}</ErrorAlert>
 
-      {/* Security Warning Banner */}
-      <div className="rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 px-4 py-3">
-        <div className="flex items-start gap-3">
-          <Shield className="w-5 h-5 text-[#447bbb] shrink-0 mt-0.5" />
-          <div className="flex-1">
-            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-              Security Best Practices
-            </p>
-            <ul className="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-400">
-              <li>• Use strong, unique passwords for all admin accounts</li>
-              <li>• Assign the minimum required permissions for each role</li>
-              <li>• Regularly review and remove inactive user accounts</li>
-              <li>• Enable two-factor authentication when available</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       {/* Search Bar */}
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
