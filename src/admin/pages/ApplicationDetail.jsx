@@ -9,15 +9,14 @@ import {
   FileText,
   MessageSquare,
   Calendar,
-  Clock,
-  Save,
-  X,
   ExternalLink,
   Download,
   Video,
   Trash2,
   Plus,
   Edit,
+  Send,
+  CheckCircle,
 } from "lucide-react";
 import {
   getJobApplication,
@@ -25,7 +24,7 @@ import {
   addApplicationNote,
   scheduleInterview,
   deleteApplication,
-  getPublicJobs,
+  sendInterviewEmail,
 } from "../api";
 import { ErrorAlert } from "../components/ui";
 
@@ -102,6 +101,10 @@ const ApplicationDetail = () => {
   const [statusLoading, setStatusLoading] = useState(false);
   const [noteLoading, setNoteLoading] = useState(false);
   const [interviewLoading, setInterviewLoading] = useState(false);
+  const [sendingEmail, setSendingEmail] = useState(false);
+  const [emailSuccess, setEmailSuccess] = useState(false);
+  const [sendingInterviewerEmail, setSendingInterviewerEmail] = useState(false);
+  const [interviewerEmailSuccess, setInterviewerEmailSuccess] = useState(false);
   const [newNote, setNewNote] = useState("");
   const [showInterviewForm, setShowInterviewForm] = useState(false);
   const [interviewForm, setInterviewForm] = useState({
@@ -109,6 +112,7 @@ const ApplicationDetail = () => {
     time: "",
     meetingLink: "",
     interviewer: "",
+    interviewerEmail: "",
     notes: "",
   });
 
@@ -170,27 +174,60 @@ const ApplicationDetail = () => {
 
   const handleScheduleInterview = async (e) => {
     e.preventDefault();
+    setError("");
+
+    const interviewerEmail = interviewForm.interviewerEmail.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!interviewerEmail) {
+      setError("Please enter the interviewer's email address.");
+      return;
+    }
+
+    if (!emailPattern.test(interviewerEmail)) {
+      setError("Please enter a valid interviewer email address.");
+      return;
+    }
+
     setInterviewLoading(true);
+
     try {
+      // Keep interviewerEmail as an explicit API payload property.
       const interviewData = {
-        ...interviewForm,
+        date: interviewForm.date,
+        time: interviewForm.time,
         dateTime: `${interviewForm.date}T${interviewForm.time}`,
+        meetingLink: interviewForm.meetingLink.trim(),
+        interviewer: interviewForm.interviewer.trim(),
+        interviewerEmail,
+        notes: interviewForm.notes.trim(),
       };
+
       await scheduleInterview(id, interviewData);
+
       setApplication((prev) => ({
         ...prev,
-        interviews: [
-          {
-            ...interviewData,
-            createdAt: new Date().toISOString(),
-          },
-          ...(prev.interviews || []),
-        ],
+        interviewSchedule: {
+          ...interviewData,
+          createdAt: new Date().toISOString(),
+        },
       }));
+
       setShowInterviewForm(false);
-      setInterviewForm({ date: "", time: "", meetingLink: "", interviewer: "", notes: "" });
+      setInterviewForm({
+        date: "",
+        time: "",
+        meetingLink: "",
+        interviewer: "",
+        interviewerEmail: "",
+        notes: "",
+      });
     } catch (err) {
-      setError(err?.response?.data?.message || err.message || "Failed to schedule interview");
+      setError(
+        err?.response?.data?.message ||
+        err.message ||
+        "Failed to schedule interview"
+      );
     } finally {
       setInterviewLoading(false);
     }
@@ -203,6 +240,55 @@ const ApplicationDetail = () => {
       navigate("/admin/jobs/applications");
     } catch (err) {
       setError(err?.response?.data?.message || err.message || "Failed to delete application");
+    }
+  };
+
+  const handleSendInterviewEmail = async () => {
+    setSendingEmail(true);
+    setEmailSuccess(false);
+    try {
+      await sendInterviewEmail(id, {
+        sendToInterviewer: false,
+      });
+      setEmailSuccess(true);
+      setTimeout(() => setEmailSuccess(false), 3000);
+    } catch (err) {
+      setError(err?.response?.data?.message || err.message || "Failed to send interview email");
+    } finally {
+      setSendingEmail(false);
+    }
+  };
+
+  const handleSendInterviewerEmail = async () => {
+    setError("");
+    setInterviewerEmailSuccess(false);
+
+    const interviewerEmail =
+      application?.interviewSchedule?.interviewerEmail?.trim();
+
+    if (!interviewerEmail) {
+      setError("Please add the interviewer's email before sending the email.");
+      return;
+    }
+
+    setSendingInterviewerEmail(true);
+
+    try {
+      await sendInterviewEmail(id, {
+        sendToInterviewer: true,
+        interviewerEmail,
+      });
+
+      setInterviewerEmailSuccess(true);
+      setTimeout(() => setInterviewerEmailSuccess(false), 3000);
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        err.message ||
+        "Failed to send email to interviewer"
+      );
+    } finally {
+      setSendingInterviewerEmail(false);
     }
   };
 
@@ -533,16 +619,37 @@ const ApplicationDetail = () => {
               <div className="flex items-center gap-2">
                 <Video className="w-4 h-4 text-[#447bbb] dark:text-[#7eb2f0]" />
                 <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Interviews
+                  Interview Schedule
                 </h2>
               </div>
               <button
                 type="button"
-                onClick={() => setShowInterviewForm(!showInterviewForm)}
+                onClick={() => {
+                  setShowInterviewForm(!showInterviewForm);
+                  if (application.interviewSchedule) {
+                    setInterviewForm({
+                      date: application.interviewSchedule.date ? application.interviewSchedule.date.split('T')[0] : '',
+                      time: application.interviewSchedule.time || '',
+                      meetingLink: application.interviewSchedule.meetingLink || '',
+                      interviewer: application.interviewSchedule.interviewer || '',
+                      interviewerEmail: application.interviewSchedule.interviewerEmail || '',
+                      notes: application.interviewSchedule.notes || '',
+                    });
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#447bbb] text-white hover:brightness-110 transition-colors cursor-pointer"
               >
-                <Plus className="w-3 h-3" />
-                Schedule
+                {application.interviewSchedule ? (
+                  <>
+                    <Edit className="w-3 h-3" />
+                    Edit
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-3 h-3" />
+                    Schedule
+                  </>
+                )}
               </button>
             </div>
 
@@ -592,6 +699,18 @@ const ApplicationDetail = () => {
                   />
                 </div>
                 <div>
+                  <label className={labelCls}>Interviewer Email</label>
+                  <input
+                    type="email"
+                    value={interviewForm.interviewerEmail}
+                    onChange={(e) => setInterviewForm({ ...interviewForm, interviewerEmail: e.target.value })}
+                    placeholder="interviewer@company.com"
+                    autoComplete="email"
+                    required
+                    className={fieldCls}
+                  />
+                </div>
+                <div>
                   <label className={labelCls}>Notes</label>
                   <textarea
                     value={interviewForm.notes}
@@ -613,12 +732,12 @@ const ApplicationDetail = () => {
                     {interviewLoading ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Scheduling…
+                        {application.interviewSchedule ? 'Updating…' : 'Scheduling…'}
                       </>
                     ) : (
                       <>
                         <Calendar className="w-4 h-4" />
-                        Schedule Interview
+                        {application.interviewSchedule ? 'Update Interview' : 'Schedule Interview'}
                       </>
                     )}
                   </button>
@@ -633,44 +752,61 @@ const ApplicationDetail = () => {
               </form>
             )}
 
-            {/* Interviews list */}
-            {application.interviews && application.interviews.length > 0 ? (
-              <div className="space-y-3">
-                {application.interviews.map((interview, index) => (
-                  <div
-                    key={index}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold text-slate-900 dark:text-white">
-                        {interview.interviewer || "Interviewer"}
-                      </span>
-                      <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                        {formatDateTime(interview.dateTime)}
-                      </span>
-                    </div>
-                    {interview.meetingLink && (
+            {/* Interview details */}
+            {application.interviewSchedule ? (
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelCls}>Date</label>
+                    <span className="text-sm text-slate-900 dark:text-white">
+                      {formatDate(application.interviewSchedule.date)}
+                    </span>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Time</label>
+                    <span className="text-sm text-slate-900 dark:text-white">
+                      {application.interviewSchedule.time}
+                    </span>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Interviewer</label>
+                    <span className="text-sm text-slate-900 dark:text-white">
+                      {application.interviewSchedule.interviewer || "—"}
+                    </span>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Interviewer Email</label>
+                    <span className="text-sm text-slate-900 dark:text-white">
+                      {application.interviewSchedule.interviewerEmail || "—"}
+                    </span>
+                  </div>
+                  {application.interviewSchedule.meetingLink && (
+                    <div className="sm:col-span-2">
+                      <label className={labelCls}>Meeting Link</label>
                       <a
-                        href={interview.meetingLink}
+                        href={application.interviewSchedule.meetingLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#447bbb] hover:underline mb-2"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#447bbb] hover:underline"
                       >
                         <Video className="w-3 h-3" />
                         Join Meeting
                       </a>
-                    )}
-                    {interview.notes && (
-                      <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
-                        {interview.notes}
-                      </p>
-                    )}
+                    </div>
+                  )}
+                </div>
+                {application.interviewSchedule.notes && (
+                  <div className="mt-4">
+                    <label className={labelCls}>Notes</label>
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+                      {application.interviewSchedule.notes}
+                    </p>
                   </div>
-                ))}
+                )}
               </div>
             ) : (
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                No interviews scheduled yet.
+                No interview scheduled yet.
               </p>
             )}
           </div>
@@ -698,8 +834,8 @@ const ApplicationDetail = () => {
                     onClick={() => handleStatusChange(status)}
                     disabled={statusLoading || application.status === status}
                     className={`px-3 py-2 text-xs font-semibold rounded-lg cursor-pointer transition-colors ${application.status === status
-                        ? "bg-[#447bbb] text-white"
-                        : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10"
+                      ? "bg-[#447bbb] text-white"
+                      : "bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10"
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
                   >
                     {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -714,18 +850,82 @@ const ApplicationDetail = () => {
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white pb-3 border-b border-slate-100 dark:border-white/6">
               Quick Actions
             </h2>
+
+            {application.interviewSchedule && (
+              <div className="grid grid-cols-2 gap-2">
+                {/* Send to Applicant */}
+                <button
+                  type="button"
+                  onClick={handleSendInterviewEmail}
+                  disabled={sendingEmail}
+                  className={`w-full min-w-0 flex items-center justify-center gap-2 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer disabled:opacity-60 ${emailSuccess
+                      ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"
+                      : sendingEmail
+                        ? "bg-slate-100 dark:bg-white/5 text-slate-400 border border-slate-200 dark:border-white/10"
+                        : "bg-[#447bbb] text-white hover:brightness-110"
+                    }`}
+                >
+                  {sendingEmail ? (
+                    <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
+                  ) : emailSuccess ? (
+                    <CheckCircle className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <Send className="w-4 h-4 shrink-0" />
+                  )}
+                  <span className="truncate">
+                    {sendingEmail ? "Sending..." : emailSuccess ? "Sent!" : "Email Applicant"}
+                  </span>
+                </button>
+
+                {/* Send to Interviewer */}
+                {application.interviewSchedule.interviewerEmail && (
+                  <button
+                    type="button"
+                    onClick={handleSendInterviewerEmail}
+                    disabled={sendingInterviewerEmail}
+                    className={`w-full min-w-0 flex items-center justify-center gap-2 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer disabled:opacity-60 ${interviewerEmailSuccess
+                        ? "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"
+                        : sendingInterviewerEmail
+                          ? "bg-slate-100 dark:bg-white/5 text-slate-400 border border-slate-200 dark:border-white/10"
+                          : "bg-[#447bbb] text-white hover:brightness-110"
+                      }`}
+                  >
+                    {sendingInterviewerEmail ? (
+                      <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
+                    ) : interviewerEmailSuccess ? (
+                      <CheckCircle className="w-4 h-4 shrink-0" />
+                    ) : (
+                      <Send className="w-4 h-4 shrink-0" />
+                    )}
+                    <span className="truncate">
+                      {sendingInterviewerEmail
+                        ? "Sending..."
+                        : interviewerEmailSuccess
+                          ? "Sent!"
+                          : "Email Interviewer"}
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Edit Job */}
             <button
               type="button"
-              onClick={() => navigate(`/admin/jobs/${application.jobId?._id || application.jobId}/edit`)}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              onClick={() =>
+                navigate(`/admin/jobs/${application.jobId?._id || application.jobId}/edit`)
+              }
+              className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <Edit className="w-4 h-4" />
               Edit Job
             </button>
+
+            {/* View All Applications */}
             <button
               type="button"
               onClick={() => navigate("/admin/jobs/applications")}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               View All Applications
