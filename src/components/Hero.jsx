@@ -266,7 +266,7 @@ const DeliveryPipeline = memo(function DeliveryPipeline({ inView }) {
                     ? "scale-110 text-white"
                     : isComplete
                       ? "bg-white text-[#286b94] shadow-sm dark:bg-[#0b1726]"
-                      : "border-slate-300 bg-white shadow-sm group-hover:border-[#286b94]/60 dark:border-white/10 dark:bg-white/[0.03]"
+                      : "border-slate-300 bg-white shadow-sm group-hover:border-[#286b94]/60 dark:border-white/10 dark:bg-white/3"
                     }`}
                 >
                   <Icon
@@ -351,7 +351,7 @@ const AiPrompt = memo(function AiPrompt() {
       style={{
         "--ai-hover-border": `${theme.accent}70`,
       }}
-      className="group mt-5 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-2 pl-4 text-left backdrop-blur-md transition duration-200 hover:bg-white/[0.1] hover:[border-color:var(--ai-hover-border)]"
+      className="group mt-5 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-white/15 bg-white/6 p-2 pl-4 text-left backdrop-blur-md transition duration-200 hover:bg-white/10 hover:border-(--ai-hover-border)"
     >
       <Sparkles
         size={18}
@@ -541,7 +541,7 @@ const Hero = () => {
       <div className="relative z-20 mx-auto w-full max-w-7xl lg:max-w-[46%]">
         <div className="flex min-w-0 flex-col items-center px-4 py-8 text-center sm:px-8">
           <p
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-4 py-1.5 text-xs font-semibold backdrop-blur-sm"
             style={{
               backgroundImage: `linear-gradient(90deg, ${theme.glow}12, ${theme.accent}18)`,
             }}
@@ -607,7 +607,7 @@ const Hero = () => {
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
               />
               <span className="relative z-10 flex items-center gap-2">
                 Get Started
@@ -624,7 +624,7 @@ const Hero = () => {
               style={{
                 "--btn-hover-border": `${theme.accent}80`,
               }}
-              className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/20 bg-white/[0.05] px-7 text-sm font-bold text-slate-100 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.1] hover:text-white hover:[border-color:var(--btn-hover-border)] active:translate-y-0"
+              className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/20 bg-white/5 px-7 text-sm font-bold text-slate-100 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white hover:border-(--btn-hover-border) active:translate-y-0"
             >
               Explore Our Services
               <ChevronRight
@@ -650,7 +650,7 @@ const Hero = () => {
       </div>
 
       {/* Process */}
-      <div className="relative z-20 mx-auto mt-36 w-full max-w-7xl rounded-xl border border-slate-200/80 bg-white/70 px-5 py-7 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02] sm:mt-16 sm:rounded-2xl sm:px-8 sm:py-10 md:mt-20 md:px-10 md:py-12 lg:mt-24 lg:px-12 lg:py-14">        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+      <div className="relative z-20 mx-auto mt-36 w-full max-w-7xl rounded-xl border border-slate-200/80 bg-white/70 px-5 py-7 backdrop-blur-sm dark:border-white/10 dark:bg-white/2 sm:mt-16 sm:rounded-2xl sm:px-8 sm:py-10 md:mt-20 md:px-10 md:py-12 lg:mt-24 lg:px-12 lg:py-14">        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <span
@@ -690,7 +690,7 @@ const Hero = () => {
       </div>
 
       {/* Stats */}
-      <div className="relative z-20 mx-auto mt-8 w-full max-w-7xl rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-5 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02] sm:mt-10 sm:px-6 sm:py-6">
+      <div className="relative z-20 mx-auto mt-8 w-full max-w-7xl rounded-2xl border border-slate-200/80 bg-white/70 px-2 py-5 backdrop-blur-sm dark:border-white/10 dark:bg-white/2 sm:mt-10 sm:px-6 sm:py-6">
         <div className="grid grid-cols-2 divide-y divide-slate-200/80 dark:divide-white/10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           {stats.map(({ value, label, icon: Icon }) => (
             <div
