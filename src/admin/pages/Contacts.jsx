@@ -44,10 +44,12 @@ const panelCls =
 
 const fmtDate = (d) =>
   d
-    ? new Date(d).toLocaleDateString("en-IN", {
+    ? new Date(d).toLocaleString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       })
     : "—";
 
@@ -267,7 +269,7 @@ const ContactCard = ({ contact, onOpen, onToggleClose }) => (
         {contact.closedAt && (
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <Clock className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-            <span className="truncate">Closed: {new Date(contact.closedAt).toLocaleDateString("en-IN")}</span>
+            <span className="truncate">Closed: {new Date(contact.closedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
           </div>
         )}
       </div>
@@ -284,7 +286,7 @@ const ContactCard = ({ contact, onOpen, onToggleClose }) => (
       {/* Footer */}
       <div className="mt-auto pt-3 border-t border-slate-100 dark:border-white/6 flex items-center justify-between gap-2">
         <span className="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
-          {fmtDate(contact.createdAt)}
+          Received: {fmtDate(contact.createdAt)}
         </span>
         <div className="flex items-center gap-1.5">
           <button
@@ -705,7 +707,7 @@ const Contacts = () => {
                     "Email",
                     "Subject",
                     "Country",
-                    "Date",
+                    "Created",
                     "Closed At",
                     "Status",
                     "",
@@ -760,7 +762,7 @@ const Contacts = () => {
                       {fmtDate(c.createdAt)}
                     </td>
                     <td className="px-5 py-3.5 text-xs text-slate-400 dark:text-slate-500 hidden lg:table-cell tabular-nums whitespace-nowrap">
-                      {c.closedAt ? new Date(c.closedAt).toLocaleDateString("en-IN") : "—"}
+                      {c.closedAt ? new Date(c.closedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}
                     </td>
                     <td className="px-5 py-3.5 hidden sm:table-cell">
                       <div className="flex items-center gap-2">
