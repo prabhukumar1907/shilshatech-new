@@ -1018,6 +1018,10 @@ const Navbar = () => {
           <NavLink to="/blogs" onClick={closeMenus}>
             Blogs
           </NavLink>
+          {/* Portfolios */}
+          <NavLink to="/portfolios" onClick={closeMenus}>
+            Portfolios
+          </NavLink>
           {/* About */}
           <NavLink to="/about-us" onClick={closeMenus}>
             About us
@@ -1311,6 +1315,15 @@ const Navbar = () => {
             className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
           >
             Blogs
+          </Link>
+
+          {/* Portfolios */}
+          <Link
+            to="/portfolios"
+            onClick={closeMenus}
+            className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
+          >
+            Portfolios
           </Link>
 
           {/* About us */}

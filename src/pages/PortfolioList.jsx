@@ -1,0 +1,508 @@
+import { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
+import { Calendar, ArrowRight, Briefcase, Search, X, Code, Cpu, Globe, Smartphone, Palette, Layout } from "lucide-react";
+
+import Footer from "../components/Footer";
+import { getPublicPortfolios } from "../publicApi";
+
+const theme = {
+  primary: "#276ea5",
+  cyan: "#38bdf8",
+  navy: "#07111f",
+};
+
+const BRAND = theme.primary;
+const BRAND_GRADIENT = `linear-gradient(135deg, ${theme.primary} 0%, ${theme.cyan} 100%)`;
+const BRAND_DARK = `${theme.primary}dd`;
+const BRAND_LIGHT = `${theme.cyan}80`;
+
+const formatDate = (dateStr) => {
+  if (!dateStr) return "";
+  return new Date(dateStr).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const PortfolioListSkeleton = () => (
+  <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#07111f]">
+    <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 pt-24 pb-14 sm:py-24 animate-pulse">
+      <div className="space-y-4 mb-12">
+        <div className="h-4 w-32 rounded bg-slate-200 dark:bg-slate-800" />
+        <div className="h-12 w-full max-w-2xl rounded-xl bg-slate-200 dark:bg-slate-800" />
+        <div className="h-5 w-full max-w-xl rounded bg-slate-200 dark:bg-slate-800" />
+      </div>
+      <div className="h-64 sm:h-80 rounded-3xl bg-slate-200 dark:bg-slate-800 mb-12" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[1, 2, 3, 4, 5, 6].map((i) => (
+          <div key={i} className="space-y-3">
+            <div className="aspect-[16/10] rounded-2xl bg-slate-200 dark:bg-slate-800" />
+            <div className="h-6 w-full rounded bg-slate-200 dark:bg-slate-800" />
+            <div className="h-4 w-4/5 rounded bg-slate-200 dark:bg-slate-800" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const PortfolioList = () => {
+  const [portfolios, setPortfolios] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest");
+
+  useEffect(() => {
+    const fetchPortfolios = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const data = await getPublicPortfolios({ status: "published" });
+        setPortfolios(data.portfolios || data || []);
+      } catch (err) {
+        console.error("Failed to fetch portfolios:", err);
+        setError("Failed to load portfolios");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPortfolios();
+  }, []);
+
+  const categories = useMemo(
+    () => ["All", ...new Set(portfolios.map((p) => p.category).filter(Boolean))],
+    [portfolios]
+  );
+
+  const filteredPortfolios = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = portfolios.filter((p) => {
+      const matchesCategory =
+        selectedCategory === "All" || p.category === selectedCategory;
+      const matchesSearch =
+        !q ||
+        p.title?.toLowerCase().includes(q) ||
+        p.shortDescription?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
+        p.technologies?.some((t) => t.toLowerCase().includes(q));
+      return matchesCategory && matchesSearch;
+    });
+
+    return [...filtered].sort((a, b) => {
+      const dateA = new Date(a.createdAt || 0).getTime();
+      const dateB = new Date(b.createdAt || 0).getTime();
+      return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+    });
+  }, [portfolios, selectedCategory, searchQuery, sortOrder]);
+
+  const showFeatured =
+    selectedCategory === "All" &&
+    !searchQuery.trim() &&
+    sortOrder === "newest" &&
+    portfolios.length > 0;
+  const featuredPortfolio = showFeatured ? filteredPortfolios[0] : null;
+
+  if (loading) return <PortfolioListSkeleton />;
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-8 py-12 bg-[#fcfcfd] dark:bg-[#07111f]">
+        <div className="max-w-md w-full text-center bg-white dark:bg-[#0f1624] rounded-3xl px-6 py-9 sm:px-10 sm:py-12 border border-slate-200 dark:border-white/10">
+          <div className="w-16 h-16 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-5">
+            <Briefcase className="w-8 h-8" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+            Unable to load portfolios
+          </h2>
+          <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">{error}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            style={{ background: BRAND_GRADIENT }}
+            className="h-11 px-7 rounded-full text-white text-sm font-semibold cursor-pointer hover:opacity-90 transition"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (portfolios.length === 0) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#07111f]">
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-8 py-20 sm:py-32">
+          <div className="text-center max-w-md px-4">
+            <div className="w-16 h-16 rounded-2xl bg-[#276ea5]/10 text-[#276ea5] flex items-center justify-center mx-auto mb-5">
+              <Briefcase className="w-8 h-8" />
+            </div>
+            <p className="text-slate-900 dark:text-white font-bold text-xl">
+              No portfolios published yet
+            </p>
+            <p className="text-slate-500 dark:text-slate-400 text-sm mt-2">
+              Check back soon to see our latest projects and case studies!
+            </p>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#07111f]">
+      {/* Header Section */}
+      <header className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 px-6 sm:px-8 lg:px-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="space-y-4 mb-12">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-xs font-bold">
+              Our Work
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Portfolios
+            </h1>
+            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl">
+              Explore our latest projects and see how we help businesses transform
+              their ideas into reality.
+            </p>
+          </div>
+
+          {/* Hero Banner */}
+          <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-[#276ea5] to-[#38bdf8] mb-12">
+            <div className="absolute inset-0 flex items-center justify-center px-6">
+              <div className="text-center text-white">
+                <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-90" />
+                <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+                  Building Digital Excellence
+                </h2>
+                <p className="text-white/90 text-sm sm:text-base max-w-xl">
+                  From web applications to mobile solutions, we deliver
+                  high-quality software that drives business growth.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Search and Filter */}
+          <div className="flex flex-col sm:flex-row gap-4 mb-8">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search projects..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-10 h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition cursor-pointer"
+            >
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={sortOrder}
+              onChange={(e) => setSortOrder(e.target.value)}
+              className="h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition cursor-pointer"
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1 px-6 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+        <div className="max-w-7xl mx-auto">
+          <section id="latest-projects-heading">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                Latest Projects
+              </h2>
+              <span className="text-sm text-slate-500 dark:text-slate-400">
+                {filteredPortfolios.length} project{filteredPortfolios.length !== 1 ? "s" : ""}
+              </span>
+            </div>
+
+            {filteredPortfolios.length === 0 ? (
+              <div className="text-center px-5 py-16 rounded-3xl border border-dashed border-slate-300 dark:border-white/15">
+                <p className="font-bold mb-1">No projects match your filter</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                  Try clearing your search query or switching to another category.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setSearchQuery("");
+                  }}
+                  style={{ background: BRAND_GRADIENT }}
+                  className="h-10 px-5 rounded-full text-white text-sm font-semibold cursor-pointer"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-10 sm:space-y-12">
+                {/* Featured project */}
+                {featuredPortfolio && (
+                  <Link
+                    to={`/portfolio/${featuredPortfolio.slug}`}
+                    className="group grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:shadow-xl hover:shadow-[#276ea5]/10 transition-all duration-300"
+                  >
+                    <div className="relative h-[260px] sm:h-[340px] lg:h-[390px] overflow-hidden bg-[#276ea5]/10">
+                      {featuredPortfolio.featuredImage ? (
+                        <img
+                          src={featuredPortfolio.featuredImage}
+                          alt={featuredPortfolio.title}
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Briefcase className="w-12 h-12 text-[#276ea5]/40" />
+                        </div>
+                      )}
+                      <span className="absolute left-5 top-5 rounded-full bg-white/95 dark:bg-[#0f1624]/95 px-3 py-1.5 text-xs font-bold text-[#276ea5] dark:text-[#38bdf8] shadow-sm">
+                        Featured project
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400 mb-4">
+                        {featuredPortfolio.category && (
+                          <span className="font-semibold text-[#276ea5] dark:text-[#38bdf8]">
+                            {featuredPortfolio.category}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5" />
+                          {formatDate(featuredPortfolio.createdAt)}
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight mb-4 group-hover:text-[#276ea5] transition-colors">
+                        {featuredPortfolio.title}
+                      </h3>
+
+                      {featuredPortfolio.shortDescription && (
+                        <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-4 mb-6">
+                          {featuredPortfolio.shortDescription}
+                        </p>
+                      )}
+
+                      {featuredPortfolio.technologies && featuredPortfolio.technologies.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {featuredPortfolio.technologies.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-3 py-1 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-xs font-semibold"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <span className="inline-flex items-center gap-2 text-sm font-bold text-[#276ea5] dark:text-[#38bdf8]">
+                        View project details
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </Link>
+                )}
+
+                {/* Project cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                  {filteredPortfolios
+                    .filter((portfolio) => !featuredPortfolio || portfolio !== featuredPortfolio)
+                    .map((portfolio) => (
+                      <Link
+                        key={portfolio._id || portfolio.slug}
+                        to={`/portfolio/${portfolio.slug}`}
+                        className="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0f1624] shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#276ea5]/10 transition-all duration-300"
+                      >
+                        <div className="relative h-[220px] sm:h-[230px] lg:h-[240px] overflow-hidden bg-[#276ea5]/10">
+                          {portfolio.featuredImage ? (
+                            <img
+                              src={portfolio.featuredImage}
+                              alt={portfolio.title}
+                              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <Briefcase className="w-10 h-10 text-[#276ea5]/40" />
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex flex-1 flex-col p-5 sm:p-6">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                            {portfolio.category && (
+                              <span className="font-semibold text-[#276ea5] dark:text-[#38bdf8]">
+                                {portfolio.category}
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="w-3.5 h-3.5" />
+                              {formatDate(portfolio.createdAt)}
+                            </span>
+                          </div>
+
+                          <h3 className="text-lg font-bold leading-snug line-clamp-2 mb-3 group-hover:text-[#276ea5] transition-colors">
+                            {portfolio.title}
+                          </h3>
+
+                          {portfolio.shortDescription && (
+                            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3 mb-5">
+                              {portfolio.shortDescription}
+                            </p>
+                          )}
+
+                          {portfolio.technologies && portfolio.technologies.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mb-4">
+                              {portfolio.technologies.slice(0, 3).map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="px-2 py-0.5 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-[10px] font-semibold"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#276ea5] dark:text-[#38bdf8]">
+                            View project
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Browse by category */}
+          {categories.length > 1 && (
+            <section className="mt-14 sm:mt-20">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">Browse by category</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                Pick a category to see its projects. Each one shows the newest delivery.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-slate-200 dark:border-white/10">
+                {categories.slice(1).map((category) => {
+                  const projects = portfolios.filter((p) => p.category === category);
+                  const count = projects.length;
+                  const latest = [...projects].sort(
+                    (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+                  )[0];
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(category);
+                        setSearchQuery("");
+                        document
+                          .getElementById("latest-projects-heading")
+                          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      }}
+                      className="group min-w-0 flex items-center gap-3 py-3 text-left border-b border-slate-200 dark:border-white/10 cursor-pointer"
+                    >
+                      <span className="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-br from-[#276ea5] to-[#38bdf8] text-white flex items-center justify-center">
+                        <Briefcase className="w-4 h-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline justify-between gap-2">
+                          <span className="text-sm font-bold truncate group-hover:text-[#276ea5]">{category}</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                            {count} {count === 1 ? "project" : "projects"}
+                          </span>
+                        </span>
+                        <span className="block text-xs text-slate-500 dark:text-slate-400 truncate">
+                          {latest?.title}
+                        </span>
+                      </span>
+                      <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#276ea5]" />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* What we deliver */}
+          <section className="mt-14 sm:mt-20">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-6">What we deliver</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                [Globe, "Web Applications", "Scalable, high-performance web apps built with modern frameworks and best practices."],
+                [Smartphone, "Mobile Solutions", "Native and cross-platform mobile apps for iOS and Android with exceptional UX."],
+                [Palette, "UI/UX Design", "Beautiful, intuitive interfaces that delight users and drive engagement."],
+              ].map(([Icon, title, text]) => (
+                <div key={title} className="pt-5 border-t-2 border-[#276ea5]/30">
+                  <span className="w-10 h-10 mb-3 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-[#276ea5] to-[#38bdf8]">
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <h3 className="font-bold mb-1">{title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* CTA Band */}
+          <section className="relative isolate mt-14 sm:mt-20">
+            <div aria-hidden="true" className="pointer-events-none absolute -z-10 left-6 -top-6 w-32 h-32 rounded-full bg-[#276ea5]/30 blur-2xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -z-10 right-10 -bottom-6 w-40 h-40 rounded-full bg-[#276ea5]/25 blur-2xl" />
+            <div className="rounded-3xl bg-white/40 dark:bg-white/[0.05] backdrop-blur-xl border border-white/70 dark:border-white/15 ring-1 ring-[#276ea5]/15 shadow-lg shadow-[#276ea5]/10 px-6 py-8 sm:px-10 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="max-w-xl">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-1.5">
+                  Have a project in mind?
+                </h2>
+                <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                  Let's discuss how we can help bring your vision to life with our
+                  expertise and experience.
+                </p>
+              </div>
+              <Link
+                to="/contact-us"
+                style={{ background: BRAND_GRADIENT }}
+                className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 h-11 px-7 rounded-full text-white text-sm font-bold hover:opacity-90 transition"
+              >
+                Start a conversation
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default PortfolioList;

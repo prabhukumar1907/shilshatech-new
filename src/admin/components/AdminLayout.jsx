@@ -71,7 +71,7 @@ const navItems = [
   {
     to: "/admin/portfolios",
     label: "Portfolios",
-    icon: FileText,
+    icon: Briefcase,
     desc: "Portfolio management",
     permission: PERMISSIONS.PORTFOLIOS,
   },
@@ -101,6 +101,12 @@ const getPageMeta = (pathname, userRole) => {
   }
   if (pathname.startsWith("/admin/jobs/applications")) {
     return { title: "Job Applications", section: "Job Management", icon: Briefcase };
+  }
+  if (pathname.startsWith("/admin/portfolios/new")) {
+    return { title: "New Portfolio", section: "Portfolio Management", icon: Briefcase };
+  }
+  if (/^\/admin\/portfolios\/[^/]+\/edit/.test(pathname)) {
+    return { title: "Edit Portfolio", section: "Portfolio Management", icon: Briefcase };
   }
   if (pathname.startsWith("/admin/change-password")) {
     return { title: "Change Password", section: "Account", icon: Lock };
