@@ -123,6 +123,11 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
                 {formatStatus(job.status)}
               </span>
             )}
+            {job.applicationCount !== undefined && job.applicationCount !== null && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/20">
+                {job.applicationCount} Applications
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -185,9 +190,14 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
         <button
           type="button"
           onClick={() => onViewApplications(job._id)}
-          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition-colors bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/12 border border-slate-200/60 dark:border-white/8"
+          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition-colors bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/12 border border-slate-200/60 dark:border-white/8 relative"
         >
           <Users className="w-3.5 h-3.5" />
+          {job.applicationCount !== undefined && job.applicationCount !== null && (
+            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[1.25rem] h-5 px-1 text-[10px] font-bold text-white bg-[#447bbb] rounded-full">
+              {job.applicationCount}
+            </span>
+          )}
         </button>
         <button
           type="button"
@@ -643,6 +653,11 @@ const Jobs = () => {
                                 {formatStatus(job.status)}
                               </span>
                             )}
+                            {job.applicationCount !== undefined && job.applicationCount !== null && (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/20">
+                                {job.applicationCount} Applications
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -671,10 +686,15 @@ const Jobs = () => {
                         <button
                           type="button"
                           onClick={() => navigate(`/admin/jobs/applications?jobId=${job._id}`)}
-                          className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-[#447bbb] hover:bg-slate-100 dark:hover:bg-white/8"
+                          className="p-1.5 rounded-lg cursor-pointer transition-colors text-slate-400 hover:text-[#447bbb] hover:bg-slate-100 dark:hover:bg-white/8 relative"
                           title="View applications"
                         >
                           <Users className="w-3.5 h-3.5" />
+                          {job.applicationCount !== undefined && job.applicationCount !== null && (
+                            <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[1rem] h-4 px-0.5 text-[8px] font-bold text-white bg-[#447bbb] rounded-full">
+                              {job.applicationCount}
+                            </span>
+                          )}
                         </button>
                         <button
                           type="button"
