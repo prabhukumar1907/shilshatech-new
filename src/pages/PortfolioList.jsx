@@ -4,6 +4,9 @@ import { Calendar, ArrowRight, Briefcase, Search, X, Code, Cpu, Globe, Smartphon
 
 import Footer from "../components/Footer";
 import { getPublicPortfolios } from "../publicApi";
+import mobExpertiseImage from "../assets/images/mob-expertise.jpg";
+import hung2Image from "../assets/images/hung2.png";
+import hung3Image from "../assets/images/hung3.png";
 
 const theme = {
   primary: "#276ea5",
@@ -24,6 +27,129 @@ const formatDate = (dateStr) => {
     year: "numeric",
   });
 };
+
+const dummyPortfolios = [
+  {
+    _id: "dummy-1",
+    slug: "e-commerce-platform",
+    title: "E-Commerce Platform",
+    shortDescription: "A full-featured online shopping platform with inventory management, payment gateway integration, and real-time order tracking. Built for scalability and performance.",
+    category: "Web Development",
+    technologies: ["React", "Node.js", "MongoDB", "Stripe", "Redis"],
+    featuredImage: mobExpertiseImage,
+    createdAt: "2024-12-15T10:00:00Z",
+  },
+  {
+    _id: "dummy-2",
+    slug: "fitness-tracking-app",
+    title: "Fitness Tracking Mobile App",
+    shortDescription: "Cross-platform mobile application for tracking workouts, nutrition, and health metrics. Features social sharing, gamification, and AI-powered coaching recommendations.",
+    category: "Mobile Development",
+    technologies: ["React Native", "Firebase", "TensorFlow", "Redux"],
+    featuredImage: hung2Image,
+    createdAt: "2024-11-28T14:30:00Z",
+  },
+  {
+    _id: "dummy-3",
+    slug: "healthcare-dashboard",
+    title: "Healthcare Management Dashboard",
+    shortDescription: "Comprehensive dashboard for healthcare providers to manage patient records, appointments, and medical history. HIPAA compliant with role-based access control.",
+    category: "Web Development",
+    technologies: ["Vue.js", "Python", "PostgreSQL", "Docker"],
+    featuredImage: hung3Image,
+    createdAt: "2024-11-10T09:15:00Z",
+  },
+  {
+    _id: "dummy-4",
+    slug: "fintech-payment-system",
+    title: "Fintech Payment System",
+    shortDescription: "Secure payment processing system with multi-currency support, fraud detection, and real-time analytics. Designed for high-volume transactions with 99.9% uptime.",
+    category: "Fintech",
+    technologies: ["Java", "Spring Boot", "Kafka", "AWS", "PostgreSQL"],
+    featuredImage: mobExpertiseImage,
+    createdAt: "2024-10-22T16:45:00Z",
+  },
+  {
+    _id: "dummy-5",
+    slug: "travel-booking-platform",
+    title: "Travel Booking Platform",
+    shortDescription: "End-to-end travel booking solution with flight and hotel search, booking management, and itinerary planning. Integrates with multiple travel APIs for real-time availability.",
+    category: "Web Development",
+    technologies: ["Next.js", "TypeScript", "GraphQL", "AWS Lambda"],
+    featuredImage: hung2Image,
+    createdAt: "2024-10-05T11:20:00Z",
+  },
+  {
+    _id: "dummy-6",
+    slug: "food-delivery-app",
+    title: "Food Delivery Application",
+    shortDescription: "On-demand food delivery platform with real-time order tracking, restaurant management, and customer reviews. Features dynamic pricing and promotional campaigns.",
+    category: "Mobile Development",
+    technologies: ["Flutter", "Node.js", "MongoDB", "Socket.io"],
+    featuredImage: hung3Image,
+    createdAt: "2024-09-18T13:00:00Z",
+  },
+  {
+    _id: "dummy-7",
+    slug: "inventory-management",
+    title: "Inventory Management System",
+    shortDescription: "Enterprise-grade inventory management with barcode scanning, warehouse optimization, and supply chain analytics. Reduces stockouts by 40% and improves efficiency.",
+    category: "Enterprise Software",
+    technologies: ["Angular", ".NET", "SQL Server", "Azure"],
+    featuredImage: mobExpertiseImage,
+    createdAt: "2024-09-02T08:30:00Z",
+  },
+  {
+    _id: "dummy-8",
+    slug: "social-media-dashboard",
+    title: "Social Media Analytics Dashboard",
+    shortDescription: "Comprehensive analytics tool for social media managers to track engagement, schedule posts, and analyze performance across multiple platforms from a single interface.",
+    category: "SaaS",
+    technologies: ["React", "Python", "Django", "Chart.js", "Redis"],
+    featuredImage: hung2Image,
+    createdAt: "2024-08-20T15:10:00Z",
+  },
+  {
+    _id: "dummy-9",
+    slug: "real-estate-platform",
+    title: "Real Estate Listing Platform",
+    shortDescription: "Property listing and management platform with virtual tours, mortgage calculators, and agent matching. Includes map integration and advanced search filters.",
+    category: "Web Development",
+    technologies: ["React", "Node.js", "Elasticsearch", "Google Maps API"],
+    featuredImage: hung3Image,
+    createdAt: "2024-08-05T10:45:00Z",
+  },
+  {
+    _id: "dummy-10",
+    slug: "learning-management-system",
+    title: "Learning Management System",
+    shortDescription: "E-learning platform with course creation tools, progress tracking, and interactive assessments. Supports video streaming, live classes, and certification management.",
+    category: "EdTech",
+    technologies: ["Next.js", "PostgreSQL", "FFmpeg", "WebRTC"],
+    featuredImage: mobExpertiseImage,
+    createdAt: "2024-07-15T12:00:00Z",
+  },
+  {
+    _id: "dummy-11",
+    slug: "iot-smart-home",
+    title: "Smart Home IoT Dashboard",
+    shortDescription: "Centralized control interface for smart home devices including lighting, climate, security, and entertainment. Features automation rules and energy monitoring.",
+    category: "IoT",
+    technologies: ["React", "MQTT", "Node.js", "InfluxDB", "Arduino"],
+    featuredImage: hung2Image,
+    createdAt: "2024-06-28T09:30:00Z",
+  },
+  {
+    _id: "dummy-12",
+    slug: "brand-identity-design",
+    title: "Brand Identity Design System",
+    shortDescription: "Complete brand identity redesign including logo, color palette, typography, and design guidelines. Delivered a cohesive visual system across all touchpoints.",
+    category: "UI/UX Design",
+    technologies: ["Figma", "Adobe Illustrator", "Adobe Photoshop"],
+    featuredImage: hung3Image,
+    createdAt: "2024-06-10T14:20:00Z",
+  },
+];
 
 const PortfolioListSkeleton = () => (
   <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#07111f]">
@@ -61,10 +187,15 @@ const PortfolioList = () => {
       setError("");
       try {
         const data = await getPublicPortfolios({ status: "published" });
-        setPortfolios(data.portfolios || data || []);
+        const apiPortfolios = data.portfolios || data || [];
+        // Merge API data with dummy data, prioritizing API data
+        const mergedPortfolios = [...apiPortfolios, ...dummyPortfolios];
+        setPortfolios(mergedPortfolios);
       } catch (err) {
         console.error("Failed to fetch portfolios:", err);
-        setError("Failed to load portfolios");
+        // If API fails, still show dummy data
+        setPortfolios(dummyPortfolios);
+        setError(""); // Don't show error since we have fallback data
       } finally {
         setLoading(false);
       }
@@ -156,79 +287,194 @@ const PortfolioList = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfcfd] dark:bg-[#07111f]">
       {/* Header Section */}
-      <header className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 px-6 sm:px-8 lg:px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="space-y-4 mb-12">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-xs font-bold">
+      <header className="relative pt-20 pb-12 sm:pt-28 sm:pb-16 px-6 sm:px-8 lg:px-10 overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-[#276ea5]/10 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-[#38bdf8]/10 blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#276ea5]/5 to-[#38bdf8]/5 blur-3xl" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto">
+          {/* Breadcrumb badge */}
+          <div className="flex items-center gap-2 mb-6">
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#276ea5]/10 to-[#38bdf8]/10 border border-[#276ea5]/20 text-[#276ea5] dark:text-[#38bdf8] text-xs font-bold uppercase tracking-wider">
+              <Briefcase className="w-3.5 h-3.5" />
               Our Work
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Portfolios
-            </h1>
-            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl">
-              Explore our latest projects and see how we help businesses transform
-              their ideas into reality.
-            </p>
           </div>
 
-          {/* Hero Banner */}
-          <div className="relative h-64 sm:h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-[#276ea5] to-[#38bdf8] mb-12">
-            <div className="absolute inset-0 flex items-center justify-center px-6">
-              <div className="text-center text-white">
-                <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-90" />
-                <h2 className="text-2xl sm:text-3xl font-bold mb-2">
-                  Building Digital Excellence
-                </h2>
-                <p className="text-white/90 text-sm sm:text-base max-w-xl">
-                  From web applications to mobile solutions, we deliver
-                  high-quality software that drives business growth.
-                </p>
+          {/* Two-column layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-10">
+            {/* Left column - Title and description */}
+            <div className="flex flex-col justify-center">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+                <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 dark:from-white dark:via-slate-200 dark:to-white bg-clip-text text-transparent">
+                  Our
+                </span>
+                <span className="bg-gradient-to-r from-[#276ea5] to-[#38bdf8] bg-clip-text text-transparent ml-2">
+                  Portfolios
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                Explore our latest projects and discover how we transform innovative ideas into
+                <span className="text-[#276ea5] dark:text-[#38bdf8] font-semibold"> powerful digital solutions</span>
+                that drive real business results.
+              </p>
+
+              {/* Stats */}
+              <div className="flex flex-wrap gap-6 mb-8">
+                {[
+                  { label: "Projects", value: "50+" },
+                  { label: "Clients", value: "30+" },
+                  { label: "Years", value: "5+" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <div className="text-2xl sm:text-3xl font-bold text-[#276ea5] dark:text-[#38bdf8]">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Technology tags */}
+              <div className="flex flex-wrap gap-2">
+                {["Web Apps", "Mobile", "Cloud", "AI/ML", "IoT"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-white/10"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right column - Single Image */}
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden group shadow-xl">
+                <img
+                  src={mobExpertiseImage}
+                  alt="Mobile Expertise"
+                  className="w-full h-[280px] sm:h-[320px] object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5">
+                  <span className="inline-block px-3 py-1.5 rounded-full bg-[#276ea5] text-white text-xs font-bold mb-2">
+                    Featured Project
+                  </span>
+                  <p className="text-white font-semibold text-sm">Mobile Development Excellence</p>
+                </div>
+              </div>
+
+              {/* Floating badge */}
+              <div className="absolute -top-3 -right-3 w-14 h-14 rounded-xl bg-gradient-to-br from-[#276ea5] to-[#38bdf8] flex items-center justify-center shadow-xl shadow-[#276ea5]/40 z-10">
+                <Briefcase className="w-7 h-7 text-white" />
               </div>
             </div>
           </div>
 
-          {/* Search and Filter */}
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search projects..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-10 h-11 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition"
+          {/* Search and Filter with improved styling */}
+          <div className="bg-white dark:bg-[#0f1624] rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-200/50 dark:shadow-black/20 border border-slate-200 dark:border-white/10">
+            <div className="flex flex-col lg:flex-row gap-4">
+              {/* Search input */}
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search projects by name, technology, or category..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-12 pr-12 h-12 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0a0f18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition-all placeholder:text-slate-400"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 transition-all"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* Category filter */}
+              <div className="relative">
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="h-12 pl-4 pr-10 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0a0f18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition-all cursor-pointer appearance-none min-w-[160px]"
                 >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat === "All" ? "All Categories" : cat}
+                    </option>
+                  ))}
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Sort order */}
+              <div className="relative">
+                <select
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                  className="h-12 pl-4 pr-10 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0a0f18] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition-all cursor-pointer appearance-none min-w-[140px]"
+                >
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition cursor-pointer"
-            >
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              className="h-11 px-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f1624] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#276ea5]/50 focus:border-[#276ea5] transition cursor-pointer"
-            >
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
+            {/* Active filters display */}
+            {(selectedCategory !== "All" || searchQuery) && (
+              <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-white/10">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Active filters:</span>
+                {selectedCategory !== "All" && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory("All")}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-xs font-medium hover:bg-[#276ea5]/20 transition-all"
+                  >
+                    {selectedCategory}
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#276ea5]/10 text-[#276ea5] dark:text-[#38bdf8] text-xs font-medium hover:bg-[#276ea5]/20 transition-all"
+                  >
+                    "{searchQuery}"
+                    <X className="w-3 h-3" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setSearchQuery("");
+                  }}
+                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-[#276ea5] dark:hover:text-[#38bdf8] transition-colors ml-auto"
+                >
+                  Clear all
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
