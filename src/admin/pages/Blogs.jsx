@@ -61,10 +61,12 @@ const panelCls =
 
 const fmtDate = (d) =>
   d
-    ? new Date(d).toLocaleDateString("en-IN", {
+    ? new Date(d).toLocaleString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       })
     : "—";
 
@@ -120,6 +122,38 @@ const SkeletonCard = () => (
       <div className="h-8 bg-slate-200/60 dark:bg-white/6 rounded-lg mt-2" />
     </div>
   </div>
+);
+
+const SkeletonRow = () => (
+  <tr className="animate-pulse">
+    <td className="px-5 py-3.5">
+      <div className="flex items-center gap-3">
+        <div className="hidden sm:block w-9 h-9 bg-slate-200/70 dark:bg-white/6 rounded-lg" />
+        <div className="space-y-2">
+          <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-48" />
+          <div className="h-2 bg-slate-200/50 dark:bg-white/6 rounded w-32" />
+        </div>
+      </div>
+    </td>
+    <td className="px-5 py-3.5 hidden md:table-cell">
+      <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-20" />
+    </td>
+    <td className="px-5 py-3.5 hidden sm:table-cell">
+      <div className="h-6 bg-slate-200/70 dark:bg-white/8 rounded-full w-16" />
+    </td>
+    <td className="px-5 py-3.5 hidden lg:table-cell">
+      <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-24" />
+    </td>
+    <td className="px-5 py-3.5 hidden lg:table-cell">
+      <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-28" />
+    </td>
+    <td className="px-5 py-3.5">
+      <div className="flex justify-end gap-1">
+        <div className="h-8 bg-slate-200/70 dark:bg-white/8 rounded w-16" />
+        <div className="h-8 bg-slate-200/70 dark:bg-white/8 rounded w-8" />
+      </div>
+    </td>
+  </tr>
 );
 
 /* ── Thumbnail preview ── */
@@ -190,7 +224,7 @@ const BlogCard = ({ blog, onDelete, canDelete }) => {
           )}
           <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 tabular-nums">
             <Calendar className="w-2.5 h-2.5" />
-            {fmtDate(blog.createdAt)}
+            Created: {fmtDate(blog.createdAt)}
           </span>
         </div>
 
@@ -995,11 +1029,52 @@ const Blogs = () => {
 
       {/* Skeleton */}
       {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {[...Array(6)].map((_, i) => (
-            <SkeletonCard key={i} />
-          ))}
-        </div>
+        <>
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {[...Array(6)].map((_, i) => (
+                <SkeletonCard key={i} />
+              ))}
+            </div>
+          ) : (
+            <div className={`${panelCls} overflow-hidden`}>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 dark:bg-white/3 border-b border-slate-200/80 dark:border-white/8">
+                    <tr>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5">
+                        Title
+                      </th>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden md:table-cell">
+                        Category
+                      </th>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden sm:table-cell">
+                        Status
+                      </th>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
+                        Views
+                      </th>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
+                        Author
+                      </th>
+                      <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
+                        Created
+                      </th>
+                      <th className="text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-white/6">
+                    {[...Array(6)].map((_, i) => (
+                      <SkeletonRow key={i} />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       {/* Empty */}
@@ -1073,10 +1148,13 @@ const Blogs = () => {
                     Status
                   </th>
                   <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
+                    Views
+                  </th>
+                  <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
                     Author
                   </th>
                   <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
-                    Date
+                    Created
                   </th>
                   <th className="text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5">
                     Actions
@@ -1118,6 +1196,12 @@ const Blogs = () => {
                       </td>
                       <td className="px-5 py-3.5 hidden sm:table-cell">
                         <StatusBadge status={blog.status || "draft"} />
+                      </td>
+                      <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 text-sm hidden lg:table-cell">
+                        <div className="flex items-center gap-1.5">
+                          <Eye className="w-3.5 h-3.5 text-slate-400" />
+                          {Number(blog.viewCount || 0).toLocaleString("en-IN")}
+                        </div>
                       </td>
                       <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 text-sm hidden lg:table-cell">
                         {blog.author || "—"}
