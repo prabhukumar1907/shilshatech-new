@@ -61,10 +61,12 @@ const panelCls =
 
 const fmtDate = (d) =>
   d
-    ? new Date(d).toLocaleDateString("en-IN", {
+    ? new Date(d).toLocaleString("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
       })
     : "—";
 
@@ -93,6 +95,41 @@ const SkeletonCard = () => (
       <div className="h-8 bg-slate-200/60 dark:bg-white/6 rounded-lg mt-2" />
     </div>
   </div>
+);
+
+const SkeletonListItem = () => (
+  <tr>
+    <td className="px-4 py-3">
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 bg-slate-200/70 dark:bg-white/6 rounded-lg shrink-0 animate-pulse" />
+        <div className="space-y-2">
+          <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-32 animate-pulse" />
+          <div className="h-2 bg-slate-200/50 dark:bg-white/6 rounded w-24 animate-pulse" />
+        </div>
+      </div>
+    </td>
+    <td className="px-4 py-3">
+      <div className="h-6 bg-slate-200/70 dark:bg-white/8 rounded-full w-16 animate-pulse" />
+    </td>
+    <td className="px-4 py-3">
+      <div className="flex gap-1">
+        <div className="h-5 bg-slate-200/70 dark:bg-white/8 rounded w-12 animate-pulse" />
+        <div className="h-5 bg-slate-200/70 dark:bg-white/8 rounded w-12 animate-pulse" />
+      </div>
+    </td>
+    <td className="px-4 py-3">
+      <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-16 animate-pulse" />
+    </td>
+    <td className="px-4 py-3">
+      <div className="h-3 bg-slate-200/70 dark:bg-white/8 rounded w-24 animate-pulse" />
+    </td>
+    <td className="px-4 py-3 text-right">
+      <div className="flex justify-end gap-1">
+        <div className="h-8 bg-slate-200/70 dark:bg-white/8 rounded w-8 animate-pulse" />
+        <div className="h-8 bg-slate-200/70 dark:bg-white/8 rounded w-8 animate-pulse" />
+      </div>
+    </td>
+  </tr>
 );
 
 /* ── Thumbnail preview ── */
@@ -170,6 +207,12 @@ const PortfolioCard = ({ portfolio, onDelete, canDelete }) => {
           </div>
         )}
 
+        {/* Created Date */}
+        <span className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/6 text-slate-500 dark:text-slate-400 tabular-nums mt-3">
+          <Calendar className="w-2.5 h-2.5" />
+          Created: {fmtDate(portfolio.createdAt)}
+        </span>
+
         {/* Actions */}
         <div className="mt-auto pt-4 flex gap-2 border-t border-slate-100 dark:border-white/6">
           <Link
@@ -216,6 +259,130 @@ const PortfolioCard = ({ portfolio, onDelete, canDelete }) => {
         </div>
       </div>
     </article>
+  );
+};
+
+/* ── Portfolio Table Row (list view) ── */
+const PortfolioTableRow = ({ portfolio, onDelete, canDelete }) => {
+  return (
+    <tr className="hover:bg-slate-50 dark:hover:bg-white/4 transition-colors border-b border-slate-100 dark:border-white/6 last:border-b-0">
+      {/* Thumbnail & Title */}
+      <td className="px-4 py-3">
+        <div className="flex items-center gap-3">
+          <div className="relative w-12 h-12 shrink-0 bg-slate-100 dark:bg-white/4 overflow-hidden rounded-lg border border-slate-100 dark:border-white/6">
+            {portfolio.thumbnail ? (
+              <img
+                src={portfolio.thumbnail}
+                alt={portfolio.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-[#447bbb]/10 via-slate-100 to-sky-500/10 dark:from-[#447bbb]/15 dark:via-[#111724] dark:to-sky-500/10">
+                <Briefcase className="w-5 h-5 text-[#447bbb]/50 dark:text-[#7eb2f0]/50" />
+              </div>
+            )}
+          </div>
+          <div className="min-w-0">
+            <h3 className="font-medium text-slate-900 dark:text-white text-sm truncate hover:text-[#447bbb] dark:hover:text-[#7eb2f0] transition-colors">
+              {portfolio.title}
+            </h3>
+            <p className="text-[11px] text-slate-400 dark:text-slate-500 font-mono truncate">
+              /{portfolio.slug}
+            </p>
+          </div>
+        </div>
+      </td>
+
+      {/* Status */}
+      <td className="px-4 py-3">
+        <StatusBadge status={portfolio.status || "draft"} />
+      </td>
+
+      {/* Technologies */}
+      <td className="px-4 py-3">
+        {portfolio.technologies?.length > 0 ? (
+          <div className="flex flex-wrap gap-1">
+            {portfolio.technologies.slice(0, 3).map((tech) => (
+              <span
+                key={tech}
+                className="text-[10px] font-medium px-2 py-0.5 rounded-md border border-slate-200/80 dark:border-white/8 text-slate-500 dark:text-slate-400"
+              >
+                {tech}
+              </span>
+            ))}
+            {portfolio.technologies.length > 3 && (
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-md border border-slate-200/80 dark:border-white/8 text-slate-400 dark:text-slate-500">
+                +{portfolio.technologies.length - 3}
+              </span>
+            )}
+          </div>
+        ) : (
+          <span className="text-xs text-slate-400 dark:text-slate-500">—</span>
+        )}
+      </td>
+
+      {/* Views */}
+      <td className="px-4 py-3">
+        <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+          <Eye className="w-3.5 h-3.5 text-slate-400" />
+          {Number(portfolio.viewCount || 0).toLocaleString("en-IN")}
+        </div>
+      </td>
+
+      {/* Created */}
+      <td className="px-4 py-3">
+        <span className="text-xs text-slate-500 dark:text-slate-400">
+          {fmtDate(portfolio.createdAt)}
+        </span>
+      </td>
+
+      {/* Actions */}
+      <td className="px-4 py-3 text-right">
+        <div className="flex items-center justify-end gap-1.5">
+          <Link
+            to={`/admin/portfolios/${portfolio._id}/edit`}
+            className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer transition-all duration-150 text-white hover:brightness-110"
+            style={{
+              background: `linear-gradient(135deg, ${BRAND} 0%, ${BRAND_DARK} 100%)`,
+            }}
+          >
+            <Pencil className="w-3 h-3" />
+          </Link>
+          {portfolio.liveUrl && (
+            <a
+              href={portfolio.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${portfolio.title}`}
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/12 border border-slate-200/60 dark:border-white/8"
+            >
+              <Globe className="w-3 h-3" />
+            </a>
+          )}
+          {portfolio.githubUrl && (
+            <a
+              href={portfolio.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${portfolio.title} on GitHub`}
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/12 border border-slate-200/60 dark:border-white/8"
+            >
+              <FaGithub className="w-3 h-3" />
+            </a>
+          )}
+          {canDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(portfolio)}
+              aria-label={`Delete ${portfolio.title}`}
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 border border-red-200/60 dark:border-red-500/20"
+            >
+              <Trash2 className="w-3 h-3" />
+            </button>
+          )}
+        </div>
+      </td>
+    </tr>
   );
 };
 
@@ -506,7 +673,7 @@ const Portfolios = () => {
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-lg transition-colors ${
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-[#447bbb] text-white"
                   : "bg-white dark:bg-[#111724] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/6"
@@ -518,7 +685,7 @@ const Portfolios = () => {
             <button
               type="button"
               onClick={() => setViewMode("list")}
-              className={`p-2 rounded-lg transition-colors ${
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
                 viewMode === "list"
                   ? "bg-[#447bbb] text-white"
                   : "bg-white dark:bg-[#111724] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/6"
@@ -795,11 +962,47 @@ const Portfolios = () => {
 
       {/* Loading State */}
       {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[...Array(6)].map((_, i) => (
-            <SkeletonCard key={i} />
-          ))}
-        </div>
+        <>
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[...Array(6)].map((_, i) => (
+                <SkeletonCard key={i} />
+              ))}
+            </div>
+          ) : (
+            <div className={`${panelCls} overflow-hidden`}>
+              <table className="w-full">
+                <thead>
+                  <tr className="bg-slate-50 dark:bg-white/4 border-b border-slate-100 dark:border-white/6">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Project
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Status
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Technologies
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Views
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Created
+                    </th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...Array(6)].map((_, i) => (
+                    <SkeletonListItem key={i} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
       )}
 
       {/* Empty State */}
@@ -829,24 +1032,59 @@ const Portfolios = () => {
         </div>
       )}
 
-      {/* Portfolio Grid */}
+      {/* Portfolio Grid/List */}
       {!loading && filtered.length > 0 && (
-        <div
-          className={`grid gap-4 ${
-            viewMode === "grid"
-              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-              : "grid-cols-1"
-          }`}
-        >
-          {filtered.map((portfolio) => (
-            <PortfolioCard
-              key={portfolio._id}
-              portfolio={portfolio}
-              onDelete={canDelete ? () => setConfirmDelete(portfolio) : undefined}
-              canDelete={canDelete}
-            />
-          ))}
-        </div>
+        <>
+          {viewMode === "grid" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filtered.map((portfolio) => (
+                <PortfolioCard
+                  key={portfolio._id}
+                  portfolio={portfolio}
+                  onDelete={canDelete ? () => setConfirmDelete(portfolio) : undefined}
+                  canDelete={canDelete}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className={`${panelCls} overflow-hidden`}>
+              <table className="w-full">
+                <thead>
+                  <tr className="bg-slate-50 dark:bg-white/4 border-b border-slate-100 dark:border-white/6">
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Project
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Status
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Technologies
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Views
+                    </th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Created
+                    </th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((portfolio) => (
+                    <PortfolioTableRow
+                      key={portfolio._id}
+                      portfolio={portfolio}
+                      onDelete={canDelete ? () => setConfirmDelete(portfolio) : undefined}
+                      canDelete={canDelete}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
       )}
 
       {/* Pagination */}
