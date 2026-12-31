@@ -42,10 +42,12 @@ const labelCls =
 
 const formatDate = (dateString) => {
   if (!dateString) return "-";
-  return new Date(dateString).toLocaleDateString("en-IN", {
+  return new Date(dateString).toLocaleString("en-IN", {
     day: "numeric",
     month: "short",
     year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
   });
 };
 
@@ -166,7 +168,7 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
       <div className="flex items-center gap-3 text-[10px] text-slate-400 dark:text-slate-500 mt-3 pt-3 border-t border-slate-100 dark:border-white/6">
         <span className="flex items-center gap-1">
           <Calendar className="w-3 h-3" />
-          {formatDate(job.createdAt)}
+          Created: {formatDate(job.createdAt)}
         </span>
         {job.expiryDate && (
           <span className="flex items-center gap-1">
@@ -626,6 +628,9 @@ const Jobs = () => {
                   <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden lg:table-cell">
                     Visibility
                   </th>
+                  <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5 hidden xl:table-cell">
+                    Created
+                  </th>
                   <th className="text-right text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-5 py-3.5">
                     Actions
                   </th>
@@ -680,6 +685,9 @@ const Jobs = () => {
                     </td>
                     <td className="px-5 py-3.5 hidden lg:table-cell">
                       {getStatusBadge(job.isActive, isExpired(job.expiryDate))}
+                    </td>
+                    <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400 text-sm hidden xl:table-cell">
+                      {formatDate(job.createdAt)}
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center justify-end gap-1.5">
