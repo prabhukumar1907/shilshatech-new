@@ -25,11 +25,12 @@ import {
   Users,
   Server,
   Layers,
-  ArrowRight,
   Zap,
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
+
+import { getPublicNavLinks } from "../publicApi";
 
 import logo from "../assets/shilshalogofinal.webp";
 import { useTheme } from "../context/ThemeContext";
@@ -648,6 +649,42 @@ const Navbar = () => {
   const [mobileTechOpen, setMobileTechOpen] = useState(false);
 
   const [scrolled, setScrolled] = useState(false);
+  const [navLinks, setNavLinks] = useState([]);
+
+  const isNavLinkVisible = (id) => {
+    // Match by label (case-insensitive) or by a mapping of common IDs
+    const idToLabelMap = {
+      "home": "Home",
+      "services": "Services",
+      "hire-developers": "Hire Developers",
+      "technologies": "Technologies",
+      "careers": "Careers",
+      "blogs": "Blogs",
+      "about-us": "About us",
+      "contact-us": "Contact us",
+      "portfolio": "Portfolio",
+      "portfolios": "Portfolio",
+    };
+
+    const targetLabel = idToLabelMap[id] || id;
+    const link = navLinks.find(l => l.label.toLowerCase() === targetLabel.toLowerCase());
+    return link ? link.isActive : true;
+  };
+
+  // Check if Portfolio is a dynamic link (from API) or should be handled specially
+  const portfolioInApi = navLinks.find(l => l.label.toLowerCase() === "portfolio");
+
+  // Get dynamic nav links from API that aren't in the hardcoded list
+  const dynamicNavLinks = navLinks.filter(link => {
+    if (!link.isActive) return false;
+    const hardcodedLabels = ["Home", "Services", "Hire Developers", "Technologies", "Careers", "Blogs", "About us", "Contact us", "Get a Quote", "Get a Quote (CTA)", "Portfolio"];
+    return !hardcodedLabels.includes(link.label) && link.category === "main";
+  }).sort((a, b) => a.order - b.order);
+
+  // Check if Get a Quote CTA should be visible based on API
+  const showQuoteCTA = navLinks.some(link =>
+    link.isActive && (link.label === "Get a Quote" || link.label === "Get a Quote (CTA)")
+  );
 
   const { darkMode, toggleDarkMode } = useTheme();
 
@@ -667,6 +704,21 @@ const Navbar = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
+  }, []);
+
+  useEffect(() => {
+    const fetchNavLinks = async () => {
+      try {
+        // Fetch all nav links (including inactive ones) to properly check visibility
+        const data = await getPublicNavLinks();
+        setNavLinks(data.navLinks || data || []);
+      } catch (error) {
+        console.error("Failed to fetch nav links:", error);
+        // Fallback to empty array if API fails (all links will be visible by default)
+        setNavLinks([]);
+      }
+    };
+    fetchNavLinks();
   }, []);
 
   const closeMenus = () => {
@@ -757,11 +809,14 @@ const Navbar = () => {
           className="hidden items-center gap-1 lg:flex"
         >
           {/* Home */}
-          <NavLink to="/" onClick={closeMenus}>
-            Home
-          </NavLink>
+          {isNavLinkVisible("home") && (
+            <NavLink to="/" onClick={closeMenus}>
+              Home
+            </NavLink>
+          )}
 
           {/* Services */}
+          {isNavLinkVisible("services") && (
           <div className="relative">
             <button
               type="button"
@@ -842,8 +897,10 @@ const Navbar = () => {
               </div>
             </div>
           </div>
+          )}
 
           {/* Hire Developers */}
+          {isNavLinkVisible("hire-developers") && (
           <div className="relative">
             <button
               type="button"
@@ -927,8 +984,10 @@ const Navbar = () => {
               </div>
             </div>
           </div>
+          )}
 
           {/* Technologies */}
+          {isNavLinkVisible("technologies") && (
           <div className="relative">
             <button
               type="button"
@@ -1010,23 +1069,45 @@ const Navbar = () => {
               </div>
             </div>
           </div>
+          )}
           {/* Career */}
-          <NavLink to="/careers" onClick={closeMenus}>
-            Careers
-          </NavLink>
+          {isNavLinkVisible("careers") && (
+            <NavLink to="/careers" onClick={closeMenus}>
+              Careers
+            </NavLink>
+          )}
           {/* Blogs */}
-          <NavLink to="/blogs" onClick={closeMenus}>
-            Blogs
-          </NavLink>
+          {isNavLinkVisible("blogs") && (
+            <NavLink to="/blogs" onClick={closeMenus}>
+              Blogs
+            </NavLink>
+          )}
           {/* About */}
-          <NavLink to="/about-us" onClick={closeMenus}>
-            About us
-          </NavLink>
+          {isNavLinkVisible("about-us") && (
+            <NavLink to="/about-us" onClick={closeMenus}>
+              About us
+            </NavLink>
+          )}
 
           {/* Contact */}
-          <NavLink to="/contact-us" onClick={closeMenus}>
-            Contact us
-          </NavLink>
+          {isNavLinkVisible("contact-us") && (
+            <NavLink to="/contact-us" onClick={closeMenus}>
+              Contact us
+            </NavLink>
+          )}
+
+          {/* Dynamic Nav Links from API */}
+          {dynamicNavLinks.map((link) => (
+            <NavLink
+              key={link._id}
+              to={link.url}
+              onClick={closeMenus}
+              target={link.openInNewTab ? "_blank" : undefined}
+              rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* RIGHT ACTIONS */}
@@ -1061,6 +1142,7 @@ const Navbar = () => {
 
           {/* DESKTOP CTA */}
 
+          {showQuoteCTA && (
           <Link
             to="/contact-us"
             onClick={closeMenus}
@@ -1077,6 +1159,7 @@ const Navbar = () => {
               className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
+          )}
 
           {/* Mobile menu button */}
           <button
@@ -1118,6 +1201,7 @@ const Navbar = () => {
         <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
           {/* HOME */}
 
+          {isNavLinkVisible("home") && (
           <Link
             to="/"
             onClick={closeMenus}
@@ -1125,9 +1209,12 @@ const Navbar = () => {
           >
             Home
           </Link>
+          )}
 
           {/* MOBILE SERVICES */}
 
+          {isNavLinkVisible("services") && (
+            <>
           <div className="flex items-center">
             <Link
               to="/services"
@@ -1184,8 +1271,11 @@ const Navbar = () => {
               </div>
             </div>
           )}
+            </>
+          )}
 
           {/* MOBILE HIRE DEVELOPERS */}
+          {isNavLinkVisible("hire-developers") && (
           <div>
             <div className="flex items-center">
               <Link
@@ -1244,9 +1334,12 @@ const Navbar = () => {
               </div>
             )}
           </div>
+          )}
 
           {/* MOBILE TECHNOLOGIES */}
 
+          {isNavLinkVisible("technologies") && (
+            <>
           <button
             type="button"
             aria-expanded={mobileTechOpen}
@@ -1294,8 +1387,10 @@ const Navbar = () => {
               })}
             </div>
           )}
-
+            </>
+          )}
           {/* Careers */}
+          {isNavLinkVisible("careers") && (
           <Link
             to="/careers"
             onClick={closeMenus}
@@ -1303,8 +1398,10 @@ const Navbar = () => {
           >
             Careers
           </Link>
+          )}
 
           {/* Blogs */}
+          {isNavLinkVisible("blogs") && (
           <Link
             to="/blogs"
             onClick={closeMenus}
@@ -1312,8 +1409,10 @@ const Navbar = () => {
           >
             Blogs
           </Link>
+          )}
 
           {/* About us */}
+          {isNavLinkVisible("about-us") && (
           <Link
             to="/about-us"
             onClick={closeMenus}
@@ -1321,8 +1420,10 @@ const Navbar = () => {
           >
             About us
           </Link>
+          )}
 
           {/* Contact us */}
+          {isNavLinkVisible("contact-us") && (
           <Link
             to="/contact-us"
             onClick={closeMenus}
@@ -1330,7 +1431,23 @@ const Navbar = () => {
           >
             Contact us
           </Link>
+          )}
 
+          {/* Dynamic Nav Links from API */}
+          {dynamicNavLinks.map((link) => (
+            <Link
+              key={link._id}
+              to={link.url}
+              onClick={closeMenus}
+              target={link.openInNewTab ? "_blank" : undefined}
+              rel={link.openInNewTab ? "noopener noreferrer" : undefined}
+              className="cursor-pointer rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-blue-500/15"
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          {showQuoteCTA && (
           <Link
             to="/contact-us"
             onClick={closeMenus}
@@ -1346,6 +1463,7 @@ const Navbar = () => {
               className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </Link>
+          )}
         </nav>
       </div>
     </header>

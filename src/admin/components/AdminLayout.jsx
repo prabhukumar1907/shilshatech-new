@@ -11,11 +11,11 @@ import {
   ShieldCheck,
   ExternalLink,
   Lock,
-  Bell,
   Users,
   Briefcase,
+  Link2,
 } from "lucide-react";
-import { useAuth, hasPermission } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { PERMISSIONS } from "../utils/permissions";
 import logo from "../../assets/shilshalogofinal.webp";
 import AdminHeader from "./AdminHeader";
@@ -76,6 +76,13 @@ const navItems = [
     permission: PERMISSIONS.PORTFOLIOS,
   },
   {
+    to: "/admin/nav-links",
+    label: "NavLink Management",
+    icon: Link2,
+    desc: "Public navbar visibility",
+    adminOnly: true,
+  },
+  {
     to: "/admin/users",
     label: "User Management",
     icon: Users,
@@ -107,6 +114,9 @@ const getPageMeta = (pathname, userRole) => {
   }
   if (pathname.startsWith("/admin/users")) {
     return { title: "User Management", section: "Admin Console", icon: Users };
+  }
+  if (pathname.startsWith("/admin/nav-links")) {
+    return { title: "NavLink Management", section: "Admin Console", icon: Link2 };
   }
   const matched = navItems.find(
     (item) => pathname === item.to || pathname.startsWith(`${item.to}/`)

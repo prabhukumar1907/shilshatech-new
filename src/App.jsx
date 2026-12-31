@@ -7,6 +7,8 @@ import PageLoader from "./lib/PageLoader";
 import Home from "./pages/Home";
 import BlogList from "./pages/BlogList";
 import BlogDetail from "./pages/BlogDetail";
+import PortfolioList from "./pages/PortfolioList";
+import PortfolioDetail from "./pages/PortfolioDetail";
 import { AuthProvider } from "./admin/context/AuthContext";
 import AdminLogin from "./admin/pages/AdminLogin";
 import EditorLogin from "./admin/pages/EditorLogin";
@@ -28,6 +30,7 @@ import JobApplications from "./admin/pages/JobApplications";
 import ApplicationDetail from "./admin/pages/ApplicationDetail";
 import Portfolios from "./admin/pages/Portfolios";
 import PortfolioForm from "./admin/pages/PortfolioForm";
+import NavLinkManagement from "./admin/pages/NavLinkManagement";
 import { PERMISSIONS } from "./admin/utils/permissions";
 const MobileAppDevelopment = lazy(() => import("./pages/services/MobileAppDevelopment"));
 const WebAppDevelopment = lazy(() => import("./pages/services/WebAppDevelopment"));
@@ -440,6 +443,21 @@ const App = () => {
           } />
         </Route>
 
+        <Route
+          path="/admin/nav-links"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={
+            <PermissionRoute permission={PERMISSIONS.DASHBOARD}>
+              <NavLinkManagement />
+            </PermissionRoute>
+          } />
+        </Route>
+
         {/* ── Public site routes ── */}
         <Route
           path="/*"
@@ -452,6 +470,8 @@ const App = () => {
                   <Route path="/" element={<Home />} />
                   <Route path="/blogs" element={<BlogList />} />
                   <Route path="/blog/:slug" element={<BlogDetail />} />
+                  <Route path="/portfolios" element={<PortfolioList />} />
+                  <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
                   <Route path="/ai-development" element={<AiDevelopmentPage />} />
                   <Route
                     path="/ai-development/:capability"

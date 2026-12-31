@@ -204,3 +204,24 @@ export const deletePortfolio = (id) =>
 export const getPortfolioAnalytics = (timeRange = "monthly") =>
   apiClient.get(`/portfolios/analytics?timeRange=${timeRange}`).then((res) => res.data);
 
+// NavLinks Management
+export const getNavLinks = (filters = {}) => {
+  const params = new URLSearchParams(filters);
+  return apiClient.get(`/navlinks?${params}`).then((res) => res.data);
+};
+
+export const getNavLinkById = (id) =>
+  apiClient.get(`/navlinks/${id}`).then((res) => res.data);
+
+export const createNavLink = (data) =>
+  apiClient.post("/navlinks", data).then((res) => res.data);
+
+export const updateNavLink = (id, data) =>
+  apiClient.put(`/navlinks/${id}`, data).then((res) => res.data);
+
+export const deleteNavLink = (id) =>
+  apiClient.delete(`/navlinks/${id}`).then((res) => res.data);
+
+export const reorderNavLinks = (links) =>
+  apiClient.post("/navlinks/reorder", { links }).then((res) => res.data);
+
