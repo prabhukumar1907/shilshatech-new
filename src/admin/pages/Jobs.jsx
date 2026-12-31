@@ -194,7 +194,7 @@ const JobCard = ({ job, onEdit, onDelete, onViewApplications }) => (
         >
           <Users className="w-3.5 h-3.5" />
           {job.applicationCount !== undefined && job.applicationCount !== null && (
-            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[1.25rem] h-5 px-1 text-[10px] font-bold text-white bg-[#447bbb] rounded-full">
+            <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-[1rem] h-4 px-0.5 text-[9px] font-bold text-white bg-[#447bbb] rounded-full">
               {job.applicationCount}
             </span>
           )}
@@ -691,7 +691,7 @@ const Jobs = () => {
                         >
                           <Users className="w-3.5 h-3.5" />
                           {job.applicationCount !== undefined && job.applicationCount !== null && (
-                            <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[1rem] h-4 px-0.5 text-[8px] font-bold text-white bg-[#447bbb] rounded-full">
+                            <span className="absolute -top-0.5 -right-0.5 flex items-center justify-center min-w-[0.875rem] h-3.5 px-0.5 text-[7px] font-bold text-white bg-[#447bbb] rounded-full">
                               {job.applicationCount}
                             </span>
                           )}
